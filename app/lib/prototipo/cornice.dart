@@ -341,6 +341,12 @@ class _SimulazioniState extends State<_Simulazioni> {
       stato.ricercaFallisce,
       stato.loggato,
       stato.fuoriApp,
+      stato.agganciVisibili,
+      stato.reteHomeFallisce,
+      stato.disponibile,
+      stato.visibilita,
+      stato.disponibiliAltri.length,
+      stato.haTemiOLingue,
     ].join('|');
     if (firma != _firma || _albero == null) {
       _firma = firma;
@@ -419,6 +425,28 @@ class _SimulazioniState extends State<_Simulazioni> {
         onTap: se(stato.puoBloccareLoSchermo, stato.bloccaLoSchermo, '«${T.simBloccato}»: serve una stanza aperta'),
       ),
       _Comando(testo: T.simCapacita, acceso: stato.capacitaAspettare, onTap: stato.cambiaCapacita),
+      _Comando(testo: T.simAggancio, acceso: stato.agganciVisibili, onTap: stato.cambiaAggancio),
+      _Comando(testo: T.simReteHome, acceso: stato.reteHomeFallisce, onTap: stato.cambiaReteHome),
+      _Comando(testo: T.simTemiEsempio, acceso: stato.haTemiOLingue, onTap: stato.scegliTemiEsempio),
+      _Comando(
+        testo: T.simInvitoDisponibile,
+        acceso: stato.banner?.tipo == TipoBanner.invito && stato.banner?.invito == StatoInvito.valido,
+        onTap: se(
+          stato.loggato && stato.disponibile && stato.visibilita != Visibilita.nessuno,
+          () => stato.arrivaInvito(StatoInvito.valido),
+          '«${T.simInvitoDisponibile}»: serve essere disponibile a chiacchierare (Impostazioni) e che «Chi può trovarmi» non sia «Nessuno»',
+        ),
+      ),
+      _Comando(
+        testo: T.simUnaDisponibile,
+        acceso: stato.disponibiliAltri.isNotEmpty,
+        onTap: se(stato.puoRendersiDisponibileUnAltro, stato.siRendeDisponibileUnaPersona, '«${T.simUnaDisponibile}»: sono già disponibili tutte le persone di prova'),
+      ),
+      _Comando(
+        testo: T.simUnaSmette,
+        acceso: false,
+        onTap: se(stato.disponibiliAltri.isNotEmpty, stato.smetteUnaPersona, '«${T.simUnaSmette}»: serve una persona disponibile'),
+      ),
     ];
     const piccolo = BaTestoTokens.minore;
     return Column(
