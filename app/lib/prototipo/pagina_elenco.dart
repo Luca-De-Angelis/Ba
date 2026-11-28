@@ -5,13 +5,24 @@
 // (D-041). L'elenco ha **un'azione sola** in fondo (014b); le impostazioni sono una
 // riga, non un'azione: proposta del task 024, nessun documento dice da dove si aprono.
 //
+// La scoperta (task 024d, 031): l'elenco diventa la home di chi ascolta, con «Proposti per te» (le righe con
+// il motivo: tema o lingua scelti) e «Aperti ora»; da acceso, la riga di stato di «Disponibile a chiacchierare»
+// in cima, con «Spegni». «Crea un DEN» resta l'unica azione; «Aggiungi persone ›» e «Impostazioni ›» restano
+// le due righe in fondo (proposta di Luca, D-055). I punti di aggancio (G14, G07, G13) si vedono solo se li
+// accende il pannello dello strumento.
+//
 // «Crea un DEN» (task 024b): da ascoltatore passa prima da «diventa partecipante» (014
 // R1–R2) e poi dai passi della creazione; da partecipante apre subito i passi (C1–C5).
 import 'package:flutter/widgets.dart';
 
 import '../design_system/intestazione.dart';
+import '../design_system/marcatore.dart';
+import '../design_system/messaggio.dart';
+import '../design_system/pillola.dart';
+import '../design_system/punto_aggancio.dart';
 import '../design_system/riga_den.dart';
 import '../design_system/riga_impostazione.dart';
+import '../design_system/tokens.dart';
 import 'fogli_creazione.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
@@ -34,19 +45,29 @@ class PaginaElenco extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final d in stato.denVisibili)
-              BaRigaDen(
-                nome: d.nome,
-                marcatore: T.marcatoreDen(d.suInvito ? 'Su invito' : 'Entra chiunque', d.palco.length),
-                frase: d.palco.isEmpty ? d.frase : null,
-                presenze: d.palco.length,
-                tinte: d.palco.isEmpty ? const [0] : [for (final p in d.palco) p.tinta],
-                sagome: d.palco.isEmpty ? const [0] : [for (final p in d.palco) p.sagoma],
-                stato: d.suInvito
-                    ? BaStatoRigaDen.suInvito
-                    : (d.palco.isEmpty ? BaStatoRigaDen.spenta : BaStatoRigaDen.viva),
-                onTap: () => stato.entraInDen(d),
-              ),
+            ..._statoDisponibile(stato),
+            if (stato.reteHomeFallisce) ...[
+              const BaMessaggio(testo: T.reteHomeErrore, variante: BaVarianteMessaggio.errore),
+              const SizedBox(height: BaSpazioTokens.m),
+              pillola(T.riprova, stato.cambiaReteHome),
+            ] else ...[
+              const BaMarcatore(testo: T.propostiPerTe),
+              if (stato.denProposti.isEmpty)
+                const Padding(padding: EdgeInsets.symmetric(vertical: BaSpazioTokens.m), child: Frase(T.nessunaProposta))
+              else
+                for (final d in stato.denProposti) _riga(stato, d, motivo: stato.motivoDi(d)),
+              const BaMarcatore(testo: T.apertiOra),
+              for (final d in stato.denAperti) _riga(stato, d),
+            ],
+            if (stato.agganciVisibili) ...const [
+              SizedBox(height: BaSpazioTokens.m),
+              BaPuntoAggancio(titolo: T.aggancioEvidenza, sottotitolo: 'G14'),
+              SizedBox(height: BaSpazioTokens.s),
+              BaPuntoAggancio(titolo: T.aggancioAvvisi, sottotitolo: 'G07'),
+              SizedBox(height: BaSpazioTokens.s),
+              BaPuntoAggancio(titolo: T.aggancioPreferiti, sottotitolo: 'G13'),
+              SizedBox(height: BaSpazioTokens.m),
+            ],
             // L'ingresso di «Aggiungi persone»: il «+» di D-039 non è disegnato (proposta del 024c).
             BaRigaImpostazione.valore(titolo: T.aggiungiPersone, onTap: () => stato.vai(const Rotta(Pagina.aggiungiPersone))),
             BaRigaImpostazione.valore(
@@ -61,4 +82,40 @@ class PaginaElenco extends StatelessWidget {
       ],
     );
   }
+
+  /// La riga di stato di «Disponibile a chiacchierare» (D4), o l'errore con il suo rimedio se con «Nessuno» in
+  /// «Chi può trovarmi» non ti trova nessuno (D5).
+  List<Widget> _statoDisponibile(StatoProto stato) {
+    if (!stato.disponibile) return const [];
+    if (stato.disponibileMaIntrovabile) {
+      return [
+        const BaMessaggio(testo: T.disponibileIntrovabile, variante: BaVarianteMessaggio.errore),
+        const SizedBox(height: BaSpazioTokens.s),
+        pillola(T.cambiaChiPuoTrovarmi, () => stato.vai(const Rotta(Pagina.chiPuoTrovarmi)), variante: BaVariantePillola.attiva),
+        const SizedBox(height: BaSpazioTokens.m),
+      ];
+    }
+    return [
+      BaRigaImpostazione.stato(
+        titolo: T.statoDisponibileTitolo,
+        frase: T.statoDisponibileFrase,
+        azione: T.spegni,
+        semanticsLabel: T.spegni,
+        onAzione: () => stato.impostaDisponibile(false),
+      ),
+      const SizedBox(height: BaSpazioTokens.m),
+    ];
+  }
+
+  Widget _riga(StatoProto stato, Den d, {String? motivo}) => BaRigaDen(
+        nome: d.nome,
+        marcatore: T.marcatoreDen(d.suInvito ? 'Su invito' : 'Entra chiunque', d.palco.length),
+        frase: d.palco.isEmpty ? d.frase : null,
+        motivo: motivo,
+        presenze: d.palco.length,
+        tinte: d.palco.isEmpty ? const [0] : [for (final p in d.palco) p.tinta],
+        sagome: d.palco.isEmpty ? const [0] : [for (final p in d.palco) p.sagoma],
+        stato: d.suInvito ? BaStatoRigaDen.suInvito : (d.palco.isEmpty ? BaStatoRigaDen.spenta : BaStatoRigaDen.viva),
+        onTap: () => stato.entraInDen(d),
+      );
 }

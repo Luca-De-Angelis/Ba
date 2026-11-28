@@ -8,6 +8,7 @@ import 'pagine_accesso.dart';
 import 'pagine_impostazioni.dart';
 import 'pagine_persone.dart';
 import 'pagine_richiamo.dart';
+import 'pagine_scoperta.dart';
 import 'stato.dart';
 
 Widget costruisciPagina(Rotta r) => switch (r.pagina) {
@@ -25,4 +26,6 @@ Widget costruisciPagina(Rotta r) => switch (r.pagina) {
       Pagina.chiPuoTrovarmi => const PaginaChiPuoTrovarmi(),
       Pagina.chiPuoiAvvisare => const PaginaChiPuoiAvvisare(),
       Pagina.chiPuoAvvisarti => const PaginaChiPuoAvvisarti(),
+      Pagina.temi => const PaginaScelta(lingue: false),
+      Pagina.lingue => const PaginaScelta(lingue: true),
     };

@@ -57,6 +57,19 @@ Le persone sono **finte** (Marta `@marta.v`, Davide `@davide.k`, Luca `@luca.r`,
 24. **«Hai un invito» (ho BA).** **«arriva un invito (ho BA)»**: il banner «Cena senza fretta · Invito di Marta.» → il foglio «Invito di Marta a Cena senza fretta» («Entra» / «Non ora»). «Entra» porta **fra il pubblico** del DEN privato (D-041; resti ascoltatore) con «Sei dentro, su invito di Marta. Ascolti.». **«l'invito è scaduto»** e **«l'invito è annullato»**: i loro fogli («Ho capito»). Già in una stanza, l'invito apre «Vuoi passare di qua?» (K6). Il DEN privato pieno **«Salotto»** usa lo stesso «Mettiti in coda».
 25. **L'invito per chi non ha BA.** **«arriva un invito (non ho BA)»**: sopra la cornice la **mail** («Email · da BA», «Apri l'invito») e la **pagina d'arrivo** («Continua con la email»), tutte e due marcate **«fuori dall'app · simulazione»**; poi l'accesso intero del 013 (email, codice `123456`, «Prima di entrare», termini, nickname) e l'**ingresso diretto** nel DEN, fra il pubblico, senza passare dall'elenco. «Torna all'inizio» esce dalle pagine fuori dall'app.
 
+## I percorsi che puoi provare in Chrome (024d: la scoperta)
+
+Come sempre, ogni evento è un tasto del pannello a un colpo, senza timer; un tasto senza niente da simulare è inattivo e la ragione è scritta sotto. **Di partenza nessun tema e nessuna lingua sono scelti**: «Proposti per te» è vuoto e «Aperti ora» ha le righe di sempre. Il pannello ha sei tasti nuovi: «scegli temi e lingua di esempio», «mostra i punti di aggancio», «errore di rete della home», «arriva un invito perché sono disponibile», «una persona si rende disponibile» e «una persona smette».
+
+26. **La home.** Dopo l'accesso l'elenco ha **«Proposti per te»** («Per ora non ci sono proposte. Scegli un tema o una lingua e ne compaiono.») e **«Aperti ora»**, poi le due righe «Aggiungi persone ›» e «Impostazioni ›» e l'unica azione «Crea un DEN». Dal pannello **«scegli temi e lingua di esempio»** (Cucina, italiano): i DEN passano in «Proposti per te» con la riga **«Perché: tema Cucina»** o **«Perché: in italiano»** («Radio insonni» in tedesco e «Serra» in inglese restano in «Aperti ora»); **«mostra i punti di aggancio»** accende i riquadri tratteggiati G14, G07, G13 (la regola, non una funzione); **«errore di rete della home»** mostra l'errore con «Riprova».
+27. **Temi e lingue dei DEN.** Nelle impostazioni, «Temi» (Cucina, Musica, Notte, Sport) e **«Lingue dei DEN»** (italiano, inglese, tedesco; si chiama così perché c'è già «Lingua», quella dell'app): chip da scegliere e togliere, «Indietro». Le proposte della home cambiano subito.
+28. **«Disponibile a chiacchierare».** Nelle impostazioni, accanto alle altre voci, parte **spenta**. Toccarla apre il foglio con **tre frasi** («Mentre sei disponibile…», «Ti trova solo chi può trovarti secondo «Chi può trovarmi»: la visibilità non si allarga da sola.» e, più piccola, «Si spegne con un tocco, e da solo quando entri in un DEN.»); «Accendi» e «Non ora» alla pari. Acceso: in cima alla home la **riga di stato** «Sei disponibile a chiacchierare» con **«Spegni»**. **Entrando in una stanza si spegne da sola** (nessun timer: lo fa lo stato quando entri, da qualunque via: l'elenco, un banner, «Passa», un invito, «Crea il DEN»). Con **«Nessuno»** in «Chi può trovarmi» al posto della riga compare l'errore («Sei disponibile, ma con «Nessuno» non ti trova nessuno…») con **«Cambia chi può trovarmi»**, che porta alla pagina del 030.
+29. **Un invito perché sono disponibile.** **«arriva un invito perché sono disponibile»**: inattivo se non sei disponibile o se «Chi può trovarmi» è «Nessuno» (la ragione è scritta sotto); altrimenti il banner «Cena senza fretta · Invito di Marta.» e il foglio del 024c («Entra» / «Non ora»).
+30. **Persone disponibili.** In «Aggiungi persone», sopra «Chi hai frequentato di più», la sezione **«Disponibili a chiacchierare»**: vuota («Qui compaiono le persone che hanno scelto di essere disponibili e che ti possono trovare.»); **«una persona si rende disponibile»** (fino a tre volte: Marta, Davide, Sara) e **«una persona smette»**. Le righe sono **in ordine alfabetico, senza conteggio**, con **«● Disponibile»** (il punto e sempre la parola) e **«Invita»**.
+31. **«Invita» con una stanza aperta e senza.** Con una stanza aperta «Invita» apre **«Invita Marta a Cucina di notte»** («Riceve un invito e può entrare ad ascoltare. Non vedi se ha letto l'invito.») e la riga diventa **«Nell'invito»**. **Senza una stanza aperta** (la proposta di Luca, D-055) il foglio non presuppone un DEN che non c'è: **«Invita Davide»**, «Per invitare Davide serve un DEN. Creane uno e Davide sarà nell'invito.», **«Crea un DEN»** / «Non ora»; «Crea un DEN» apre i passi della creazione **con Davide già fra gli invitati** (il DEN parte privato). Entrare nella stanza spegne la disponibilità.
+
+**Non ancora collegati (024e):** gli avvisi sui DEN (il permesso, il rifiuto, l'interruttore, la notifica «Si è aperto un DEN sul tema Cucina») e la posizione (il permesso, il GPS rifiutato, «Zona abituale», il marcatore «vicino a te» e «zona abituale»). Il marcatore delle righe è per ora quello di sempre.
+
 **La regola delle parole.** Nessuna schermata mostra o lascia dedurre che una persona è **online** o **in un DEN** senza il suo consenso. Un test cerca «online» e «in un DEN» in tutto `lib/prototipo/`, commenti compresi: possono comparire **solo** nelle costanti di `testi.dart` con le tre frasi del 030 che rassicurano (C2, C5, C4), elencate una per una nel test; «in un DEN pubblico» è la regola del richiamo e non conta.
 
 ## Che cosa è finto
@@ -65,7 +78,7 @@ Tutto: i DEN, le persone, i numeri, il codice, la «verifica» del telefono. **N
 
 ## Che cosa non c'è
 
-**La scoperta e i creator** (031: ha i componenti, non ancora le pagine). Non c'è «sto salendo» (002: dura fino a 8 secondi, e senza timer non si può): si sale subito. «Sblocca» toglie la persona subito (lo stato «sblocco in corso» chiede tempo).
+**Gli avvisi sui DEN e la posizione** (031: nel 024e) e **i creator**. Non c'è «sto salendo» (002: dura fino a 8 secondi, e senza timer non si può): si sale subito. «Sblocca» toglie la persona subito (lo stato «sblocco in corso» chiede tempo).
 
 ## Le schermate collegate
 
@@ -80,7 +93,9 @@ Tutto: i DEN, le persone, i numeri, il codice, la «verifica» del telefono. **N
 | «Crea un DEN» C1–C5 · S2 · «Gestisci» G1–G5 · sotto-DEN D1 (014) | **024b** | il posto degli invitati e del co-amministratore con `BaSelettorePersone` su persone finte (`ganci.dart`: un solo punto da sostituire nel 024c); da ascoltatore «diventa partecipante» e la creazione sono due fogli di seguito |
 | Account chiuso B1, B1 bis, B2 · schermo bloccato L1–L4 (027) · permesso del microfono negato (001, Fase 2) | **024b** | simulazioni dichiarate, dal pannello |
 | Persone e inviti: P1–P6, R1–R3, V1–V2, S1–S3, I1–I6, C1–C5 (030) | **024c** | le persone sono finte; la mail e la pagina d'arrivo (I4, I5) sono fuori dall'app, simulate; P3 non si raggiunge |
-| Scoperta e creator (031) | non collegate | dopo |
+| Scoperta: home H1–H5, «Disponibile a chiacchierare» D1–D6, persone disponibili L1–L3 (031) | **024d** | di partenza nessuna proposta; «Lingue dei DEN» non è nel 031; senza una stanza aperta «Invita» propone «Crea un DEN» |
+| Scoperta: avvisi N1–N7 e posizione Z1–Z4 (031) | 024e | il permesso e la posizione non sono ancora collegati |
+| Creator (031) | non collegate | dopo |
 
 ## Le proposte del task 024 dove i documenti tacciono
 

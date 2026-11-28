@@ -413,6 +413,57 @@ abstract final class T {
   static const String simBloccato = 'schermo bloccato';
   static const String simCapacita = 'capacità di aspettare con altri';
 
+  // ------------------------------------------------------------- scoperta (031, task 024d)
+  // Le **due correzioni** rispetto al prototipo 031 (task 034): la frase di conferma di «Disponibile a
+  // chiacchierare» e la frase di «nessuna proposta». I testi sbagliati del 031 non compaiono: li cerca `genere_test`.
+  static const String propostiPerTe = 'Proposti per te';
+  static const String apertiOra = 'Aperti ora';
+  static const String nessunaProposta = 'Per ora non ci sono proposte. Scegli un tema o una lingua e ne compaiono.';
+  static const String reteHomeErrore = 'Non riusciamo a caricare i DEN adesso. Controlla la connessione e riprova.';
+  static const String aggancioEvidenza = 'In evidenza ora';
+  static const String aggancioAvvisi = 'Avvisi per tema o lingua';
+  static const String aggancioPreferiti = 'DEN preferiti';
+  static const String temiRiga = 'Temi';
+  static const String temiTitolo = 'Temi';
+  static const String temiFrase = 'Scegli i temi che ti interessano: i DEN su quei temi compaiono in «Proposti per te».';
+  static const String lingueRiga = 'Lingue dei DEN';
+  static const String lingueTitolo = 'Lingue dei DEN';
+  static const String lingueFrase = 'Scegli le lingue dei DEN che vuoi vedere: compaiono in «Proposti per te».';
+  static const List<String> temiScelta = ['Cucina', 'Musica', 'Notte', 'Sport'];
+  static const List<String> lingueScelta = ['italiano', 'inglese', 'tedesco'];
+  static String nTemi(int n) => n == 0 ? 'Nessuno' : (n == 1 ? '1 scelto' : '$n scelti');
+
+  // Disponibile a chiacchierare (D1–D6)
+  static const String disponibileTitolo = 'Disponibile a chiacchierare';
+  static const String disponibileDescr = 'Il tuo nickname e il tuo alias compaiono fra le persone che si possono invitare.';
+  static const String disponibileConfermaTitolo = 'Essere disponibile a chiacchierare';
+  static const String disponibileP1 = 'Mentre sei disponibile, il tuo nickname e il tuo alias compaiono fra le persone che si possono invitare.';
+  static const String disponibileP2 = 'Ti trova solo chi può trovarti secondo «Chi può trovarmi»: la visibilità non si allarga da sola.';
+  static const String disponibileP3 = 'Si spegne con un tocco, e da solo quando entri in un DEN.';
+  static const String accendi = 'Accendi';
+  static const String spegni = 'Spegni';
+  static const String statoDisponibileTitolo = 'Sei disponibile a chiacchierare';
+  static const String statoDisponibileFrase = 'Compari fra le persone da invitare.';
+  static const String disponibileIntrovabile = 'Sei disponibile, ma con «Nessuno» non ti trova nessuno. Scegli «Chi conosco» o «Tutti» per ricevere inviti.';
+  static const String cambiaChiPuoTrovarmi = 'Cambia chi può trovarmi';
+  static const String disponibileParola = 'Disponibile';
+
+  // Persone disponibili (L1–L3)
+  static const String disponibiliGruppo = 'Disponibili a chiacchierare';
+  static const String disponibiliVuoto = 'Qui compaiono le persone che hanno scelto di essere disponibili e che ti possono trovare.';
+  static String invitaATitolo(String nome, String den) => 'Invita $nome a $den';
+  static const String invitaFrase = 'Riceve un invito e può entrare ad ascoltare. Non vedi se ha letto l\'invito.';
+  static String creaDenPerInvitareTitolo(String nome) => 'Invita $nome';
+  static String creaDenPerInvitareFrase(String nome) => 'Per invitare $nome serve un DEN. Creane uno e $nome sarà nell\'invito.';
+
+  // Pannello (024d)
+  static const String simAggancio = 'mostra i punti di aggancio';
+  static const String simReteHome = 'errore di rete della home';
+  static const String simInvitoDisponibile = 'arriva un invito perché sono disponibile';
+  static const String simUnaDisponibile = 'una persona si rende disponibile';
+  static const String simUnaSmette = 'una persona smette';
+  static const String simTemiEsempio = 'scegli temi e lingua di esempio';
+
   // ------------------------------------------------------------- strumento (non è il prodotto)
   static const String strumentoTitolo = 'Strumento';
   static const String strumentoNota =

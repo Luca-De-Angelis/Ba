@@ -20,6 +20,7 @@ import '../design_system/pillola.dart';
 import '../design_system/riga_bloccata.dart';
 import '../design_system/riga_impostazione.dart';
 import '../design_system/tokens.dart';
+import 'fogli_scoperta.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
 import 'testi.dart';
@@ -64,6 +65,28 @@ class PaginaImpostazioni extends StatelessWidget {
               },
               sottotitolo: T.visConoscoFrase,
               onTap: () => stato.vai(const Rotta(Pagina.chiPuoTrovarmi)),
+            ),
+            // «Disponibile a chiacchierare» (024d, 031 D1–D6): parte spento; accendere passa da una conferma.
+            BaRigaImpostazione.interruttore(
+              titolo: T.disponibileTitolo,
+              descrizione: T.disponibileDescr,
+              acceso: stato.disponibile,
+              parolaAcceso: T.acceso,
+              parolaSpento: T.spento,
+              onCambia: (v) => v ? apriConfermaDisponibile(context) : stato.impostaDisponibile(false),
+            ),
+            if (stato.disponibileMaIntrovabile)
+              const Padding(padding: EdgeInsets.only(bottom: BaSpazioTokens.m), child: Frase(T.disponibileIntrovabile, piccola: true)),
+            // I temi e le lingue dei DEN che si scelgono: da loro nascono «Proposti per te» (024d).
+            BaRigaImpostazione.valore(
+              titolo: T.temiRiga,
+              valore: T.nTemi(stato.temi.length),
+              onTap: () => stato.vai(const Rotta(Pagina.temi)),
+            ),
+            BaRigaImpostazione.valore(
+              titolo: T.lingueRiga,
+              valore: T.nTemi(stato.lingue.length),
+              onTap: () => stato.vai(const Rotta(Pagina.lingue)),
             ),
             // Il richiamo (030 C1–C2): parte spento; acceso, le due liste di persone.
             BaRigaImpostazione.interruttore(

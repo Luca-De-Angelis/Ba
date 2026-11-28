@@ -733,6 +733,9 @@ void main() {
           'Nessuno sa che sei online o in un DEN se non lo scegli tu.',
           'Non vedi quando queste persone sono online.',
           'Non vede se sei online. Puoi toglierlo quando vuoi.',
+          // 024d: la terza frase del foglio di conferma di «Disponibile a chiacchierare» dice che cosa succede
+          // quando si entra in una stanza (la regola, non il luogo in cui una persona si trova).
+          'Si spegne con un tocco, e da solo quando entri in un DEN.',
         ];
         for (final f in file) {
           for (final r in f.readAsLinesSync()) {

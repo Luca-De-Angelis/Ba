@@ -8,6 +8,8 @@
 // tocco nel prodotto o da un tasto del pannello dello strumento.
 import 'package:flutter/widgets.dart';
 
+import '../design_system/tokens.dart';
+
 /// Il tipo di account (D-040): un ascoltatore ascolta, un partecipante può
 /// parlare; «chiuso» è l'account chiuso dalla moderazione (D-049).
 enum Account { ascoltatore, partecipante, chiuso }
@@ -51,6 +53,9 @@ enum Pagina {
   chiPuoTrovarmi,
   chiPuoiAvvisare,
   chiPuoAvvisarti,
+  // La scoperta (024d): i temi e le lingue dei DEN che si scelgono.
+  temi,
+  lingue,
 }
 
 /// Il permesso della rubrica (030 R1–R3): non ancora chiesto, rifiutato (senza colpa) o dato.
@@ -99,6 +104,8 @@ class Den {
     this.codaPiena = false,
     this.creatoDaMe = false,
     this.descrizione = '',
+    this.tema,
+    this.lingua,
   });
 
   final String id;
@@ -116,6 +123,11 @@ class Den {
   /// Creato da chi usa il prototipo: «Gestisci» e il sotto-DEN (014, D-043).
   final bool creatoDaMe;
   final String descrizione;
+
+  /// Il tema e la lingua del DEN (024d, 031): da loro nasce il motivo di «Proposti per te». Vuoti nei DEN
+  /// creati da chi usa il prototipo.
+  final String? tema;
+  final String? lingua;
 }
 
 const List<Persona> _personeDiProva = [
@@ -146,19 +158,21 @@ final List<Den> denDiProva = [
     palco: _personeDiProva.sublist(0, 5),
     inAscolto: 14,
     frase: 'Marta B. sta parlando',
+    tema: 'Cucina',
+    lingua: 'italiano',
   ),
-  Den(id: 'fra', nome: 'Fra due turni', palco: _personeDiProva.sublist(5, 7), inAscolto: 6),
-  const Den(id: 'radio', nome: 'Radio insonni', palco: [], inAscolto: 3, frase: 'Vuoto. Puoi restare e ti avviso.'),
-  Den(id: 'corridoio', nome: 'Corridoio lungo', palco: _personeDiProva.sublist(2, 4), inAscolto: 4, suInvito: true),
+  Den(id: 'fra', nome: 'Fra due turni', palco: _personeDiProva.sublist(5, 7), inAscolto: 6, tema: 'Musica', lingua: 'italiano'),
+  const Den(id: 'radio', nome: 'Radio insonni', palco: [], inAscolto: 3, frase: 'Vuoto. Puoi restare e ti avviso.', tema: 'Notte', lingua: 'tedesco'),
+  Den(id: 'corridoio', nome: 'Corridoio lungo', palco: _personeDiProva.sublist(2, 4), inAscolto: 4, suInvito: true, tema: 'Musica', lingua: 'italiano'),
   // Il palco è pieno (8): «Mettiti in coda» (015 K2). In «Serra» anche la coda è piena (S1).
-  Den(id: 'tavolo', nome: 'Tavolo lungo', palco: _personeDiProva, inAscolto: 9),
-  Den(id: 'serra', nome: 'Serra', palco: _personeDiProva, inAscolto: 12, codaPiena: true),
+  Den(id: 'tavolo', nome: 'Tavolo lungo', palco: _personeDiProva, inAscolto: 9, tema: 'Notte', lingua: 'italiano'),
+  Den(id: 'serra', nome: 'Serra', palco: _personeDiProva, inAscolto: 12, codaPiena: true, tema: 'Sport', lingua: 'inglese'),
   // Il DEN del richiamo (015 K7): pubblico.
-  Den(id: 'famiglia', nome: 'Famiglia', palco: _personeDiProva.sublist(0, 2), inAscolto: 5),
+  Den(id: 'famiglia', nome: 'Famiglia', palco: _personeDiProva.sublist(0, 2), inAscolto: 5, tema: 'Sport', lingua: 'italiano'),
   // Il DEN privato dell'invito (030): si entra solo su invito, fra il pubblico (D-041).
-  Den(id: 'cena', nome: 'Cena senza fretta', palco: _personeDiProva.sublist(2, 5), inAscolto: 5, suInvito: true),
+  Den(id: 'cena', nome: 'Cena senza fretta', palco: _personeDiProva.sublist(2, 5), inAscolto: 5, suInvito: true, tema: 'Cucina', lingua: 'italiano'),
   // Un DEN privato con il palco pieno: la coda usa lo stesso «Mettiti in coda» (nessuna schermata nuova).
-  Den(id: 'salotto', nome: 'Salotto', palco: _personeDiProva, inAscolto: 3, suInvito: true),
+  Den(id: 'salotto', nome: 'Salotto', palco: _personeDiProva, inAscolto: 3, suInvito: true, tema: 'Notte', lingua: 'italiano'),
 ];
 
 class StatoProto extends ChangeNotifier {
@@ -265,6 +279,7 @@ class StatoProto extends ChangeNotifier {
     invitoPendente = false;
     schermoBloccato = false;
     bloccate = [..._bloccateDiProva];
+    _azzeraScoperta();
     azzera(const Rotta(Pagina.email));
   }
 
@@ -325,6 +340,7 @@ class StatoProto extends ChangeNotifier {
 
   /// Entra in una stanza **come pubblico** (D-006), con il microfono spento; chi è già in coda lì ci resta.
   void entraInDen(Den d) {
+    _alIngressoInUnDen();
     denCorrente = d;
     _azzeraStanza();
     palco = _palcoDi(d);
@@ -349,6 +365,7 @@ class StatoProto extends ChangeNotifier {
 
   /// «Passa» (015 K6): si lascia questo DEN per quello, a un posto solo alla volta (D-042).
   void passaA(Den d) {
+    _alIngressoInUnDen();
     if (banner != null && banner!.den == d.id) banner = null;
     denCorrente = d;
     _azzeraStanza();
@@ -694,6 +711,7 @@ class StatoProto extends ChangeNotifier {
   }) {
     creazioneFallisce = false;
     _creati++;
+    _alIngressoInUnDen();
     final d = Den(
       id: 'mio-$_creati',
       nome: nome,
@@ -758,6 +776,8 @@ class StatoProto extends ChangeNotifier {
       suInvito: d.suInvito,
       creatoDaMe: d.creatoDaMe,
       descrizione: testo,
+      tema: d.tema,
+      lingua: d.lingua,
     );
     den[i] = nuovo;
     denCorrente = nuovo;
@@ -860,6 +880,124 @@ class StatoProto extends ChangeNotifier {
   void cambiaRicercaFallisce() {
     ricercaFallisce = !ricercaFallisce;
     notifyListeners();
+  }
+
+  // ------------------------------------------------------------- la scoperta (024d, 031)
+
+  /// I temi e le lingue scelti (di partenza **nessuno**: «Proposti per te» parte vuoto, H3). Da loro nascono
+  /// le proposte e, nel 024e, gli avvisi: tema e lingua sono memorie dell'utente (proposta di Luca, D-055).
+  Set<String> temi = {};
+  Set<String> lingue = {};
+
+  void scegliTema(String t) {
+    temi = temi.contains(t) ? ({...temi}..remove(t)) : {...temi, t};
+    notifyListeners();
+  }
+
+  void scegliLingua(String l) {
+    lingue = lingue.contains(l) ? ({...lingue}..remove(l)) : {...lingue, l};
+    notifyListeners();
+  }
+
+  /// Del pannello: un tema e una lingua di esempio, per far comparire le proposte.
+  void scegliTemiEsempio() {
+    temi = {'Cucina'};
+    lingue = {'italiano'};
+    notifyListeners();
+  }
+
+  bool get haTemiOLingue => temi.isNotEmpty || lingue.isNotEmpty;
+
+  /// Un DEN è proposto se ha un tema o una lingua scelti (mai per le persone: nessuna classifica).
+  bool proposto(Den d) => (d.tema != null && temi.contains(d.tema)) || (d.lingua != null && lingue.contains(d.lingua));
+
+  /// Il motivo in una frase: il tema, altrimenti la lingua. Nessun participio, nessun conteggio.
+  String? motivoDi(Den d) {
+    if (d.tema != null && temi.contains(d.tema)) return 'Perché: tema ${d.tema}';
+    if (d.lingua != null && lingue.contains(d.lingua)) return 'Perché: in ${d.lingua}';
+    return null;
+  }
+
+  List<Den> get denProposti => [for (final d in denVisibili) if (proposto(d)) d];
+
+  /// «Aperti ora»: gli altri. Un DEN non sta nelle due liste.
+  List<Den> get denAperti => [for (final d in denVisibili) if (!proposto(d)) d];
+
+  /// I punti di aggancio (G14, G07, G13): un interruttore del pannello, per mostrare la regola.
+  bool agganciVisibili = false;
+
+  void cambiaAggancio() {
+    agganciVisibili = !agganciVisibili;
+    notifyListeners();
+  }
+
+  /// L'elenco non si carica (H4, errore di rete): lo provoca il pannello, «Riprova» lo toglie.
+  bool reteHomeFallisce = false;
+
+  void cambiaReteHome() {
+    reteHomeFallisce = !reteHomeFallisce;
+    notifyListeners();
+  }
+
+  /// «Disponibile a chiacchierare» (D-038): **dichiarato** da chi lo accende, mai rilevato; parte spento.
+  bool disponibile = false;
+
+  void impostaDisponibile(bool v) {
+    disponibile = v;
+    notifyListeners();
+  }
+
+  /// Si è disponibili ma con «Nessuno» in «Chi può trovarmi»: nessuno ti trova (D5, l'errore con il suo rimedio).
+  bool get disponibileMaIntrovabile => disponibile && visibilita == Visibilita.nessuno;
+
+  /// Chi si spegne da solo quando si **entra** in una stanza: non è un timer, è un cambio di stato (D-055:
+  /// ipotesi; il valore è `BaScopertaTokens.disponibileSiSpegneAdIngresso`).
+  void _alIngressoInUnDen() {
+    if (BaScopertaTokens.disponibileSiSpegneAdIngresso) disponibile = false;
+  }
+
+  /// Le persone che hanno scelto di essere disponibili, nell'ordine in cui si sono rese disponibili.
+  List<String> disponibiliAltri = [];
+
+  static const List<String> _ordineDisponibili = ['marta', 'davide', 'saram'];
+
+  /// Del pannello: la prossima persona si rende disponibile, a un colpo.
+  bool get puoRendersiDisponibileUnAltro => disponibiliAltri.length < _ordineDisponibili.length;
+
+  void siRendeDisponibileUnaPersona() {
+    if (!puoRendersiDisponibileUnAltro) return;
+    disponibiliAltri = [...disponibiliAltri, _ordineDisponibili[disponibiliAltri.length]];
+    notifyListeners();
+  }
+
+  /// Del pannello: l'ultima smette.
+  void smetteUnaPersona() {
+    if (disponibiliAltri.isEmpty) return;
+    disponibiliAltri = disponibiliAltri.sublist(0, disponibiliAltri.length - 1);
+    notifyListeners();
+  }
+
+  /// Chi è già nell'invito di ogni DEN (id del DEN → id delle persone).
+  Map<String, Set<String>> invitateInDen = {};
+
+  bool invitataQui(String personaId) => invitateInDen[denCorrente?.id]?.contains(personaId) ?? false;
+
+  /// «Invita» con una stanza aperta: la persona riceve un invito e può entrare ad ascoltare (D-041); chi invita non vede se l'ha letto.
+  void invita(String personaId) {
+    final d = denCorrente?.id;
+    if (d == null) return;
+    invitateInDen = {...invitateInDen, d: {...?invitateInDen[d], personaId}};
+    notifyListeners();
+  }
+
+  void _azzeraScoperta() {
+    temi = {};
+    lingue = {};
+    agganciVisibili = false;
+    reteHomeFallisce = false;
+    disponibile = false;
+    disponibiliAltri = [];
+    invitateInDen = {};
   }
 
   // ------------------------------------------------------------- le persone bloccate

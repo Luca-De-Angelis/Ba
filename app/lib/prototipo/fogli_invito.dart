@@ -43,7 +43,7 @@ Future<void> apriInvito(BuildContext contesto, StatoProto stato, BannerProto b) 
       if (stato.denCorrente?.id == d.id) return;
       if (stato.denCorrente != null) {
         // Già in una stanza: si partecipa a uno solo alla volta (D-042).
-        await apriPassaDiQua(contesto, verso: d, titolo: T.invitoTitolo(chi, d.nome), primo: T.invitoPassaP1, invitoDa: b.chi);
+        await apriPassaDiQua(contesto, verso: d, titolo: T.invitoTitolo(chi, d.nome), primo: T.invitoPassaP1, invitoDa: b.chi, conFinestra: false);
         return;
       }
       final entra = await showBaFoglio<bool>(
