@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/foglio.dart';
+import 'package:ba/design_system/marcatore.dart';
 import 'package:ba/design_system/messaggio.dart';
 import 'package:ba/design_system/punto_aggancio.dart';
 import 'package:ba/design_system/riga_den.dart';
@@ -236,6 +237,24 @@ void main() {
       await sale(tester);
       expect(s.invitataQui('marta'), isTrue, reason: 'passo: nell\'invito');
       expect(find.text('Nell\'invito'), findsOneWidget, reason: 'passo: la riga dice «Nell\'invito»');
+    });
+
+    // passo: chi è disponibile esce dai suggeriti; quando smette, vi torna
+    await passo('chi è disponibile esce dai suggeriti; quando smette, vi torna', () async {
+      final s = await dentro(tester);
+      s.vai(const Rotta(Pagina.aggiungiPersone));
+      await tester.pump();
+      expect(find.text('Aggiungi'), findsNWidgets(3), reason: 'passo: senza disponibili i suggeriti sono tre');
+      s.siRendeDisponibileUnaPersona();
+      s.siRendeDisponibileUnaPersona();
+      await tester.pump();
+      expect(find.text('Aggiungi'), findsOneWidget, reason: 'passo: con Marta e Davide disponibili restano solo i suggeriti non disponibili (Luca)');
+      expect(find.text('Invita'), findsNWidgets(2), reason: 'passo: Marta e Davide stanno fra i disponibili');
+      expect(find.byWidgetPredicate((w) => w is BaMarcatore && w.testo == T.suggeriti), findsOneWidget, reason: 'passo: la sezione c\'è, con Luca');
+      s.smetteUnaPersona();
+      await tester.pump();
+      expect(find.text('Aggiungi'), findsNWidgets(2), reason: 'passo: Davide smette e torna fra i suggeriti');
+      expect(find.text('Invita'), findsOneWidget, reason: 'passo: resta solo Marta fra i disponibili');
     });
   });
 

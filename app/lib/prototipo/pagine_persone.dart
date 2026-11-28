@@ -114,10 +114,11 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
       for (final c in contatti)
         if (c.suBa && BaRicercaPersone.corrisponde(testo, nickname: c.nome, alias: c.alias, email: c.email, numero: c.numero)) c,
     ];
-    final suggeriti = [for (final c in contatti) if (c.suggerito) c];
     // Le persone disponibili, in ordine alfabetico e senza conteggio (L1); sono visibili a chi le può trovare.
     final disponibili = [for (final c in contatti) if (stato.disponibiliAltri.contains(c.id)) c]
       ..sort((a, b) => a.nome != b.nome ? a.nome.compareTo(b.nome) : (a.alias ?? '').compareTo(b.alias ?? ''));
+    // Chi è disponibile esce dai suggeriti (L1): una persona sta in una sola sezione.
+    final suggeriti = [for (final c in contatti) if (c.suggerito && !stato.disponibiliAltri.contains(c.id)) c];
     final doppio = risultati.map((c) => c.nome).toSet().length < risultati.length
         ? risultati.firstWhere((c) => risultati.where((x) => x.nome == c.nome).length > 1).nome
         : null;
@@ -163,8 +164,10 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
             const Padding(padding: EdgeInsets.symmetric(vertical: BaSpazioTokens.m), child: Frase(T.disponibiliVuoto))
           else
             for (final c in disponibili) rigaDisponibile(context, stato, c),
-          const BaMarcatore(testo: T.suggeriti),
-          for (final c in suggeriti) rigaPerAggiungere(stato, c),
+          if (suggeriti.isNotEmpty) ...[
+            const BaMarcatore(testo: T.suggeriti),
+            for (final c in suggeriti) rigaPerAggiungere(stato, c),
+          ],
         ],
       );
     }
