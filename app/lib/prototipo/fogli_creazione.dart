@@ -25,19 +25,23 @@ import 'testi.dart';
 import 'util.dart';
 
 /// «Crea un DEN»: da ascoltatore prima «diventa partecipante», poi i passi della creazione.
-Future<void> apriCreazione(BuildContext context) async {
+/// [invitata]: una persona già scelta (da «Invita» su una persona disponibile, senza un DEN): il DEN parte privato e la
+/// persona è già fra gli invitati (024d, proposta di Luca).
+Future<void> apriCreazione(BuildContext context, {String? invitata}) async {
   final stato = ProtoScope.leggi(context);
   if (!stato.partecipante) {
     await apriFoglioPartecipante(context, perCreare: true, alTermine: stato.diventaPartecipante);
     if (!stato.partecipante || !context.mounted) return;
   }
-  await showBaFoglio<void>(context, etichettaVelo: T.chiudi, builder: (_) => const _CreaDen());
+  await showBaFoglio<void>(context, etichettaVelo: T.chiudi, builder: (_) => _CreaDen(invitata: invitata));
 }
 
 enum _Passo { tipo, nome, dettagli, invitati, riepilogo, nonCreato }
 
 class _CreaDen extends StatefulWidget {
-  const _CreaDen();
+  const _CreaDen({this.invitata});
+
+  final String? invitata;
 
   @override
   State<_CreaDen> createState() => _CreaDenState();
@@ -52,6 +56,16 @@ class _CreaDenState extends State<_CreaDen> {
   int? _lingua = 0;
   String? _erroreNome;
   final List<String> _invitati = [];
+
+  @override
+  void initState() {
+    super.initState();
+    final i = widget.invitata;
+    if (i != null) {
+      _tipo = 0;
+      _invitati.add(i);
+    }
+  }
 
   bool get _privato => _tipo == 0;
 

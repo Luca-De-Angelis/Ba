@@ -17,6 +17,7 @@ import '../design_system/ricerca_persone.dart';
 import '../design_system/riga_persona.dart';
 import '../design_system/tokens.dart';
 import 'pagina_base.dart';
+import 'fogli_scoperta.dart';
 import 'persone.dart';
 import 'stato.dart';
 import 'testi.dart';
@@ -34,6 +35,23 @@ Widget rigaPerAggiungere(StatoProto stato, Contatto c) {
     azione: aggiunta ? T.aggiunta : T.aggiungi,
     azioneSemanticsLabel: '${aggiunta ? T.aggiunta : T.aggiungi} ${c.nome}${c.alias == null ? '' : ' ${c.alias}'}',
     onAzione: aggiunta ? null : () => stato.aggiungiPersona(c.id),
+  );
+}
+
+/// Una persona disponibile a chiacchierare (024d, 031 L1): «● Disponibile» con la parola, e «Invita». Con una stanza aperta,
+/// dopo l'invito la voce diventa «Nell'invito». Nessuna parola che dica dove si trova una persona.
+Widget rigaDisponibile(BuildContext context, StatoProto stato, Contatto c) {
+  final nellInvito = stato.invitataQui(c.id);
+  return BaRigaPersona(
+    nome: c.nome,
+    alias: c.alias,
+    tinta: c.persona.tinta,
+    sagoma: c.persona.sagoma,
+    disponibile: T.disponibileParola,
+    voce: nellInvito ? BaVoceRigaPersona.nellInvito : BaVoceRigaPersona.daAggiungere,
+    azione: nellInvito ? T.nellInvito : T.invita,
+    azioneSemanticsLabel: '${nellInvito ? T.nellInvito : T.invita} ${c.nome}${c.alias == null ? '' : ' ${c.alias}'}',
+    onAzione: nellInvito ? null : () => apriInvitaDisponibile(context, c),
   );
 }
 
@@ -97,6 +115,9 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
         if (c.suBa && BaRicercaPersone.corrisponde(testo, nickname: c.nome, alias: c.alias, email: c.email, numero: c.numero)) c,
     ];
     final suggeriti = [for (final c in contatti) if (c.suggerito) c];
+    // Le persone disponibili, in ordine alfabetico e senza conteggio (L1); sono visibili a chi le può trovare.
+    final disponibili = [for (final c in contatti) if (stato.disponibiliAltri.contains(c.id)) c]
+      ..sort((a, b) => a.nome != b.nome ? a.nome.compareTo(b.nome) : (a.alias ?? '').compareTo(b.alias ?? ''));
     final doppio = risultati.map((c) => c.nome).toSet().length < risultati.length
         ? risultati.firstWhere((c) => risultati.where((x) => x.nome == c.nome).length > 1).nome
         : null;
@@ -137,6 +158,11 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
       corpo = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const BaMarcatore(testo: T.disponibiliGruppo),
+          if (disponibili.isEmpty)
+            const Padding(padding: EdgeInsets.symmetric(vertical: BaSpazioTokens.m), child: Frase(T.disponibiliVuoto))
+          else
+            for (final c in disponibili) rigaDisponibile(context, stato, c),
           const BaMarcatore(testo: T.suggeriti),
           for (final c in suggeriti) rigaPerAggiungere(stato, c),
         ],

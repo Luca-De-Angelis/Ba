@@ -78,8 +78,9 @@ class _SelettoreState extends State<_Selettore> {
   @override
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
-    // Solo le persone aggiunte (030 S1: «Persone che hai aggiunto»).
-    final aggiunte = [for (final c in contatti) if (stato.aggiunte.contains(c.id)) c];
+    // Solo le persone aggiunte (030 S1: «Persone che hai aggiunto»). Con una persona già scelta (da «Invita» su una persona
+    // disponibile, 024d) anche lei sta nell'elenco, perché si veda chi è nell'invito.
+    final aggiunte = [for (final c in contatti) if (stato.aggiunte.contains(c.id) || widget.scelti.contains(c.id)) c];
     final sceltiNomi = [for (final c in aggiunte) if (widget.scelti.contains(c.id)) c.nome];
     return BaSelettorePersone(
       ricerca: BaRicercaPersone(
