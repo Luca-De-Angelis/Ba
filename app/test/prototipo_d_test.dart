@@ -258,7 +258,7 @@ void main() {
     });
   });
 
-  testWidgets('«Vuoi passare di qua?»: «Hai pochi secondi per decidere.» solo per il posto liberato, mai per un invito', (tester) async {
+  testWidgets('«Vuoi passare di qua?»: «Hai pochi secondi per decidere.» solo per il posto liberato, mai per un invito né per il richiamo', (tester) async {
     final stato = await dentro(tester);
     stato.entraInDen(stato.denPerId('tavolo')!);
     stato.mettitiInCoda();
@@ -275,6 +275,22 @@ void main() {
       expect(inFoglio(T.invitoPassaP1), findsOneWidget, reason: 'passo: la frase');
       expect(find.textContaining('pochi secondi'), findsNothing, reason: 'passo: un invito non ha una finestra di secondi');
       expect(inFoglio(T.passa), findsWidgets, reason: 'passo: «Passa»');
+      await nelFoglio(tester, T.restaQui);
+      await sale(tester);
+    });
+
+    // passo: il richiamo (K7) a chi è già in un DEN: «Vuoi passare di qua?», nessuna finestra di secondi
+    await passo('il richiamo (K7) a chi è già in un DEN: «Vuoi passare di qua?», nessuna finestra di secondi', () async {
+      stato.impostaRichiamo(true);
+      stato.impostaAvvisoDa('marta', false);
+      stato.impostaAvvisoDa('davide', true);
+      await tester.pump();
+      await tocca(tester, T.simRichiamo);
+      await tocca(tester, T.bannerRichiamo('Davide', 'Famiglia'));
+      await sale(tester);
+      expect(inFoglio(T.richiamoTitolo('Davide', 'Famiglia')), findsOneWidget, reason: 'passo: il titolo del richiamo');
+      expect(inFoglio(T.richiamoP1), findsOneWidget, reason: 'passo: la frase');
+      expect(find.textContaining('pochi secondi'), findsNothing, reason: 'passo: il richiamo non ha una finestra di secondi');
       await nelFoglio(tester, T.restaQui);
       await sale(tester);
     });

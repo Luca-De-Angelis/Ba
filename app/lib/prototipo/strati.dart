@@ -83,6 +83,8 @@ void usaBanner(StatoProto stato) {
     verso: d,
     titolo: b.tipo == TipoBanner.postoLibero ? T.passaTitolo(d.nome) : T.richiamoTitolo(contattoPerId(b.chi ?? '')?.nome ?? T.ciccio, d.nome),
     primo: b.tipo == TipoBanner.postoLibero ? T.passaP1 : T.richiamoP1,
+    // La finestra di secondi vale solo per il posto liberato (D-042); il richiamo non ne ha.
+    conFinestra: b.tipo == TipoBanner.postoLibero,
   );
 }
 
