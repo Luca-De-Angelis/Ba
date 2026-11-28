@@ -239,6 +239,38 @@ void main() {
     });
   });
 
+  testWidgets('«Vuoi passare di qua?»: «Hai pochi secondi per decidere.» solo per il posto liberato, mai per un invito', (tester) async {
+    final stato = await dentro(tester);
+    stato.entraInDen(stato.denPerId('tavolo')!);
+    stato.mettitiInCoda();
+    stato.esciDallaStanza();
+    await tester.pump();
+    await tocca(tester, 'Cucina di notte');
+
+    // passo: l'invito a chi è già in un DEN: «Invito di Marta a …», «Entri ad ascoltare.», nessuna finestra di secondi
+    await passo('l\x27invito a chi è già in un DEN: «Invito di Marta a …», «Entri ad ascoltare.», nessuna finestra di secondi', () async {
+      await tocca(tester, T.simInvitoBa);
+      await tocca(tester, T.bannerInvito('Cena senza fretta', 'Marta'));
+      await sale(tester);
+      expect(inFoglio(T.invitoTitolo('Marta', 'Cena senza fretta')), findsOneWidget, reason: 'passo: il titolo');
+      expect(inFoglio(T.invitoPassaP1), findsOneWidget, reason: 'passo: la frase');
+      expect(find.textContaining('pochi secondi'), findsNothing, reason: 'passo: un invito non ha una finestra di secondi');
+      expect(inFoglio(T.passa), findsWidgets, reason: 'passo: «Passa»');
+      await nelFoglio(tester, T.restaQui);
+      await sale(tester);
+    });
+
+    // passo: il posto liberato in coda: la stessa domanda con «Hai pochi secondi per decidere.»
+    await passo('il posto liberato in coda: la stessa domanda con «Hai pochi secondi per decidere.»', () async {
+      stato.siLiberaUnPosto();
+      await tester.pump();
+      await tocca(tester, T.bannerPosto('Tavolo lungo'));
+      await sale(tester);
+      expect(inFoglio(T.passaP1), findsOneWidget, reason: 'passo: la frase del posto');
+      expect(inFoglio(T.passaP2), findsOneWidget, reason: 'passo: i pochi secondi valgono per il posto liberato');
+    });
+  });
+
   group('lo stato della scoperta (senza app)', () {
     test('è proposto chi ha un tema o una lingua scelti; il tema vince sulla lingua; nessun DEN in due liste', () {
       final s = StatoProto();

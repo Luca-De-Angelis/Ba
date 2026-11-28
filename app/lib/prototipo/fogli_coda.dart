@@ -135,15 +135,17 @@ Future<void> apriCodaPiena(BuildContext context) => showBaFoglio<void>(
 
 /// «Vuoi passare di qua?» (K6): si partecipa a un solo DEN alla volta (D-042). [titolo] e
 /// [primo] dicono perché (un posto che si libera, un richiamo); «Passa» porta nel DEN.
+/// «Hai pochi secondi per decidere.» vale **solo** per il posto liberato in coda (finestra di 30 secondi, D-042): un invito non ha
+/// nessuna finestra di secondi (scade dopo 7 giorni, il numero non si mostra), quindi passa [conFinestra] falso.
 Future<void> apriPassaDiQua(BuildContext context,
-    {required Den verso, required String titolo, required String primo, String? invitoDa}) async {
+    {required Den verso, required String titolo, required String primo, String? invitoDa, bool conFinestra = true}) async {
   final stato = ProtoScope.leggi(context);
   final passa = await showBaFoglio<bool>(
     context,
     etichettaVelo: T.chiudi,
     builder: (foglio) => BaFoglioPassaDiQua(
       titolo: titolo,
-      paragrafi: [BaParagrafoPasso(primo), const BaParagrafoPasso(T.passaP2, evidenza: true)],
+      paragrafi: [BaParagrafoPasso(primo), if (conFinestra) const BaParagrafoPasso(T.passaP2, evidenza: true)],
       passa: azioneFoglio(T.passa, () => Navigator.of(foglio).pop(true)),
       restaQui: azioneFoglio(T.restaQui, () => Navigator.of(foglio).pop(false)),
     ),
