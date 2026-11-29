@@ -58,8 +58,8 @@ Un file per task, `NNN-nome.md`, al massimo una pagina, nel formato di `_templat
 | 024c | `024c-persone-inviti-prototipo.md` — Persone e inviti nel prototipo, testi allineati ai prototipi, test più leggeri | Claude Code | In corso |
 | 024a | `024-prototipo-navigabile.md` — Prototipo navigabile, prima parte: struttura, accesso, elenco, stanza, «diventa partecipante», impostazioni | Claude Code | Concluso |
 | 024b | Prototipo navigabile, seconda parte: coda, creazione e «Gestisci», simulazioni, account chiuso, schermo bloccato (nello stesso brief 024) | Claude Code | Concluso |
-| 024d | `024d-scoperta-prototipo.md` — La scoperta nel prototipo: home, temi e lingue, «Disponibile a chiacchierare», persone disponibili (024e: avvisi e posizione) | Claude Code | In corso |
-| 024e | Avvisi sui DEN e posizione nel prototipo (seconda parte del 024d) | Claude Code | Brief da scrivere |
+| 024d | `024d-scoperta-prototipo.md` — La scoperta nel prototipo: home, temi e lingue, «Disponibile a chiacchierare», persone disponibili (024e: avvisi e posizione) | Claude Code | Concluso |
+| 024e | Avvisi sui DEN e posizione nel prototipo (seconda parte del 024d) | Claude Code | In corso |
 | 025 | `025-handoff.md` — Documentazione di handoff per il team di sviluppo | Claude Code | Concluso |
 | 026 | Aggiornamento finale dell'handoff (da fare prima della consegna, dopo le risposte degli stakeholder e dopo i task 022–024) | Claude Code | Brief da scrivere |
 | 027 | `027-aggiornamento-design.md` — Aggiornamento dei design 013–015 | Claude Design | Concluso |
