@@ -16,10 +16,12 @@ import 'package:flutter/widgets.dart';
 import '../design_system/foglio.dart';
 import '../design_system/foglio_passi.dart';
 import '../design_system/marcatore.dart';
+import '../design_system/messaggio.dart';
 import '../design_system/pillola.dart';
 import '../design_system/riga_bloccata.dart';
 import '../design_system/riga_impostazione.dart';
 import '../design_system/tokens.dart';
+import 'fogli_avvisi.dart';
 import 'fogli_scoperta.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
@@ -77,6 +79,23 @@ class PaginaImpostazioni extends StatelessWidget {
             ),
             if (stato.disponibileMaIntrovabile)
               const Padding(padding: EdgeInsets.only(bottom: BaSpazioTokens.m), child: Frase(T.disponibileIntrovabile, piccola: true)),
+            // «Avvisi sui DEN» (024e, 031 N1–N5): per i DEN su un tema o una lingua che scegli, mai per le persone.
+            // Accendere passa dalla richiesta del permesso; se il telefono ha spento le notifiche l'interruttore resta
+            // com'è e una frase lo dice, con la via per cambiarlo.
+            BaRigaImpostazione.interruttore(
+              titolo: T.avvisiTitolo,
+              descrizione: T.avvisiDescr,
+              acceso: stato.avvisiAccesi,
+              parolaAcceso: T.acceso,
+              parolaSpento: T.spento,
+              onCambia: (v) => v ? accendiAvvisi(context) : stato.impostaAvvisi(false),
+            ),
+            if (stato.avvisiSpentiDalTelefono) ...[
+              const BaMessaggio(testo: T.notificheSpente, variante: BaVarianteMessaggio.errore),
+              const SizedBox(height: BaSpazioTokens.s),
+              pillola(T.apriImpostazioniTelefono, stato.consentiAvvisi, variante: BaVariantePillola.attiva),
+              const SizedBox(height: BaSpazioTokens.m),
+            ],
             // I temi e le lingue dei DEN che si scelgono: da loro nascono «Proposti per te» (024d).
             BaRigaImpostazione.valore(
               titolo: T.temiRiga,
@@ -87,6 +106,25 @@ class PaginaImpostazioni extends StatelessWidget {
               titolo: T.lingueRiga,
               valore: T.nTemi(stato.lingue.length),
               onTap: () => stato.vai(const Rotta(Pagina.lingue)),
+            ),
+            const Padding(padding: EdgeInsets.only(bottom: BaSpazioTokens.m), child: Frase(T.avvisiPersone, piccola: true)),
+            // La posizione (024e, 031 Z1–Z4): si usa solo mentre guardi l'elenco; mai distanze da persone. Non chiesta,
+            // la riga apre la richiesta; dato o negato, il permesso si cambia dal telefono (qui, dal pannello).
+            BaRigaImpostazione.valore(
+              titolo: T.posizioneAttuale,
+              sottotitolo: T.posizioneSotto,
+              valore: switch (stato.permessoPosizione) {
+                PermessoSistema.nonChiesto => T.posNonChiesta,
+                PermessoSistema.consentito => T.posConsentita,
+                PermessoSistema.negato => T.posNonAutorizzata,
+              },
+              onTap: stato.permessoPosizione == PermessoSistema.nonChiesto ? () => apriRichiestaPosizione(context) : null,
+            ),
+            BaRigaImpostazione.valore(
+              titolo: T.zonaAbituale,
+              sottotitolo: T.zonaSotto,
+              valore: stato.zona,
+              onTap: () => stato.vai(const Rotta(Pagina.zona)),
             ),
             // Il richiamo (030 C1–C2): parte spento; acceso, le due liste di persone.
             BaRigaImpostazione.interruttore(

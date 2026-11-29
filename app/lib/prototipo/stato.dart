@@ -24,8 +24,9 @@ enum Posto { nessuno, offerto, scaduto }
 /// L'account chiuso dalla moderazione (027): B1 «Account chiuso» o B1 bis «Blocco temporaneo».
 enum Chiusura { chiuso, sospeso }
 
-/// Che cosa dice il banner delle notifiche: un posto che si libera (K3) o un richiamo (K7).
-enum TipoBanner { postoLibero, richiamo, invito }
+/// Che cosa dice il banner delle notifiche: un posto che si libera (K3), un richiamo (K7), un invito (030) o un avviso
+/// su un DEN (031 N6: dice il tema, mai una persona).
+enum TipoBanner { postoLibero, richiamo, invito, avviso }
 
 /// Lo stato di un invito (030 I2, I3, I3 bis): valido, scaduto (dopo 7 giorni, ipotesi) o annullato.
 enum StatoInvito { valido, scaduto, annullato }
@@ -56,10 +57,15 @@ enum Pagina {
   // La scoperta (024d): i temi e le lingue dei DEN che si scelgono.
   temi,
   lingue,
+  zona,
 }
 
 /// Il permesso della rubrica (030 R1–R3): non ancora chiesto, rifiutato (senza colpa) o dato.
 enum PermessoRubrica { nonChiesto, rifiutato, consentito }
+
+/// Il permesso di sistema di una cosa che l'app chiede (notifiche, posizione; 031 N1–N5, Z1–Z2): non ancora chiesto,
+/// dato o negato. Un «Non ora» vale come negato, senza colpa.
+enum PermessoSistema { nonChiesto, consentito, negato }
 
 /// Chi può trovarmi (030 V2). Parte «Chi conosco» (ipotesi del 030).
 enum Visibilita { nessuno, conosco, tutti }
@@ -106,6 +112,8 @@ class Den {
     this.descrizione = '',
     this.tema,
     this.lingua,
+    this.zona,
+    this.vicino = false,
   });
 
   final String id;
@@ -128,6 +136,11 @@ class Den {
   /// creati da chi usa il prototipo.
   final String? tema;
   final String? lingua;
+
+  /// La zona del DEN e se è vicino a chi guarda l'elenco con la posizione consentita (024e, 031 Z2): "vicino a te" o
+  /// "zona abituale" nel marcatore della riga. Mai una distanza.
+  final String? zona;
+  final bool vicino;
 }
 
 const List<Persona> _personeDiProva = [
@@ -160,19 +173,21 @@ final List<Den> denDiProva = [
     frase: 'Marta B. sta parlando',
     tema: 'Cucina',
     lingua: 'italiano',
+    zona: 'Milano nord',
+    vicino: true,
   ),
-  Den(id: 'fra', nome: 'Fra due turni', palco: _personeDiProva.sublist(5, 7), inAscolto: 6, tema: 'Musica', lingua: 'italiano'),
-  const Den(id: 'radio', nome: 'Radio insonni', palco: [], inAscolto: 3, frase: 'Vuoto. Puoi restare e ti avviso.', tema: 'Notte', lingua: 'tedesco'),
-  Den(id: 'corridoio', nome: 'Corridoio lungo', palco: _personeDiProva.sublist(2, 4), inAscolto: 4, suInvito: true, tema: 'Musica', lingua: 'italiano'),
+  Den(id: 'fra', nome: 'Fra due turni', palco: _personeDiProva.sublist(5, 7), inAscolto: 6, tema: 'Musica', lingua: 'italiano', zona: 'Milano nord', vicino: true),
+  const Den(id: 'radio', nome: 'Radio insonni', palco: [], inAscolto: 3, frase: 'Vuoto. Puoi restare e ti avviso.', tema: 'Notte', lingua: 'tedesco', zona: 'Milano sud'),
+  Den(id: 'corridoio', nome: 'Corridoio lungo', palco: _personeDiProva.sublist(2, 4), inAscolto: 4, suInvito: true, tema: 'Musica', lingua: 'italiano', zona: 'Monza'),
   // Il palco è pieno (8): «Mettiti in coda» (015 K2). In «Serra» anche la coda è piena (S1).
-  Den(id: 'tavolo', nome: 'Tavolo lungo', palco: _personeDiProva, inAscolto: 9, tema: 'Notte', lingua: 'italiano'),
-  Den(id: 'serra', nome: 'Serra', palco: _personeDiProva, inAscolto: 12, codaPiena: true, tema: 'Sport', lingua: 'inglese'),
+  Den(id: 'tavolo', nome: 'Tavolo lungo', palco: _personeDiProva, inAscolto: 9, tema: 'Notte', lingua: 'italiano', zona: 'Milano nord'),
+  Den(id: 'serra', nome: 'Serra', palco: _personeDiProva, inAscolto: 12, codaPiena: true, tema: 'Sport', lingua: 'inglese', zona: 'Milano sud'),
   // Il DEN del richiamo (015 K7): pubblico.
-  Den(id: 'famiglia', nome: 'Famiglia', palco: _personeDiProva.sublist(0, 2), inAscolto: 5, tema: 'Sport', lingua: 'italiano'),
+  Den(id: 'famiglia', nome: 'Famiglia', palco: _personeDiProva.sublist(0, 2), inAscolto: 5, tema: 'Sport', lingua: 'italiano', zona: 'Monza'),
   // Il DEN privato dell'invito (030): si entra solo su invito, fra il pubblico (D-041).
-  Den(id: 'cena', nome: 'Cena senza fretta', palco: _personeDiProva.sublist(2, 5), inAscolto: 5, suInvito: true, tema: 'Cucina', lingua: 'italiano'),
+  Den(id: 'cena', nome: 'Cena senza fretta', palco: _personeDiProva.sublist(2, 5), inAscolto: 5, suInvito: true, tema: 'Cucina', lingua: 'italiano', zona: 'Milano nord'),
   // Un DEN privato con il palco pieno: la coda usa lo stesso «Mettiti in coda» (nessuna schermata nuova).
-  Den(id: 'salotto', nome: 'Salotto', palco: _personeDiProva, inAscolto: 3, suInvito: true, tema: 'Notte', lingua: 'italiano'),
+  Den(id: 'salotto', nome: 'Salotto', palco: _personeDiProva, inAscolto: 3, suInvito: true, tema: 'Notte', lingua: 'italiano', zona: 'Milano sud'),
 ];
 
 class StatoProto extends ChangeNotifier {
@@ -778,6 +793,8 @@ class StatoProto extends ChangeNotifier {
       descrizione: testo,
       tema: d.tema,
       lingua: d.lingua,
+      zona: d.zona,
+      vicino: d.vicino,
     );
     den[i] = nuovo;
     denCorrente = nuovo;
@@ -998,6 +1015,99 @@ class StatoProto extends ChangeNotifier {
     disponibile = false;
     disponibiliAltri = [];
     invitateInDen = {};
+    permessoNotifiche = PermessoSistema.nonChiesto;
+    permessoPosizione = PermessoSistema.nonChiesto;
+    avvisiAccesi = false;
+    zona = 'Milano nord';
+  }
+
+  // ------------------------------------------------------------- gli avvisi sui DEN e la posizione (024e, 031 N1–N7, Z1–Z4)
+
+  /// Il permesso delle notifiche e quello della posizione: partono «non chiesti»; il pannello li porta a dato o
+  /// negato (come il microfono) e «Non ora» nella richiesta vale come negato, senza colpa (N2, Z2).
+  PermessoSistema permessoNotifiche = PermessoSistema.nonChiesto;
+  PermessoSistema permessoPosizione = PermessoSistema.nonChiesto;
+
+  void impostaPermessoNotifiche(PermessoSistema p) {
+    permessoNotifiche = p;
+    notifyListeners();
+  }
+
+  void impostaPermessoPosizione(PermessoSistema p) {
+    permessoPosizione = p;
+    notifyListeners();
+  }
+
+  /// L'interruttore «Avvisi sui DEN»: parte spento. Mai avvisi per le persone: quelli sono il richiamo (030).
+  bool avvisiAccesi = false;
+
+  void impostaAvvisi(bool v) {
+    avvisiAccesi = v;
+    notifyListeners();
+  }
+
+  /// «Consenti gli avvisi» (N1): il permesso è dato e l'interruttore si accende.
+  void consentiAvvisi() {
+    permessoNotifiche = PermessoSistema.consentito;
+    avvisiAccesi = true;
+    notifyListeners();
+  }
+
+  /// «Non ora» (N1): è un rifiuto normale; gli avvisi restano spenti.
+  void rifiutaAvvisi() {
+    permessoNotifiche = PermessoSistema.negato;
+    avvisiAccesi = false;
+    notifyListeners();
+  }
+
+  /// N5: l'interruttore è acceso ma il telefono ha spento le notifiche di BA.
+  bool get avvisiSpentiDalTelefono => avvisiAccesi && permessoNotifiche == PermessoSistema.negato;
+
+  /// Un avviso può arrivare solo con l'interruttore acceso e il permesso dato.
+  bool get avvisiAttivi => avvisiAccesi && permessoNotifiche == PermessoSistema.consentito;
+
+  /// Il DEN dell'avviso: il primo DEN **pubblico** (un avviso non rivela un privato su invito) dove non sei già, su un tema scelto. Solo il tema:
+  /// il 031 disegna solo «sul tema Cucina» (proposta: per la lingua non c'è un testo d'avviso).
+  Den? get denPerAvviso {
+    for (final d in denVisibili) {
+      if (!d.suInvito && d.id != denCorrente?.id && d.tema != null && temi.contains(d.tema)) return d;
+    }
+    return null;
+  }
+
+  /// Del pannello: perché «si apre un DEN su un tema che ho scelto» è inattivo; nullo se si può.
+  String? get ragioneAvvisoInattivo {
+    if (!avvisiAccesi) return 'gli avvisi sui DEN sono spenti (Impostazioni)';
+    if (permessoNotifiche == PermessoSistema.negato) return 'le notifiche sono spente dal telefono';
+    if (permessoNotifiche == PermessoSistema.nonChiesto) return 'il permesso delle notifiche non è dato';
+    if (temi.isEmpty) return 'nessun tema scelto (Impostazioni › Temi)';
+    if (denPerAvviso == null) return 'nessun DEN nuovo sui tuoi temi';
+    return null;
+  }
+
+  /// Del pannello: si apre un DEN su un tema scelto; arriva il banner (N6), senza timer.
+  void arrivaUnAvviso() {
+    final d = denPerAvviso;
+    if (ragioneAvvisoInattivo != null || d == null) return;
+    banner = BannerProto(TipoBanner.avviso, d.id);
+    notifyListeners();
+  }
+
+  /// La zona abituale (Z4): una zona, mai un indirizzo. Vale subito, come «Temi» (proposta).
+  String zona = 'Milano nord';
+
+  void scegliZona(String z) {
+    if (z == zona) return;
+    zona = z;
+    notifyListeners();
+  }
+
+  /// Che cosa dice il marcatore di una riga della posizione: «vicino a te» con la posizione consentita, «zona
+  /// abituale» se è negata e il DEN è nella tua zona; altrimenti niente. Mai una distanza (G15).
+  String? marcaPosizione(Den d) {
+    if (permessoPosizione == PermessoSistema.consentito && d.vicino) return 'vicino a te';
+    if (permessoPosizione == PermessoSistema.negato && d.zona == zona) return 'zona abituale';
+    return null;
   }
 
   // ------------------------------------------------------------- le persone bloccate

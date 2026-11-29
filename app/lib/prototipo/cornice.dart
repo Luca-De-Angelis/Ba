@@ -19,6 +19,7 @@ import 'package:flutter/widgets.dart';
 
 import '../design_system/pillola.dart';
 import '../design_system/tokens.dart';
+import 'fogli_avvisi.dart';
 import 'fuori_app.dart';
 import 'navigatore.dart';
 import 'schermo_bloccato.dart';
@@ -347,6 +348,11 @@ class _SimulazioniState extends State<_Simulazioni> {
       stato.visibilita,
       stato.disponibiliAltri.length,
       stato.haTemiOLingue,
+      stato.permessoNotifiche,
+      stato.permessoPosizione,
+      stato.avvisiAccesi,
+      stato.ragioneAvvisoInattivo,
+      stato.corrente.pagina,
     ].join('|');
     if (firma != _firma || _albero == null) {
       _firma = firma;
@@ -446,6 +452,43 @@ class _SimulazioniState extends State<_Simulazioni> {
         testo: T.simUnaSmette,
         acceso: false,
         onTap: se(stato.disponibiliAltri.isNotEmpty, stato.smetteUnaPersona, '«${T.simUnaSmette}»: serve una persona disponibile'),
+      ),
+      _Comando(
+        testo: T.simNotificheSi,
+        acceso: stato.permessoNotifiche == PermessoSistema.consentito,
+        onTap: () => stato.impostaPermessoNotifiche(PermessoSistema.consentito),
+      ),
+      _Comando(
+        testo: T.simNotificheNo,
+        acceso: stato.permessoNotifiche == PermessoSistema.negato,
+        onTap: () => stato.impostaPermessoNotifiche(PermessoSistema.negato),
+      ),
+      _Comando(
+        testo: T.simAvviso,
+        acceso: stato.banner?.tipo == TipoBanner.avviso,
+        onTap: se(stato.loggato && stato.ragioneAvvisoInattivo == null, stato.arrivaUnAvviso, '«${T.simAvviso}»: ${stato.ragioneAvvisoInattivo ?? 'serve essere dentro (accesso fatto)'}'),
+      ),
+      _Comando(
+        testo: T.simPosizioneSi,
+        acceso: stato.permessoPosizione == PermessoSistema.consentito,
+        onTap: () => stato.impostaPermessoPosizione(PermessoSistema.consentito),
+      ),
+      _Comando(
+        testo: T.simPosizioneNo,
+        acceso: stato.permessoPosizione == PermessoSistema.negato,
+        onTap: () => stato.impostaPermessoPosizione(PermessoSistema.negato),
+      ),
+      _Comando(
+        testo: T.simHomeChiede,
+        acceso: false,
+        onTap: se(
+          stato.loggato && stato.corrente.pagina == Pagina.elenco && stato.permessoPosizione == PermessoSistema.nonChiesto,
+          () {
+            final c = stato.chiaveNavigatore.currentContext;
+            if (c != null) apriRichiestaPosizione(c);
+          },
+          '«${T.simHomeChiede}»: serve l\'elenco dei DEN aperto e la posizione ancora non chiesta',
+        ),
       ),
     ];
     const piccolo = BaTestoTokens.minore;
