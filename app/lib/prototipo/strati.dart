@@ -27,6 +27,7 @@ class BannerNotifica extends StatelessWidget {
       TipoBanner.postoLibero => T.bannerPosto(nome),
       TipoBanner.richiamo => T.bannerRichiamo(chi, nome),
       TipoBanner.invito => T.bannerInvito(nome, chi),
+      TipoBanner.avviso => T.bannerAvviso(stato.denPerId(b.den)?.tema ?? ''),
     };
   }
 
@@ -81,9 +82,13 @@ void usaBanner(StatoProto stato) {
   apriPassaDiQua(
     contesto,
     verso: d,
-    titolo: b.tipo == TipoBanner.postoLibero ? T.passaTitolo(d.nome) : T.richiamoTitolo(contattoPerId(b.chi ?? '')?.nome ?? T.ciccio, d.nome),
+    titolo: switch (b.tipo) {
+      TipoBanner.postoLibero => T.passaTitolo(d.nome),
+      TipoBanner.avviso => T.avvisoTitolo(d.nome),
+      _ => T.richiamoTitolo(contattoPerId(b.chi ?? '')?.nome ?? T.ciccio, d.nome),
+    },
     primo: b.tipo == TipoBanner.postoLibero ? T.passaP1 : T.richiamoP1,
-    // La finestra di secondi vale solo per il posto liberato (D-042); il richiamo non ne ha.
+    // La finestra di secondi vale solo per il posto liberato (D-042); il richiamo e l'avviso non ne hanno.
     conFinestra: b.tipo == TipoBanner.postoLibero,
   );
 }

@@ -28,4 +28,5 @@ Widget costruisciPagina(Rotta r) => switch (r.pagina) {
       Pagina.chiPuoAvvisarti => const PaginaChiPuoAvvisarti(),
       Pagina.temi => const PaginaScelta(lingue: false),
       Pagina.lingue => const PaginaScelta(lingue: true),
+      Pagina.zona => const PaginaZona(),
     };

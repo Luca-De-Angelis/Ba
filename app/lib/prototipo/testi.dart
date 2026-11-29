@@ -86,8 +86,10 @@ abstract final class T {
   static const String tuMicAcceso = 'Tu · microfono acceso';
   static String suIlPalco(int n) => n == 0 ? 'Nessuno sul palco' : '$n sul palco';
   static String inAscolto(int n) => '$n in ascolto';
-  static String marcatoreDen(String base, int sulPalco) =>
-      sulPalco == 0 ? '$base · vuoto' : '$base · $sulPalco sul palco';
+  static String marcatoreDen(String base, int sulPalco, {String? posizione}) {
+    final resto = sulPalco == 0 ? '$base · vuoto' : '$base · $sulPalco sul palco';
+    return posizione == null ? resto : '$posizione · $resto';
+  }
 
   // La scheda di una persona (002 · 6)
   static const String schedaMuta = 'Muta questa voce';
@@ -463,6 +465,48 @@ abstract final class T {
   static const String simUnaDisponibile = 'una persona si rende disponibile';
   static const String simUnaSmette = 'una persona smette';
   static const String simTemiEsempio = 'scegli temi e lingua di esempio';
+
+  // Avvisi sui DEN (024e, 031 N1–N7): mai per le persone, che sono il richiamo
+  static const String avvisiTitolo = 'Avvisi sui DEN';
+  static const String avvisiDescr = 'Un avviso quando si apre un DEN su un tema o una lingua che scegli. Mai per le persone.';
+  static const String avvisiRichiestaP1 = 'BA può avvisarti quando si apre un DEN su un tema o una lingua che scegli. Non avvisa mai per le persone.';
+  static const String avvisiRichiestaP2 = 'Puoi spegnerli quando vuoi.';
+  static const String consentiAvvisi = 'Consenti gli avvisi';
+  static const String avvisiSpentiTitolo = 'Avvisi spenti';
+  static const String avvisiSpentiP1 = 'Va bene così. Gli avvisi sui DEN restano spenti.';
+  static const String avvisiSpentiP2 = 'Se cambi idea, li accendi dalle impostazioni del telefono.';
+  static const String apriImpostazioniTelefono = 'Apri le impostazioni del telefono';
+  static const String notificheSpente = 'Le notifiche di BA sono spente dal telefono: gli avvisi non arrivano.';
+  static const String avvisiPersone = 'Per le persone c\'è il richiamo, che parte spento.';
+  static String bannerAvviso(String tema) => 'Si è aperto un DEN sul tema $tema.';
+  static String avvisoTitolo(String den) => 'Si è aperto $den';
+
+  // La posizione (Z1–Z4): una zona, mai distanze da persone
+  static const String posizioneAttuale = 'Posizione attuale';
+  static const String posizioneSotto = 'Solo mentre guardi l\'elenco.';
+  static const String posNonChiesta = 'Non chiesta';
+  static const String posConsentita = 'Consentita';
+  static const String posNonAutorizzata = 'Non autorizzata';
+  static const String posRichiestaTitolo = 'I DEN vicino a te';
+  static const String posRichiestaP1 = 'Con la posizione, BA ti mostra i DEN vicini. Si usa solo mentre guardi l\'elenco.';
+  static const String posRichiestaP2 = 'Nessuno la vede e non ci sono distanze da persone.';
+  static const String usaLaPosizione = 'Usa la posizione';
+  static const String viciniTitolo = 'Vicino a te';
+  static String zonaAbitualeMessaggio(String zona) => 'Uso la tua zona abituale: $zona. La posizione non è autorizzata.';
+  static const String cambia = 'Cambia';
+  static const String zonaAbituale = 'Zona abituale';
+  static const String zonaSotto = 'Una zona, mai un indirizzo.';
+  static const String zonaFrase = 'Si usa una zona, mai un indirizzo.';
+  static const String zonaSegnaposto = 'Una zona';
+  static const List<String> zoneScelta = ['Milano nord', 'Milano sud', 'Monza'];
+
+  // Pannello (024e)
+  static const String simNotificheSi = 'permesso notifiche: consentito';
+  static const String simNotificheNo = 'permesso notifiche: negato';
+  static const String simPosizioneSi = 'permesso della posizione: consentito';
+  static const String simPosizioneNo = 'permesso della posizione: negato';
+  static const String simHomeChiede = 'la home chiede la posizione';
+  static const String simAvviso = 'si apre un DEN su un tema che ho scelto';
 
   // ------------------------------------------------------------- strumento (non è il prodotto)
   static const String strumentoTitolo = 'Strumento';

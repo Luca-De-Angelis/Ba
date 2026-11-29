@@ -46,6 +46,7 @@ class PaginaElenco extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ..._statoDisponibile(stato),
+            ..._statoPosizione(stato),
             if (stato.reteHomeFallisce) ...[
               const BaMessaggio(testo: T.reteHomeErrore, variante: BaVarianteMessaggio.errore),
               const SizedBox(height: BaSpazioTokens.m),
@@ -107,9 +108,25 @@ class PaginaElenco extends StatelessWidget {
     ];
   }
 
+  /// La posizione rifiutata (Z2): si usa la zona abituale e lo si dice, con la zona e «Cambia». Nessuna colpa, nessuna
+  /// distanza; i DEN della zona hanno «zona abituale» nel marcatore.
+  List<Widget> _statoPosizione(StatoProto stato) {
+    if (stato.permessoPosizione != PermessoSistema.negato) return const [];
+    return [
+      BaRigaImpostazione.stato(
+        titolo: T.viciniTitolo,
+        frase: T.zonaAbitualeMessaggio(stato.zona),
+        azione: T.cambia,
+        semanticsLabel: T.cambia,
+        onAzione: () => stato.vai(const Rotta(Pagina.zona)),
+      ),
+      const SizedBox(height: BaSpazioTokens.m),
+    ];
+  }
+
   Widget _riga(StatoProto stato, Den d, {String? motivo}) => BaRigaDen(
         nome: d.nome,
-        marcatore: T.marcatoreDen(d.suInvito ? 'Su invito' : 'Entra chiunque', d.palco.length),
+        marcatore: T.marcatoreDen(d.suInvito ? 'Su invito' : 'Entra chiunque', d.palco.length, posizione: stato.marcaPosizione(d)),
         frase: d.palco.isEmpty ? d.frase : null,
         motivo: motivo,
         presenze: d.palco.length,

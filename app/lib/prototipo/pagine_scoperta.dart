@@ -7,6 +7,7 @@
 // chiama così e non «Lingue» perché nelle impostazioni c'è già «Lingua», quella dell'app.
 import 'package:flutter/widgets.dart';
 
+import '../design_system/campo_testo.dart';
 import '../design_system/chip_scelta.dart';
 import '../design_system/pillola.dart';
 import '../design_system/tokens.dart';
@@ -46,6 +47,54 @@ class PaginaScelta extends StatelessWidget {
               ),
           ],
         ),
+      ],
+      azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
+    );
+  }
+}
+
+/// «Zona abituale» (task 024e, 031 Z4): una zona, a livello di città o quartiere, mai un indirizzo. Una ricerca e tre
+/// zone di prova (Milano nord, Milano sud, Monza), a scelta singola (bordo spesso e cerchio pieno, non solo il
+/// colore). Come «Temi», la scelta vale subito (il 031 disegna «Salva» e «Non ora»: proposta); «Indietro» ancorato.
+class PaginaZona extends StatefulWidget {
+  const PaginaZona({super.key});
+
+  @override
+  State<PaginaZona> createState() => _PaginaZonaState();
+}
+
+class _PaginaZonaState extends State<PaginaZona> {
+  final TextEditingController _ricerca = TextEditingController();
+
+  @override
+  void dispose() {
+    _ricerca.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final stato = ProtoScope.of(context);
+    final cerca = _ricerca.text.trim().toLowerCase();
+    final zone = [for (final z in T.zoneScelta) if (cerca.isEmpty || z.toLowerCase().contains(cerca)) z];
+    return PaginaProto(
+      nome: T.zonaAbituale,
+      titolo: T.zonaAbituale,
+      corpo: [
+        BaCampoTesto(
+          controller: _ricerca,
+          etichetta: T.cerca,
+          segnaposto: T.zonaSegnaposto,
+          onChanged: (_) => setState(() {}),
+        ),
+        Wrap(
+          spacing: BaControlloTokens.gapCoppia,
+          runSpacing: BaControlloTokens.gapCoppia,
+          children: [
+            for (final z in zone) BaChipScelta(testo: z, scelto: stato.zona == z, onTap: () => stato.scegliZona(z)),
+          ],
+        ),
+        const Frase(T.zonaFrase, piccola: true),
       ],
       azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
     );
