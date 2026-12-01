@@ -12,9 +12,9 @@ Questi termini valgono nell'interfaccia, nei documenti e nei nomi del codice (D-
 | Microfono acceso / spento | Stato del proprio microfono. È per stanza, non globale |
 | Muta una voce / voce mutata | Preferenza personale: non sentire più una persona. Non è un atto pubblico |
 | Blocca / persona bloccata | La persona resta visibile ma mutata d'ufficio |
-| Ascoltatore | Account di base, con email, senza numero: ascolta, non parla e non viene mai trascritto |
-| Partecipante | Account con numero verificato e consenso a parlare. Il consenso a parlare **cambia il tipo di account** (D-040): non è un'azione al volo e può richiedere di rifare l'accesso |
-| Torna ascoltatore | Ritiro del consenso a parlare (D-003). È un **cambio di tipo di account**, non un tap: si fa dalle impostazioni, con una doppia conferma, e chi lo fa durante una conversazione esce dalla stanza (D-040) |
+| Ascoltatore | **Termine provvisorio di Andrea** (D-056): chi ascolta senza parlare. Non è più un tipo di account: chi non ha ancora dato l'autorizzazione a parlare ascolta; chi l'ha data può comunque ascoltare, senza essere registrato. Nell'interfaccia: «in ascolto» o «puoi parlare» (nomi descrittivi, nessun nome nuovo) |
+| Partecipante | **Termine provvisorio** (D-056): chi ha l'autorizzazione a parlare e parla. Il consenso **non cambia il tipo di account** e non richiede un nuovo accesso: si dà al volo, sopra il DEN, con un flusso sempre uguale. Il tracciamento esiste solo quando si parla |
+| Revoca | Il ritiro dell'autorizzazione a parlare (D-056, sostituisce «Torna ascoltatore»). **Non si agevola**: sta in Impostazioni → Privacy → Autorizzazioni, con un solo passo di conferma (ipotesi, da validare con il legale: GDPR art. 7 comma 3). Non cancella i dati: si cancellano da soli dopo l'elaborazione; cosa resta dopo «Elimina account» lo decide il legale (D-058). Dopo una revoca si rifà il flusso completo. Da dentro un DEN: A «resta dentro in ascolto» o B «esce» (da decidere) |
 | Coda | Lista d'attesa per il palco, anche su più DEN insieme |
 | Ingresso automatico | "Fammi entrare automaticamente" quando si libera un posto |
 | Sotto-DEN d'attesa | Nell'interfaccia «Aspetta con altri». Un gruppo di chi aspetta nella stessa coda, fino a 8: sente il gruppo e parla al gruppo, il palco non lo sente; si lascia quando si libera un posto (C05) |
@@ -35,7 +35,7 @@ Questi termini valgono nell'interfaccia, nei documenti e nei nomi del codice (D-
 | Persone | Le persone che si sono aggiunte: da qui si scelgono gli invitati e il co-amministratore (D-039). Nessuna è mai mostrata online o in un DEN senza il suo consenso |
 | Account bannato | Account chiuso dalla moderazione, in modo definitivo nei fatti (D-049). All'apertura o al login compare una schermata che copre tutto, con un messaggio e «Richiedi revisione» come unica azione |
 | Nickname | Nome che si sceglie alla registrazione: obbligatorio, anche ripetibile (l'unicità si deciderà con il following, D-052) |
-| Tipo di account | Ascoltatore o partecipante. Cambia con il consenso a parlare e con «Torna ascoltatore»; essere ascoltatore in un DEN è invece un ruolo, non un tipo di account (D-040) |
+| Tipo di account | Non c'è più un tipo di account «ascoltatore» o «partecipante» (D-056, sostituisce D-040): c'è l'**autorizzazione a parlare**, che si dà e si revoca. Restano due modi di registrarsi, veloce (solo ascolto) e con riconoscimento (D-057) |
 | DEN creato dal sistema | DEN pubblico nato da un trend o da altri motivi: nessun amministratore, solo automoderazione; si elimina da solo dopo un tempo di inattività (D-043) |
 | Prossimo DEN | Etichetta provvisoria del controllo «next» a schermo bloccato, che passa a un altro DEN (zapping). Da dove viene il DEN successivo è da definire (D-050) |
 
@@ -61,13 +61,13 @@ Gli accordi con un sostantivo (posto passato, persona aggiunta, DEN creato) sono
 
 ## Nomi di ruolo (task 036)
 
-«**Partecipante**» è già neutro (epiceno): resta. «**Ascoltatore**» e «**co-amministratore**» hanno un genere. **Eccezione dichiarata:** restano come **termini di tipo di account e di funzione** (D-040, catalogo D04), nei documenti e nel codice, perché sono i nomi con cui il prodotto li chiama. Non compaiono nell'interfaccia come predicato di una persona né accanto al suo nome.
+«**Partecipante**» è già neutro (epiceno): resta. «**Ascoltatore**» e «**co-amministratore**» hanno un genere. **Eccezione dichiarata:** restano come **termini provvisori** (D-056, catalogo D04), nei documenti e nel codice, finché Andrea non consegna la lista dei nomi. Nell'interfaccia non compaiono come predicato di una persona né accanto al suo nome; lo stato si dice in modo descrittivo («in ascolto», «puoi parlare»).
 
 | Non così | Così |
 | --- | --- |
-| «sei ascoltatore» (marcatore fermo) | «in ascolto» |
-| «Torna ascoltatore» (azione) | «Torna all’ascolto» |
-| «Con il consenso il tuo account passa da ascoltatore a partecipante» | invariata: «da ascoltatore» e «a partecipante» sono nomi di tipo dopo una preposizione e non si accordano con chi legge |
+| «sei ascoltatore» (marcatore fermo) | «in ascolto»; con l'autorizzazione «puoi parlare» |
+| «Torna ascoltatore» (azione) | «Revoca» (in Privacy → Autorizzazioni, a filetto) |
+| «Con il consenso il tuo account passa da ascoltatore a partecipante» | «Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.» |
 | «Aggiungi un co-amministratore» | invariata finché il nome della funzione non cambia; forma neutra proposta: «Aggiungi chi amministra con te» (ipotesi, da decidere) |
 
 Il tedesco usa già le forme inclusive («Zuhörer:in», «Co-Administrator:in»).
