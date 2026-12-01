@@ -1,0 +1,278 @@
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:ba/design_system/foglio.dart';
+import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/tokens.dart';
+import 'package:ba/prototipo/stato.dart';
+import 'package:ba/prototipo/testi.dart';
+
+import 'prototipo_aiuti.dart';
+
+// L'autorizzazione a parlare al volo nel prototipo navigabile (task 037c, 037 V, R, D, G, N; D-056, D-057, D-058):
+// la pagina «Autorizzazioni», la revoca in un solo passo da fuori e da dentro un DEN (variante A: si resta in
+// ascolto; variante B: si esce), il rientro che rifà il flusso completo, il passo facoltativo a fine registrazione e i
+// testi senza «tipo di account». Due test con app, con scenari riuniti («// passo: …» e il nome del passo
+// nell'expect; l'app si costruisce una volta); le regole dello stato e dei testi hanno test senza app.
+
+/// Il flusso completo dopo l'avviso: numero, codice, consenso. [azione] è l'ultima. Parte dal foglio già aperto.
+Future<void> _daiLAutorizzazione(WidgetTester tester, String azione, {bool conAvviso = true}) async {
+  await sale(tester);
+  if (conAvviso) await nelFoglio(tester, 'Continua');
+  await tester.enterText(find.descendant(of: find.byType(BaFoglio), matching: find.byType(EditableText)).first, '320 000 0000');
+  await tester.pump();
+  await nelFoglio(tester, 'Ricevi il codice');
+  await tester.enterText(campoCodice(), '123456');
+  await tester.pump();
+  await nelFoglio(tester, 'Conferma');
+  await nelFoglio(tester, azione);
+  await sale(tester);
+}
+
+/// Dalla stanza, come dopo «Altro → Impostazioni» (la voce c'è già: la prova `prototipo_test.dart`), alla pagina
+/// «Autorizzazioni».
+Future<void> _allePrivacy(WidgetTester tester, StatoProto stato) async {
+  stato.vai(const Rotta(Pagina.impostazioni));
+  await tester.pump();
+  await tocca(tester, T.privacyRiga);
+}
+
+double _taglia(WidgetTester tester, String testo) => tester.widget<Text>(find.text(testo).first).style!.fontSize!;
+
+void main() {
+  testWidgets('la revoca da dentro un DEN: la A resta in ascolto, la B esce; il rientro rifà il flusso completo', (tester) async {
+    final stanza = BaTestoTokens.stanza.fontSize!;
+    var stato = await dentro(tester);
+
+    // passo: la pagina «Autorizzazioni» ha il titolo a 22 e il riepilogo; «Revoca» sta in fondo, a filetto
+    await passo('la pagina «Autorizzazioni» ha il titolo a 22 e il riepilogo; «Revoca» sta in fondo, a filetto', () async {
+      await tocca(tester, 'Impostazioni');
+      await tocca(tester, T.privacyRiga);
+      expect(_taglia(tester, T.autorizzazioniTitolo), stanza, reason: 'passo: titolo di flusso');
+      expect(find.text(T.autorizzazioneRiga), findsOneWidget, reason: 'passo: cosa');
+      expect(find.text(T.autorizzazioneRiepilogo), findsOneWidget, reason: 'passo: quando e con quale numero');
+      expect(find.text(T.soloAscolto), findsOneWidget, reason: 'passo: chi ascolta soltanto non è registrato');
+      expect(find.text(T.soloQuandoParli), findsOneWidget, reason: 'passo: la registrazione solo quando parli');
+      expect(BaAutorizzazioniTokens.revocaConFiletto, isTrue, reason: 'passo: la regola');
+      expect(pillolaDi(tester, T.revoca).variante, isNot(BaVariantePillola.chiara), reason: 'passo: a filetto, mai la pillola chiara');
+      expect(find.text(T.haiRevocato), findsNothing, reason: 'passo: nessuna revoca ancora');
+    });
+
+    // passo: variante A dal palco: un foglio con un solo passo; si scende dal palco, il microfono si spegne, si esce dalle code e si resta nella stanza
+    await passo('variante A dal palco: un foglio con un solo passo; si scende dal palco, il microfono si spegne, si esce dalle code e si resta nella stanza', () async {
+      stato = await dentro(tester);
+      await tocca(tester, 'Cucina di notte');
+      stato.saliSulPalco();
+      stato.cambiaMic();
+      stato.code = ['serra'];
+      await tester.pump();
+      expect(stato.micAcceso, isTrue, reason: 'passo: parlava');
+      await _allePrivacy(tester, stato);
+      await tocca(tester, T.revoca);
+      await sale(tester);
+      expect(inFoglio(T.revocaTitolo), findsOneWidget, reason: 'passo: D1');
+      expect(inFoglio(T.revocaDentroA), findsOneWidget, reason: 'passo: la frase della A');
+      expect(inFoglio(T.revocaDentroB), findsNothing, reason: 'passo: non quella della B');
+      expect(inFoglio(T.revocaP2), findsOneWidget, reason: 'passo: nessuna promessa di cancellazione, solo «poi si cancella» dopo l\'elaborazione');
+      expect(pillolaDi(tester, T.revocaAzione).variante, pillolaDi(tester, T.nonOra).variante, reason: 'passo: alla pari');
+      await nelFoglio(tester, T.nonOra);
+      await sale(tester);
+      expect(stato.haAutorizzazione, isTrue, reason: 'passo: «Non ora» non cambia niente');
+      await tocca(tester, T.revoca);
+      await sale(tester);
+      await nelFoglio(tester, T.revocaAzione);
+      await sale(tester);
+      expect(stato.haAutorizzazione, isFalse, reason: 'passo: un solo tocco di conferma');
+      expect(stato.ruolo, Ruolo.pubblico, reason: 'passo: sceso dal palco');
+      expect(stato.micAcceso, isFalse, reason: 'passo: il microfono si spegne');
+      expect(stato.palco.any((p) => p.id == 'io'), isFalse, reason: 'passo: non sei più sul palco');
+      expect(stato.code, isEmpty, reason: 'passo: non si può più parlare: fuori dalle code');
+      expect(stato.denCorrente?.id, 'cucina', reason: 'passo: si resta nella stanza');
+      expect(stato.corrente.pagina, Pagina.stanza, reason: 'passo: la stanza, non le impostazioni');
+      expect(find.text(T.haiRevocatoRestiInAscolto), findsOneWidget, reason: 'passo: D2, la frase ferma');
+    });
+
+    // passo: il rientro dopo la revoca rifà il flusso completo (avviso, numero, codice, consenso) e toglie la frase
+    await passo('il rientro dopo la revoca rifà il flusso completo (avviso, numero, codice, consenso) e toglie la frase', () async {
+      await tocca(tester, 'Sali sul palco');
+      await sale(tester);
+      expect(inFoglio(T.paAvvisoTitolo), findsOneWidget, reason: 'passo: P1 di nuovo');
+      expect(inFoglio(T.paAvvisoSali), findsOneWidget, reason: 'passo: «Per parlare serve l\'autorizzazione…»');
+      await _daiLAutorizzazione(tester, T.paConsensoSali);
+      expect(stato.haAutorizzazione, isTrue, reason: 'passo: data di nuovo');
+      expect(stato.ruolo, Ruolo.sulPalco, reason: 'passo: si sale');
+      expect(stato.micAcceso, isFalse, reason: 'passo: a microfono spento (D-007)');
+      expect(find.text(T.haiRevocatoRestiInAscolto), findsNothing, reason: 'passo: la frase non c\'è più');
+    });
+
+    // passo: variante B dietro lo stesso valore: dal pannello; la frase del foglio cambia e si esce all'elenco
+    await passo('variante B dietro lo stesso valore: dal pannello; la frase del foglio cambia e si esce all\'elenco', () async {
+      stato = await dentro(tester);
+      expect(stato.revocaDaDentroRestaInAscolto, BaAutorizzazioniTokens.revocaDaDentroRestaInAscolto, reason: 'passo: parte dal token');
+      await tocca(tester, T.simRevocaB);
+      expect(stato.revocaDaDentroRestaInAscolto, isFalse, reason: 'passo: il tasto del pannello accende la B');
+      await tocca(tester, 'Cucina di notte');
+      await _allePrivacy(tester, stato);
+      await tocca(tester, T.revoca);
+      await sale(tester);
+      expect(inFoglio(T.revocaDentroB), findsOneWidget, reason: 'passo: D3, «Uscirai da questo DEN.»');
+      expect(inFoglio(T.revocaDentroA), findsNothing, reason: 'passo: non quella della A');
+      await nelFoglio(tester, T.revocaAzione);
+      await sale(tester);
+      expect(stato.haAutorizzazione, isFalse, reason: 'passo: revocata');
+      expect(stato.denCorrente, isNull, reason: 'passo: fuori dal DEN');
+      expect(stato.corrente.pagina, Pagina.elenco, reason: 'passo: l\'elenco');
+      expect(find.text(T.haiRevocato), findsOneWidget, reason: 'passo: D4, la frase ferma');
+      expect(find.text('IN ASCOLTO'), findsOneWidget, reason: 'passo: l\'elenco dice «IN ASCOLTO»');
+      await tocca(tester, 'Cucina di notte');
+      expect(find.text(T.haiRevocato), findsNothing, reason: 'passo: entrando in una stanza la frase se ne va (nessun timer)');
+    });
+  });
+
+  testWidgets('fine registrazione (D-057): «Vuoi poter parlare?» con «Verifica il numero ora» e «Non ora»', (tester) async {
+    final stanza = BaTestoTokens.stanza.fontSize!;
+
+    // passo: dopo il nickname il passo facoltativo, a 22, con le due azioni alla pari
+    await passo('dopo il nickname il passo facoltativo, a 22, con le due azioni alla pari', () async {
+      final stato = await avvia(tester);
+      await accedi(tester, passoParlare: false);
+      expect(stato.corrente.pagina, Pagina.vuoiParlare, reason: 'passo: G1');
+      expect(_taglia(tester, T.vuoiParlareTitolo), stanza, reason: 'passo: titolo di flusso');
+      expect(find.text(T.vuoiParlareFrase), findsOneWidget, reason: 'passo: la frase');
+      expect(find.text(T.soloAscolto), findsOneWidget, reason: 'passo: chi ascolta soltanto non è registrato');
+      expect(pillolaDi(tester, T.verificaOra).variante, pillolaDi(tester, T.nonOra).variante, reason: 'passo: alla pari');
+    });
+
+    // passo: «Verifica il numero ora» riusa numero, codice e consenso (senza l'avviso e senza «Salirai a microfono spento») e porta all'elenco con «PUOI PARLARE»
+    await passo('«Verifica il numero ora» riusa numero, codice e consenso (senza l\'avviso e senza «Salirai a microfono spento») e porta all\'elenco con «PUOI PARLARE»', () async {
+      await tocca(tester, T.verificaOra);
+      await sale(tester);
+      expect(inFoglio(T.paNumeroTitolo), findsOneWidget, reason: 'passo: si parte dal numero');
+      expect(inFoglio(T.paAvvisoTitolo), findsNothing, reason: 'passo: l\'avviso è la pagina di prima');
+      expect(inFoglio(T.indietro), findsNothing, reason: 'passo: il primo passo non ha «Indietro»');
+      await tester.enterText(find.descendant(of: find.byType(BaFoglio), matching: find.byType(EditableText)).first, '320 000 0000');
+      await tester.pump();
+      await nelFoglio(tester, 'Ricevi il codice');
+      await tester.enterText(campoCodice(), '123456');
+      await tester.pump();
+      await nelFoglio(tester, 'Conferma');
+      expect(inFoglio(T.paConsenso2), findsOneWidget, reason: 'passo: «Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.»');
+      expect(inFoglio(T.saliraiMicSpento), findsNothing, reason: 'passo: qui non si sale');
+      await nelFoglio(tester, T.paConsensoCrea);
+      await sale(tester);
+      final stato = statoDi(tester);
+      expect(stato.haAutorizzazione, isTrue, reason: 'passo: data');
+      expect(stato.corrente.pagina, Pagina.elenco, reason: 'passo: l\'elenco');
+      expect(find.text('PUOI PARLARE'), findsOneWidget, reason: 'passo: il marcatore');
+    });
+
+    // passo: «Non ora» porta all'elenco in ascolto, senza colpa, e la domanda non si ripresenta
+    await passo('«Non ora» porta all\'elenco in ascolto, senza colpa, e la domanda non si ripresenta', () async {
+      await avvia(tester);
+      await accedi(tester, passoParlare: false);
+      await tocca(tester, T.nonOra);
+      final stato = statoDi(tester);
+      expect(stato.haAutorizzazione, isFalse, reason: 'passo: non data');
+      expect(stato.corrente.pagina, Pagina.elenco, reason: 'passo: l\'elenco');
+      expect(find.text('IN ASCOLTO'), findsOneWidget, reason: 'passo: in ascolto');
+      expect(find.text(T.vuoiParlareTitolo), findsNothing, reason: 'passo: la domanda non si ripresenta');
+      await tocca(tester, 'Impostazioni');
+      expect(find.text(T.parlareSenza), findsOneWidget, reason: 'passo: N3, senza «ascoltatore» né «partecipante»');
+    });
+  });
+
+  group('l\'autorizzazione e la revoca (senza app)', () {
+    test('parte senza autorizzazione; l\'accesso la lascia com\'è, tornare al login la azzera', () {
+      final s = StatoProto();
+      expect(s.haAutorizzazione, isFalse);
+      expect(s.puoParlare, isFalse);
+      s.finisciAccesso('Sara');
+      s.daiLAutorizzazione();
+      expect(s.puoParlare, isTrue);
+      s.finisciAccesso('Sara');
+      expect(s.haAutorizzazione, isTrue, reason: 'il passo facoltativo dà l\'autorizzazione prima di finire l\'accesso');
+      s.revocaLAutorizzazione();
+      expect(s.revocaFatta, EsitoRevoca.fuoriDaUnDen);
+      s.daiLAutorizzazione();
+      expect(s.revocaFatta, isNull, reason: 'la frase ferma se ne va quando si dà di nuovo l\'autorizzazione');
+      s.esciDaBa();
+      expect(s.haAutorizzazione, isFalse);
+      expect(s.revocaFatta, isNull);
+    });
+
+    test('la revoca da fuori: toglie l\'autorizzazione e non tocca altro; senza autorizzazione non fa nulla', () {
+      final s = StatoProto()
+        ..finisciAccesso('Sara')
+        ..daiLAutorizzazione();
+      s.code = ['serra'];
+      s.revocaLAutorizzazione();
+      expect(s.haAutorizzazione, isFalse);
+      expect(s.revocaFatta, EsitoRevoca.fuoriDaUnDen);
+      s.revocaFatta = null;
+      s.revocaLAutorizzazione();
+      expect(s.revocaFatta, isNull, reason: 'già senza autorizzazione: nessun effetto');
+    });
+
+    test('la revoca da dentro, variante A: giù dal palco, microfono spento, fuori dalle code, si resta nella stanza', () {
+      final s = StatoProto()
+        ..finisciAccesso('Sara')
+        ..daiLAutorizzazione()
+        ..entraInDen(StatoProto().denPerId('cucina')!)
+        ..saliSulPalco()
+        ..cambiaMic();
+      s.code = ['serra', 'tavolo'];
+      s.vai(const Rotta(Pagina.impostazioni));
+      s.vai(const Rotta(Pagina.autorizzazioni));
+      expect(s.revocaDaDentroRestaInAscolto, isTrue, reason: 'la A è il valore del token');
+      s.revocaLAutorizzazione();
+      expect((s.haAutorizzazione, s.ruolo, s.micAcceso), (false, Ruolo.pubblico, false));
+      expect(s.code, isEmpty);
+      expect(s.denCorrente?.id, 'cucina');
+      expect(s.corrente.pagina, Pagina.stanza, reason: 'le impostazioni e la pagina della revoca sono tolte dalla pila');
+      expect(s.revocaFatta, EsitoRevoca.restaInAscolto);
+    });
+
+    test('la revoca da dentro, variante B: si esce dal DEN e si torna all\'elenco', () {
+      final s = StatoProto()
+        ..finisciAccesso('Sara')
+        ..daiLAutorizzazione()
+        ..entraInDen(StatoProto().denPerId('cucina')!)
+        ..revocaDaDentroRestaInAscolto = false;
+      s.vai(const Rotta(Pagina.impostazioni));
+      s.revocaLAutorizzazione();
+      expect(s.denCorrente, isNull);
+      expect(s.corrente.pagina, Pagina.elenco);
+      expect(s.pila, hasLength(1), reason: 'nessuna pagina tra l\'elenco e il resto');
+      expect(s.revocaFatta, EsitoRevoca.uscitoDalDen);
+    });
+
+    test('i testi: nessun tipo di account, nessun nuovo accesso, nessuna promessa di cancellazione (D-056, D-058)', () {
+      final file = [for (final f in Directory('lib/prototipo').listSync()) if (f is File && f.path.endsWith('.dart')) f];
+      expect(file, isNotEmpty);
+      const vietate = [
+        'diventare partecipante',
+        'tipo di account',
+        'nuovo accesso',
+        'passa da ascoltatore',
+        'Tornare ascoltatore',
+        'Torna ascoltatore',
+        'Torna all\\\'ascolto',
+        'cancelliamo i tuoi dati',
+        'dati si cancellano',
+        'cancella i tuoi dati',
+      ];
+      for (final f in file) {
+        // Si guarda il codice e i testi, non i commenti che spiegano perché una cosa non c'è più.
+        final codice = f.readAsLinesSync().where((r) => !r.trimLeft().startsWith('//')).join('\n');
+        for (final v in vietate) {
+          expect(codice.contains(v), isFalse, reason: '${f.path}: «$v»');
+        }
+      }
+      // La frase sui dati della revoca non promette nulla: dice «poi si cancella» dopo l'elaborazione (D-058).
+      expect(T.revocaP2.contains('elaborato'), isTrue);
+      expect(T.revocaP2.contains('poi si cancella'), isTrue);
+    });
+  });
+}
