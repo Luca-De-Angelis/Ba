@@ -58,13 +58,13 @@ Future<void> passo(String nome, Future<void> Function() corpo) async {
 /// Dall'elenco, con l'accesso già fatto (l'accesso lo prova `prototipo_test.dart`).
 Future<StatoProto> dentro(
   WidgetTester tester, {
-  bool partecipante = true,
+  bool autorizzato = true,
   double larghezza = 1500,
   double altezza = 1000,
 }) async {
   final stato = await avvia(tester, larghezza: larghezza, altezza: altezza);
   stato.finisciAccesso('Sara');
-  if (partecipante) stato.diventaPartecipante();
+  if (autorizzato) stato.daiLAutorizzazione();
   await tester.pump();
   return stato;
 }
@@ -121,8 +121,9 @@ Future<void> scriviNellaPagina(WidgetTester tester, String testo) async {
   await tester.pump();
 }
 
-/// L'accesso intero: email, codice, «Ho capito», «Accetto», nickname, «Continua».
-Future<void> accedi(WidgetTester tester, {String nickname = 'Sara'}) async {
+/// L'accesso intero: email, codice, «Ho capito», «Accetto», nickname, «Continua» e, se [passoParlare], il passo
+/// facoltativo «Vuoi poter parlare?» con «Non ora» (037 G1): si arriva all'elenco, in ascolto.
+Future<void> accedi(WidgetTester tester, {String nickname = 'Sara', bool passoParlare = true}) async {
   await scriviNellaPagina(tester, 'sara.m@example.it');
   await tocca(tester, 'Ricevi il codice');
   await tester.enterText(campoCodice(), '123456');
@@ -132,4 +133,5 @@ Future<void> accedi(WidgetTester tester, {String nickname = 'Sara'}) async {
   await tocca(tester, 'Accetto');
   await scriviNellaPagina(tester, nickname);
   await tocca(tester, 'Continua');
+  if (passoParlare) await tocca(tester, 'Non ora');
 }

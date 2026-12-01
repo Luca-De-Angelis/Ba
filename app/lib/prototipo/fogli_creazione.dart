@@ -5,7 +5,7 @@
 // sul palco, a microfono spento**. Se la creazione non riesce (il pannello l'ha armata) c'è S2
 // con «Riprova», che stavolta riesce; i campi restano.
 //
-// Da ascoltatore si passa prima da «diventa partecipante» (R1…R2): nel prototipo sono due
+// Senza l'autorizzazione a parlare si passa prima dal flusso al volo (R1…R2): nel prototipo sono due
 // fogli di seguito, non uno che cresce (limite dichiarato: il design vuole un foglio solo).
 import 'package:flutter/widgets.dart';
 
@@ -24,14 +24,14 @@ import 'stato.dart';
 import 'testi.dart';
 import 'util.dart';
 
-/// «Crea un DEN»: da ascoltatore prima «diventa partecipante», poi i passi della creazione.
+/// «Crea un DEN»: senza l'autorizzazione prima il flusso al volo, poi i passi della creazione.
 /// [invitata]: una persona già scelta (da «Invita» su una persona disponibile, senza un DEN): il DEN parte privato e la
 /// persona è già fra gli invitati (024d, proposta di Luca).
 Future<void> apriCreazione(BuildContext context, {String? invitata}) async {
   final stato = ProtoScope.leggi(context);
-  if (!stato.partecipante) {
-    await apriFoglioPartecipante(context, perCreare: true, alTermine: stato.diventaPartecipante);
-    if (!stato.partecipante || !context.mounted) return;
+  if (!stato.puoParlare) {
+    await apriFoglioPartecipante(context, perCreare: true, alTermine: stato.daiLAutorizzazione);
+    if (!stato.puoParlare || !context.mounted) return;
   }
   await showBaFoglio<void>(context, etichettaVelo: T.chiudi, builder: (_) => _CreaDen(invitata: invitata));
 }

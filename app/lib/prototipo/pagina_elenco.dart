@@ -1,7 +1,7 @@
 // L'elenco dei DEN (task 024a, prototipi 013 A6 e 014 E1): l'intestazione «DEN» con
-// «in ascolto» o «sei partecipante», le righe (viva, spenta, su invito), la riga
+// «in ascolto» o «puoi parlare» (037 N1, N2), le righe (viva, spenta, su invito), la riga
 // «Impostazioni ›» e l'azione «Crea un DEN». Il tocco di una riga porta nella stanza
-// **come pubblico** (D-006). Un DEN privato su invito si vede solo da partecipante
+// **come pubblico** (D-006). Un DEN privato su invito si vede solo da chi può parlare
 // (D-041). L'elenco ha **un'azione sola** in fondo (014b); le impostazioni sono una
 // riga, non un'azione: proposta del task 024, nessun documento dice da dove si aprono.
 //
@@ -11,8 +11,8 @@
 // le due righe in fondo (proposta di Luca, D-055). I punti di aggancio (G14, G07, G13) si vedono solo se li
 // accende il pannello dello strumento.
 //
-// «Crea un DEN» (task 024b): da ascoltatore passa prima da «diventa partecipante» (014
-// R1–R2) e poi dai passi della creazione; da partecipante apre subito i passi (C1–C5).
+// «Crea un DEN» (task 024b): senza l'autorizzazione a parlare passa prima dal flusso
+// al volo (014 R1–R2) e poi dai passi della creazione; con l'autorizzazione apre subito i passi (C1–C5).
 import 'package:flutter/widgets.dart';
 
 import '../design_system/intestazione.dart';
@@ -39,7 +39,7 @@ class PaginaElenco extends StatelessWidget {
       nome: T.elencoNome,
       intestazione: BaIntestazione(
         nome: T.elencoTitolo,
-        marcatore: stato.partecipante ? T.seiPartecipante : T.seiAscoltatore,
+        marcatore: stato.puoParlare ? T.puoiParlare : T.seiAscoltatore,
       ),
       corpo: [
         Column(
@@ -47,6 +47,8 @@ class PaginaElenco extends StatelessWidget {
           children: [
             ..._statoDisponibile(stato),
             ..._statoPosizione(stato),
+            // Dopo una revoca da dentro un DEN con la variante B (si esce): una frase ferma, nessuna spinta (037 D4).
+            if (stato.revocaFatta == EsitoRevoca.uscitoDalDen) ...const [Frase(T.haiRevocato, evidenza: true), SizedBox(height: BaSpazioTokens.m)],
             if (stato.reteHomeFallisce) ...[
               const BaMessaggio(testo: T.reteHomeErrore, variante: BaVarianteMessaggio.errore),
               const SizedBox(height: BaSpazioTokens.m),

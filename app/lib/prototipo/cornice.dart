@@ -270,7 +270,7 @@ class _Pannello extends StatelessWidget {
         const _Simulazioni(),
         const SizedBox(height: BaSpazioTokens.l),
         Text(
-          '${stato.account.name} · ${stato.corrente.pagina.name}'
+          '${stato.puoParlare ? 'puoParlare' : 'inAscolto'} · ${stato.corrente.pagina.name}'
           '${stato.denCorrente == null ? '' : ' · ${stato.ruolo.name}'}',
           style: BaTestoTokens.marcatore.copyWith(color: BaColorTokens.testoTerzo),
         ),
@@ -353,6 +353,7 @@ class _SimulazioniState extends State<_Simulazioni> {
       stato.avvisiAccesi,
       stato.ragioneAvvisoInattivo,
       stato.corrente.pagina,
+      stato.revocaDaDentroRestaInAscolto,
     ].join('|');
     if (firma != _firma || _albero == null) {
       _firma = firma;
@@ -478,6 +479,7 @@ class _SimulazioniState extends State<_Simulazioni> {
         acceso: stato.permessoPosizione == PermessoSistema.negato,
         onTap: () => stato.impostaPermessoPosizione(PermessoSistema.negato),
       ),
+      _Comando(testo: T.simRevocaB, acceso: !stato.revocaDaDentroRestaInAscolto, onTap: stato.cambiaVarianteRevoca),
       _Comando(
         testo: T.simHomeChiede,
         acceso: false,

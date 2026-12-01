@@ -67,7 +67,7 @@ abstract final class T {
   static const String elencoNome = 'Elenco dei DEN';
   static const String elencoTitolo = 'DEN';
   static const String seiAscoltatore = 'in ascolto';
-  static const String seiPartecipante = 'sei partecipante';
+  static const String puoiParlare = 'puoi parlare';
   static const String creaUnDen = 'Crea un DEN';
   static const String impostazioniRiga = 'Impostazioni';
 
@@ -99,12 +99,12 @@ abstract final class T {
   static const String schedaSulPalco = 'Sul palco';
   static const String schedaSulPalcoMicSpento = 'Sul palco · microfono spento';
 
-  // ------------------------------------------------------------- diventa partecipante (013, 014)
-  static const String partecipanteNome = 'Diventa partecipante';
+  // ------------------------------------------------------------- l'autorizzazione a parlare, al volo (013 P1–P4, 014 R1–R2)
+  static const String partecipanteNome = 'Autorizzazione a parlare';
   static const String paAvvisoTitolo = 'Vuoi salire sul palco?';
-  static const String paAvvisoCreaTitolo = 'Per creare un DEN bisogna diventare partecipante';
+  static const String paAvvisoCreaTitolo = 'Per creare un DEN serve l\'autorizzazione a parlare';
   static const String paAvvisoSali =
-      'Per parlare bisogna diventare partecipante. Servono un numero di telefono verificato e il consenso a parlare.';
+      'Per parlare serve l\'autorizzazione: un numero di telefono verificato e il consenso a parlare.';
   static const String paAvvisoCrea = 'Servono un numero di telefono verificato e il consenso a parlare.';
   static const String paAvviso2 =
       'Mentre parli, la tua voce si registra per poco tempo e si trascrive; il testo serve alla moderazione e a costruire il tuo profilo.';
@@ -122,7 +122,7 @@ abstract final class T {
   static const String paCodiceSbagliato = 'Il codice non è giusto. Controlla gli SMS e riprova.';
   static const String paConsensoTitolo = 'Vuoi parlare?';
   static const String paConsenso1 = 'Acconsenti che, mentre parli, la tua voce si registri per poco tempo e si trascriva.';
-  static const String paConsenso2 = 'Con il consenso il tuo account passa da ascoltatore a partecipante.';
+  static const String paConsenso2 = 'Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.';
   static const String paConsensoSali = 'Acconsento e salgo';
   static const String paConsensoCrea = 'Acconsento e continuo';
   static const String indietroDiProva = 'Indietro (di prova)';
@@ -136,18 +136,41 @@ abstract final class T {
   static const String consentito = 'Consentito';
   static const String personeBloccate = 'Persone bloccate';
   static String nPersone(int n) => n == 1 ? '1 persona' : '$n persone';
-  static const String tornaAscoltatore = 'Torna all\'ascolto';
-  static const String tornaConseguenza =
-      'Cambia il tipo di account: da partecipante ad ascoltatore. Non potrai più parlare. Se stai parlando, esci dalla stanza.';
-  static const String seiAscoltatoreRiga = 'In ascolto';
-  static const String seiAscoltatoreNota = 'Per parlare di nuovo, sali sul palco di un DEN e dai il consenso.';
+  // «Parlare» (037 N3, N4): una frase ferma, non un'azione; nessun nome nuovo per «ascoltatore» e «parlatore».
+  static const String parlareRiga = 'Parlare';
+  static const String parlareSenza = 'Per parlare ti serve l\'autorizzazione: la dai quando sali sul palco.';
+  static const String parlareCon = 'Puoi parlare. Se ascolti soltanto, non registriamo niente.';
   static const String esciDaBa = 'Esci da BA';
 
-  static const String t2Titolo = 'Tornare ascoltatore?';
-  static const String t2Frase1 = 'Il tuo account passa da partecipante ad ascoltatore. Non potrai più parlare.';
-  static const String t2Frase2 = 'Se stai parlando, esci dalla stanza.';
-  static const String t3Titolo = 'Confermi?';
-  static const String t3Frase = 'Per parlare di nuovo dovrai dare di nuovo il consenso.';
+  // L'autorizzazione a parlare e la revoca (037 V1–V3, R1–R3, D1–D4; D-056, D-058)
+  static const String privacyRiga = 'Privacy e autorizzazioni';
+  static const String privacySotto = 'Cosa hai autorizzato, quando e con quale numero.';
+  static const String privacyMarcatore = 'Impostazioni · Privacy';
+  static const String autorizzazioniNome = 'Autorizzazioni';
+  static const String autorizzazioniTitolo = 'Autorizzazioni';
+  static const String autorizzazioneRiga = 'Autorizzazione a parlare';
+  static const String autorizzazioneRiepilogo = 'Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.';
+  static const String autorizzazioneNonData = 'Non l\'hai data. La dai quando vuoi parlare.';
+  static const String soloAscolto = 'Se ascolti soltanto, non registriamo niente.';
+  static const String soloQuandoParli = 'La registrazione e la trascrizione esistono solo quando parli.';
+  static const String revoca = 'Revoca';
+  static const String revocaAzione = 'Revoca l\'autorizzazione';
+  static const String revocaTitolo = 'Revocare l\'autorizzazione?';
+  static const String revocaP1 = 'Non potrai più parlare finché non dai di nuovo l\'autorizzazione.';
+  static const String revocaP2 =
+      'Quello che hai già detto resta fino a quando è stato elaborato per la moderazione, poi si cancella.';
+  static const String revocaP3 = 'Per riaverla rifai il passaggio completo: numero, codice e consenso.';
+  static const String revocaDentroA = 'Se stai parlando, scendi dal palco: la voce si ferma. Resti in ascolto.';
+  static const String revocaDentroB = 'Uscirai da questo DEN.';
+  static const String haiRevocato = 'Hai revocato l\'autorizzazione.';
+  static const String haiRevocatoRestiInAscolto = 'Hai revocato l\'autorizzazione. Resti in ascolto.';
+
+  // Fine registrazione: il passo facoltativo (037 G1–G3, D-057)
+  static const String vuoiParlareNome = 'Vuoi poter parlare?';
+  static const String vuoiParlareTitolo = 'Vuoi poter parlare?';
+  static const String vuoiParlareFrase =
+      'Per parlare nei DEN servono un numero di telefono verificato e la tua autorizzazione. Puoi darla anche più tardi, quando sali sul palco.';
+  static const String verificaOra = 'Verifica il numero ora';
 
   static const String bloccateNome = 'Persone bloccate';
   static const String bloccateTitolo = 'Persone bloccate';
@@ -506,6 +529,7 @@ abstract final class T {
   static const String simPosizioneSi = 'permesso della posizione: consentito';
   static const String simPosizioneNo = 'permesso della posizione: negato';
   static const String simHomeChiede = 'la home chiede la posizione';
+  static const String simRevocaB = 'revoca da dentro: esce dal DEN';
   static const String simAvviso = 'si apre un DEN su un tema che ho scelto';
 
   // ------------------------------------------------------------- strumento (non è il prodotto)

@@ -1,8 +1,8 @@
 // La stanza (task 024a, prototipo 002): l'intestazione, la riga di stato, l'alone,
 // il palco, il pubblico e la barra delle azioni; la scheda di una persona al tocco
 // di una presenza; «Altro». Si entra **come pubblico** (D-006) e si sale **a
-// microfono spento** (D-007). Da ascoltatore «Sali sul palco» apre «diventa
-// partecipante» (013); da partecipante si sale subito. «Esci» torna all'elenco
+// microfono spento** (D-007). Senza l'autorizzazione «Sali sul palco» apre
+// il flusso al volo (013 P1–P4); con l'autorizzazione si sale subito. «Esci» torna all'elenco
 // (proposta del task 024: nessun documento dice dove si va).
 //
 // Il prototipo non ha «sto salendo» (002: lo stato dura fino a 8 secondi, e senza
@@ -57,13 +57,13 @@ class _PaginaStanzaState extends State<PaginaStanza> {
 
   void _sali(BuildContext context) {
     final stato = ProtoScope.leggi(context);
-    if (stato.account == Account.ascoltatore) {
+    if (!stato.puoParlare) {
       // Da ascoltatore: prima «diventa partecipante»; alla fine si sale a microfono spento.
       _conFoglio(() => apriFoglioPartecipante(
             context,
             perCreare: false,
             alTermine: () {
-              stato.diventaPartecipante();
+              stato.daiLAutorizzazione();
               stato.saliSulPalco();
             },
           ));
@@ -75,9 +75,9 @@ class _PaginaStanzaState extends State<PaginaStanza> {
   /// «Mettiti in coda» (K2, S1). Da ascoltatore prima «diventa partecipante»: si parla dal palco.
   Future<void> _mettitiInCoda(BuildContext context) async {
     final stato = ProtoScope.leggi(context);
-    if (stato.account == Account.ascoltatore && !(stato.denCorrente?.codaPiena ?? false)) {
-      await _conFoglio(() => apriFoglioPartecipante(context, perCreare: false, alTermine: stato.diventaPartecipante));
-      if (!stato.partecipante || !context.mounted) return;
+    if (!stato.puoParlare && !(stato.denCorrente?.codaPiena ?? false)) {
+      await _conFoglio(() => apriFoglioPartecipante(context, perCreare: false, alTermine: stato.daiLAutorizzazione));
+      if (!stato.puoParlare || !context.mounted) return;
     }
     if (!context.mounted) return;
     await _conFoglio(() => apriMettitiInCoda(context));
@@ -375,6 +375,12 @@ class _PaginaStanzaState extends State<PaginaStanza> {
             Padding(
               padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.xs, margine, 0),
               child: Align(alignment: Alignment.centerLeft, child: Frase(T.sottoDenCreato(nome), piccola: true)),
+            ),
+          // Dopo una revoca da dentro un DEN con la variante A (si resta in ascolto): una frase ferma (037 D2).
+          if (stato.revocaFatta == EsitoRevoca.restaInAscolto)
+            Padding(
+              padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, 0),
+              child: const Align(alignment: Alignment.centerLeft, child: Frase(T.haiRevocatoRestiInAscolto, piccola: true)),
             ),
           Expanded(
             child: Padding(

@@ -1,9 +1,8 @@
-// «Diventa partecipante» (task 024a, prototipi 013 P1–P4 e 014 R1–R2): il foglio a
-// più passi — avviso, numero, codice, consenso — che si apre quando un ascoltatore
-// vuole salire sul palco o creare un DEN. Alla fine l'account passa da
-// ascoltatore a partecipante (D-040) e, se si saliva, si sale **a microfono
-// spento** (D-007). Il foglio è uno solo che cambia passo (`BaFoglioPassi`): il
-// design system non sa quale passo viene dopo, lo sa questo file.
+// L'autorizzazione a parlare, al volo (task 024a e 037c, prototipi 013 P1–P4 e 014 R1–R2): il foglio a più passi —
+// avviso, numero, codice, consenso — che si apre quando chi ascolta vuole salire sul palco o creare un DEN; con
+// `perRegistrazione` (037 G1–G2, D-057) parte dal numero. Alla fine l'autorizzazione è data (D-056: niente cambio di
+// account, niente nuovo accesso) e, se si saliva, si sale **a microfono spento** (D-007). Il foglio è uno solo che
+// cambia passo (`BaFoglioPassi`): il design system non sa quale passo viene dopo, lo sa questo file.
 //
 // Nessuna autenticazione vera: il codice **123456** è giusto, **000000** è scaduto,
 // ogni altro è sbagliato; dopo «Mandalo di nuovo» l'attesa dura finché si scrive di
@@ -22,11 +21,12 @@ Future<void> apriFoglioPartecipante(
   BuildContext context, {
   required bool perCreare,
   required VoidCallback alTermine,
+  bool perRegistrazione = false,
 }) async {
   final concluso = await showBaFoglio<bool>(
     context,
     etichettaVelo: T.chiudi,
-    builder: (_) => FoglioPartecipante(perCreare: perCreare),
+    builder: (_) => FoglioPartecipante(perCreare: perCreare, perRegistrazione: perRegistrazione),
   );
   if (concluso == true) alTermine();
 }
@@ -34,10 +34,14 @@ Future<void> apriFoglioPartecipante(
 enum _Passo { avviso, numero, codice, consenso }
 
 class FoglioPartecipante extends StatefulWidget {
-  const FoglioPartecipante({super.key, required this.perCreare});
+  const FoglioPartecipante({super.key, required this.perCreare, this.perRegistrazione = false});
 
   /// Si crea un DEN (R1 e R2) invece di salire sul palco (P1 e P4).
   final bool perCreare;
+
+  /// Il passo facoltativo a fine registrazione (037 G1–G2, D-057): si parte dal numero (l'avviso è già la pagina «Vuoi
+  /// poter parlare?») e il consenso dice «Acconsento e continuo», senza «Salirai a microfono spento»: qui non si sale.
+  final bool perRegistrazione;
 
   @override
   State<FoglioPartecipante> createState() => _FoglioPartecipanteState();
@@ -46,7 +50,7 @@ class FoglioPartecipante extends StatefulWidget {
 class _FoglioPartecipanteState extends State<FoglioPartecipante> {
   final TextEditingController _numero = TextEditingController();
   final TextEditingController _codice = TextEditingController();
-  _Passo _passo = _Passo.avviso;
+  late _Passo _passo = widget.perRegistrazione ? _Passo.numero : _Passo.avviso;
   bool _numeroVuoto = false;
   BaStatoCodice _statoCodice = BaStatoCodice.scrittura;
 
@@ -105,7 +109,7 @@ class _FoglioPartecipanteState extends State<FoglioPartecipante> {
   BaAzioneFoglio _primaria(String testo, {bool attiva = true}) => azioneFoglio(testo, attiva ? _avanti : null);
 
   BaPassoFoglio get _passoCorrente {
-    final crea = widget.perCreare;
+    final crea = widget.perCreare || widget.perRegistrazione;
     return switch (_passo) {
       _Passo.avviso => BaPassoFoglio.avviso(
           id: 'avviso',
@@ -179,7 +183,8 @@ class _FoglioPartecipanteState extends State<FoglioPartecipante> {
   @override
   Widget build(BuildContext context) {
     var passo = _passoCorrente;
-    if (_passo != _Passo.avviso) {
+    final primo = widget.perRegistrazione ? _Passo.numero : _Passo.avviso;
+    if (_passo != primo) {
       // «Indietro» c'è in ogni passo dopo il primo.
       passo = passo.conAltreAzioni([azioneFoglio(T.indietro, _indietro)]);
     }

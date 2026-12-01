@@ -244,7 +244,7 @@ void main() {
     test('l\'avviso è per un DEN pubblico su un tema scelto dove non sei già, mai per un privato né per una persona', () {
       final s = StatoProto()
         ..finisciAccesso('Sara')
-        ..diventaPartecipante()
+        ..daiLAutorizzazione()
         ..consentiAvvisi();
       expect(s.denPerAvviso, isNull, reason: 'nessun tema');
       s.scegliTema('Cucina');

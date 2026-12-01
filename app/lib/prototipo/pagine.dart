@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'pagina_elenco.dart';
 import 'pagina_stanza.dart';
 import 'pagine_accesso.dart';
+import 'pagine_autorizzazioni.dart';
 import 'pagine_impostazioni.dart';
 import 'pagine_persone.dart';
 import 'pagine_richiamo.dart';
@@ -29,4 +30,7 @@ Widget costruisciPagina(Rotta r) => switch (r.pagina) {
       Pagina.temi => const PaginaScelta(lingue: false),
       Pagina.lingue => const PaginaScelta(lingue: true),
       Pagina.zona => const PaginaZona(),
+      Pagina.autorizzazioni => const PaginaAutorizzazioni(),
+      Pagina.revoca => const PaginaRevoca(),
+      Pagina.vuoiParlare => const PaginaVuoiParlare(),
     };

@@ -70,7 +70,15 @@ void main() {
       tester,
     ) async {
       await _avvia(tester);
-      await _accedi(tester);
+      await _accedi(tester, passoParlare: false);
+      // Dopo il nickname il passo facoltativo (037 G1, D-057): «Non ora» porta all'elenco, in ascolto.
+      expect(find.text('Vuoi poter parlare?'), findsOneWidget, reason: 'il passo facoltativo');
+      expect(
+        _pillola(tester, 'Verifica il numero ora').variante,
+        _pillola(tester, 'Non ora').variante,
+        reason: 'alla pari',
+      );
+      await _tocca(tester, 'Non ora');
       expect(find.text('Cucina di notte'), findsOneWidget);
       expect(find.text('IN ASCOLTO'), findsOneWidget);
       expect(
@@ -266,7 +274,7 @@ void main() {
       await _tocca(tester, 'Sali sul palco');
       await _diventaPartecipante(tester, 'Acconsento e salgo');
       await _tocca(tester, 'Esci');
-      expect(find.text('SEI PARTECIPANTE'), findsOneWidget);
+      expect(find.text('PUOI PARLARE'), findsOneWidget);
       expect(
         find.text('Corridoio lungo'),
         findsOneWidget,
@@ -458,19 +466,28 @@ void main() {
       await _tocca(tester, 'Impostazioni');
     }
 
-    testWidgets('da ascoltatore la riga è un fatto: «In ascolto»', (
+    testWidgets('in ascolto la riga «Parlare» è una frase ferma e «Privacy e autorizzazioni» dice che non l\'hai data (037 N3, V3)', (
       tester,
     ) async {
       await alleImpostazioni(tester);
-      expect(find.text('In ascolto'), findsOneWidget);
+      expect(find.text('Parlare'), findsOneWidget);
+      expect(
+        find.text('Per parlare ti serve l\'autorizzazione: la dai quando sali sul palco.'),
+        findsOneWidget,
+        reason: 'senza «ascoltatore» né «partecipante»',
+      );
+      expect(find.text('Privacy e autorizzazioni'), findsOneWidget);
       expect(find.text("Torna all'ascolto"), findsNothing);
       expect(find.text('3 persone'), findsOneWidget);
       expect(find.text('Italiano'), findsOneWidget);
       expect(find.text('Consentito'), findsOneWidget);
+      await _tocca(tester, 'Privacy e autorizzazioni');
+      expect(find.text('Non l\'hai data. La dai quando vuoi parlare.'), findsOneWidget, reason: 'V3');
+      expect(find.text('Revoca'), findsNothing, reason: 'senza autorizzazione nessun tasto');
     });
 
     testWidgets(
-      '«Torna all\'ascolto» chiede due conferme e poi la riga diventa un fatto',
+      'la revoca ha un solo passo di conferma e poi la riga torna una frase ferma (037 R1–R2, N3, N4)',
       (tester) async {
         await _avvia(tester);
         await _accedi(tester);
@@ -479,41 +496,57 @@ void main() {
         await _diventaPartecipante(tester, 'Acconsento e salgo');
         await _tocca(tester, 'Esci');
         await _tocca(tester, 'Impostazioni');
-        expect(find.text("Torna all'ascolto"), findsOneWidget);
+        expect(find.text('Parlare'), findsOneWidget);
+        expect(
+          find.text('Puoi parlare. Se ascolti soltanto, non registriamo niente.'),
+          findsOneWidget,
+          reason: 'N4: la revoca non è qui, non è in evidenza',
+        );
+        expect(find.text('Revoca'), findsNothing, reason: 'la revoca non si agevola: sta in «Privacy e autorizzazioni»');
+        expect(find.text("Torna all'ascolto"), findsNothing);
 
-        await _tocca(tester, "Torna all'ascolto");
-        await _sale(tester);
-        expect(find.text('Tornare ascoltatore?'), findsOneWidget);
+        await _tocca(tester, 'Privacy e autorizzazioni');
+        expect(
+          find.text('Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.'),
+          findsOneWidget,
+          reason: 'V2: cosa, quando e con quale numero',
+        );
+        expect(
+          _pillola(tester, 'Revoca').variante,
+          isNot(BaVariantePillola.chiara),
+          reason: 'a filetto, mai la pillola chiara',
+        );
+        await _tocca(tester, 'Revoca');
+        expect(find.text('Revocare l\'autorizzazione?'), findsOneWidget, reason: 'R1: l\'unico passo');
+        expect(
+          _pillola(tester, 'Revoca l\'autorizzazione').variante,
+          _pillola(tester, 'Non ora').variante,
+          reason: '«Non ora» ha lo stesso peso',
+        );
         await _tocca(tester, 'Non ora');
-        await _sale(tester);
+        expect(statoDi(tester).haAutorizzazione, isTrue, reason: '«Non ora» non cambia niente');
         expect(
-          find.text("Torna all'ascolto"),
+          find.text('Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.'),
           findsOneWidget,
-          reason: '«Non ora» non cambia niente',
+          reason: 'si torna alla pagina com\'era',
         );
 
-        await _tocca(tester, "Torna all'ascolto");
-        await _sale(tester);
-        await _toccaNelFoglio(tester, 'Continua');
+        await _tocca(tester, 'Revoca');
+        await _tocca(tester, 'Revoca l\'autorizzazione');
+        expect(statoDi(tester).haAutorizzazione, isFalse, reason: 'un solo tocco: nessuna seconda conferma');
+        expect(find.text('Confermi?'), findsNothing, reason: 'le due conferme di prima non ci sono più');
+        expect(find.text('Hai revocato l\'autorizzazione.'), findsOneWidget, reason: 'R2: la frase ferma');
+        expect(find.text('Non l\'hai data. La dai quando vuoi parlare.'), findsOneWidget, reason: 'R2: senza autorizzazione');
+        expect(find.text('Revoca'), findsNothing, reason: 'nessun tasto per riaverla qui');
+
+        await _tocca(tester, 'Indietro');
         expect(
-          find.text('Confermi?'),
+          find.text('Per parlare ti serve l\'autorizzazione: la dai quando sali sul palco.'),
           findsOneWidget,
-          reason: 'la seconda conferma',
+          reason: 'N3: la riga è di nuovo la frase di chi non ha l\'autorizzazione',
         );
-        expect(
-          find.text('In ascolto'),
-          findsNothing,
-          reason: 'ancora partecipante',
-        );
-        await _toccaNelFoglio(tester, "Torna all'ascolto");
-        await _sale(tester);
-        expect(find.text('In ascolto'), findsOneWidget);
-        expect(
-          find.text(
-            'Per parlare di nuovo, sali sul palco di un DEN e dai il consenso.',
-          ),
-          findsOneWidget,
-        );
+        await _tocca(tester, 'Indietro');
+        expect(find.text('IN ASCOLTO'), findsOneWidget, reason: 'l\'elenco dice «IN ASCOLTO»');
       },
     );
 
@@ -542,18 +575,18 @@ void main() {
 
   group('«Crea un DEN»', () {
     testWidgets(
-      'da ascoltatore apre «Per creare un DEN bisogna diventare partecipante», poi i passi della creazione',
+      'da ascoltatore apre «Per creare un DEN serve l\'autorizzazione a parlare», poi i passi della creazione',
       (tester) async {
         await _avvia(tester);
         await _accedi(tester);
         await _tocca(tester, 'Crea un DEN');
         expect(
-          find.text('Per creare un DEN bisogna diventare partecipante'),
+          find.text('Per creare un DEN serve l\'autorizzazione a parlare'),
           findsOneWidget,
         );
         await _diventaPartecipante(tester, 'Acconsento e continuo');
-        // L'account è partecipante e, dal 024b, il foglio dei passi della creazione si apre subito dopo.
-        expect(find.text('SEI PARTECIPANTE'), findsOneWidget);
+        // L'autorizzazione è data e, dal 024b, il foglio dei passi della creazione si apre subito dopo.
+        expect(find.text('PUOI PARLARE'), findsOneWidget);
         expect(find.text('Che DEN vuoi creare?'), findsOneWidget);
       },
     );
