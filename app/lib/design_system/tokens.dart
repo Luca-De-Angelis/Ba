@@ -1087,3 +1087,19 @@ class BaScopertaTokens {
   // eccezione: regola di prodotto, ipotesi (D-055): la disponibilità si spegne da sola quando si entra in un DEN, senza timer
   static const bool disponibileSiSpegneAdIngresso = true;
 }
+
+// ------------------------------------------------------------------ autorizzazione a parlare
+
+/// Autorizzazione a parlare, riepilogo e revoca (task 037, D-056, D-058). Nessun valore
+/// numerico nuovo: la pagina usa le righe di impostazione e l'azione a filetto esistenti.
+/// Le due regole sono scelte di prodotto, non misure: sono ipotesi, da validare.
+class BaAutorizzazioniTokens {
+  BaAutorizzazioniTokens._();
+
+  // eccezione: regola di prodotto, ipotesi da validare con il legale (GDPR, art. 7, comma 3): revocare deve essere facile quanto dare il consenso
+  static const int revocaPassiDiConferma = 1;
+  // eccezione: regola di prodotto, ipotesi: la revoca da dentro un DEN lascia in ascolto (variante A); la variante B fa uscire. Decide Andrea con lo sviluppo
+  static const bool revocaDaDentroRestaInAscolto = true;
+  // eccezione: la revoca non si agevola, quindi l'azione ha sempre il filetto (azioneLinea): mai la pillola chiara
+  static const bool revocaConFiletto = true;
+}
