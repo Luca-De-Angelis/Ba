@@ -48,6 +48,14 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Richiamo (D-042).** Proposta: spento di partenza; un consenso per persona (chi puoi avvisare) e, dall'altro lato, la scelta di ricevere l'avviso (chi può avvisarti). Solo DEN pubblici. L'avviso dice che una persona è entrata in un DEN pubblico e solo allora: non si vede quando è online. Il richiamo come notifica è nel 015 (K7). Schermate: design/handoff/030/. Token: BaPersoneTokens.
 
+## 5.I  Autorizzazione a parlare · task 037 · D-056, D-057, D-058 · sostituisce D-040
+
+**Vale questo, dove diverge da 5.A, 5.B e 5.D.** Chi ascolta può parlare al volo (D-056). Il consenso dà l'**autorizzazione a parlare**: non cambia il tipo di account e non richiede un nuovo accesso. Il flusso (avviso, numero, codice, consenso) si apre sopra il DEN, è sempre uguale e non si ridisegna (013 P1–P4, 014 R1–R2): cambiano i testi. Si aggiunge «Se ascolti soltanto, non registriamo niente.» e cade «Con il consenso il tuo account passa da ascoltatore a partecipante». Il tracciamento esiste solo quando si parla.
+
+**Autorizzazioni e revoca.** Una pagina in Impostazioni → Privacy → Autorizzazioni (ipotesi: il profilo non esiste ancora) con il riepilogo (data e numero in parte nascosto) e «Revoca» a filetto, non luminosa: la revoca non si agevola. Senza autorizzazione, una frase e nessun tasto. La revoca sostituisce «Torna all'ascolto» (013 T1–T4) e ha **un solo passo di conferma** (ipotesi, da validare con il legale: GDPR art. 7 comma 3). La frase dice cosa succede e **nessun testo promette la cancellazione dei dati**: la revoca non cancella (D-058), il testo sui dati è provvisorio. Dopo una revoca si rifà il flusso completo. **Da dentro un DEN:** A «resta dentro in ascolto» (proposta principale; pro: nessuna espulsione, contro: serve fermare la voce) e B «esce» (pro: come nella mail di Andrea e più semplice; contro: uscita brusca). Decide Andrea con lo sviluppo.
+
+**Registrazione (D-057) e nomi.** Veloce, con un passo facoltativo a fine registrazione: «Vuoi poter parlare?» con «Verifica il numero ora» e «Non ora» alla pari; «Non ora» porta all'elenco in ascolto. Lo stato si dice in modo descrittivo: «PUOI PARLARE» e «IN ASCOLTO» nell'elenco e una frase nelle impostazioni, senza «ascoltatore» né «partecipante». Nessun nome nuovo: Andrea farà una lista. Schermate: design/handoff/037/. Token: BaAutorizzazioniTokens.
+
 ## 5.H  Scoperta (proposta) · task 031 · D-038, D-042, D-055
 
 **Principi.** Nessuna persona è classificata. Nessuna schermata mostra o lascia dedurre che una persona è online o in un DEN senza il suo consenso: «Disponibile» è uno stato dichiarato da chi lo accende, mai rilevato, e porta sempre una parola. Nessun segno del pagante. Il tempo è solo «adesso»: nessun timer, nessuna serie.
