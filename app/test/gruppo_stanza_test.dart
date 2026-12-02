@@ -20,7 +20,6 @@ import 'moduli/l10n_palco.dart' as l10n_palco;
 import 'moduli/marcatore.dart' as marcatore;
 import 'moduli/messaggio.dart' as messaggio;
 import 'moduli/palco.dart' as palco;
-import 'moduli/palco_disposizione.dart' as palco_disposizione;
 import 'moduli/presenza.dart' as presenza;
 import 'moduli/presenza_glifi.dart' as presenza_glifi;
 import 'moduli/pubblico.dart' as pubblico;
@@ -43,7 +42,6 @@ void main() {
   group('marcatore_test', marcatore.main);
   group('messaggio_test', messaggio.main);
   group('palco_test', palco.main);
-  group('palco_disposizione_test', palco_disposizione.main);
   group('presenza_test', presenza.main);
   group('presenza_glifi_test', presenza_glifi.main);
   group('pubblico_test', pubblico.main);

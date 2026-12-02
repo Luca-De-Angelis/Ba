@@ -286,7 +286,9 @@ void main() {
   });
 
   // Schermo telefono: griglia da 100 a 800 con passo 20. Schermo tablet: passo 40,
-  // più rada, per non allungare la suite.
+  // più rada, per non allungare la suite. La tabella si calcola quando i test si dichiarano (circa 18 s, in
+  // modalità di controllo): per questo il file resta un file a sé (task 038d) e non sta in un gruppo, dove
+  // terrebbe fermi i suoi vicini.
   for (final (nome, schermo, passo) in [
     ('telefono', _schermoTelefono, 20.0),
     ('tablet', _schermoTablet, 40.0),
