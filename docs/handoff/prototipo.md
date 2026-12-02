@@ -16,9 +16,25 @@ Servono Flutter e Chrome ([avvio](avvio.md)). Niente backend, audio, autenticazi
 ## Come si naviga
 
 - **La cornice** al centro è un telefono da **360 dp** (il dispositivo di riferimento) e alto 896 (sul palco, a testo 2,0, la barra a tre posti e «Altro» non entra in meno; a testo 2,0 diventa **1200**, perché una nota lunga come il posto offerto non entra: un telefono vero scorrerebbe); dal pannello si passa a **744** (il tablet). **Quello che sta nella cornice è il prodotto.**
-- **Il pannello dello strumento**, fuori dalla cornice, **non è il prodotto**: testo 1,0, 2,0 e 1,4 (un tasto che gira: 1,0 → 2,0 → 1,4 → 1,0; il 1,4 serve per provare la barra), riduci movimento, larghezza 360 e 744, **«Torna all'inizio»** (riparte dal login), una riga con i **codici di prova**, le **simulazioni** (sotto) e, in piccolo, lo stato finto (account e pagina). Accanto alla cornice il pannello scorre da solo.
+- **Il pannello dello strumento**, fuori dalla cornice, **non è il prodotto**: testo 1,0, 2,0 e 1,4 (un tasto che gira: 1,0 → 2,0 → 1,4 → 1,0; il 1,4 serve per provare la barra), riduci movimento, larghezza 360 e 744, **«Torna all'inizio»** (riparte dal login), una riga con i **codici di prova**, le **simulazioni** (sotto) e, in piccolo, lo stato finto (se puoi parlare o sei in ascolto, la pagina, il ruolo nella stanza e la variante della revoca da dentro). Tutti i tasti sono elencati sotto, in «Il pannello di prova». Accanto alla cornice il pannello scorre da solo.
 - **Codici di prova:** `123456` è giusto, `000000` è scaduto, ogni altro è sbagliato. Il numero di telefono dei passi dell'autorizzazione a parlare è `320 000 0000` (qualunque numero non vuoto va bene); la email, una qualunque che sembri una email.
 - **Con la tastiera:** Tab porta il focus da un elemento al successivo, Invio e spazio toccano; al cambio di pagina il titolo della pagina nuova prende il focus. **Ogni vicolo ha un'uscita:** «Indietro» nelle pagine, «Non ora» o «Chiudi» nei fogli.
+
+## Il pannello di prova
+
+Tutto ciò che sta fuori dalla cornice è **strumento, non prodotto** (`lib/prototipo/cornice.dart`, testi in `testi.dart`). Ogni tasto è **a un colpo** e senza timer; un tasto senza niente da simulare è inattivo e la ragione è scritta sotto; la parte della cornice che dipende dallo stato si ricostruisce da una «firma» dei fatti che contano.
+
+| Gruppo | Tasti |
+| --- | --- |
+| **Strumento** | «Larghezza 360 / 744», «Testo 1,0 / 1,4 / 2,0», «Riduci movimento», «Torna all'inizio» (nuovo stato finto, riparte dal login) |
+| **Stanza e coda** (024b) | «qualcuno parla», «si libera un posto», «il posto scade», «perdo la linea», «torno in linea», «capacità di aspettare con altri», «schermo bloccato» |
+| **Persone e inviti** (024c) | «una persona che ho scelto entra in un DEN pubblico», «la ricerca non riesce», «arriva un invito (ho BA)», «arriva un invito (non ho BA)», «l'invito è scaduto», «l'invito è annullato» |
+| **Account e permessi** (024b) | «l'account viene chiuso», «blocco temporaneo», «riapri l'account» (solo con un account chiuso), «la creazione non riesce», «microfono consentito», «microfono negato» |
+| **Scoperta** (024d) | «scegli temi e lingua di esempio», «mostra i punti di aggancio», «errore di rete della home», «arriva un invito perché sono disponibile», «una persona si rende disponibile», «una persona smette» |
+| **Avvisi e posizione** (024e) | «permesso notifiche: consentito» e «negato», «si apre un DEN su un tema che ho scelto», «permesso della posizione: consentito» e «negato», «la home chiede la posizione» |
+| **Autorizzazione** (037c) | «revoca da dentro: esce dal DEN» (accende la variante B; di nuovo, torna alla A) |
+
+In fondo al pannello la riga piccola dice lo stato finto, per esempio «puoParlare · stanza · sulPalco · revoca: resta in ascolto». **La variante della revoca** è un'impostazione dello strumento, non dello stato: sopravvive a «Torna all'inizio» e a «Esci da BA» e torna al valore del token (`BaAutorizzazioniTokens.revocaDaDentroRestaInAscolto`) solo riavviando l'app.
 
 ## I percorsi che puoi provare in Chrome (024a)
 
@@ -28,7 +44,8 @@ Servono Flutter e Chrome ([avvio](avvio.md)). Niente backend, audio, autenticazi
 4. **Sali sul palco senza l'autorizzazione a parlare.** Nella stanza, «Sali sul palco» → il foglio dell'autorizzazione al volo (avviso: «Per parlare serve l'autorizzazione…» → numero → codice → consenso: «Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.», «Acconsento e salgo»; «Indietro» in ogni passo dopo il primo): l'autorizzazione è data (nessun cambio di account) e **si sale a microfono spento** (D-007). «Accendi il microfono» / «Spegni il microfono» / «Scendi dal palco».
 5. **Con l'autorizzazione si sale subito.** Torna all'elenco (ora il marcatore dice «PUOI PARLARE» e compare «Corridoio lungo», su invito, D-041), entra in un'altra stanza e «Sali sul palco»: nessun foglio, sempre a microfono spento.
 6. **La scheda di una persona.** Tocca una presenza: la scheda con «Muta questa voce» (attiva solo se parla), «Blocca» e «Segnala». **«Blocca»** chiude la scheda e la persona sul palco compare **con il glifo «bloccata»**; sta anche nelle persone bloccate (impostazioni) e **«Sblocca» la ripristina**.
-7. **«Altro».** Come nei prototipi 015 e 027, **l'ascoltatore ha «Sali sul palco», «Esci» e «Altro»**, e dentro «Altro» ci sono **«Impostazioni» e «Persone bloccate»** (e «Altro» porta alle impostazioni; «Indietro» riporta alla stanza). Sul palco la barra ha «Microfono», «Scendi dal palco», «Esci» e «Altro» con le stesse due voci dentro. «Impostazioni» non è un'azione visibile per nessun ruolo. Lo permette `inAltro` di `BaAzioneBarra` (task 034).8. **Le impostazioni** (dall'elenco, riga «Impostazioni ›»): lingua e microfono (di sola lettura), **«Persone bloccate»** (con «Sblocca»), la riga **«Parlare»** (una frase ferma: «Per parlare ti serve l'autorizzazione: la dai quando sali sul palco.» oppure «Puoi parlare. Se ascolti soltanto, non registriamo niente.») e **«Privacy e autorizzazioni ›»** (percorsi 37 e seguenti). **«Torna all'ascolto» e le sue due conferme non ci sono più** (D-056, 037c). **«Esci da BA»** riporta al login.
+7. **«Altro».** Come nei prototipi 015 e 027, **chi ascolta ha «Sali sul palco», «Esci» e «Altro»**, e dentro «Altro» ci sono **«Impostazioni» e «Persone bloccate»** (e «Altro» porta alle impostazioni; «Indietro» riporta alla stanza). Sul palco la barra ha «Microfono», «Scendi dal palco», «Esci» e «Altro» con le stesse due voci dentro. «Impostazioni» non è un'azione visibile per nessun ruolo. Lo permette `inAltro` di `BaAzioneBarra` (task 034).
+8. **Le impostazioni** (dall'elenco, riga «Impostazioni ›»): lingua e microfono (di sola lettura), **«Persone bloccate»** (con «Sblocca»), la riga **«Parlare»** (una frase ferma: «Per parlare ti serve l'autorizzazione: la dai quando sali sul palco.» oppure «Puoi parlare. Se ascolti soltanto, non registriamo niente.») e **«Privacy e autorizzazioni ›»** (percorsi 37 e seguenti). **«Torna all'ascolto» e le sue due conferme non ci sono più** (D-056, 037c). **«Esci da BA»** riporta al login.
 9. **«Crea un DEN» senza l'autorizzazione.** «Per creare un DEN serve l'autorizzazione a parlare» → i quattro passi («Acconsento e continuo») → l'autorizzazione è data e **si continua con i passi della creazione** (percorso 14).
 
 ## I percorsi che puoi provare in Chrome (024b)
@@ -50,7 +67,7 @@ Le **simulazioni** sono tasti del pannello: ognuno cambia lo stato **a un colpo*
 
 Le persone sono **finte** (Marta `@marta.v`, Davide `@davide.k`, Luca `@luca.r`, le due Sara `@sara.m` e `@sara.rossi`, Giulia dalla rubrica): nessuna è vera. Come sempre, ogni evento è un tasto del pannello a un colpo, senza timer.
 
-20. **Aggiungi persone.** In fondo all'elenco la riga **«Aggiungi persone ›»** (il «+» di D-039 non è disegnato: proposta). La pagina ha la ricerca, che **filtra davvero** (nickname, alias, email, numero; da due caratteri) e, sotto, «Chi hai frequentato di più». Scrivi `sar`: due Sara, distinte dall'alias; `0002`: Davide per numero; `xyzq`: «Nessuna persona trovata», con «Invita con un link». «Aggiungi» diventa «Aggiunta»: è privata e **non produce nessun avviso**. Il tasto **«la ricerca non riesce»** del pannello dà l'errore di rete, e «Riprova» fa riuscire.
+20. **Aggiungi persone.** In fondo all'elenco la riga **«Aggiungi persone ›»** (il «+» di D-039 non è disegnato: proposta). La pagina ha la ricerca, che **filtra davvero** (nickname, alias, email, numero; da due caratteri) e, sotto, «Chi hai frequentato di più». Scrivi `sar`: due Sara, distinte dall'alias; `0002`: Davide per numero; `xyzq`: «Nessuna persona trovata», con «Invita con un link». «Aggiungi» diventa «In lista»: è privata e **non produce nessun avviso**. Il tasto **«la ricerca non riesce»** del pannello dà l'errore di rete, e «Riprova» fa riuscire.
 21. **La rubrica.** In «Aggiungi persone», «Dalla rubrica»: il foglio del permesso («Consenti l'accesso» / «Non ora», alla pari). «Non ora» è una scelta normale: «Rubrica non collegata» e «Cerca una persona», senza invitare a ripensarci. Con il permesso: «Su BA» (Aggiungi) e «Non ancora su BA» (Giulia, «Invita»).
 22. **«Chi può trovarmi» e il richiamo.** Nelle impostazioni: «Chi può trovarmi» (parte **«Chi conosco»**, con le tre scelte e la conseguenza scritta; «Salva») e l'interruttore **«Richiamo»**, che parte **spento**. Acceso: «Chi puoi avvisare» (una riga per persona aggiunta, tutte spente; accendere apre «Avvisare Marta?», spegnere è subito) e «Chi può avvisarti» (Marta acceso, Davide spento). Il tasto del pannello «una persona che ho scelto entra in un DEN pubblico» parte solo se il richiamo è acceso e una persona ha il consenso acceso.
 23. **Gli inviti nei flussi.** «Chi inviti?» di «Crea un DEN» e il posto del co-amministratore in «Gestisci» mostrano le persone **aggiunte** (se non ne hai, lo dicono): `ganci.dart` è il solo punto che le fornisce.
@@ -97,7 +114,7 @@ Tutto: i DEN, le persone, i numeri, il codice, la «verifica» del telefono. **N
 
 ## Che cosa non c'è
 
-**I creator** (031). Non c'è «sto salendo» (002: dura fino a 8 secondi, e senza timer non si può): si sale subito. «Sblocca» toglie la persona subito (lo stato «sblocco in corso» chiede tempo).
+**I creator.** Il prototipo non li ha: il brief 026 li attribuiva al 031, ma il 031 è la scoperta e non li nomina (`docs/tasks/README.md` ha il 017 «Creator», brief ancora da scrivere): **da verificare** a quale consegna di design si riferiva. Non c'è «sto salendo» (002: dura fino a 8 secondi, e senza timer non si può): si sale subito. «Sblocca» toglie la persona subito (lo stato «sblocco in corso» chiede tempo).
 
 ## Le schermate collegate
 
@@ -116,11 +133,11 @@ Tutto: i DEN, le persone, i numeri, il codice, la «verifica» del telefono. **N
 | Persone e inviti: P1–P6, R1–R3, V1–V2, S1–S3, I1–I6, C1–C5 (030) | **024c** | le persone sono finte; la mail e la pagina d'arrivo (I4, I5) sono fuori dall'app, simulate; P3 non si raggiunge |
 | Scoperta: home H1–H5, «Disponibile a chiacchierare» D1–D6, persone disponibili L1–L3 (031) | **024d** | di partenza nessuna proposta; «Lingue dei DEN» non è nel 031; senza una stanza aperta «Invita» propone «Crea un DEN» |
 | Scoperta: avvisi N1–N7 e posizione Z1–Z4 (031) | **024e** | la notifica è un banner (superficie di sistema); i permessi di partenza «non chiesti»; «Non ora» vale come rifiuto; la zona e la scelta dei temi valgono subito (senza «Salva» e «Non ora»); per la lingua nessun avviso |
-| Creator (031) | non collegate | dopo |
+| Creator (017, brief da scrivere; il riferimento al 031 è **da verificare**) | non collegate | dopo |
 
 ## Le proposte del task 024 dove i documenti tacciono
 
-«Esci» dalla stanza → l'elenco; «Esci da BA» → il login; le impostazioni si aprono da una riga «Impostazioni ›» in fondo all'elenco (non da un'azione: l'elenco ne ha una sola, 014b) e dall'«Altro» della stanza; il tocco di una riga dell'elenco entra come pubblico; l'intestazione dell'elenco di un partecipante è «sei partecipante» (il 013 ha solo «sei ascoltatore»); dopo «Torna ascoltatore» non c'è un nuovo accesso (ipotesi 17 in [aperte](aperte.md)); il codice di prova e l'attesa del nuovo invio che dura finché si scrive; «Lingua» e «Microfono» sono righe di sola lettura; «Blocca» dalla scheda aggiunge una persona alle bloccate.
+«Esci» dalla stanza → l'elenco; «Esci da BA» → il login; le impostazioni si aprono da una riga «Impostazioni ›» in fondo all'elenco (non da un'azione: l'elenco ne ha una sola, 014b) e dall'«Altro» della stanza; il tocco di una riga dell'elenco entra come pubblico; il marcatore dell'elenco dice «PUOI PARLARE» o «IN ASCOLTO» (037c: «ascoltatore» e «partecipante» non sono nomi); dopo la revoca non c'è un nuovo accesso (D-056; l'ipotesi 17 è superata, vedi [aperte](aperte.md)); il codice di prova e l'attesa del nuovo invio che dura finché si scrive; «Lingua» e «Microfono» sono righe di sola lettura; «Blocca» dalla scheda aggiunge una persona alle bloccate.
 
 ## Limiti dichiarati
 
