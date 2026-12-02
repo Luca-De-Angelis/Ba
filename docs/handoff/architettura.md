@@ -10,20 +10,22 @@ Torna all'[indice](README.md).
 app/lib/
 ├── design_system/   tokens.dart + i componenti (un file per componente) + palco/disposizione.dart
 ├── galleria/        pagine di sviluppo per vedere i componenti in Chrome (D-030)
+├── prototipo/       il prototipo navigabile in Chrome, con dati finti (task 024, 037c; D-030)
 ├── l10n/            i file di traduzione (.arb) e, generati e non committati, app_localizations*.dart
 ├── core/            vuota (solo .gitkeep)
 ├── features/        vuota (solo .gitkeep)
-└── main.dart        uno schermo vuoto del colore di fondo
+└── main.dart        l'app: ancora uno schermo vuoto del colore di fondo
 ```
 
-- **`design_system/`** è tutto ciò che esiste oggi di prodotto: i token e 40 file di componenti. L'elenco completo, riga per riga, è in [componenti](componenti.md).
+- **`design_system/`** è tutto ciò che esiste oggi di prodotto: i token e 43 file di componenti (53 classi `Ba…` e `showBaFoglio`; più i quattro file esenti dal test: `tokens.dart`, `forma.dart`, `palco/disposizione.dart`, `passi_creazione.dart`). L'elenco completo, riga per riga, è in [componenti](componenti.md).
 - **`design_system/palco/disposizione.dart`** non è un widget: è la **funzione pura** `disponiPalco(persone, scatola, larghezzaSchermo)` che restituisce diametro e centri delle presenze (`BaDisposizionePalco`: `diametro`, `centri`, `sfora`). `BaPalco` la usa; i test la provano da sola (`palco_disposizione_test.dart`).
+- **`prototipo/`** è il prototipo navigabile (28 file): lo stato finto (`stato.dart`, `StatoProto`), le pagine e i fogli che compongono i componenti, i testi in un solo file (`testi.dart`, classe `T`), la cornice e il pannello dello strumento (`cornice.dart`), il punto da sostituire per le persone (`ganci.dart`). **Non è l'app**: compone `design_system/` con dati finti, non lo tocca e non è tradotto (un test vieta le dipendenze dalla galleria e dall'l10n). Come si naviga: [prototipo](prototipo.md).
 - **`galleria/`** è uno strumento di sviluppo, fuori dall'app e fuori dalle traduzioni (D-030). Non si porta in produzione: vedi [produzione](produzione.md).
 - **`l10n/`**: cinque lingue (IT, EN, FR, ES, DE), l'italiano è il file di riferimento (`template-arb-file: app_it.arb` in `app/l10n.yaml`). I componenti del design system **non importano le traduzioni**: i testi arrivano dal chiamante.
 - **`core/` e `features/`** sono vuote. L'`app/README.md` le descrive come il posto dell'audio e del servizio (`core/`) e di accesso, home, stanza e impostazioni (`features/`); sono indicazioni di struttura, non codice esistente. Chi le riempie decide la forma: **da verificare** con il team.
-- **`main.dart`** avvia `BaApp`, un `WidgetsApp` con uno schermo vuoto, i delegati di traduzione e il blocco in verticale (D-020). Nient'altro.
+- **`main.dart`** avvia `BaApp`, un `WidgetsApp` con uno schermo vuoto, i delegati di traduzione e il blocco in verticale (D-020). Nient'altro: **l'app vera non esiste**; il prototipo ha il suo punto d'ingresso (`lib/prototipo/main_prototipo.dart`).
 
-I test stanno in `app/test/`: un file per componente (più i test dei token, delle traduzioni, della galleria e della disposizione del palco). Sono test di widget, **senza golden**; niente immagini di riferimento nella repo. Due cose da sapere:
+I test stanno in `app/test/`: un file per componente (più i test dei token, delle traduzioni, della galleria, del prototipo e della disposizione del palco, e quello della documentazione di handoff). Sono test di widget, **senza golden**; niente immagini di riferimento nella repo. Due cose da sapere:
 
 - Alcuni test dipendono dal tempo (animazioni con durate esatte): la regola è «durata + 1 ms», perché un `AnimationController` finisce solo al primo fotogramma oltre la durata (lo dice anche la voce «Aggiornamento di Flutter» in [`DECISIONS.md`](../DECISIONS.md)).
 - `anteprima_disposizioni_test.dart` **scrive** il file `design/handoff/005/disposizioni.svg` quando gira: se l'output cambia, dopo `flutter test` quel file risulta modificato in `git status`.
