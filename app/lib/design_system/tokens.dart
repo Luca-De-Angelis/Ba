@@ -1079,7 +1079,7 @@ class BaScopertaTokens {
   // il segno davanti a «Disponibile»: un punto pieno prima della parola, mai il solo colore
   static const double disponibileSegnoLato = _S.sp2_5;
   // il punto di aggancio: un riquadro tratteggiato dove entrerà una sezione futura (G14, G07, G13)
-  static const double aggancioAltezzaMin = _S.sp14;
+  static const double aggancioAltezzaMin = _S.sp14; // 56: il minimo di una riga di lista; con titolo e sottotitolo la riga è più alta. Il componente deve usare questo valore, non 48 (task 038)
   static const double aggancioRaggio = _S.rounded2xl;
   static const double aggancioBordo = BaCreazioneTokens.aggancioBordo;
   static const double aggancioTratto = BaCreazioneTokens.tratteggioTratto;
