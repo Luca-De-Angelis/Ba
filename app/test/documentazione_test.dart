@@ -87,7 +87,7 @@ bool _relativo(String link) =>
     !link.startsWith('#');
 
 void main() {
-  test('la cartella docs/handoff/ c\'è, con gli otto file', () {
+  test('la cartella docs/handoff/ c\'è, con i nove file, e nessuno è vuoto', () {
     expect(
       _handoff.existsSync(),
       isTrue,
@@ -95,6 +95,7 @@ void main() {
     );
     for (final nome in _attesi) {
       expect(File('${_handoff.path}/$nome').existsSync(), isTrue, reason: 'manca docs/handoff/$nome');
+      expect(File('${_handoff.path}/$nome').lengthSync(), greaterThan(0), reason: 'docs/handoff/$nome è vuoto');
     }
   });
 
@@ -175,6 +176,45 @@ void main() {
       }
       expect(rotti, isEmpty, reason: 'link rotti: $rotti');
       expect(controllati, greaterThan(0), reason: 'nessun link controllato: il test non vede i file');
+    });
+  });
+
+  group('percorsi di prototipo.md', () {
+    // Le righe che aprono un percorso: «12. **…**», fuori dai blocchi di codice.
+    final apertura = RegExp(r'^(\d+)\.\s+\*\*');
+    // Un numero di percorso a metà riga («(task 034).8. **Le impostazioni**»): due percorsi fusi sulla stessa riga.
+    final fuso = RegExp(r'[^\s\d]\s*\d{1,3}\.\s+\*\*');
+
+    late final List<String> righe;
+
+    setUpAll(() {
+      var dentro = false;
+      righe = [];
+      for (final riga in File('${_handoff.path}/prototipo.md').readAsLinesSync()) {
+        if (riga.trimLeft().startsWith('```')) {
+          dentro = !dentro;
+          continue;
+        }
+        if (!dentro) righe.add(riga);
+      }
+    });
+
+    test('i percorsi sono numerati 1, 2, 3… senza salti, senza doppioni e senza numeri fusi', () {
+      final numeri = [
+        for (final r in righe)
+          if (apertura.firstMatch(r) case final m?) int.parse(m.group(1)!),
+      ];
+      expect(numeri, isNotEmpty, reason: 'nessun percorso numerato in prototipo.md: il test non vede il file');
+      expect(numeri, [for (var i = 1; i <= numeri.length; i++) i], reason: 'i percorsi devono essere consecutivi da 1: $numeri');
+      expect(numeri.length, greaterThanOrEqualTo(42), reason: 'i percorsi 1–42 (fino al 037c) non possono diminuire');
+    });
+
+    test('nessuna riga contiene due percorsi: un numero «N. **» sta solo all\'inizio', () {
+      final fuse = [
+        for (final r in righe)
+          if (fuso.hasMatch(r.replaceFirst(apertura, ''))) r.substring(0, r.length < 80 ? r.length : 80),
+      ];
+      expect(fuse, isEmpty, reason: 'percorsi fusi sulla stessa riga: $fuse');
     });
   });
 
