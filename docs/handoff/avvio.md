@@ -19,21 +19,23 @@ Installare Flutter sul tuo computer non è descritto qui: segui la guida ufficia
 
 ## I comandi
 
-Provati il 18 novembre 2026 su Windows 11, con Flutter 3.47.9 (la versione fissata).
+Provati il 2 dicembre 2026 su Windows 11, con Flutter 3.47.9 (la versione fissata), da `main` al task 037c.
 
 | Comando | A che cosa serve | Provato |
 | --- | --- | --- |
 | `flutter pub get` | installa le dipendenze: solo Flutter, `flutter_localizations` e `intl` (e `flutter_lints` per l'analisi) | sì: risolve e termina |
 | `flutter analyze` | l'analisi statica, la stessa della CI | sì: nessun avviso |
-| `flutter test` | tutti i test, la stessa cosa che fa la CI. Non ci sono test golden (immagini di riferimento) | sì: tutti verdi |
-| `flutter run -d chrome -t lib/galleria/main_galleria.dart` | apre la **galleria** in Chrome | sì: compila, apre Chrome, avvia l'applicazione («Starting application from main method») e mostra i comandi interattivi (`r` hot reload, `R` hot restart, `q` esci). L'aspetto delle pagine non è verificabile da un comando: va guardato |
-| `flutter build web -t lib/galleria/main_galleria.dart` | compila la galleria per il web senza aprirla; scrive in `app/build/web` (cartella ignorata da git) | sì: compila in circa 110 secondi. Stampa un avviso sui font delle icone Material e Cupertino, che non ci sono (`uses-material-design: false` in `pubspec.yaml`): l'avviso non è un errore e la build riesce |
+| `flutter test` | tutti i test, la stessa cosa che fa la CI. Non ci sono test golden (immagini di riferimento) | sì: **1039 test verdi e 1 saltato**, circa 49 secondi (la macchina oscilla: 46–70 s da una corsa all'altra; il tetto sulla macchina di Luca è 65 s, vedi [regole](regole.md)) |
+| `flutter run -d chrome -t lib/galleria/main_galleria.dart` | apre la **galleria** in Chrome | sì il 18 novembre (non rifatto il 2 dicembre: apre una finestra di Chrome): compila, apre Chrome, avvia l'applicazione («Starting application from main method») e mostra i comandi interattivi (`r` hot reload, `R` hot restart, `q` esci). L'aspetto delle pagine non è verificabile da un comando: va guardato |
+| `flutter run -d chrome -t lib/prototipo/main_prototipo.dart` | apre il **prototipo navigabile** in Chrome (parte dal login, dati finti: [prototipo](prototipo.md)) | **da verificare** in Chrome (l'aspetto e la tastiera vera non si provano da un comando); la compilazione per il web è provata con il comando sotto |
+| `flutter build web -t lib/prototipo/main_prototipo.dart` | compila il prototipo per il web senza aprirlo | sì (2 dicembre): compila in circa 22 secondi e scrive dove si indica con `--output`; stesso avviso sui font delle icone di Cupertino, che non è un errore |
+| `flutter build web -t lib/galleria/main_galleria.dart` | compila la galleria per il web senza aprirla; scrive in `app/build/web` (cartella ignorata da git) | sì: compila in circa 30 secondi il 2 dicembre (il 18 novembre, senza cache, circa 110). Stampa un avviso sui font delle icone Material e Cupertino, che non ci sono (`uses-material-design: false` in `pubspec.yaml`): l'avviso non è un errore e la build riesce |
 
 Note:
 
 - **Le traduzioni si generano da sole.** `flutter pub get`, `flutter analyze` e `flutter test` rigenerano i file `lib/l10n/app_localizations*.dart` dai file `.arb` (`generate: true` in `pubspec.yaml`, configurazione in [`app/l10n.yaml`](../../app/l10n.yaml)). I file generati **non sono nella repo** (li esclude `app/.gitignore`) e l'analisi li ignora (`analysis_options.yaml`). Se cambi un `.arb` e un test vede il testo vecchio, lancia `flutter gen-l10n`.
-- **Il prezzo del primo test.** Il primo `flutter test` compila tutto e ci mette di più; poi bastano pochi secondi per file. L'intera suite ha impiegato fra circa 30 secondi e circa due minuti, a seconda della macchina.
-- **`main.dart` oggi è uno schermo vuoto** del colore di fondo, senza Material ([`app/lib/main.dart`](../../app/lib/main.dart)): l'app vera non esiste ancora. Per vedere qualcosa si usa la galleria.
+- **Il prezzo del primo test.** Il primo `flutter test` compila tutto e ci mette di più; poi bastano pochi secondi per file. L'intera suite (oltre mille test) ha impiegato da circa 46 a circa 70 secondi, a seconda della macchina e del carico; **oltre mille test servono circa 40 secondi in più ogni cento**, e il tetto è 65 s sulla macchina di Luca (se lo supera, le misure con il font vero si separano in un secondo comando: [aperte](aperte.md)).
+- **`main.dart` oggi è uno schermo vuoto** del colore di fondo, senza Material ([`app/lib/main.dart`](../../app/lib/main.dart)): l'app vera non esiste ancora. Per vedere qualcosa si usano la galleria (i componenti) e il prototipo (le pagine, con dati finti).
 - **La CI** lancia lo stesso: dipendenze, `flutter analyze`, `flutter test` e un controllo che nel design system non si importi Material né Cupertino. Vedi [produzione](produzione.md).
 
 ## La galleria
@@ -68,10 +70,10 @@ Il dettaglio di ogni pagina è anche in [`app/README.md`](../../app/README.md). 
 
 ## Il prototipo navigabile
 
-Una pagina web in Chrome che parte dal login e si naviga come un'app, con dati finti (task 024, D-030: strumento di sviluppo e di dimostrazione). Da `app/`:
+Una pagina web in Chrome che parte dal login e si naviga come un'app, con dati finti (task 024 e 037c, D-030: strumento di sviluppo e di dimostrazione). Da `app/`:
 
 ```
 flutter run -d chrome -t lib/prototipo/main_prototipo.dart
 ```
 
-Una cornice da telefono al centro e, fuori, un pannello dello strumento (testo 1,0, 2,0 e 1,4, riduci movimento, larghezza, «Torna all'inizio», i codici di prova). Come si naviga, i percorsi da provare e che cosa è finto sono in [prototipo](prototipo.md).
+Una cornice da telefono al centro e, fuori, un pannello dello strumento (testo 1,0, 1,4 e 2,0, riduci movimento, larghezza 360 e 744, «Torna all'inizio», i codici di prova e una trentina di tasti che simulano gli eventi: l'elenco è in [prototipo](prototipo.md), «Il pannello di prova»). **Ricaricare la pagina riparte dal login**: lo stato è in memoria. Come si naviga, i percorsi da provare e che cosa è finto sono in [prototipo](prototipo.md).

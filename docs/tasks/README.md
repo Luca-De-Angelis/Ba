@@ -54,7 +54,7 @@ Un file per task, `NNN-nome.md`, al massimo una pagina, nel formato di `_templat
 | 036 | Consolidamento 2 del design: le regole del testo grande, i titoli, i testi neutri, il movimento e i nomi di ruolo | Claude Design | Concluso |
 | 036c | `036c-applicare-036.md` — Portare il consolidamento 2 (036) nel codice e nei documenti: la barra misurata, i titoli, «In ascolto», il movimento da `durata()` | Claude Code | Concluso |
 | 037 | `037-autorizzazioni.md` — Autorizzazione a parlare al volo: la pagina «Autorizzazioni», la revoca in un solo passo, il passo facoltativo a fine registrazione (D-056, D-057, D-058) | Claude Design | Concluso |
-| 037c | `037c-applicare-037.md` — Applicare il 037: token, documenti, decisioni e prototipo (la revoca al posto di «Torna ascoltatore») | Claude Code | In corso |
+| 037c | `037c-applicare-037.md` — Applicare il 037: token, documenti, decisioni e prototipo (la revoca al posto di «Torna ascoltatore») | Claude Code | Concluso |
 | 031 | Scoperta: la home, «Disponibile a chiacchierare», gli avvisi sui DEN e la posizione (proposta) | Claude Design | Concluso |
 | 034 | `034-scoperta-codice.md` — Scoperta: applicare il 031 e costruire i componenti (`BaRichiestaPermesso`, il motivo di `BaRigaDen`, «● Disponibile» di `BaRigaPersona`, galleria «Scoperta») | Claude Code | Concluso |
 | 024c | `024c-persone-inviti-prototipo.md` — Persone e inviti nel prototipo, testi allineati ai prototipi, test più leggeri | Claude Code | In corso |
@@ -63,7 +63,7 @@ Un file per task, `NNN-nome.md`, al massimo una pagina, nel formato di `_templat
 | 024d | `024d-scoperta-prototipo.md` — La scoperta nel prototipo: home, temi e lingue, «Disponibile a chiacchierare», persone disponibili (024e: avvisi e posizione) | Claude Code | Concluso |
 | 024e | Avvisi sui DEN e posizione nel prototipo (seconda parte del 024d) | Claude Code | Concluso |
 | 025 | `025-handoff.md` — Documentazione di handoff per il team di sviluppo | Claude Code | Concluso |
-| 026 | Aggiornamento finale dell'handoff (da fare prima della consegna, dopo le risposte degli stakeholder e dopo i task 022–024) | Claude Code | Brief da scrivere |
+| 026 | `026-handoff-finale.md` — Aggiornamento finale della documentazione di handoff (rilettura di `docs/handoff/`, `aperte.md` come lista unica, percorsi del prototipo, test della documentazione) | Claude Code | In corso |
 | 027 | `027-aggiornamento-design.md` — Aggiornamento dei design 013–015 | Claude Design | Concluso |
 | 027c | `027c-applicare-027.md` — Applicare l'esito del 027: token, documenti di design, glossario e «aperte» | Claude Code | In corso |
 | 028 | `028-registro-decisioni.md` — Registro delle decisioni degli stakeholder (D-035…D-054) nella documentazione | Claude Code | Concluso |

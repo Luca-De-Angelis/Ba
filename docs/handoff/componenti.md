@@ -152,4 +152,17 @@ Nomi che l'Inventario elenca nelle tabelle C2, C4 e C5 (compresi i due nuovi del
 | C4, schermo bloccato (027) | `BaControlliBloccato` | I controlli a schermo bloccato (L1–L4): sul palco «Spegni il microfono», per il pubblico pausa e «Prossimo DEN». L'Inventario lo elenca in C4, ma sono superfici di sistema: **non è un widget Flutter** |
 | C4, autorizzazione a parlare (037) | `BaPaginaAutorizzazioni`, `BaConfermaRevoca` | **Debito dell'handoff (task 037c).** L'Inventario del 037 li elenca: la pagina «Autorizzazioni» (V2, V3: il riepilogo e «Revoca» a filetto) e la conferma della revoca (R1, D1, D3: un solo passo). **Non sono costruiti**, perché il 037c non tocca `design_system/`: il prototipo li compone con `BaRigaImpostazione.valore`, `BaFoglio.richiesta` e le pillole (`lib/prototipo/pagine_autorizzazioni.dart`). Da costruire in un task sul design system; le regole sono in `BaAutorizzazioniTokens` |
 
-Che cosa serve a ogni schermata, e che cosa manca in totale, è in [schermate](schermate.md). Con il task 022 sono stati costruiti i nove componenti dei task 013–015, con il 023a i contenuti dei fogli dell'accesso e della coda, con il 023b quelli di creare e gestire i DEN, con il 029 quelli della stanza, dell'elenco e dell'account chiuso e con il 033 quelli delle persone e degli inviti; il prototipo navigabile (task 024) non esiste ancora (vedi `docs/tasks/README.md`).
+Che cosa serve a ogni schermata, e che cosa manca in totale, è in [schermate](schermate.md). Con il task 022 sono stati costruiti i nove componenti dei task 013–015, con il 023a i contenuti dei fogli dell'accesso e della coda, con il 023b quelli di creare e gestire i DEN, con il 029 quelli della stanza, dell'elenco e dell'account chiuso e con il 033 quelli delle persone e degli inviti; con il 034 quelli della scoperta (`BaRichiestaPermesso` e le estensioni di `BaRigaDen`, `BaRigaPersona`, `BaPuntoAggancio`, `BaRigaImpostazione`). Il prototipo navigabile (task 024 e 037c) **compone** questi componenti e non ne aggiunge: [prototipo](prototipo.md).
+
+## Debito dell'handoff
+
+Ciò che l'Inventario o i documenti di design nominano e che **non c'è come componente**, con il motivo e dove vive oggi:
+
+| Che cosa | Motivo | Dove vive oggi |
+| --- | --- | --- |
+| **`BaPaginaAutorizzazioni`** (la pagina «Autorizzazioni»: V2, V3, riepilogo e «Revoca» a filetto) | Il task 037c non tocca `design_system/` (brief) | `PaginaAutorizzazioni` in `lib/prototipo/pagine_autorizzazioni.dart`, composta con `BaRigaImpostazione.valore`, `BaPillola` e `BaMarcatore` |
+| **`BaConfermaRevoca`** (la conferma della revoca, un solo passo: R1, D1, D3) | Come sopra | `PaginaRevoca` (fuori da un DEN, titolo 22) e `apriRevocaDaDentro` (da dentro, un `BaFoglio.richiesta`) nello stesso file |
+| **Frasi vecchie come dati di prova** nei test e nella galleria («Torna all'ascolto» in `BaRigaImpostazione.azione`, «diventare partecipante» nei passi) | Sono del design system e della galleria, che il 037c non tocca | `galleria_stanza_elenco.dart` e i test dei componenti: da aggiornare nello stesso task che costruisce i due componenti |
+| **`BaSchermata`** (C8, lo scaffold con il posto unico della richiesta) | Non c'è nel codice | Nel prototipo lo fa `PaginaProto` (`lib/prototipo/pagina_base.dart`) |
+
+La voce completa, con lo stato, è A46 in [aperte](aperte.md).
