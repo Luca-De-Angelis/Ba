@@ -6,7 +6,7 @@
 // beta e non ci sono.
 //
 // **Il componente non stampa nessuna cifra:** il marcatore («5 sul palco») e la
-// frase («Marta sta parlando») arrivano già composti, e le sagome del campione
+// frase («Vuoto. Puoi restare e ti avviso.») arrivano già composti, e le sagome del campione
 // sono quelle di `BaPubblico.visibili` (da 1 a `campionePubblico`). Niente
 // contatori che accumulano, niente anello su chi parla (l'Inventario lo mette fra
 // i tagli del primo giro), niente annuncio dell'ingresso di altri (D-034).
@@ -61,7 +61,7 @@ class BaRigaDen extends StatelessWidget {
   /// La riga di marcatore, già composta («Entra chiunque · 5 sul palco»).
   final String? marcatore;
 
-  /// Una frase sotto («Marta sta parlando», «Vuoto. Puoi restare e ti avviso.»).
+  /// Una frase sotto («Vuoto. Puoi restare e ti avviso.»). **Mai il nome di chi parla** (D-059, task 038): l'elenco dice solo i numeri.
   final String? frase;
 
   /// Quante persone sono sul palco: decide quante sagome ha il campione (al più

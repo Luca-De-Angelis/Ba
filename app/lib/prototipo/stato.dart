@@ -174,7 +174,6 @@ final List<Den> denDiProva = [
     nome: 'Cucina di notte',
     palco: _personeDiProva.sublist(0, 5),
     inAscolto: 14,
-    frase: 'Marta B. sta parlando',
     tema: 'Cucina',
     lingua: 'italiano',
     zona: 'Milano nord',

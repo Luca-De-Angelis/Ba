@@ -356,4 +356,36 @@ void main() {
       expect(s.disponibiliAltri, isEmpty);
     });
   });
+
+  testWidgets('nessuna riga dell\x27elenco, di «Aperti ora» e di «Proposti per te» nomina chi parla; il richiamo e l\x27invito sì (D-059)', (tester) async {
+    final stato = await dentro(tester);
+    final semantica = tester.ensureSemantics();
+    final nomi = {
+      for (final d in denDiProva) for (final p in d.palco) ...[p.nome, p.nome.split(' ').first],
+    }..remove('Sara');
+    expect(nomi, isNotEmpty);
+
+    void nessunNome(String quando) {
+      final righe = find.byType(BaRigaDen);
+      expect(righe, findsNWidgets(stato.denVisibili.length), reason: quando);
+      for (final nome in nomi) {
+        expect(find.descendant(of: righe, matching: find.textContaining(nome)), findsNothing, reason: '$quando: il testo di una riga nomina $nome');
+        expect(find.bySemanticsLabel(RegExp('$nome[^.]*(sta parlando|parla)')), findsNothing, reason: '$quando: la semantica di una riga nomina $nome');
+      }
+      expect(find.textContaining('sta parlando'), findsNothing, reason: quando);
+    }
+
+    nessunNome('elenco di partenza');
+    await tocca(tester, T.simTemiEsempio);
+    expect(find.text('Perché: tema Cucina'), findsWidgets, reason: 'le proposte ci sono');
+    nessunNome('con «Proposti per te»');
+
+    stato.impostaRichiamo(true);
+    await tester.pump();
+    await tocca(tester, T.simRichiamo);
+    expect(find.textContaining("In Famiglia c'è "), findsOneWidget, reason: 'il richiamo nomina la persona');
+    await tocca(tester, T.simInvitoBa);
+    expect(find.text(T.bannerInvito('Cena senza fretta', 'Marta')), findsOneWidget, reason: 'l\x27invito nomina chi invita');
+    semantica.dispose();
+  });
 }

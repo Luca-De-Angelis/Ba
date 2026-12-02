@@ -76,8 +76,8 @@ void main() {
     testWidgets('per lo screen reader: nome, marcatore, frase e motivo, come un solo elemento; il tocco è del chiamante', (tester) async {
       final semantica = tester.ensureSemantics();
       var tocchi = 0;
-      await tester.pumpWidget(_app(riga(motivo: 'Perché: tema Cucina', frase: 'Marta sta parlando', onTap: () => tocchi++)));
-      expect(find.bySemanticsLabel('Cucina di notte. Entra chiunque · 5 sul palco. Marta sta parlando. Perché: tema Cucina'), findsOneWidget);
+      await tester.pumpWidget(_app(riga(motivo: 'Perché: tema Cucina', frase: 'Puoi restare e ti avviso', onTap: () => tocchi++)));
+      expect(find.bySemanticsLabel('Cucina di notte. Entra chiunque · 5 sul palco. Puoi restare e ti avviso. Perché: tema Cucina'), findsOneWidget);
       await tester.tap(find.byType(BaTouchable));
       expect(tocchi, 1);
       semantica.dispose();
@@ -85,7 +85,7 @@ void main() {
 
     testWidgets('a 2,0 e a 744 il motivo non si taglia né sborda', (tester) async {
       for (final larghezza in [360.0, 744.0]) {
-        await tester.pumpWidget(_app(riga(motivo: 'Perché: tema Cucina e una lingua molto lunga, scelta da te', frase: 'Marta sta parlando'), testo: BaScalaTokens.maxTesto, larghezza: larghezza));
+        await tester.pumpWidget(_app(riga(motivo: 'Perché: tema Cucina e una lingua molto lunga, scelta da te', frase: 'Puoi restare e ti avviso'), testo: BaScalaTokens.maxTesto, larghezza: larghezza));
         expect(tester.takeException(), isNull);
         final r = tester.getRect(find.byType(BaRigaDen));
         expect(tester.getRect(find.textContaining('Perché:')).right, lessThanOrEqualTo(r.right + 0.01));
