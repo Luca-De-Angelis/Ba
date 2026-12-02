@@ -118,6 +118,7 @@ class _FoglioPartecipanteState extends State<FoglioPartecipante> {
             BaParagrafoPasso(crea ? T.paAvvisoCrea : T.paAvvisoSali),
             const BaParagrafoPasso(T.paAvviso2),
             const BaParagrafoPasso(T.paAvviso3, evidenza: true),
+            const BaParagrafoPasso(T.soloAscolto),
           ],
           azione: _primaria(T.continua),
         ),

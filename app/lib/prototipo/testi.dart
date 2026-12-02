@@ -530,6 +530,8 @@ abstract final class T {
   static const String simPosizioneNo = 'permesso della posizione: negato';
   static const String simHomeChiede = 'la home chiede la posizione';
   static const String simRevocaB = 'revoca da dentro: esce dal DEN';
+  static const String simVarianteA = 'revoca: resta in ascolto';
+  static const String simVarianteB = 'revoca: esce dal DEN';
   static const String simAvviso = 'si apre un DEN su un tema che ho scelto';
 
   // ------------------------------------------------------------- strumento (non è il prodotto)

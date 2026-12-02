@@ -183,6 +183,80 @@ void main() {
     });
   });
 
+  testWidgets('la variante della revoca: la sequenza reale, la riga dello stato, «Torna all\'inizio»; l\'avviso dice che chi ascolta non è registrato', (tester) async {
+    Finder riga(String variante) => find.textContaining(variante);
+    // passo: la sequenza reale (accesso, «Non ora», palco con il flusso completo, tasto, Altro, Impostazioni, Privacy, Revoca): il foglio dice la B
+    await passo('la sequenza reale: il foglio dice la B', () async {
+      await avvia(tester);
+      await accedi(tester);
+      expect(riga(T.simVarianteA), findsOneWidget, reason: 'passo: la riga dello stato dice la A all\'inizio');
+      await tocca(tester, 'Cucina di notte');
+      await tocca(tester, 'Sali sul palco');
+      await _daiLAutorizzazione(tester, T.paConsensoSali, conAvviso: true);
+      final stato = statoDi(tester);
+      expect(stato.ruolo, Ruolo.sulPalco, reason: 'passo: si è sul palco');
+      await tocca(tester, T.simRevocaB);
+      expect(stato.revocaDaDentroRestaInAscolto, isFalse, reason: 'passo: il tasto la porta alla B');
+      expect(riga(T.simVarianteB), findsOneWidget, reason: 'passo: la riga dello stato dice la B');
+      await altro(tester);
+      await tocca(tester, 'Impostazioni');
+      await tocca(tester, T.privacyRiga);
+      await tocca(tester, T.revoca);
+      await sale(tester);
+      expect(inFoglio(T.revocaDentroB), findsOneWidget, reason: 'passo: «Uscirai da questo DEN.»');
+      expect(inFoglio(T.revocaDentroA), findsNothing, reason: 'passo: non la frase della A');
+    });
+
+    // passo: la variante è dello strumento: «Torna all'inizio» non la riporta al token
+    await passo('«Torna all\'inizio» non riporta la variante al token', () async {
+      await nelFoglio(tester, T.nonOra);
+      await sale(tester);
+      await tocca(tester, "Torna all'inizio");
+      expect(statoDi(tester).revocaDaDentroRestaInAscolto, isFalse, reason: 'passo: la B resta');
+      expect(riga(T.simVarianteB), findsOneWidget, reason: 'passo: la riga lo dice');
+      await accedi(tester);
+      await tocca(tester, 'Cucina di notte');
+      await tocca(tester, 'Sali sul palco');
+      await _daiLAutorizzazione(tester, T.paConsensoSali);
+      await altro(tester);
+      await tocca(tester, 'Impostazioni');
+      await tocca(tester, T.privacyRiga);
+      await tocca(tester, T.revoca);
+      await sale(tester);
+      expect(inFoglio(T.revocaDentroB), findsOneWidget, reason: 'passo: dopo «Torna all\'inizio» il foglio dice ancora la B');
+    });
+
+    // passo: esciDaBa non la tocca; un secondo tocco sul tasto riporta la A
+    await passo('esciDaBa non la tocca; un secondo tocco riporta la A', () async {
+      final stato = statoDi(tester);
+      stato.esciDaBa();
+      expect(stato.revocaDaDentroRestaInAscolto, isFalse, reason: 'passo: esciDaBa lascia la variante');
+      await tester.pump();
+      await tocca(tester, T.simRevocaB);
+      expect(stato.revocaDaDentroRestaInAscolto, isTrue, reason: 'passo: due tocchi, di nuovo la A');
+      expect(riga(T.simVarianteA), findsOneWidget, reason: 'passo: la riga lo dice');
+    });
+
+    // passo: l'avviso di P1 (salire sul palco) e di R1 (creare un DEN) finisce con «Se ascolti soltanto…»
+    await passo('l\'avviso di P1 e di R1 finisce con «Se ascolti soltanto, non registriamo niente.»', () async {
+      await dentro(tester, autorizzato: false);
+      await tocca(tester, 'Cucina di notte');
+      await tocca(tester, 'Sali sul palco');
+      await sale(tester);
+      expect(inFoglio(T.paAvvisoTitolo), findsOneWidget, reason: 'passo: P1');
+      expect(inFoglio(T.soloAscolto), findsOneWidget, reason: 'passo: P1 dice che chi ascolta non è registrato');
+      expect(tester.getTopLeft(inFoglio(T.soloAscolto)).dy, greaterThan(tester.getTopLeft(inFoglio(T.paAvviso3)).dy), reason: 'passo: P1, dopo gli altri paragrafi');
+      await nelFoglio(tester, T.nonOra);
+      await sale(tester);
+      await dentro(tester, autorizzato: false);
+      await tocca(tester, 'Crea un DEN');
+      await sale(tester);
+      expect(inFoglio(T.paAvvisoCreaTitolo), findsOneWidget, reason: 'passo: R1');
+      expect(inFoglio(T.soloAscolto), findsOneWidget, reason: 'passo: R1 dice che chi ascolta non è registrato');
+      expect(tester.getTopLeft(inFoglio(T.soloAscolto)).dy, greaterThan(tester.getTopLeft(inFoglio(T.paAvviso3)).dy), reason: 'passo: R1, dopo gli altri paragrafi');
+    });
+  });
+
   group('l\'autorizzazione e la revoca (senza app)', () {
     test('parte senza autorizzazione; l\'accesso la lascia com\'è, tornare al login la azzera', () {
       final s = StatoProto();

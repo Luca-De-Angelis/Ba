@@ -86,8 +86,11 @@ class _PrototipoAppState extends State<PrototipoApp> {
 
   void _tornaAllInizio() {
     setState(() {
+      // La variante della revoca è un'impostazione dello strumento, non dello stato finto: sopravvive al riavvio
+      // dello stato e torna al token solo con un riavvio completo dell'app.
+      final variante = _stato.revocaDaDentroRestaInAscolto;
       _stato.dispose();
-      _stato = StatoProto();
+      _stato = StatoProto()..revocaDaDentroRestaInAscolto = variante;
       _chiave = UniqueKey();
     });
   }
@@ -271,7 +274,8 @@ class _Pannello extends StatelessWidget {
         const SizedBox(height: BaSpazioTokens.l),
         Text(
           '${stato.puoParlare ? 'puoParlare' : 'inAscolto'} · ${stato.corrente.pagina.name}'
-          '${stato.denCorrente == null ? '' : ' · ${stato.ruolo.name}'}',
+          '${stato.denCorrente == null ? '' : ' · ${stato.ruolo.name}'}'
+          ' · ${stato.revocaDaDentroRestaInAscolto ? T.simVarianteA : T.simVarianteB}',
           style: BaTestoTokens.marcatore.copyWith(color: BaColorTokens.testoTerzo),
         ),
       ],
