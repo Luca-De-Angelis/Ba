@@ -1,10 +1,26 @@
+<div style="display:flex;flex-direction:column;gap:6px;border-bottom:2px solid #1A1816;padding-bottom:14px;margin-bottom:26px">
+
+<div style="font-family:'IBM Plex Mono',monospace;font-size:10pt;letter-spacing:0.14em;text-transform:uppercase;color:#5F5A54">
+
 BA · brief di design · token
+
+</div>
 
 # I valori, estratti dalle schermate
 
+<div style="font-family:'IBM Plex Mono',monospace;font-size:9pt;line-height:1.5;color:#5F5A54;border:1px solid #C9C2B9;border-radius:4pt;padding:7pt 9pt;margin-top:6px">
+
 La fonte di verità è **tokens.dart**. Questo documento dice **perché** quei valori sono quelli, e porta le regole d’uso che nessun valore può contenere.
 
+</div>
+
+<div style="font-size:11pt;line-height:1.5;color:#5F5A54;max-width:34em">
+
 Niente qui è stato inventato per completezza: ogni token ha almeno un impiego nella stanza (§7) o nelle altre superfici (fase 2), e la colonna *dove* lo dice. Un valore senza impiego non è un token, è un'ipotesi.
+
+</div>
+
+</div>
 
 ## T0  Gerarchia dei documenti — quale vince
 
@@ -18,11 +34,11 @@ Le stesse misure oggi compaiono in più file, e questo produce codice incoerente
 | BA · §7 consolidato        | decisioni sulla rappresentazione | perché una cosa è così, cosa è stato scartato                                                                                     |
 | BA · Fase 2 schermate      | esplorazione                     | le schermate da cui i ruoli sono emersi. Niente qui è normativo                                                                   |
 
-**In caso di divergenza vince tokens.dart**, senza discussione: i documenti si correggono. Chi scrive codice legge il file Dart e usa questi documenti per capire cosa non rompere. Chi cambia un valore lo cambia nel file per primo — se resta scritto solo in un documento, non è stato cambiato. **Il §4 del brief chiedeva questo**: non una tavola di colori, un file che si importa.
+**In caso di divergenza vince <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">tokens.dart</span>**, senza discussione: i documenti si correggono. Chi scrive codice legge il file Dart e usa questi documenti per capire cosa non rompere. Chi cambia un valore lo cambia nel file per primo — se resta scritto solo in un documento, non è stato cambiato. **Il §4 del brief chiedeva questo**: non una tavola di colori, un file che si importa.
 
 ## T1  Come si legge
 
-I nomi sono famiglia/ruolo, in italiano, e descrivono **il mestiere del valore, non il suo aspetto**: azione/chiara resta valido se domani è verde, sabbia no. Le tinte delle presenze fanno eccezione e sono numerate: non hanno un ruolo, sono dodici posti in un mazzo.
+I nomi sono <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">famiglia/ruolo</span>, in italiano, e descrivono **il mestiere del valore, non il suo aspetto**: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">azione/chiara</span> resta valido se domani è verde, <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">sabbia</span> no. Le tinte delle presenze fanno eccezione e sono numerate: non hanno un ruolo, sono dodici posti in un mazzo.
 
 **Tema unico, scuro.** Non ci sono coppie chiaro/scuro: l'alpha ha un tema solo, quindi i token sono valori assoluti e non alias. Il giorno che serve un tema chiaro si aggiunge un livello sopra questo, non si riscrive.
 
@@ -30,12 +46,12 @@ I nomi sono famiglia/ruolo, in italiano, e descrivono **il mestiere del valore, 
 
 | token               | valore                                                                                                                                                                         | dove                                                 |
 |---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------|
-| fondo/app           | \#0A0A09 | elenco, impostazioni, accesso                        |
+| fondo/app           | <span style="display:inline-block;width:10pt;height:10pt;border-radius:2pt;background:#0A0A09;border:0.5pt solid #C9C2B9;vertical-align:-1pt;margin-right:5pt"></span>\#0A0A09 | elenco, impostazioni, accesso                        |
 | fondo/stanza        | \#171413 → \#100F0E 52% → \#0B0A09                                                                                                                                             | DEN, verticale: il palco sta nella parte più chiara  |
 | fondo/alone         | radial closest-side 50% 42%, rgba(230,220,190,.055) → 0                                                                                                                        | dietro il palco; unica sorgente di luce della stanza |
-| superficie/foglio   | \#161412 | foglio del permesso negato, schede                   |
+| superficie/foglio   | <span style="display:inline-block;width:10pt;height:10pt;border-radius:2pt;background:#161412;border:0.5pt solid #C9C2B9;vertical-align:-1pt;margin-right:5pt"></span>\#161412 | foglio del permesso negato, schede                   |
 | superficie/sistema  | rgba(28,25,23,.86)                                                                                                                                                             | card Live Activity, sopra lo sfondo del lock screen  |
-| superficie/notifica | \#1A1917 | notifica Android (opaca per obbligo di sistema)      |
+| superficie/notifica | <span style="display:inline-block;width:10pt;height:10pt;border-radius:2pt;background:#1A1917;border:0.5pt solid #C9C2B9;vertical-align:-1pt;margin-right:5pt"></span>\#1A1917 | notifica Android (opaca per obbligo di sistema)      |
 | superficie/isola    | \#000000                                                                                                                                                                       | Dynamic Island: nero vero, non il nostro fondo       |
 
 ## T3  Colore — testo, filetti, azione, errore
@@ -53,13 +69,13 @@ I nomi sono famiglia/ruolo, in italiano, e descrivono **il mestiere del valore, 
 | filetto/base        | rgba(242,238,233,.10)                                                                                                                                                                                   | azioni hairline, bordo dei telefoni, righe di elenco             |
 | filetto/marcato     | rgba(242,238,233,.14)                                                                                                                                                                                   | pillola dello stato del mio microfono                            |
 | filetto/divisorio   | rgba(242,238,233,.12)                                                                                                                                                                                   | separazioni fra blocchi, non fra controlli                       |
-| azione/chiara       | \#D9CFA8 · pieno \#EDE7DC→#D2C9B6 | accesso, "Apri le impostazioni"; vedi T9                         |
+| azione/chiara       | <span style="display:inline-block;width:10pt;height:10pt;border-radius:2pt;background:#D9CFA8;border:0.5pt solid #C9C2B9;vertical-align:-1pt;margin-right:5pt"></span>\#D9CFA8 · pieno \#EDE7DC→#D2C9B6 | accesso, "Apri le impostazioni"; vedi T9                         |
 | azione/attiva-bordo | rgba(217,207,168,.42)                                                                                                                                                                                   | controllo acceso ma non urgente: avviso attivo, "Riprova adesso" |
 | azione/attiva-fondo | \#302A25 → \#1F1A15                                                                                                                                                                                     | riempimento della stessa pillola                                 |
-| errore/testo        | \#E4705B                          | "La linea è caduta", "microfono negato"                          |
+| errore/testo        | <span style="display:inline-block;width:10pt;height:10pt;border-radius:2pt;background:#E4705B;border:0.5pt solid #C9C2B9;vertical-align:-1pt;margin-right:5pt"></span>\#E4705B                          | "La linea è caduta", "microfono negato"                          |
 | errore/filetto      | rgba(228,112,91,.32)                                                                                                                                                                                    | riquadro del messaggio; mai riempito                             |
 
-**Due divieti che sono parte dei token.** errore esiste come testo e filetto e **non ha una variante riempita**: la palette contiene già due tinte rosse per le presenze, e una bolla rossa piena sarebbe una persona. Non esiste un token successo: quando una cosa riesce, la prova è che è successa.
+**Due divieti che sono parte dei token.** <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">errore</span> esiste come testo e filetto e **non ha una variante riempita**: la palette contiene già due tinte rosse per le presenze, e una bolla rossa piena sarebbe una persona. Non esiste un token <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">successo</span>: quando una cosa riesce, la prova è che è successa.
 
 ## T4  Colore — la voce e gli stati della presenza
 
@@ -73,11 +89,11 @@ I nomi sono famiglia/ruolo, in italiano, e descrivono **il mestiere del valore, 
 | presenza/persa     | grayscale(1) · opacity .34  | linea caduta: "questa è l'ultima cosa che ho visto"          |
 | presenza/dietro    | opacity .22 · blur 1,5      | stanza dietro un foglio aperto                               |
 
-Le **dodici tinte delle presenze** (tinta/01…12, ognuna con il suo secondo stop più scuro) stanno nel §5p della fase 2 e non si ripetono qui: sono un mazzo, non una scala. Vale il corollario: **nessuna distinzione dell'app può dipendere dalla sola tinta**.
+Le **dodici tinte delle presenze** (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">tinta/01…12</span>, ognuna con il suo secondo stop più scuro) stanno nel §5p della fase 2 e non si ripetono qui: sono un mazzo, non una scala. Vale il corollario: **nessuna distinzione dell'app può dipendere dalla sola tinta**.
 
 ## T5  Tipografia
 
-Due famiglie. **Instrument Sans** per tutto ciò che si legge come una frase; **IBM Plex Mono** solo per i marcatori — stato della stanza, conteggi, orari, etichette — sempre maiuscoletto con letter-spacing .06em. Il mono è il modo in cui l'app dice un fatto senza commentarlo.
+Due famiglie. **Instrument Sans** per tutto ciò che si legge come una frase; **IBM Plex Mono** solo per i marcatori — stato della stanza, conteggi, orari, etichette — sempre maiuscoletto con <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">letter-spacing .06em</span>. Il mono è il modo in cui l'app dice un fatto senza commentarlo.
 
 | token           | valore                                  | dove                                            |
 |-----------------|-----------------------------------------|-------------------------------------------------|
@@ -111,10 +127,16 @@ Sotto i 14 pt si scrive solo in mono e solo per fatti, e niente scende sotto il 
 |----------------|--------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | app, d ≥ 32    | **iniziali = round(d × 0,295)**            | tutto il palco, **a qualunque scala**: da 208 fino al fondo della catena di cessione                                                                                        |
 | sistema, 32–36 | **iniziali = round(d × 0,35)**             | superfici di sistema: a quella scala il testo deve reggere lo schermo bloccato e l'always-on, quindi cresce più della sagoma                                                |
-| d \360 − 2×20 = 320. Una fila di *k* sagome chiede:
+| d \< 32        | **nessuna iniziale: resta la sola sagoma** | pubblico a 22 pt, marchio, sagome campione, e il fondo della scala a testo grande. Sotto i 32 pt due lettere non si leggono: disegnarle piccole è peggio che non disegnarle |
 
-larghezza = (k − 1) × (d + 17) + d + 18
-i 18 sono anello (5) e crescita al picco (4) sui due bordi esterni
+Il rapporto lo decide il **contesto, non il diametro**: a testo di sistema grande una presenza sul palco può stare a 34 pt, cioè esattamente alla misura del lock screen, e dedurre il rapporto dalla taglia farebbe *crescere* le iniziali mentre la sagoma si rimpicciolisce. Un solo rapporto per tutto il palco, quindi: le iniziali scendono con la bolla fino a sparire, e sono l'ultima cosa che cede prima delle sagome — che non cedono (Inventario, C6). Fuori dal dominio la funzione non restituisce una taglia minima: restituisce niente, e chi disegna non scrive. La distanza minima fra i centri resta quella del §7.6 (diametro + 17). L'anello aggiunge sempre 3 pt di keyline e 2 di tratto, a ogni scala: **non si assottiglia con la bolla**, o sparisce al fondo della scala.
+
+## T6 bis  La baseline stretta è 360 dp
+
+Il telefono più stretto che supportiamo è **Android a 360 dp**, non iPhone a 375 pt: la scala va verificata là, ed è dove è stata ricontrollata. Larghezza utile del palco <span style="font-family:'IBM Plex Mono',monospace">360 − 2×20 = 320</span>. Una fila di *k* sagome chiede:
+
+larghezza = (k − 1) × (d + 17) + d + 18  
+<span style="color:#5F5A54">i 18 sono anello (5) e crescita al picco (4) sui due bordi esterni</span>
 
 |                 |        |                                                                                                  |
 |-----------------|--------|--------------------------------------------------------------------------------------------------|
@@ -129,7 +151,7 @@ i 18 sono anello (5) e crescita al picco (4) sui due bordi esterni
 
 ## T6 ter  La voce e gli stati — i valori che mancavano
 
-Valori già citati nel §7 e nelle schermate ma assenti da tokens.dart. Ora ci sono, con un nome; la colonna *dove* dice dove si usano.
+Valori già citati nel §7 e nelle schermate ma assenti da <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">tokens.dart</span>. Ora ci sono, con un nome; la colonna *dove* dice dove si usano.
 
 | token                            | valore                                                                               | dove                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 |----------------------------------|--------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -198,7 +220,7 @@ Valori già citati nel §7 e nelle schermate ma assenti da tokens.dart. Ora ci s
 | persone/ricerca                  | sp14 · 2 caratteri (eccezione)                                                       | campo di ricerca (P1–P6, S1–S3): si filtra da due caratteri, ipotesi                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | persone/azione-sotto-da          | 1,3 · eccezione                                                                      | rapporto di Dynamic Type da cui, in ogni riga di una lista, la voce, il valore o l'interruttore stanno sotto il nome (T11 bis). È un rapporto, non una misura: nessuna primitiva                                                                                                                                                                                                                                                                                                                                                      |
 | scoperta/segno-disponibile       | sp2_5 (10)                                                                           | il punto pieno davanti alla parola «Disponibile» (L1, L3): BaScopertaTokens.disponibileSegnoLato. Mai il solo colore                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| scoperta/aggancio                | min sp14 · rounded2xl · border1 tratteggiato 6 e 4                                   | il riquadro tratteggiato dove entrerà una sezione futura (H5): BaScopertaTokens.aggancio\*. Riusa il tratteggio di BaTratteggio (T6 ter tratteggio)                                                                                                                                                                                                                                                                                                                                                                                   |
+| scoperta/aggancio                | min sp14 (56, confermato dal task 038) · rounded2xl · border1 tratteggiato 6 e 4     | il riquadro tratteggiato dove entrerà una sezione futura (H5): BaScopertaTokens.aggancio\*. Riusa il tratteggio di BaTratteggio (T6 ter tratteggio). 56 è il minimo di una riga di lista (T11 bis): con titolo e sottotitolo la riga è più alta e il minimo non si vede. Il componente usava 48: va allineato a 56 (038)                                                                                                                                                                                                              |
 | autorizzazioni/revoca            | 1 passo · filetto · nessun valore numerico                                           | la pagina «Autorizzazioni» e la revoca (V2, R1): riusano la riga di impostazione e l'azione a filetto. BaAutorizzazioniTokens.revocaPassiDiConferma (1, ipotesi, legale), revocaDaDentroRestaInAscolto (ipotesi, A o B), revocaConFiletto                                                                                                                                                                                                                                                                                             |
 | scoperta/disponibile-ad-ingresso | regola · eccezione                                                                   | la disponibilità si spegne da sola quando si entra in un DEN, senza timer (ipotesi, D-055): BaScopertaTokens.disponibileSiSpegneAdIngresso                                                                                                                                                                                                                                                                                                                                                                                            |
 | persone/consenso                 | sp11 × 26 (da coda/interruttore)                                                     | un interruttore per persona nel richiamo (C3, C5), con la parola «Acceso» o «Spento»                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -241,7 +263,7 @@ Questi non emergono da una schermata: emergono dal fatto che gli elementi sono t
 |------------------------|---------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | tocco/area-minima      | 44 × 44                                     | sotto questa misura nessun bersaglio, mai. I controlli a 56 e 48 sono già oltre; il bersaglio di una presenza è la sua sagoma, quindi il fondo della scala (88) la copre con 44 dp d'avanzo                                                                                                                                                     |
 | tocco/area-estesa      | +8 oltre il bordo visibile                  | le pillole in coppia: il dito arriva prima dell'occhio                                                                                                                                                                                                                                                                                          |
-| tocco/premuto          | fondo rgba(242,238,233,.06) · scala .98     | vale per pillole e righe di elenco. 90 ms all'andata, 140 al ritorno. **Valore unico** (premutoScala), lo stesso in T8: una riga larga quanto lo schermo, a una scala più profonda, staccherebbe il bordo dal margine; a 0,98 il cedimento si vede e niente si sposta |
+| tocco/premuto          | fondo rgba(242,238,233,.06) · scala .98     | vale per pillole e righe di elenco. 90 ms all'andata, 140 al ritorno. **Valore unico** (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">premutoScala</span>), lo stesso in T8: una riga larga quanto lo schermo, a una scala più profonda, staccherebbe il bordo dal margine; a 0,98 il cedimento si vede e niente si sposta |
 | tocco/premuto-presenza | keyline a rgba(8,7,6,1) · **nessuna scala** | sulle presenze la scala è occupata dall'assestamento e il contorno dall'anello: il premuto scurisce la keyline e basta                                                                                                                                                                                                                          |
 | focus/anello           | 2 pt azione/chiara · offset 3 pt · statico  | tastiera esterna e controllo interruttori                                                                                                                                                                                                                                                                                                       |
 | focus/anello-su-chiara | 2 pt \#100F0E · offset 3 pt                 | sopra un controllo già chiaro                                                                                                                                                                                                                                                                                                                   |
@@ -252,81 +274,109 @@ Questi non emergono da una schermata: emergono dal fatto che gli elementi sono t
 
 ## T8  Movimento — l'unica specifica
 
-**Questo è il punto solo**: cosa si muove, per quanti millisecondi, con quale curva, cosa deve restare fermo, e cosa non può muoversi insieme a cos'altro. Le tabelle del §7.15 e del 7.15 bis sono state fuse qui e là restano le ragioni — un valore scritto in due posti divergerà, e la copia sbagliata è sempre quella che qualcuno legge. **L'anello sta su due canali, e i token seguono la divisione.** Il canale veloce è ActiveSpeakersChanged: l'anello compare (70 ms) e scompare (140 ms), ed è un fatto booleano che regge da solo tutto il significato — con il ripiego statico resta solo questo. **Il ripiego statico passa da un punto solo** (BaMovimentoTokens.statico(context), task 036): è vero con il movimento ridotto del telefono (disableAnimations) e con lo screen reader acceso (accessibleNavigation), e ogni durata dell'app esce da durata(context, d), che dà zero. Con lo screen reader le animazioni di posizione confondono l'ordine in cui si annuncia il cambiamento: l'annuncio basta. Il degrado termico non è un segnale di Flutter e non è una regola. Con il ripiego restano solo le due durate del canale veloce (anello acceso e spento) e nessuna scala. Il canale lento è l'ampiezza campionata dall'SDK, **LiveKit, 500 ms di default**: è il respiro, cioè decorazione informata, non informazione. **Il rilascio del respiro non può essere più corto del campionamento** — con un rilascio più corto, su campioni a 500 l'anello si sgonfia fra un campione e l'altro e si rigonfia al successivo: un dente di sega alla frequenza di campionamento, visibile e scollegato dalla voce. Da qui i 600 ms, che lasciano margine al jitter. L'attacco a 70 ms resta, ma **vale solo per la comparsa**: sull'ampiezza non significa niente. Le curve sono due, più la lineare: curva/assestamento cubic-bezier(.22,.9,.25,1) per tutto ciò che si sposta o cambia scala, curva/scheda cubic-bezier(.34,1.2,.64,1) per ciò che appare sopra il resto. Il foglio sale con curva/foglio cubic-bezier(.34,1,.64,1): la stessa curva di curva/scheda senza rimbalzo, perché un rimbalzo lascerebbe una striscia vuota sotto il foglio. È un valore (BaMovimentoTokens.curvaFoglio) e non una nota: prima il codice limitava a 1 l'uscita di curvaScheda. Non è una terza famiglia. Se serve una terza curva, prima serve una ragione.
+**Questo è il punto solo**: cosa si muove, per quanti millisecondi, con quale curva, cosa deve restare fermo, e cosa non può muoversi insieme a cos'altro. Le tabelle del §7.15 e del 7.15 bis sono state fuse qui e là restano le ragioni — un valore scritto in due posti divergerà, e la copia sbagliata è sempre quella che qualcuno legge. **L'anello sta su due canali, e i token seguono la divisione.** Il canale veloce è <span style="font-family:'IBM Plex Mono',monospace">ActiveSpeakersChanged</span>: l'anello compare (70 ms) e scompare (140 ms), ed è un fatto booleano che regge da solo tutto il significato — con il ripiego statico resta solo questo. **Il ripiego statico passa da un punto solo** (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaMovimentoTokens.statico(context)</span>, task 036): è vero con il movimento ridotto del telefono (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">disableAnimations</span>) e con lo screen reader acceso (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">accessibleNavigation</span>), e ogni durata dell'app esce da <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">durata(context, d)</span>, che dà zero. Con lo screen reader le animazioni di posizione confondono l'ordine in cui si annuncia il cambiamento: l'annuncio basta. Il degrado termico non è un segnale di Flutter e non è una regola. Con il ripiego restano solo le due durate del canale veloce (anello acceso e spento) e nessuna scala. Il canale lento è l'ampiezza campionata dall'SDK, **LiveKit, 500 ms di default**: è il respiro, cioè decorazione informata, non informazione. **Il rilascio del respiro non può essere più corto del campionamento** — con un rilascio più corto, su campioni a 500 l'anello si sgonfia fra un campione e l'altro e si rigonfia al successivo: un dente di sega alla frequenza di campionamento, visibile e scollegato dalla voce. Da qui i 600 ms, che lasciano margine al jitter. L'attacco a 70 ms resta, ma **vale solo per la comparsa**: sull'ampiezza non significa niente. Le curve sono due, più la lineare: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">curva/assestamento</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">cubic-bezier(.22,.9,.25,1)</span> per tutto ciò che si sposta o cambia scala, <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">curva/scheda</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">cubic-bezier(.34,1.2,.64,1)</span> per ciò che appare sopra il resto. Il foglio sale con <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">curva/foglio</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">cubic-bezier(.34,1,.64,1)</span>: la stessa curva di <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">curva/scheda</span> senza rimbalzo, perché un rimbalzo lascerebbe una striscia vuota sotto il foglio. È un valore (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaMovimentoTokens.curvaFoglio</span>) e non una nota: prima il codice limitava a 1 l'uscita di <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">curvaScheda</span>. Non è una terza famiglia. Se serve una terza curva, prima serve una ragione.
 
-voce/comparsa
-voce/scomparsa
-70 ms · 140 ms
-canale veloce: l'anello c'è o non c'è, su ActiveSpeakersChanged. Regge da solo il significato
-
-voce/rilascio
-campionamento
-600 ms · 500 ms
-canale lento: il respiro sull'ampiezza campionata dall'SDK. Il rilascio non può scendere sotto il campionamento
-
-stato/glifo
-140 ms lineare
-glifo della voce mutata che si accende, da 0,45 a 1
-
-premuto
-90 ms andata · 140 ritorno
-ogni elemento toccabile (T7 bis): cede a scala 0,98 (tocco/premuto, T7 bis) e torna, i vicini non si muovono
-
-scheda
-180 ms · curva/scheda
-scheda breve di una presenza
-
-foglio
-240 ms · curva/scheda
-fogli che salgono dal basso: permesso negato, invito
-
-assestamento
-320 ms · curva/assestamento
-tutte le presenze alla nuova scala, insieme — chi parla compreso; solo a ingresso/uscita, mai perpetuo
-
-ricompattamento
-200 ms · curva/assestamento
-il posto di chi esce si chiude subito, alla stessa scala
-
-comparsa · sparizione
-0 ms
-le presenze non entrano e non escono: ci sono o non ci sono — e l'arrivato compare al suo posto alla scala corrente, mai più piccolo degli altri
-
-attesa/ingresso
-4 s
-conteggio fermo prima di assestare
-
-attesa/uscita
-6 s
-ma il posto vuoto si chiude subito (200 ms). Eccezione: se resta una persona sola, 208 subito — non si aspetta a guardare un DEN vuoto
-
-attesa/skeleton
-1,8 s · .30→.62 opacità
-sagome vuote mentre entro
-
-soglia/instabile
-4 s
-apertura che non si aggancia: si passa a "audio a scatti"
-
-soglia/persa
-12 s
-e poi a "la linea è caduta". Il caricamento non ha uno stato infinito
-
-riprova/automatica
-8 s
-intervallo fra i tentativi di BA, dichiarato a schermo
-
-fascia/testo
-0 ms · permanenza 17–20 car/s
-non in v1 (§7.12 bis): il blocco compare e si sostituisce, non scivola; la permanenza minima si ricava dalla lettura, non dalla voce
-
-tutto il resto
-&lt; 200 ms, discreto
-e senza effetti: nessun glow, nessuna ombra ampia, nessun blur, nessuno scorrimento animato
-
-ripiego/statico
-0 ms, stesse regole
-movimento ridotto, screen reader, degrado termico (§7.16)
+<table style="width:100%;border-collapse:collapse;font-size:10pt;margin:0 0 12px">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody style="color:#2E2A26">
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace; width: 11em">voce/comparsa<br />
+voce/scomparsa</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace; width: 14em">70 ms · 140 ms</td>
+<td style="padding: 5px 0 5px 8px"><strong>canale veloce</strong>: l'anello c'è o non c'è, su <span style="font-family:&#39;IBM Plex Mono&#39;,monospace">ActiveSpeakersChanged</span>. Regge da solo il significato</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">voce/rilascio<br />
+campionamento</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">600 ms · 500 ms</td>
+<td style="padding: 5px 0 5px 8px"><strong>canale lento</strong>: il respiro sull'ampiezza campionata dall'SDK. <strong>Il rilascio non può scendere sotto il campionamento</strong></td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">stato/glifo</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">140 ms lineare</td>
+<td style="padding: 5px 0 5px 8px">glifo della voce mutata che si accende, da 0,45 a 1</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">premuto</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">90 ms andata · 140 ritorno</td>
+<td style="padding: 5px 0 5px 8px">ogni elemento toccabile (T7 bis): cede a scala 0,98 (tocco/premuto, T7 bis) e torna, i vicini non si muovono</td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">scheda</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">180 ms · curva/scheda</td>
+<td style="padding: 5px 0 5px 8px">scheda breve di una presenza</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">foglio</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">240 ms · curva/scheda</td>
+<td style="padding: 5px 0 5px 8px">fogli che salgono dal basso: permesso negato, invito</td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">assestamento</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">320 ms · curva/assestamento</td>
+<td style="padding: 5px 0 5px 8px">tutte le presenze alla nuova scala, insieme — chi parla compreso; solo a ingresso/uscita, mai perpetuo</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">ricompattamento</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">200 ms · curva/assestamento</td>
+<td style="padding: 5px 0 5px 8px">il posto di chi esce si chiude subito, alla stessa scala</td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">comparsa · sparizione</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">0 ms</td>
+<td style="padding: 5px 0 5px 8px">le presenze non entrano e non escono: ci sono o non ci sono — e l'arrivato compare al suo posto <strong>alla scala corrente</strong>, mai più piccolo degli altri</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">attesa/ingresso</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">4 s</td>
+<td style="padding: 5px 0 5px 8px">conteggio fermo prima di assestare</td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">attesa/uscita</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">6 s</td>
+<td style="padding: 5px 0 5px 8px">ma il posto vuoto si chiude subito (200 ms). <strong>Eccezione: se resta una persona sola, 208 subito</strong> — non si aspetta a guardare un DEN vuoto</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">attesa/skeleton</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">1,8 s · .30→.62 opacità</td>
+<td style="padding: 5px 0 5px 8px">sagome vuote mentre entro</td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">soglia/instabile</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">4 s</td>
+<td style="padding: 5px 0 5px 8px">apertura che non si aggancia: si passa a "audio a scatti"</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">soglia/persa</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">12 s</td>
+<td style="padding: 5px 0 5px 8px">e poi a "la linea è caduta". Il caricamento non ha uno stato infinito</td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">riprova/automatica</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">8 s</td>
+<td style="padding: 5px 0 5px 8px">intervallo fra i tentativi di BA, dichiarato a schermo</td>
+</tr>
+<tr class="even" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">fascia/testo</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">0 ms · permanenza 17–20 car/s</td>
+<td style="padding: 5px 0 5px 8px"><strong>non in v1</strong> (§7.12 bis): il blocco compare e si sostituisce, non scivola; la permanenza minima si ricava dalla lettura, non dalla voce</td>
+</tr>
+<tr class="odd" style="border-bottom:1px solid #E2DDD4">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">tutto il resto</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">&lt; 200 ms, discreto</td>
+<td style="padding: 5px 0 5px 8px">e senza effetti: nessun glow, nessuna ombra ampia, nessun blur, nessuno scorrimento animato</td>
+</tr>
+<tr class="even">
+<td style="padding: 5px 8px 5px 0; font-family: &#39;IBM Plex Mono&#39;,monospace">ripiego/statico</td>
+<td style="padding: 5px 8px; font-family: &#39;IBM Plex Mono&#39;,monospace">0 ms, stesse regole</td>
+<td style="padding: 5px 0 5px 8px">movimento ridotto, screen reader, degrado termico (§7.16)</td>
+</tr>
+</tbody>
+</table>
 
 Nessuna transizione di entrata o di uscita per le presenze: **compaiono e spariscono**. L'unico movimento che riguarda una persona è l'anello, e l'unico che riguarda la stanza è l'assestamento.
 
@@ -358,7 +408,7 @@ Non sono stime: sono i punti dove una scelta di design costa codice, e vanno vis
 
 | punto                         | costo                    | perché                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |-------------------------------|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| livello audio per persona     | **vincolo di scelta**    | **risolto: LiveKit.** Dà ActiveSpeakersChanged (canale veloce) più l'ampiezza per partecipante a 500 ms (canale lento) — 2 Hz, non 10, e per questo il respiro ha un rilascio di 600 ms (T8). Un SDK che desse solo "chi parla" sì/no basterebbe comunque: sarebbe il solo canale veloce, che porta tutto il significato. **Quello che va verificato è il contrario**: che l'ampiezza sia per partecipante e non del mix, o il respiro non è attribuibile a nessuno |
+| livello audio per persona     | **vincolo di scelta**    | **risolto: LiveKit.** Dà <span style="font-family:'IBM Plex Mono',monospace">ActiveSpeakersChanged</span> (canale veloce) più l'ampiezza per partecipante a 500 ms (canale lento) — 2 Hz, non 10, e per questo il respiro ha un rilascio di 600 ms (T8). Un SDK che desse solo "chi parla" sì/no basterebbe comunque: sarebbe il solo canale veloce, che porta tutto il significato. **Quello che va verificato è il contrario**: che l'ampiezza sia per partecipante e non del mix, o il respiro non è attribuibile a nessuno |
 | autorità su tinta e sagoma    | **basso ora, alto dopo** | se le assegna il client, due telefoni mostrano la stessa stanza con bolle diverse. Le assegna la stanza, cioè il server, e viaggiano con l'evento di ingresso                                                                                                                                                                                                                                                                                                                                                                  |
 | niente da salvare             | **basso, ma vincola**    | l'unico dato durevole del client è l'elenco dei bloccati. Nessuna cache di presenze, nomi, stanze: l'effimero è un'architettura, non una schermata                                                                                                                                                                                                                                                                                                                                                                             |
 | impostazioni di accessibilità | **dovuto**               | movimento ridotto e screen reader si leggono dal sistema e spengono ogni animazione (T8). Il ripiego statico non è una modalità nostra: è quella del telefono                                                                                                                                                                                                                                                                                                                                                                  |
@@ -367,21 +417,21 @@ Non sono stime: sono i punti dove una scelta di design costa codice, e vanno vis
 | notifica Android              | **dovuto**               | un foreground service che tiene il microfono deve mostrarla, o il sistema lo chiude                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | degrado termico               | **medio · rinviabile**   | nessuna API affidabile: si osserva il frame rate e si scende al ripiego statico. Serve solo quando l'alpha durerà sessioni lunghe                                                                                                                                                                                                                                                                                                                                                                                              |
 
-## T11 bis  Testo grande: righe, campi, barra · task 036 · design/handoff/036/
+## T11 bis  Testo grande: righe, campi, barra <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 036 · design/handoff/036/</span>
 
-**Righe di una lista.** Da testo 1,3 (BaPersoneTokens.azioneSottoDa, conferma la soglia del codice) tutte le righe di una lista hanno la stessa disposizione: la voce di una persona («✓ In lista», «Aggiungi»), il valore («Lingua / Italiano») e l'interruttore con la parola «Spento» o «Acceso» stanno **sotto il nome, allineati a sinistra del bordo della riga**; la descrizione dell'interruttore è a tutta larghezza. La lista non cambia forma da una riga all'altra, anche quando una sola riga starebbe in linea. A testo 1,0 e fino a 1,2 niente cambia: voce, valore e interruttore stanno a destra del nome. Gli stati sono parole con un segno, non solo posizione o colore.
+**Righe di una lista.** Da testo 1,3 (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaPersoneTokens.azioneSottoDa</span>, conferma la soglia del codice) tutte le righe di una lista hanno la stessa disposizione: la voce di una persona («✓ In lista», «Aggiungi»), il valore («Lingua / Italiano») e l'interruttore con la parola «Spento» o «Acceso» stanno **sotto il nome, allineati a sinistra del bordo della riga**; la descrizione dell'interruttore è a tutta larghezza. La lista non cambia forma da una riga all'altra, anche quando una sola riga starebbe in linea. A testo 1,0 e fino a 1,2 niente cambia: voce, valore e interruttore stanno a destra del nome. Gli stati sono parole con un segno, non solo posizione o colore.
 
 **Campi di una riga.** Email, numero, nickname, nome del DEN e del sotto-DEN non vanno a capo e non spezzano mai una parola. Il segnaposto si tronca con i puntini («nome@esempi…»); il testo scritto scorre in orizzontale e si vede la fine. Vanno a capo solo i campi esplicitamente multilinea (la descrizione) e un segnaposto di più parole (la ricerca), fra le parole e mai a metà.
 
 **Barra delle azioni.** La barra resta in riga (due secondarie, «Altro» a destra) finché ogni secondaria sta intera su una riga; appena una non ci sta, **in qualunque taglia del testo**, le secondarie vanno una sotto l'altra a tutta larghezza e «Altro» sta a destra sulla riga dell'ultima. Nessuna parola si spezza e le pillole della stessa riga hanno la stessa altezza. Non c'è una soglia fissa: si misura la larghezza del testo. A 360 dp, in italiano, la barra del palco (Scendi dal palco, Esci) è in riga fino a 1,5 e si ripiega da 1,6; in tedesco («Von der Bühne gehen») da 1,2. L'ascoltatore ha una sola secondaria («Esci») e non si ripiega mai. Questo sostituisce la regola del 032 che ripiegava solo quando la parola più lunga non entrava.
 
-**Titoli.** 28 per una schermata che sostituisce tutto e non appartiene a un flusso; 22 per una di un flusso o di un elenco di impostazioni (vedi testo/titolo-schermata in T6 ter).
+**Titoli.** 28 per una schermata che sostituisce tutto e non appartiene a un flusso; 22 per una di un flusso o di un elenco di impostazioni (vedi <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">testo/titolo-schermata</span> in T6 ter).
 
-Esempi a testo 2,0, 360 dp: design/handoff/036/Regole testo grande 036.dc.html.
+Esempi a testo 2,0, 360 dp: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/036/Regole testo grande 036.dc.html</span>.
 
 ## T11  Due livelli, e il tablet
 
-Da D-019 i token hanno **due livelli**. Le primitive (BaPaletteTokens, BaPrimitiveTokens) seguono nomi e passi di Tailwind v4; i token semantici di questo documento ci fanno riferimento, e i widget leggono solo quelli. Un valore che non sta in una primitiva è un'**eccezione**: o porta il numero nel nome (text22, rounded22), o resta un token di componente con il motivo accanto — la scala delle presenze, le opacità di stato, i tempi. La mappa completa sta in design/handoff/004/mappa-token.md.
+Da D-019 i token hanno **due livelli**. Le primitive (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaPaletteTokens</span>, <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaPrimitiveTokens</span>) seguono nomi e passi di Tailwind v4; i token semantici di questo documento ci fanno riferimento, e i widget leggono solo quelli. Un valore che non sta in una primitiva è un'**eccezione**: o porta il numero nel nome (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">text22</span>, <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">rounded22</span>), o resta un token di componente con il motivo accanto — la scala delle presenze, le opacità di stato, i tempi. La mappa completa sta in <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/004/mappa-token.md</span>.
 
 | token                   | valore                 | nota                                                                             |
 |-------------------------|------------------------|----------------------------------------------------------------------------------|
@@ -393,11 +443,11 @@ Da D-019 i token hanno **due livelli**. Le primitive (BaPaletteTokens, BaPrimiti
 | pietra50 … 975          | 16 neutri caldi        | passi intermedi sotto il 900: il tema scuro vive lì                              |
 | sabbia100 … 950         | 6 valori               | l'azione chiara e i suoi fondi                                                   |
 | corallo400              | \#E4705B               | solo l'errore                                                                    |
-| \700 · 900      | 12 famiglie            | il mazzo: stop chiaro e scuro                                                    |
+| \<tinta\>700 · 900      | 12 famiglie            | il mazzo: stop chiaro e scuro                                                    |
 | a5_5 … a92              | alfa                   | modificatore /n; a5_5 è l'alone e non si arrotonda                               |
 | sm                      | 600                    | estensione: Tailwind sm = 640                                                    |
 
-**Breakpoint, mobile first.** La base è il telefono, da 360 dp. Da sm = 600 il tablet: è la soglia con cui Android classifica i tablet (sw600dp) e oltre la quale ignora il blocco dell'orientamento, e l'iPad mini in verticale (744 pt) ci sta dentro. 768 (md) lo escluderebbe, 640 (sm di Tailwind) lascerebbe fuori i tablet Android da 7–8 pollici. Il layout dipende solo dalla larghezza: un tablet in orizzontale è uno schermo più largo, non un caso a parte.
+**Breakpoint, mobile first.** La base è il telefono, da 360 dp. Da <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">sm</span> = 600 il tablet: è la soglia con cui Android classifica i tablet (sw600dp) e oltre la quale ignora il blocco dell'orientamento, e l'iPad mini in verticale (744 pt) ci sta dentro. 768 (md) lo escluderebbe, 640 (sm di Tailwind) lascerebbe fuori i tablet Android da 7–8 pollici. Il layout dipende solo dalla larghezza: un tablet in orizzontale è uno schermo più largo, non un caso a parte.
 
 | token                 | valore         | nota                                                                                                                                                                                                                       |
 |-----------------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -408,7 +458,7 @@ Da D-019 i token hanno **due livelli**. Le primitive (BaPaletteTokens, BaPrimiti
 
 **Le azioni restano in fondo**, larghe quanto la colonna: a 744 dp la pillola arriva a 116 dp dal bordo, dove arriva il pollice con il tablet in due mani. Niente sale in alto e niente si sposta di lato: chi ha usato BA sul telefono trova le stesse cose negli stessi posti, senza guardare.
 
-**Testo grande.** Con testo grande, ciò che sta sopra le azioni scorre; le azioni restano ancorate in basso; il testo del consenso è sempre raggiungibile per intero. Vale a 360 e a 744 dp e non ha una soglia: scorre quando non ci sta. Gli screenshot in design/handoff/004b/screenshots/ mostrano consenso e attesa in tedesco a testo 2,0, all'inizio e in fondo allo scorrimento.
+**Testo grande.** Con testo grande, ciò che sta sopra le azioni scorre; le azioni restano ancorate in basso; il testo del consenso è sempre raggiungibile per intero. Vale a 360 e a 744 dp e non ha una soglia: scorre quando non ci sta. Gli screenshot in <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/004b/screenshots/</span> mostrano consenso e attesa in tedesco a testo 2,0, all'inizio e in fondo allo scorrimento.
 
 **Barra delle azioni con testo grande.** La primaria sta sopra, a tutta larghezza; sotto, le due secondarie con «Altro» (48) a destra. Se la parola più lunga di una secondaria non entra nella sua pillola, le due secondarie vanno una sotto l'altra, a tutta larghezza, e «Altro» sta a destra sulla riga dell'ultima. Le pillole della stessa riga hanno la stessa altezza. Nessuna parola si spezza: una pillola cresce in altezza e porta il testo a capo fra le parole.
 
@@ -416,4 +466,4 @@ Da D-019 i token hanno **due livelli**. Le primitive (BaPaletteTokens, BaPrimiti
 
 La **vibrazione** resta fuori, ed è l'unica assenza voluta: è la §8.4 del brief e merita un passaggio suo. In un'app dove la voce arriva a telefono in tasca, il tocco aptico è un canale di uscita vero — dire "è entrato qualcuno" senza accendere lo schermo — non la vibrazione di conferma di un pulsante. Deciderla insieme al resto la ridurrebbe a quello.
 
-Da verificare su telefono vero, nell'ordine: il fondo della catena di cessione a scala 2,0 con otto persone (dove arriva la scala, e a che punto spariscono le iniziali), il glifo della voce mutata a 28 pt (32 di ripiego), l'anello di focus accanto a quello della voce sulla stessa bolla, l'assestamento a 320 ms con debounce 4 s, e la leggibilità di errore/testo \#E4705B sopra fondo/stanza al buio.
+Da verificare su telefono vero, nell'ordine: il fondo della catena di cessione a scala 2,0 con otto persone (dove arriva la scala, e a che punto spariscono le iniziali), il glifo della voce mutata a 28 pt (32 di ripiego), l'anello di focus accanto a quello della voce sulla stessa bolla, l'assestamento a 320 ms con debounce 4 s, e la leggibilità di <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">errore/testo</span> \#E4705B sopra fondo/stanza al buio.

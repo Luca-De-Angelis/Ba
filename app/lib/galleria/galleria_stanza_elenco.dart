@@ -193,7 +193,6 @@ class _GalleriaStanzaElencoState extends State<GalleriaStanzaElenco> {
           const BaRigaDen(
             nome: 'Cucina di notte',
             marcatore: 'Entra chiunque · 5 sul palco · 14 in ascolto',
-            frase: 'Marta sta parlando',
             presenze: 5,
             tinte: [0, 1, 2],
             sagome: [0, 1, 2],

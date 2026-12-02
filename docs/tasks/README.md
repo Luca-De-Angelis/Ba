@@ -33,7 +33,7 @@ Un file per task, `NNN-nome.md`, al massimo una pagina, nel formato di `_templat
 | 014c | `014c-token-creare-den.md` — applicare i token e i documenti del 014: `BaCreazioneTokens` | Claude Code | Concluso |
 | 015 | Coda e attesa: mettiti in coda, «Le tue code», sotto-DEN d'attesa, posto conservato, permanenza massima (consegna in `design/handoff/015/`) | Claude Design | Concluso |
 | 015b | Correzioni al 015 (consegna in `design/handoff/015/changelog-015b.md`) | Claude Design | Concluso |
-| 015c | `015c-token-coda.md` — applicare i token e i documenti del 015: `BaCodaTokens` e i token di «Altro» | Claude Code | In corso |
+| 015c | `015c-token-coda.md` — applicare i token e i documenti del 015: `BaCodaTokens` e i token di «Altro» | Claude Code | Concluso |
 | 016 | Scoperta | Claude Design | Brief da scrivere (numero provvisorio) |
 | 017 | Creator | Claude Design | Brief da scrivere (numero provvisorio) |
 | 018 | Podcast condivisi | Claude Design | Brief da scrivere (numero provvisorio) |
@@ -55,17 +55,19 @@ Un file per task, `NNN-nome.md`, al massimo una pagina, nel formato di `_templat
 | 036c | `036c-applicare-036.md` — Portare il consolidamento 2 (036) nel codice e nei documenti: la barra misurata, i titoli, «In ascolto», il movimento da `durata()` | Claude Code | Concluso |
 | 037 | `037-autorizzazioni.md` — Autorizzazione a parlare al volo: la pagina «Autorizzazioni», la revoca in un solo passo, il passo facoltativo a fine registrazione (D-056, D-057, D-058) | Claude Design | Concluso |
 | 037c | `037c-applicare-037.md` — Applicare il 037: token, documenti, decisioni e prototipo (la revoca al posto di «Torna ascoltatore») | Claude Code | Concluso |
+| 038 | `038-consolidamento-3.md` — Consolidamento 3 del design: i nomi fuori dall'elenco, «● Disponibile», l'aggancio a 56, «Zona abituale» e «Temi» che valgono subito, l'avviso per lingua (D-059) | Claude Design | Concluso |
+| 038c | `038c-applicare-038.md` — Portare il consolidamento 3 (038) nel codice e nei documenti | Claude Code | In corso |
 | 031 | Scoperta: la home, «Disponibile a chiacchierare», gli avvisi sui DEN e la posizione (proposta) | Claude Design | Concluso |
 | 034 | `034-scoperta-codice.md` — Scoperta: applicare il 031 e costruire i componenti (`BaRichiestaPermesso`, il motivo di `BaRigaDen`, «● Disponibile» di `BaRigaPersona`, galleria «Scoperta») | Claude Code | Concluso |
-| 024c | `024c-persone-inviti-prototipo.md` — Persone e inviti nel prototipo, testi allineati ai prototipi, test più leggeri | Claude Code | In corso |
+| 024c | `024c-persone-inviti-prototipo.md` — Persone e inviti nel prototipo, testi allineati ai prototipi, test più leggeri | Claude Code | Concluso |
 | 024a | `024-prototipo-navigabile.md` — Prototipo navigabile, prima parte: struttura, accesso, elenco, stanza, «diventa partecipante», impostazioni | Claude Code | Concluso |
 | 024b | Prototipo navigabile, seconda parte: coda, creazione e «Gestisci», simulazioni, account chiuso, schermo bloccato (nello stesso brief 024) | Claude Code | Concluso |
 | 024d | `024d-scoperta-prototipo.md` — La scoperta nel prototipo: home, temi e lingue, «Disponibile a chiacchierare», persone disponibili (024e: avvisi e posizione) | Claude Code | Concluso |
 | 024e | Avvisi sui DEN e posizione nel prototipo (seconda parte del 024d) | Claude Code | Concluso |
 | 025 | `025-handoff.md` — Documentazione di handoff per il team di sviluppo | Claude Code | Concluso |
-| 026 | `026-handoff-finale.md` — Aggiornamento finale della documentazione di handoff (rilettura di `docs/handoff/`, `aperte.md` come lista unica, percorsi del prototipo, test della documentazione) | Claude Code | In corso |
+| 026 | `026-handoff-finale.md` — Aggiornamento finale della documentazione di handoff (rilettura di `docs/handoff/`, `aperte.md` come lista unica, percorsi del prototipo, test della documentazione) | Claude Code | Concluso |
 | 027 | `027-aggiornamento-design.md` — Aggiornamento dei design 013–015 | Claude Design | Concluso |
-| 027c | `027c-applicare-027.md` — Applicare l'esito del 027: token, documenti di design, glossario e «aperte» | Claude Code | In corso |
+| 027c | `027c-applicare-027.md` — Applicare l'esito del 027: token, documenti di design, glossario e «aperte» | Claude Code | Concluso |
 | 028 | `028-registro-decisioni.md` — Registro delle decisioni degli stakeholder (D-035…D-054) nella documentazione | Claude Code | Concluso |
 
 Da qui in avanti fanno fede questi file Markdown, non le versioni in Claude Docs.

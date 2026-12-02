@@ -59,7 +59,7 @@ class BaPuntoAggancio extends StatelessWidget {
       raggio: BaCreazioneTokens.aggancioRaggio,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
-          minHeight: BaCreazioneTokens.aggancioAltezza,
+          minHeight: BaScopertaTokens.aggancioAltezzaMin,
           minWidth: double.infinity,
         ),
         child: Padding(

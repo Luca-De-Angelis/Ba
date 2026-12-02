@@ -67,9 +67,9 @@ void main() {
       expect(_sagomeVuote(tester), 0);
     });
 
-    testWidgets('la frase sotto (chi parla) è facoltativa', (tester) async {
-      await tester.pumpWidget(_app(_viva(frase: 'Marta sta parlando')));
-      expect(find.text('Marta sta parlando'), findsOneWidget);
+    testWidgets('la frase sotto è facoltativa', (tester) async {
+      await tester.pumpWidget(_app(_viva(frase: 'Vuoto. Puoi restare e ti avviso.')));
+      expect(find.text('Vuoto. Puoi restare e ti avviso.'), findsOneWidget);
     });
   });
 
@@ -91,9 +91,9 @@ void main() {
 
   group('nessun numero che accumula', () {
     testWidgets('il componente non stampa cifre sue: ogni testo è quello del chiamante', (tester) async {
-      await tester.pumpWidget(_app(_viva(presenze: 5, marcatore: 'Entra chiunque · sul palco', frase: 'Marta sta parlando')));
+      await tester.pumpWidget(_app(_viva(presenze: 5, marcatore: 'Entra chiunque · sul palco', frase: 'Vuoto. Puoi restare e ti avviso.')));
       final testi = tester.widgetList<Text>(find.descendant(of: find.byType(BaRigaDen), matching: find.byType(Text))).map((t) => t.data!).toList();
-      expect(testi, ['Cucina di notte', 'ENTRA CHIUNQUE · SUL PALCO', 'Marta sta parlando']);
+      expect(testi, ['Cucina di notte', 'ENTRA CHIUNQUE · SUL PALCO', 'Vuoto. Puoi restare e ti avviso.']);
       for (final t in testi) {
         expect(RegExp(r'\d').hasMatch(t), isFalse, reason: t);
       }
@@ -134,7 +134,7 @@ void main() {
     for (final larghezza in [360.0, 744.0]) {
       testWidgets('a 2,0 su ${larghezza.round()} dp: nulla si taglia né sborda', (tester) async {
         await tester.pumpWidget(_app(
-          _viva(frase: 'Marta sta parlando e la serata va avanti da un po\'', marcatore: 'Entra chiunque · 5 sul palco · 14 in ascolto'),
+          _viva(frase: 'Puoi restare e ti avviso, e la serata va avanti da un po\'', marcatore: 'Entra chiunque · 5 sul palco · 14 in ascolto'),
           testo: BaScalaTokens.maxTesto,
           larghezza: larghezza,
         ));

@@ -176,11 +176,10 @@ class _GalleriaScopertaState extends State<GalleriaScoperta> {
             tinte: [3, 4, 5],
             sagome: [1, 2, 3],
           ),
-          _etichetta('«vicino a te», con una frase'),
+          _etichetta('«vicino a te»'),
           const BaRigaDen(
             nome: 'Chiacchiere in cortile',
             marcatore: 'vicino a te · entra chiunque · 2 sul palco',
-            frase: 'Marta sta parlando',
             motivo: 'Perché: tema Musica',
             presenze: 2,
             tinte: [6, 7],
@@ -221,7 +220,7 @@ class _GalleriaScopertaState extends State<GalleriaScoperta> {
           ] else ...[
             _etichetta('acceso: la riga di stato, una frase e «Spegni»'),
             BaRigaImpostazione.stato(
-              titolo: 'Sei disponibile a chiacchierare',
+              titolo: '● Disponibile',
               frase: 'Compari fra le persone da invitare.',
               azione: 'Spegni',
               onAzione: () => setState(() => _disponibile = false),

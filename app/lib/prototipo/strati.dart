@@ -27,8 +27,14 @@ class BannerNotifica extends StatelessWidget {
       TipoBanner.postoLibero => T.bannerPosto(nome),
       TipoBanner.richiamo => T.bannerRichiamo(chi, nome),
       TipoBanner.invito => T.bannerInvito(nome, chi),
-      TipoBanner.avviso => T.bannerAvviso(stato.denPerId(b.den)?.tema ?? ''),
+      TipoBanner.avviso => _fraseAvviso(stato, stato.denPerId(b.den)),
     };
+  }
+
+  /// La frase di un avviso: del tema se il tema corrisponde, altrimenti della lingua (un solo avviso per DEN).
+  static String _fraseAvviso(StatoProto stato, Den? d) {
+    if (d == null) return '';
+    return stato.avvisoPerTema(d) ? T.bannerAvviso(d.tema ?? '') : T.bannerAvvisoLingua(d.lingua ?? '');
   }
 
   @override
@@ -36,12 +42,14 @@ class BannerNotifica extends StatelessWidget {
     final stato = ProtoScope.of(context);
     final margine = BaLayoutTokens.margine(MediaQuery.of(context).size.width);
     final frase = testo(stato, banner);
+    // Un avviso ha il nome del DEN come titolo (031 N6 e N6 bis): il banner non ha azioni e non nomina mai una persona.
+    final tit = banner.tipo == TipoBanner.avviso ? stato.denPerId(banner.den)?.nome : null;
     return Padding(
       padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.m, margine, 0),
       child: Semantics(
         liveRegion: true,
         child: BaTouchable(
-          semanticsLabel: frase,
+          semanticsLabel: tit == null ? frase : '$tit. $frase',
           onTap: () => usaBanner(stato),
           raggio: BaRaggioTokens.foglio,
           child: Container(
@@ -52,7 +60,17 @@ class BannerNotifica extends StatelessWidget {
               borderRadius: BorderRadius.circular(BaRaggioTokens.foglio),
               border: Border.all(color: BaColorTokens.filettoMarcato),
             ),
-            child: Text(frase, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo)),
+            child: tit == null
+                ? Text(frase, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo))
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(tit, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo)),
+                      const SizedBox(height: BaSpazioTokens.xxs),
+                      Text(frase, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
+                    ],
+                  ),
           ),
         ),
       ),

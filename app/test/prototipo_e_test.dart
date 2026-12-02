@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:ba/design_system/foglio.dart';
+import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/chip_scelta.dart';
 import 'package:ba/design_system/riga_den.dart';
 import 'package:ba/design_system/tokens.dart';
@@ -92,7 +94,7 @@ void main() {
       stato.impostaPermessoNotifiche(PermessoSistema.consentito);
       await tester.pump();
       expect(pillolaDi(tester, T.simAvviso).onTap, isNull, reason: 'passo: nessun tema');
-      expect(_testo('nessun tema scelto'), findsOneWidget, reason: 'passo: la ragione');
+      expect(_testo('nessun tema né lingua scelti'), findsOneWidget, reason: 'passo: la ragione');
       stato.scegliTema('Cucina');
       await tester.pump();
       expect(pillolaDi(tester, T.simAvviso).onTap, isNotNull, reason: 'passo: ora è attivo');
@@ -113,6 +115,31 @@ void main() {
       expect(find.text(frase), findsNothing, reason: 'passo: il banner se ne va');
     });
 
+    // passo: l'avviso per lingua: titolo il nome del DEN, la frase della lingua, senza azioni; se c'è anche il tema, un solo avviso con la frase del tema
+    await passo('l\x27avviso per lingua: titolo il nome del DEN, la frase della lingua, senza azioni; con il tema, un solo avviso con la frase del tema', () async {
+      stato.scegliTema('Cucina');
+      stato.scegliTema('Musica');
+      stato.scegliLingua('tedesco');
+      stato.scegliTema('Cucina');
+      stato.scegliTema('Musica');
+      await tester.pump();
+      await tocca(tester, T.simAvviso);
+      expect(find.text(T.bannerAvvisoLingua('tedesco')), findsOneWidget, reason: 'passo: la frase della lingua');
+      expect(find.text('Radio insonni'), findsWidgets, reason: 'passo: il titolo è il nome del DEN');
+      expect(find.textContaining('sul tema'), findsNothing, reason: 'passo: un solo avviso, quello della lingua');
+      stato.togliBanner();
+      stato.scegliTema('Notte');
+      stato.arrivaUnAvviso();
+      await tester.pump();
+      expect(find.text(T.bannerAvviso('Notte')), findsOneWidget, reason: 'passo: con il tema vale la frase del tema');
+      expect(find.textContaining('in tedesco'), findsNothing, reason: 'passo: mai due frasi per lo stesso DEN');
+      stato.togliBanner();
+      stato.scegliTema('Notte');
+      stato.scegliLingua('tedesco');
+      stato.scegliTema('Cucina');
+      await tester.pump();
+    });
+
     // passo: da una stanza l'avviso apre «Vuoi passare di qua?», senza «pochi secondi»; «Passa» porta nel DEN avvisato
     await passo('da una stanza l\'avviso apre «Vuoi passare di qua?», senza «pochi secondi»; «Passa» porta nel DEN avvisato', () async {
       stato.scegliTema('Musica');
@@ -122,6 +149,12 @@ void main() {
       await sale(tester);
       expect(inFoglio(T.avvisoTitolo('Fra due turni')), findsOneWidget, reason: 'passo: il titolo');
       expect(inFoglio(T.richiamoP1), findsOneWidget, reason: 'passo: la frase');
+      final passaDi = tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.passa)).first);
+      final restaDi = tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.restaQui)).first);
+      expect(passaDi.variante, BaVariantePillola.attiva, reason: 'passo: K6, «Passa» a filetto (come il 015: 038 punto 7)');
+      expect(restaDi.variante, BaVariantePillola.spenta, reason: 'passo: K6, «Resta qui» come nel 015');
+      expect(passaDi.onTap, isNotNull, reason: 'passo: K6, «Passa» attiva');
+      expect(restaDi.onTap, isNotNull, reason: 'passo: K6, «Resta qui» attiva');
       expect(find.textContaining('pochi secondi'), findsNothing, reason: 'passo: nessuna finestra di secondi');
       await nelFoglio(tester, T.passa);
       await sale(tester);
@@ -181,12 +214,16 @@ void main() {
       expect(find.byType(BaRigaDen), findsNWidgets(stato.denVisibili.length), reason: 'passo: nessuna riga in meno');
     });
 
-    // passo: «Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Indietro» c'è
+    // passo: «Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Chiudi» c'è
     await passo('«Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Indietro» c\'è', () async {
       await tocca(tester, T.cambia);
       expect(stato.corrente.pagina, Pagina.zona, reason: 'passo: la pagina della zona');
       expect(find.byType(BaChipScelta), findsNWidgets(3), reason: 'passo: tre zone');
       expect(find.text(T.zonaFrase), findsOneWidget, reason: 'passo: una zona, mai un indirizzo');
+      expect(find.textContaining('La scelta vale subito.'), findsOneWidget, reason: 'passo: la frase singolare del design');
+      expect(find.text(T.indietro), findsNothing, reason: 'passo: l’azione in fondo è «Chiudi»');
+      expect(pillolaDi(tester, T.chiudi).variante, BaVariantePillola.spenta, reason: 'passo: «Chiudi» è il filetto delle altre azioni');
+      expect(pillolaDi(tester, T.chiudi).onTap, isNotNull, reason: 'passo: «Chiudi» è attiva');
       await tester.enterText(find.byType(EditableText).first, 'mon');
       await tester.pump();
       expect(find.byType(BaChipScelta), findsOneWidget, reason: 'passo: la ricerca restringe');
@@ -196,7 +233,7 @@ void main() {
       expect(stato.zona, 'Milano sud', reason: 'passo: scelta');
       final scelti = tester.widgetList<BaChipScelta>(find.byType(BaChipScelta)).where((c) => c.scelto).map((c) => c.testo);
       expect(scelti, ['Milano sud'], reason: 'passo: una sola zona');
-      await tocca(tester, T.indietro);
+      await tocca(tester, T.chiudi);
       expect(find.text(T.zonaAbitualeMessaggio('Milano sud')), findsOneWidget, reason: 'passo: la home dice la nuova zona');
       final sud = stato.denVisibili.where((d) => d.zona == 'Milano sud').length;
       expect(_marcatore('zona abituale · '), findsNWidgets(sud), reason: 'passo: i DEN di Milano sud');
@@ -260,6 +297,26 @@ void main() {
       s.togliBanner();
       s.arrivaUnAvviso();
       expect(s.banner, isNull, reason: 'avvisi spenti');
+    });
+
+    test('l\x27avviso per lingua: un solo avviso per DEN, la frase del tema se corrisponde il tema, quella della lingua solo se corrisponde la lingua', () {
+      final s = StatoProto()
+        ..finisciAccesso('Sara')
+        ..daiLAutorizzazione()
+        ..consentiAvvisi();
+      s.scegliLingua('tedesco');
+      expect(s.ragioneAvvisoInattivo, isNull, reason: 'la sola lingua basta');
+      expect(s.denPerAvviso?.id, 'radio');
+      expect(s.avvisoPerLingua(s.denPerAvviso!), isTrue);
+      expect(s.avvisoPerTema(s.denPerAvviso!), isFalse);
+      s.scegliLingua('tedesco');
+      s.scegliLingua('italiano');
+      expect(s.denPerAvviso?.id, 'cucina');
+      s.entraInDen(s.denPerId('cucina')!);
+      expect(s.denPerAvviso?.id, 'fra', reason: '«Corridoio lungo» è su invito: mai per un privato');
+      s.scegliTema('Musica');
+      expect(s.avvisoPerTema(s.denPerAvviso!), isTrue, reason: 'tema e lingua insieme: vale il tema');
+      expect(s.avvisoPerLingua(s.denPerAvviso!), isFalse, reason: 'una sola frase per DEN');
     });
 
     test('il marcatore della posizione: «vicino a te» solo con la posizione, «zona abituale» solo senza e solo nella zona', () {

@@ -75,7 +75,7 @@ void main() {
   testWidgets('«Disponibile a chiacchierare»: la conferma ha la frase corretta, «Accendi» accende, «Spegni» spegne, «Non ora» no', (tester) async {
     final semantica = tester.ensureSemantics();
     await _apri(tester);
-    expect(find.text('Sei disponibile a chiacchierare'), findsNothing);
+    expect(find.text('● Disponibile'), findsNothing);
     await _tocca(tester, 'SPENTO');
     await _sale(tester);
     expect(find.byType(BaFoglio), findsOneWidget);
@@ -87,21 +87,21 @@ void main() {
 
     await _tocca(tester, 'Non ora');
     await _sale(tester);
-    expect(find.text('Sei disponibile a chiacchierare'), findsNothing, reason: '«Non ora» non accende');
+    expect(find.text('● Disponibile'), findsNothing, reason: '«Non ora» non accende');
 
     await _tocca(tester, 'SPENTO');
     await _sale(tester);
     await _tocca(tester, 'Accendi');
     await _sale(tester);
-    expect(find.text('Sei disponibile a chiacchierare'), findsOneWidget);
+    expect(find.text('● Disponibile'), findsOneWidget);
     expect(find.text('Compari fra le persone da invitare.'), findsOneWidget);
     // passo: per lo screen reader la riga di stato legge titolo e frase e l'azione come pulsante, mai «negata»
-    expect(find.bySemanticsLabel('Sei disponibile a chiacchierare. Compari fra le persone da invitare.'), findsOneWidget);
+    expect(find.bySemanticsLabel('● Disponibile. Compari fra le persone da invitare.'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('negat', caseSensitive: false)), findsNothing);
     expect(find.bySemanticsLabel('Spegni'), findsOneWidget);
     semantica.dispose();
     await _tocca(tester, 'Spegni');
-    expect(find.text('Sei disponibile a chiacchierare'), findsNothing);
+    expect(find.text('● Disponibile'), findsNothing);
     expect(find.text('Disponibile a chiacchierare'), findsOneWidget);
   });
 

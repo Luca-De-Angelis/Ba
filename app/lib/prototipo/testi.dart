@@ -467,7 +467,7 @@ abstract final class T {
   static const String disponibileP3 = 'Si spegne con un tocco, e da solo quando entri in un DEN.';
   static const String accendi = 'Accendi';
   static const String spegni = 'Spegni';
-  static const String statoDisponibileTitolo = 'Sei disponibile a chiacchierare';
+  static const String statoDisponibileTitolo = '● Disponibile';
   static const String statoDisponibileFrase = 'Compari fra le persone da invitare.';
   static const String disponibileIntrovabile = 'Sei disponibile, ma con «Nessuno» non ti trova nessuno. Scegli «Chi conosco» o «Tutti» per ricevere inviti.';
   static const String cambiaChiPuoTrovarmi = 'Cambia chi può trovarmi';
@@ -502,6 +502,8 @@ abstract final class T {
   static const String notificheSpente = 'Le notifiche di BA sono spente dal telefono: gli avvisi non arrivano.';
   static const String avvisiPersone = 'Per le persone c\'è il richiamo, che parte spento.';
   static String bannerAvviso(String tema) => 'Si è aperto un DEN sul tema $tema.';
+  // Per la lingua (031 N6 bis, task 038): titolo il nome del DEN, e questa frase; senza azioni; mai per un DEN privato né per una persona.
+  static String bannerAvvisoLingua(String lingua) => 'Si è aperto un DEN in $lingua.';
   static String avvisoTitolo(String den) => 'Si è aperto $den';
 
   // La posizione (Z1–Z4): una zona, mai distanze da persone
@@ -519,7 +521,8 @@ abstract final class T {
   static const String cambia = 'Cambia';
   static const String zonaAbituale = 'Zona abituale';
   static const String zonaSotto = 'Una zona, mai un indirizzo.';
-  static const String zonaFrase = 'Si usa una zona, mai un indirizzo.';
+  static const String zonaFrase = 'Si usa una zona, mai un indirizzo. La scelta vale subito.';
+  static const String scelteValgonoSubito = 'Le scelte valgono subito.';
   static const String zonaSegnaposto = 'Una zona';
   static const List<String> zoneScelta = ['Milano nord', 'Milano sud', 'Monza'];
 
@@ -532,7 +535,7 @@ abstract final class T {
   static const String simRevocaB = 'revoca da dentro: esce dal DEN';
   static const String simVarianteA = 'revoca: resta in ascolto';
   static const String simVarianteB = 'revoca: esce dal DEN';
-  static const String simAvviso = 'si apre un DEN su un tema che ho scelto';
+  static const String simAvviso = 'si apre un DEN su un tema o una lingua che ho scelto';
 
   // ------------------------------------------------------------- strumento (non è il prodotto)
   static const String strumentoTitolo = 'Strumento';

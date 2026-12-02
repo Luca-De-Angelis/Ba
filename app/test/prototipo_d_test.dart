@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/foglio.dart';
+import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/marcatore.dart';
 import 'package:ba/design_system/messaggio.dart';
 import 'package:ba/design_system/punto_aggancio.dart';
@@ -69,20 +70,30 @@ void main() {
     await passo('«Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta', () async {
       await tocca(tester, 'Impostazioni');
       expect(find.text('Lingue'), findsNothing, reason: 'passo: la riga non si chiama «Lingue»: c\'è già «Lingua»');
+      expect(find.text('Lingue dei DEN'), findsOneWidget, reason: 'passo: 038 punto 5, la riga delle impostazioni si chiama «Lingue dei DEN»');
       await tocca(tester, T.temiRiga);
       expect(_taglia(tester, T.temiTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
       await tocca(tester, 'Musica');
       expect(stato.temi, {'Cucina', 'Musica'}, reason: 'passo: Musica scelto');
       await tocca(tester, 'Musica');
       expect(stato.temi, {'Cucina'}, reason: 'passo: Musica tolto');
-      await tocca(tester, T.indietro);
+      expect(find.text(T.scelteValgonoSubito), findsOneWidget, reason: 'passo: Temi dice che le scelte valgono subito (038)');
+      expect(find.text(T.indietro), findsNothing, reason: 'passo: l’azione in fondo è «Chiudi», non «Indietro»');
+      final chiudi = pillolaDi(tester, T.chiudi);
+      expect(chiudi.variante, BaVariantePillola.spenta, reason: 'passo: «Chiudi» è il filetto delle altre azioni');
+      expect(chiudi.onTap, isNotNull, reason: 'passo: «Chiudi» è attiva, non disabilitata');
+      await tocca(tester, T.chiudi);
+      expect(find.text('1 scelto'), findsNWidgets(2), reason: 'passo: le righe «Temi» e «Lingue dei DEN» mostrano il valore al ritorno (un tema, una lingua)');
       await tocca(tester, T.lingueRiga);
+      expect(find.text('Lingue dei DEN'), findsWidgets, reason: 'passo: 038 punto 5, anche il titolo della pagina');
+      expect(find.text('Lingue'), findsNothing, reason: 'passo: 038 punto 5, mai «Lingue» da sole');
       expect(_taglia(tester, T.lingueTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
       await tocca(tester, 'Italiano');
       expect(stato.lingue, isEmpty, reason: 'passo: «Italiano» tolto');
       await tocca(tester, 'Tedesco');
       expect(stato.lingue, {'tedesco'}, reason: 'passo: «Tedesco» scelto');
-      await tocca(tester, T.indietro);
+      expect(find.text(T.scelteValgonoSubito), findsOneWidget, reason: 'passo: anche Lingue dei DEN');
+      await tocca(tester, T.chiudi);
       await tocca(tester, T.indietro);
       expect(find.text('Perché: in tedesco'), findsOneWidget, reason: 'passo: Radio insonni è proposta per la lingua');
     });
@@ -198,6 +209,9 @@ void main() {
       await sale(tester);
       expect(inFoglio('Invita Davide'), findsOneWidget, reason: 'passo: il foglio');
       expect(inFoglio(T.creaDenPerInvitareFrase('Davide')), findsOneWidget, reason: 'passo: la proposta');
+      expect(inFoglio("Per invitare Davide serve un DEN. Creane uno e Davide sarà nell'invito."), findsOneWidget, reason: 'passo: 038 punto 6, parola per parola');
+      expect(find.descendant(of: find.byType(BaFoglio), matching: find.text('Invita Davide')), findsWidgets, reason: 'passo: titolo del foglio');
+      expect(tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.creaUnDen)).first).variante, BaVariantePillola.attiva, reason: 'passo: 038 punto 6, «Crea un DEN» a filetto (si può non farlo)');
       expect(find.textContaining('Cena senza fretta'), findsNothing, reason: 'passo: nessun DEN che non c\'è');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
@@ -355,5 +369,37 @@ void main() {
       expect(s.disponibile, isFalse);
       expect(s.disponibiliAltri, isEmpty);
     });
+  });
+
+  testWidgets('nessuna riga dell\x27elenco, di «Aperti ora» e di «Proposti per te» nomina chi parla; il richiamo e l\x27invito sì (D-059)', (tester) async {
+    final stato = await dentro(tester);
+    final semantica = tester.ensureSemantics();
+    final nomi = {
+      for (final d in denDiProva) for (final p in d.palco) ...[p.nome, p.nome.split(' ').first],
+    }..remove('Sara');
+    expect(nomi, isNotEmpty);
+
+    void nessunNome(String quando) {
+      final righe = find.byType(BaRigaDen);
+      expect(righe, findsNWidgets(stato.denVisibili.length), reason: quando);
+      for (final nome in nomi) {
+        expect(find.descendant(of: righe, matching: find.textContaining(nome)), findsNothing, reason: '$quando: il testo di una riga nomina $nome');
+        expect(find.bySemanticsLabel(RegExp('$nome[^.]*(sta parlando|parla)')), findsNothing, reason: '$quando: la semantica di una riga nomina $nome');
+      }
+      expect(find.textContaining('sta parlando'), findsNothing, reason: quando);
+    }
+
+    nessunNome('elenco di partenza');
+    await tocca(tester, T.simTemiEsempio);
+    expect(find.text('Perché: tema Cucina'), findsWidgets, reason: 'le proposte ci sono');
+    nessunNome('con «Proposti per te»');
+
+    stato.impostaRichiamo(true);
+    await tester.pump();
+    await tocca(tester, T.simRichiamo);
+    expect(find.textContaining("In Famiglia c'è "), findsOneWidget, reason: 'il richiamo nomina la persona');
+    await tocca(tester, T.simInvitoBa);
+    expect(find.text(T.bannerInvito('Cena senza fretta', 'Marta')), findsOneWidget, reason: 'l\x27invito nomina chi invita');
+    semantica.dispose();
   });
 }

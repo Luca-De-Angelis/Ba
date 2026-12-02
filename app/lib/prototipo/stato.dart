@@ -174,7 +174,6 @@ final List<Den> denDiProva = [
     nome: 'Cucina di notte',
     palco: _personeDiProva.sublist(0, 5),
     inAscolto: 14,
-    frase: 'Marta B. sta parlando',
     tema: 'Cucina',
     lingua: 'italiano',
     zona: 'Milano nord',
@@ -1132,22 +1131,28 @@ class StatoProto extends ChangeNotifier {
   /// Un avviso può arrivare solo con l'interruttore acceso e il permesso dato.
   bool get avvisiAttivi => avvisiAccesi && permessoNotifiche == PermessoSistema.consentito;
 
-  /// Il DEN dell'avviso: il primo DEN **pubblico** (un avviso non rivela un privato su invito) dove non sei già, su un tema scelto. Solo il tema:
-  /// il 031 disegna solo «sul tema Cucina» (proposta: per la lingua non c'è un testo d'avviso).
+  /// Il DEN dell'avviso: il primo DEN **pubblico** dove non sei già, su un tema **o una lingua** scelti (un avviso non
+  /// rivela un privato su invito, e mai una persona). Un DEN dà **un solo avviso**: se corrispondono tema e lingua vale la
+  /// frase del tema; quella della lingua solo se corrisponde la lingua e non il tema (ipotesi: il design non lo dice).
   Den? get denPerAvviso {
     for (final d in denVisibili) {
-      if (!d.suInvito && d.id != denCorrente?.id && d.tema != null && temi.contains(d.tema)) return d;
+      if (!d.suInvito && d.id != denCorrente?.id && (avvisoPerTema(d) || avvisoPerLingua(d))) return d;
     }
     return null;
   }
+
+  bool avvisoPerTema(Den d) => d.tema != null && temi.contains(d.tema);
+
+  /// La lingua conta solo se il tema non corrisponde: la frase è una sola.
+  bool avvisoPerLingua(Den d) => !avvisoPerTema(d) && d.lingua != null && lingue.contains(d.lingua);
 
   /// Del pannello: perché «si apre un DEN su un tema che ho scelto» è inattivo; nullo se si può.
   String? get ragioneAvvisoInattivo {
     if (!avvisiAccesi) return 'gli avvisi sui DEN sono spenti (Impostazioni)';
     if (permessoNotifiche == PermessoSistema.negato) return 'le notifiche sono spente dal telefono';
     if (permessoNotifiche == PermessoSistema.nonChiesto) return 'il permesso delle notifiche non è dato';
-    if (temi.isEmpty) return 'nessun tema scelto (Impostazioni › Temi)';
-    if (denPerAvviso == null) return 'nessun DEN nuovo sui tuoi temi';
+    if (temi.isEmpty && lingue.isEmpty) return 'nessun tema né lingua scelti (Impostazioni › Temi, Lingue dei DEN)';
+    if (denPerAvviso == null) return 'nessun DEN nuovo sui tuoi temi o sulle tue lingue';
     return null;
   }
 

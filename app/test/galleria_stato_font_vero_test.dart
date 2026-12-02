@@ -11,7 +11,7 @@ import 'package:ba/galleria/main_galleria.dart';
 // reale della pagina (task 034): il test con Ahem di `galleria_scoperta_test.dart` non dimostra dove sta
 // «Spegni». Import oltre widgets.dart solo qui: `services.dart` per `FontLoader` e `rootBundle`.
 
-const _titolo = 'Sei disponibile a chiacchierare';
+const _titolo = '● Disponibile';
 
 Future<void> _caricaFont() async {
   for (final nome in ['Regular', 'Medium', 'SemiBold']) {

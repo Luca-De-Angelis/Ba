@@ -32,7 +32,7 @@ void main() {
       final tratteggio = tester.widget<BaTratteggio>(find.byType(BaTratteggio));
       expect(tratteggio.raggio, BaCreazioneTokens.aggancioRaggio);
       expect(tratteggio.soloSopra, isFalse);
-      expect(tester.getSize(find.byType(BaPuntoAggancio)).height, greaterThanOrEqualTo(BaCreazioneTokens.aggancioAltezza));
+      expect(tester.getSize(find.byType(BaPuntoAggancio)).height, greaterThanOrEqualTo(BaScopertaTokens.aggancioAltezzaMin));
       expect(tester.getSize(find.byType(BaPuntoAggancio)).width, 360);
       expect(find.text('Qui, le persone da invitare'), findsOneWidget);
       expect(find.text('LA FONTE NON È DECISA'), findsOneWidget);
@@ -40,7 +40,8 @@ void main() {
 
     testWidgets('senza sottotitolo regge l\'altezza minima', (tester) async {
       await tester.pumpWidget(_app(const BaPuntoAggancio(titolo: 'Solo il titolo')));
-      expect(tester.getSize(find.byType(BaPuntoAggancio)).height, greaterThanOrEqualTo(BaCreazioneTokens.aggancioAltezza));
+      expect(tester.getSize(find.byType(BaPuntoAggancio)).height, greaterThanOrEqualTo(BaScopertaTokens.aggancioAltezzaMin));
+      expect(tester.getSize(find.byType(BaPuntoAggancio)).height, 56, reason: 'task 038: aggancioAltezzaMin (56), non 48');
     });
   });
 
