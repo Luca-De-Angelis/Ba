@@ -177,11 +177,11 @@ L'avviso «pass `warnIfMissed: false` to `tap()`» compare **13 volte in otto fi
 | `moduli/scheda_persona.dart:88`, `:89` | «Blocca», «Segnala» | sì: `(blocca, segnala) == (1, 1)` |
 | `moduli/touchable.dart:271` | `SizedBox` con la chiave `contenuto` | sì: nessun anello di focus, nessun focus |
 
-La causa è dedotta dallo stesso schema (stessi componenti di `galleria_test.dart`), **non misurata uno per uno**. **Proposta** (task a parte, nessun `expect` tolto): un aiuto condiviso `test/aiuti_tocco.dart` con `tocca(tester, finder)` che tocca il `BaTouchable` antenato se c'è; mai `warnIfMissed: false` per tacere l'avviso. **Stato: aperta.**
+**Dal task 038d i file che li contengono stanno in `app/test/moduli/` (i nomi sono già aggiornati qui, le righe sono le stesse; il numero resta 13: stessi file e stesse righe, riletti dallo stack trace prima e dopo lo spostamento).** La causa è dedotta dallo stesso schema (stessi componenti di `galleria_test.dart`), **non misurata uno per uno**. **Proposta** (task a parte, nessun `expect` tolto): un aiuto condiviso `test/aiuti_tocco.dart` con `tocca(tester, finder)` che tocca il `BaTouchable` antenato se c'è; mai `warnIfMissed: false` per tacere l'avviso. **Stato: aperta.**
 
 ## Da tenere presente
 
-- **La suite ha un tetto di 65 s** sulla macchina di Luca (era 50, poi 60: oltre mille test servono circa +40 s ogni cento; 53 s con 1016 test, 40 s con 967 prima del 034). Se lo supera, le misure con il font vero (`misure_font_vero_test`, `galleria_stato_font_vero_test`) si separano in un secondo comando, con l'OK di Luca, e non si tolgono. Vedi [regole](regole.md).
+- **La suite ha un tetto di 65 s** sulla macchina di Luca (era 50, poi 60: oltre mille test servono circa +40 s ogni cento; 53 s con 1016 test, 40 s con 967 prima del 034). Se lo supera, le misure con il font vero (`misure_font_vero_test`, `galleria_stato_font_vero_test`) si separano in un secondo comando, con l'OK di Luca, e non si tolgono. Vedi [regole](regole.md). **Dal 038d** il costo da controllare è il numero di file, non i test: vedi [regole](regole.md).
 - **Le ipotesi si tolgono prima del codice.** Il segno «ipotesi» sta nei prototipi; nel codice non c'è nessun segno. Il segno «ipotesi · da confermare» ha un token (`BaAccessoTokens.segno*`) ma nessun componente lo disegna.
 - **Le risposte che cambiano un valore** lo cambiano in `tokens.dart` e nel suo test, in un task: vedi «Come si aggiunge un token» in [architettura](architettura.md).
 - **Le risposte che contraddicono una decisione** (la 6 contro D-031 e la 10 contro D-011 sono ora D-041 e D-043; la 2 contro D-016 è ancora da definire, D-037; D-056 supera D-040) aprono una decisione nuova: l'assistente di codice si ferma e chiede, non decide.
