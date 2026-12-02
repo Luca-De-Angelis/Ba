@@ -535,4 +535,18 @@ void main() {
       expect(BaScopertaTokens.aggancioAltezzaMin, greaterThan(BaCreazioneTokens.aggancioAltezza));
     });
   });
+
+  group('autorizzazione a parlare (task 037, D-056, D-058)', () {
+    test('la revoca ha un solo passo di conferma: revocare è facile quanto dare il consenso (ipotesi, legale)', () {
+      expect(BaAutorizzazioniTokens.revocaPassiDiConferma, 1);
+    });
+
+    test('la revoca da dentro un DEN lascia in ascolto (variante A); la B fa uscire (ipotesi: decide Andrea)', () {
+      expect(BaAutorizzazioniTokens.revocaDaDentroRestaInAscolto, isTrue);
+    });
+
+    test('la revoca non si agevola: l\'azione ha sempre il filetto, mai la pillola chiara', () {
+      expect(BaAutorizzazioniTokens.revocaConFiletto, isTrue);
+    });
+  });
 }

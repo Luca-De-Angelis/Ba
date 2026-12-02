@@ -277,7 +277,7 @@ void main() {
       (tester) async {
         // passo: ho BA: banner, foglio, «Non ora» senza conseguenze, «Entra» fra il pubblico del DEN privato
         await passo('ho BA: banner, foglio, «Non ora» senza conseguenze, «Entra» fra il pubblico del DEN privato', () async {
-          final stato = await dentro(tester, partecipante: false);
+          final stato = await dentro(tester, autorizzato: false);
           await tocca(tester, 'arriva un invito (ho BA)');
           expect(
             find.text('Cena senza fretta · Invito di Marta.'),
@@ -316,7 +316,7 @@ void main() {
             reason: 'passo: fra il pubblico (D-041)',
           );
           expect(
-            stato.partecipante,
+            stato.puoParlare,
             isFalse,
             reason: 'passo: resta ascoltatore',
           );

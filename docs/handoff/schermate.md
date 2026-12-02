@@ -37,7 +37,7 @@ La struttura della stanza è fatta di `BaIntestazione` (nome e marcatore, cinque
 
 ## 2. Accesso: [Accesso 013](../../design/handoff/013/Accesso%20013.dc.html)
 
-L'accesso dell'ascoltatore con email (D-031), il percorso «diventa partecipante» (numero, SMS, consenso) e «Torna all'ascolto». Note in [`changelog.md`](../../design/handoff/013/changelog.md); correzioni del 013b in [`013b/changelog.md`](../../design/handoff/013b/changelog.md). Il suo changelog marca come «superato dal task 013» l'accesso della Fase 2 (5a); D-031 sostituisce D-002.
+L'accesso con email (D-031) e il flusso dell'autorizzazione a parlare al volo (numero, SMS, consenso). **«Torna all'ascolto» (T1–T4) e il cambio di tipo di account sono superati dal task 037 (D-056):** la revoca è in [§ 4 quinquies](#4-quinquies-autorizzazione-a-parlare-037). Note in [`changelog.md`](../../design/handoff/013/changelog.md); correzioni del 013b in [`013b/changelog.md`](../../design/handoff/013b/changelog.md). Il suo changelog marca come «superato dal task 013» l'accesso della Fase 2 (5a); D-031 sostituisce D-002.
 
 | Schermata | Che cosa mostra | Esistono | Mancano |
 | --- | --- | --- | --- |
@@ -49,9 +49,9 @@ L'accesso dell'ascoltatore con email (D-031), il percorso «diventa partecipante
 | P1 · sali-avviso | Sali sul palco: avviso su voce e testo | `BaFoglioPassi` (passo `avviso`), `BaPillola` | — |
 | P2 · sali-numero | Il numero | `BaFoglioPassi` (passo `numero`), `BaCampoTesto` (con il prefisso del chiamante), `BaPillola` | — |
 | P3 · sali-codice | Codice SMS (**rimovibile**) | `BaFoglioPassi` (passo `codice`), `BaCampoCodice` | — |
-| P4 · sali-consenso | Consenso a parlare: «il tuo account passa da ascoltatore a partecipante» (**ipotesi**: può servire un nuovo accesso, D-040) | `BaFoglioPassi` (passo `consenso`), `BaPillola` | — |
+| P4 · sali-consenso | Consenso a parlare: «Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.» (testo del 037; l'ipotesi del nuovo accesso è tolta) | `BaFoglioPassi` (passo `consenso`), `BaPillola` | — |
 | P5 · sali-sale | Sale a microfono spento (P6, «numero già verificato», è stata tolta, D-040) | la stanza (vedi 002 · 1 bis) | — |
-| T1–T4 · torna all'ascolto | Cambio di tipo di account dalle impostazioni: T1 la riga, T2 la prima conferma, T3 la seconda (**ipotesi**: nuovo accesso), T4 il risultato (D-040) | `BaPillola`, `BaRigaImpostazione` (`.azione`) | — |
+| ~~T1–T4 · torna all'ascolto~~ | **Tolti dal task 037 (D-056, supera D-040):** sostituiti dalla revoca in un solo passo (037 R1–R3, D1–D4) | — | — |
 
 Il foglio «Vuoi salire sul palco?» è **uno solo** che cresce passo per passo; ciò che sta sopra le azioni scorre, le azioni restano ancorate: è `BaFoglioPassi` (task 023a) sopra `BaFoglio`, con le altezze 0,80 e 0,62 (`BaAccessoTokens.foglioAltezza*`). Il passo lo dà il chiamante e «Non ora» c'è in ogni passo; al cambio di passo il focus va al titolo.
 
@@ -134,6 +134,18 @@ La home di chi ascolta («Proposti per te» e «Aperti ora»), «Disponibile a c
 | L1–L3 · persone disponibili | Una sezione di «Aggiungi persone», in ordine alfabetico, senza conteggio; «Invita»; stato vuoto | `BaRigaPersona` (`disponibile`, voce «Invita») | collegata nel prototipo (**024d**); senza una stanza aperta «Invita» propone «Crea un DEN» (proposta di Luca) |
 | N1–N7 · avvisi sui DEN | Il permesso, dopo il rifiuto, impostazioni, scelta dei temi, spenti dal telefono, notifica a schermo bloccato | `BaRichiestaPermesso`, `BaRigaImpostazione`, `BaChipScelta` | collegati nel prototipo (**024e**); la **notifica** è un banner (superficie di sistema) |
 | Z1–Z4 · posizione | Il permesso, il GPS rifiutato con la zona abituale, impostazioni, scelta della zona | `BaRichiestaPermesso`, `BaRigaImpostazione`, `BaSceltaDen` | collegata nel prototipo (**024e**): la zona è una pagina con ricerca e scelta singola |
+
+## 4 quinquies. Autorizzazione a parlare: [Autorizzazioni 037](../../design/handoff/037/Autorizzazioni%20037.dc.html)
+
+Chi ascolta **può diventare parlante al volo** (D-056, che supera D-040): non c'è più un tipo di account. L'autorizzazione si dà con il flusso di sempre (013 P1–P4, 014 R1–R2: cambiano solo i testi) e **si revoca in un solo passo** da Impostazioni → «Privacy e autorizzazioni» (il profilo non esiste: **ipotesi**), non in evidenza. **Sono ipotesi** (legale: un solo passo; Andrea con lo sviluppo: la revoca da dentro un DEN, A o B; Andrea: la lista dei nomi). «Ascoltatore» e «parlatore» **non sono nomi**: si dice «puoi parlare», «in ascolto». **Task 037c: collegate nel prototipo tutte le schermate.** I componenti **`BaPaginaAutorizzazioni` e `BaConfermaRevoca`** dell'inventario non sono costruiti (debito dell'handoff, in [aperte](aperte.md)): il prototipo li compone con `BaRigaImpostazione`, `BaFoglio.richiesta` e le pillole esistenti.
+
+| Schermata | Che cosa mostra | Esistono | Mancano |
+| --- | --- | --- | --- |
+| V1–V3 · pagina «Autorizzazioni» | Dove si trova (riga «Privacy e autorizzazioni»); con autorizzazione (riepilogo: cosa, quando, numero in parte nascosto; «Revoca» a filetto in fondo); senza (una frase, nessun tasto) | `BaRigaImpostazione` | collegata nel prototipo (**037c**); il componente `BaPaginaAutorizzazioni` non c'è |
+| R1–R3 · revoca | Un solo passo di conferma («Revoca l'autorizzazione» a filetto, «Non ora» alla pari); lo stato dopo; il rientro con il flusso completo | pagina composta dal chiamante, `BaPillola` | collegata nel prototipo (**037c**); il componente `BaConfermaRevoca` non c'è |
+| D1–D4 · revoca da dentro un DEN | **A** resta in ascolto (principale) · **B** esce | `BaFoglio.richiesta` | collegata nel prototipo con A e B (**037c**); decide Andrea con lo sviluppo |
+| G1–G3 · fine registrazione | «Vuoi poter parlare?» con «Verifica il numero ora» e «Non ora» alla pari; il consenso con «Acconsento e continuo»; «Non ora» all'elenco in ascolto (D-057) | `BaFoglioPassi`, `BaPillola` | collegata nel prototipo (**037c**) |
+| N1–N4 · nomi | Il marcatore dell'elenco («PUOI PARLARE» / «IN ASCOLTO»); la riga «Parlare» delle impostazioni (due frasi ferme) | `BaIntestazione`, `BaRigaImpostazione` | collegata nel prototipo (**037c**) |
 
 ## 5. Prototipi precedenti
 

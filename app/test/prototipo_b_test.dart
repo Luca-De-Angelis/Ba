@@ -360,11 +360,11 @@ void main() {
       });
       // passo: da ascoltatore passa prima dall\'accesso a parlare, poi dai passi della creazione
       await passo('da ascoltatore passa prima dall\'accesso a parlare, poi dai passi della creazione', () async {
-        final stato = await _dentro(tester, partecipante: false);
+        final stato = await _dentro(tester, autorizzato: false);
         await _tocca(tester, 'Crea un DEN');
         await _sale(tester);
         expect(
-          find.text('Per creare un DEN bisogna diventare partecipante'),
+          find.text('Per creare un DEN serve l\'autorizzazione a parlare'),
           findsOneWidget,
         );
         await _nelFoglio(tester, 'Continua');
@@ -392,7 +392,7 @@ void main() {
         await _nelFoglio(tester, 'Conferma');
         await _nelFoglio(tester, 'Acconsento e continuo');
         await _sale(tester);
-        expect(stato.partecipante, isTrue);
+        expect(stato.puoParlare, isTrue);
         expect(find.text('Che DEN vuoi creare?'), findsOneWidget);
       });
     });

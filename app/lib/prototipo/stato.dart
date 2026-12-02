@@ -10,9 +10,9 @@ import 'package:flutter/widgets.dart';
 
 import '../design_system/tokens.dart';
 
-/// Il tipo di account (D-040): un ascoltatore ascolta, un partecipante può
-/// parlare; «chiuso» è l'account chiuso dalla moderazione (D-049).
-enum Account { ascoltatore, partecipante, chiuso }
+/// Com'è andata l'ultima revoca dell'autorizzazione (037): fuori da un DEN, da dentro restando in ascolto (variante A)
+/// o uscendo dal DEN (variante B).
+enum EsitoRevoca { fuoriDaUnDen, restaInAscolto, uscitoDalDen }
 
 /// Il proprio ruolo nella stanza in cui si è.
 enum Ruolo { pubblico, inCoda, sulPalco }
@@ -58,6 +58,10 @@ enum Pagina {
   temi,
   lingue,
   zona,
+  // L'autorizzazione a parlare (037): la pagina, la conferma della revoca e il passo facoltativo a fine registrazione.
+  autorizzazioni,
+  revoca,
+  vuoiParlare,
 }
 
 /// Il permesso della rubrica (030 R1–R3): non ancora chiesto, rifiutato (senza colpa) o dato.
@@ -162,7 +166,7 @@ const List<Persona> _bloccateDiProva = [
 ];
 
 /// I DEN di prova (013 A6, 004): «Cucina di notte» con cinque sul palco, «Fra due
-/// turni» con due, «Radio insonni» vuoto e, solo per un partecipante, «Corridoio
+/// turni» con due, «Radio insonni» vuoto e, solo per chi può parlare, «Corridoio
 /// lungo» su invito.
 final List<Den> denDiProva = [
   Den(
@@ -236,37 +240,96 @@ class StatoProto extends ChangeNotifier {
 
   // ------------------------------------------------------------- l'account
 
-  Account account = Account.ascoltatore;
+  /// L'autorizzazione a parlare (037, D-056): non è un tipo di account. Chi non l'ha data ascolta; chi l'ha data può
+  /// comunque ascoltare, senza essere registrato. Parte falsa; la dà il flusso al volo (013 P1–P4) o il passo
+  /// facoltativo a fine registrazione (G1, D-057) e la toglie la revoca; tornare al login la azzera.
+  bool haAutorizzazione = false;
   String nickname = '';
   String email = '';
   bool onboardingFatto = false;
 
-  bool get partecipante => account == Account.partecipante;
+  /// Chi ha l'autorizzazione può parlare (sale sul palco o si mette in coda senza rifare il flusso).
+  bool get puoParlare => haAutorizzazione;
 
   void impostaEmail(String valore) {
     email = valore;
     notifyListeners();
   }
 
-  /// Dopo il consenso a parlare l'account passa da ascoltatore a partecipante (D-040).
-  void diventaPartecipante() {
-    if (account == Account.chiuso) return;
-    account = Account.partecipante;
+  /// Dopo il consenso a parlare l'autorizzazione è data (D-056): niente cambio di account e niente nuovo accesso.
+  void daiLAutorizzazione() {
+    haAutorizzazione = true;
+    revocaFatta = null;
     notifyListeners();
   }
 
-  /// «Torna all'ascolto» (D-040): chi parla esce dalla stanza.
-  void tornaAscoltatore() {
-    account = Account.ascoltatore;
-    if (denCorrente != null) esciDallaStanza();
+  /// La revoca dell'autorizzazione (037 R1–R3, D1–D4, D-056, D-058): **un solo passo** di conferma (il token
+  /// `revocaPassiDiConferma`), che il chiamante ha già avuto; questo metodo toglie l'autorizzazione e basta: non
+  /// cancella nulla, e per riaverla si rifà il flusso completo (013 P1–P4).
+  ///
+  /// Fuori da un DEN la pagina torna a «senza autorizzazione». Da dentro, con la variante **A** (il valore del token,
+  /// la proposta di Luca) si resta in ascolto: se parlavi scendi dal palco e il microfono si spegne, e si esce dalle
+  /// code, perché non si può più parlare. Con la **B** si esce dal DEN e si torna all'elenco. Nessun timer: la frase
+  /// ferma resta finché non cambia lo stato.
+  void revocaLAutorizzazione() {
+    if (!haAutorizzazione) return;
+    haAutorizzazione = false;
+    if (denCorrente == null) {
+      revocaFatta = EsitoRevoca.fuoriDaUnDen;
+    } else {
+      code = [];
+      posto = Posto.nessuno;
+      postoDen = null;
+      if (banner?.tipo == TipoBanner.postoLibero) banner = null;
+      if (revocaDaDentroRestaInAscolto) {
+        palco = [for (final p in palco) if (p.id != 'io') p];
+        ruolo = Ruolo.pubblico;
+        micAcceso = false;
+        lineaPersa = false;
+        postoPreso = false;
+        inGruppo = false;
+        // Si torna alla stanza, sopra la quale stavano le impostazioni e la pagina della revoca.
+        final i = _pila.lastIndexWhere((r) => r.pagina == Pagina.stanza);
+        if (i >= 0) _pila = _pila.sublist(0, i + 1);
+        revocaFatta = EsitoRevoca.restaInAscolto;
+      } else {
+        denCorrente = null;
+        invitoDa = null;
+        invitoDen = null;
+        _azzeraStanza();
+        _pila = const [Rotta(Pagina.elenco)];
+        revocaFatta = EsitoRevoca.uscitoDalDen;
+      }
+    }
     notifyListeners();
   }
 
-  /// Fine dell'accesso: si arriva all'elenco da ascoltatore (D-031).
+  /// Quale variante della revoca da dentro un DEN (D-056, aperto: decide Andrea con lo sviluppo). Il valore di
+  /// partenza è quello del token; il tasto del pannello lo cambia per provare anche la B.
+  bool revocaDaDentroRestaInAscolto = BaAutorizzazioniTokens.revocaDaDentroRestaInAscolto;
+
+  void cambiaVarianteRevoca() {
+    revocaDaDentroRestaInAscolto = !revocaDaDentroRestaInAscolto;
+    notifyListeners();
+  }
+
+  /// L'esito dell'ultima revoca, per la frase ferma «Hai revocato l'autorizzazione.» (nessun timer: si toglie quando
+  /// cambia lo stato: si dà di nuovo l'autorizzazione, si entra in una stanza, si torna al login).
+  EsitoRevoca? revocaFatta;
+
+  /// Dopo il nickname: il passo facoltativo «Vuoi poter parlare?» (037 G1, D-057). Da qui si va all'elenco con
+  /// [finisciAccesso], dando prima l'autorizzazione o no.
+  void vaiAlPassoParlare(String nome) {
+    nickname = nome;
+    onboardingFatto = true;
+    azzera(const Rotta(Pagina.vuoiParlare));
+  }
+
+  /// Fine dell'accesso: si arriva all'elenco, in ascolto o, se si è data l'autorizzazione a parlare, con la possibilità
+  /// di parlare (D-031, D-056).
   void finisciAccesso(String nome) {
     nickname = nome;
     onboardingFatto = true;
-    account = Account.ascoltatore;
     azzera(const Rotta(Pagina.elenco));
     // L'invito per chi non ha BA (030 I6): dopo l'accesso si entra nel DEN, fra il pubblico, senza passare dall'elenco.
     if (invitoPendente) {
@@ -278,7 +341,8 @@ class StatoProto extends ChangeNotifier {
 
   /// «Esci da BA»: si torna al login; lo stato riparte.
   void esciDaBa() {
-    account = Account.ascoltatore;
+    haAutorizzazione = false;
+    revocaFatta = null;
     email = '';
     nickname = '';
     denCorrente = null;
@@ -303,8 +367,8 @@ class StatoProto extends ChangeNotifier {
   /// I DEN: una copia, perché quelli creati e terminati non cambino i DEN di prova.
   final List<Den> den = [...denDiProva];
 
-  /// I DEN che l'elenco mostra: un privato su invito solo a un partecipante (D-041).
-  List<Den> get denVisibili => [for (final d in den) if (!d.suInvito || partecipante || d.creatoDaMe) d];
+  /// I DEN che l'elenco mostra: un privato su invito solo a chi può parlare (D-041).
+  List<Den> get denVisibili => [for (final d in den) if (!d.suInvito || puoParlare || d.creatoDaMe) d];
 
   Den? denCorrente;
 
@@ -356,6 +420,7 @@ class StatoProto extends ChangeNotifier {
   /// Entra in una stanza **come pubblico** (D-006), con il microfono spento; chi è già in coda lì ci resta.
   void entraInDen(Den d) {
     _alIngressoInUnDen();
+    revocaFatta = null;
     denCorrente = d;
     _azzeraStanza();
     palco = _palcoDi(d);
@@ -381,6 +446,7 @@ class StatoProto extends ChangeNotifier {
   /// «Passa» (015 K6): si lascia questo DEN per quello, a un posto solo alla volta (D-042).
   void passaA(Den d) {
     _alIngressoInUnDen();
+    revocaFatta = null;
     if (banner != null && banner!.den == d.id) banner = null;
     denCorrente = d;
     _azzeraStanza();

@@ -86,8 +86,11 @@ class _PrototipoAppState extends State<PrototipoApp> {
 
   void _tornaAllInizio() {
     setState(() {
+      // La variante della revoca è un'impostazione dello strumento, non dello stato finto: sopravvive al riavvio
+      // dello stato e torna al token solo con un riavvio completo dell'app.
+      final variante = _stato.revocaDaDentroRestaInAscolto;
       _stato.dispose();
-      _stato = StatoProto();
+      _stato = StatoProto()..revocaDaDentroRestaInAscolto = variante;
       _chiave = UniqueKey();
     });
   }
@@ -270,8 +273,9 @@ class _Pannello extends StatelessWidget {
         const _Simulazioni(),
         const SizedBox(height: BaSpazioTokens.l),
         Text(
-          '${stato.account.name} · ${stato.corrente.pagina.name}'
-          '${stato.denCorrente == null ? '' : ' · ${stato.ruolo.name}'}',
+          '${stato.puoParlare ? 'puoParlare' : 'inAscolto'} · ${stato.corrente.pagina.name}'
+          '${stato.denCorrente == null ? '' : ' · ${stato.ruolo.name}'}'
+          ' · ${stato.revocaDaDentroRestaInAscolto ? T.simVarianteA : T.simVarianteB}',
           style: BaTestoTokens.marcatore.copyWith(color: BaColorTokens.testoTerzo),
         ),
       ],
@@ -353,6 +357,7 @@ class _SimulazioniState extends State<_Simulazioni> {
       stato.avvisiAccesi,
       stato.ragioneAvvisoInattivo,
       stato.corrente.pagina,
+      stato.revocaDaDentroRestaInAscolto,
     ].join('|');
     if (firma != _firma || _albero == null) {
       _firma = firma;
@@ -478,6 +483,7 @@ class _SimulazioniState extends State<_Simulazioni> {
         acceso: stato.permessoPosizione == PermessoSistema.negato,
         onTap: () => stato.impostaPermessoPosizione(PermessoSistema.negato),
       ),
+      _Comando(testo: T.simRevocaB, acceso: !stato.revocaDaDentroRestaInAscolto, onTap: stato.cambiaVarianteRevoca),
       _Comando(
         testo: T.simHomeChiede,
         acceso: false,

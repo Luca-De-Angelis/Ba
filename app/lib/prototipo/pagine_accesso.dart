@@ -1,6 +1,6 @@
 // Le pagine dell'accesso (task 024a, prototipo 013): email → codice (con i suoi
-// errori) → prima di entrare → termini → nickname → elenco. L'account di base è da
-// ascoltatore (D-031). Niente autenticazione vera: il codice **123456** è giusto,
+// errori) → prima di entrare → termini → nickname → «Vuoi poter parlare?» (facoltativo, 037 G1) → elenco. Si entra
+// per ascoltare (D-031, D-056): l'autorizzazione a parlare si dà dopo, al volo. Niente autenticazione vera: il codice **123456** è giusto,
 // **000000** è scaduto, ogni altro è sbagliato (i documenti non ne definiscono uno:
 // proposta del task 024). Il nuovo invio resta in attesa finché si scrive di nuovo:
 // niente timer.
@@ -239,7 +239,7 @@ class _PaginaNicknameState extends State<PaginaNickname> {
 
   void _continua() {
     if (_vuoto) return;
-    ProtoScope.leggi(context).finisciAccesso(_nickname.text.trim());
+    ProtoScope.leggi(context).vaiAlPassoParlare(_nickname.text.trim());
   }
 
   @override

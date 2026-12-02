@@ -326,7 +326,7 @@ void main() {
       final s = StatoProto();
       expect(s.disponibile, isFalse);
       s.finisciAccesso('Sara');
-      s.diventaPartecipante();
+      s.daiLAutorizzazione();
       final vie = <void Function(StatoProto)>[
         (x) => x.entraInDen(x.denPerId('cucina')!),
         (x) => x.passaA(x.denPerId('fra')!),
