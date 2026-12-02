@@ -37,9 +37,9 @@ I testi dell'interfaccia sono in `lib/l10n/app_<lingua>.arb`, configurati da `l1
 - **Senza genere**: l'italiano non usa participi o aggettivi che dipendano dal genere di una persona (`docs/GLOSSARY.md`, «Genere grammaticale»): `Persona bloccata: {nome}`, non «{nome}, bloccata».
 - Gli altri quattro file hanno **solo i testi**: descrizioni e segnaposto stanno nell'italiano.
 
-**Come si aggiunge una chiave**: nell'italiano con descrizione e segnaposto; lo stesso testo tradotto in tutti gli altri file; un test come `test/l10n_palco_test.dart` che la prova nelle cinque lingue; il report del task elenca le chiavi nuove da far rivedere.
+**Come si aggiunge una chiave**: nell'italiano con descrizione e segnaposto; lo stesso testo tradotto in tutti gli altri file; un test come `test/moduli/l10n_palco.dart` che la prova nelle cinque lingue; il report del task elenca le chiavi nuove da far rivedere.
 
-**Come si aggiunge una lingua**: (1) `lib/l10n/app_<codice>.arb` (codice a due lettere) con `"@@locale": "<codice>"` e **tutte le stesse chiavi** dell'italiano, con gli stessi segnaposto, **senza** i `@chiave`; (2) `flutter gen-l10n`: la lingua entra da sola in `AppLocalizations.supportedLocales` (non c'è una lista da aggiornare a mano); (3) aggiungere il codice a `_lingue` nei test di `test/l10n_palco_test.dart`; (4) `dart run tool/revisione_traduzioni.dart` prepara il suo foglio di revisione in `docs/traduzioni/` (vedi il suo `README.md`); (5) i madrelingua rivedono **prima del rilascio** (`CLAUDE.md`). Il tedesco allunga le etichette fino al 30%: vale per ogni layout.
+**Come si aggiunge una lingua**: (1) `lib/l10n/app_<codice>.arb` (codice a due lettere) con `"@@locale": "<codice>"` e **tutte le stesse chiavi** dell'italiano, con gli stessi segnaposto, **senza** i `@chiave`; (2) `flutter gen-l10n`: la lingua entra da sola in `AppLocalizations.supportedLocales` (non c'è una lista da aggiornare a mano); (3) aggiungere il codice a `_lingue` nei test di `test/moduli/l10n_palco.dart`; (4) `dart run tool/revisione_traduzioni.dart` prepara il suo foglio di revisione in `docs/traduzioni/` (vedi il suo `README.md`); (5) i madrelingua rivedono **prima del rilascio** (`CLAUDE.md`). Il tedesco allunga le etichette fino al 30%: vale per ogni layout.
 
 ## Tablet e orientamento (D-020)
 

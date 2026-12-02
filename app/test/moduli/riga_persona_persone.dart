@@ -8,7 +8,7 @@ import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
 
 // L'estensione di BaRigaPersona del task 033 (prototipo 030): alias, voci e
-// interruttore. I test del task 023b (`riga_persona_test.dart`) e quelli di
+// interruttore. I test del task 023b (`moduli/riga_persona.dart`) e quelli di
 // «Gestisci» non si toccano: sono la rete di sicurezza.
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(

@@ -18,7 +18,7 @@ app/lib/
 ```
 
 - **`design_system/`** è tutto ciò che esiste oggi di prodotto: i token e 43 file di componenti (53 classi `Ba…` e `showBaFoglio`; più i quattro file esenti dal test: `tokens.dart`, `forma.dart`, `palco/disposizione.dart`, `passi_creazione.dart`). L'elenco completo, riga per riga, è in [componenti](componenti.md).
-- **`design_system/palco/disposizione.dart`** non è un widget: è la **funzione pura** `disponiPalco(persone, scatola, larghezzaSchermo)` che restituisce diametro e centri delle presenze (`BaDisposizionePalco`: `diametro`, `centri`, `sfora`). `BaPalco` la usa; i test la provano da sola (`palco_disposizione_test.dart`).
+- **`design_system/palco/disposizione.dart`** non è un widget: è la **funzione pura** `disponiPalco(persone, scatola, larghezzaSchermo)` che restituisce diametro e centri delle presenze (`BaDisposizionePalco`: `diametro`, `centri`, `sfora`). `BaPalco` la usa; i test la provano da sola (`moduli/palco_disposizione.dart`).
 - **`prototipo/`** è il prototipo navigabile (28 file): lo stato finto (`stato.dart`, `StatoProto`), le pagine e i fogli che compongono i componenti, i testi in un solo file (`testi.dart`, classe `T`), la cornice e il pannello dello strumento (`cornice.dart`), il punto da sostituire per le persone (`ganci.dart`). **Non è l'app**: compone `design_system/` con dati finti, non lo tocca e non è tradotto (un test vieta le dipendenze dalla galleria e dall'l10n). Come si naviga: [prototipo](prototipo.md).
 - **`galleria/`** è uno strumento di sviluppo, fuori dall'app e fuori dalle traduzioni (D-030). Non si porta in produzione: vedi [produzione](produzione.md).
 - **`l10n/`**: cinque lingue (IT, EN, FR, ES, DE), l'italiano è il file di riferimento (`template-arb-file: app_it.arb` in `app/l10n.yaml`). I componenti del design system **non importano le traduzioni**: i testi arrivano dal chiamante.
@@ -28,7 +28,7 @@ app/lib/
 I test stanno in `app/test/`: un file per componente (più i test dei token, delle traduzioni, della galleria, del prototipo e della disposizione del palco, e quello della documentazione di handoff). Sono test di widget, **senza golden**; niente immagini di riferimento nella repo. Due cose da sapere:
 
 - Alcuni test dipendono dal tempo (animazioni con durate esatte): la regola è «durata + 1 ms», perché un `AnimationController` finisce solo al primo fotogramma oltre la durata (lo dice anche la voce «Aggiornamento di Flutter» in [`DECISIONS.md`](../DECISIONS.md)).
-- `anteprima_disposizioni_test.dart` **scrive** il file `design/handoff/005/disposizioni.svg` quando gira: se l'output cambia, dopo `flutter test` quel file risulta modificato in `git status`.
+- `moduli/anteprima_disposizioni.dart` **scrive** il file `design/handoff/005/disposizioni.svg` quando gira: se l'output cambia, dopo `flutter test` quel file risulta modificato in `git status`.
 
 ## I principi
 
@@ -70,6 +70,6 @@ Tre cose, tutte in `tokens.dart` (fine del file, sezioni «tempo, payload» e «
 
 1. **Dove.** In `tokens.dart`, nella sezione che gli compete (colore, forma, presenza, tipografia, spazio e controlli, movimento…). Le classi di token finiscono in `Tokens`.
 2. **Due livelli.** Se esiste una primitiva (`BaPaletteTokens`, `BaPrimitiveTokens`), il token semantico la richiama (`_P.pietra100`, `_S.sp4`); non si scrive un valore nuovo. Se non esiste, è un'**eccezione**: un numero nel nome o un commento con il motivo. I colori non hanno un colore nuovo se si può comporre con le primitive (alfa compresa).
-3. **Il test.** Un caso in `tokens_test.dart` che fissa il valore e, dove serve, le relazioni (per esempio «la riga non scende sotto `areaMinima`»).
+3. **Il test.** Un caso in `moduli/tokens.dart` che fissa il valore e, dove serve, le relazioni (per esempio «la riga non scende sotto `areaMinima`»).
 4. **Il design.** `design/system/md/token.md` e il `.dc.html` corrispondente sono la motivazione e vengono da Claude Design: sono **copie di lettura**, e se divergono vince `tokens.dart`. Un cambiamento di valore si registra nel report e nella pull request («Decisioni e token»), non si fa in silenzio.
 5. **Le decisioni.** Se il cambiamento tocca una decisione di [`DECISIONS.md`](../DECISIONS.md), ci si ferma e si chiede: una decisione non si cambia, se ne aggiunge una nuova che la supera.

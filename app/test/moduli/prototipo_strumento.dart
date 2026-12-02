@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'prototipo_aiuti.dart';
+import '../prototipo_aiuti.dart';
 
 // Il pannello dello strumento del prototipo (task 036): il testo ha un terzo valore, 1,4, per
 // provare la barra (in italiano ancora in riga; si ripiega da circa 1,55, vedi misure_font_vero_test).

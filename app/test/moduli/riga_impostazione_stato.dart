@@ -8,10 +8,10 @@ import 'package:ba/design_system/tokens.dart';
 
 // `BaRigaImpostazione.stato` (task 034): la riga di stato della disponibilità. A testo normale
 // l'azione sta a destra, sulla stessa riga del titolo; da `azioneSottoDa` (1,3) sotto la frase, a
-// sinistra. Il file è nuovo: `riga_impostazione_test.dart` (e `.negata`) non cambiano.
+// sinistra. Il file è nuovo: `moduli/riga_impostazione.dart` (e `.negata`) non cambiano.
 //
 // Import oltre widgets.dart (solo in questo test): `package:flutter/services.dart`, per `FontLoader`
-// e `rootBundle` (come `misure_font_vero_test.dart`); nessun import nuovo in `lib/`.
+// e `rootBundle` (come `moduli/misure_font_vero.dart`); nessun import nuovo in `lib/`.
 
 const _titolo = '● Disponibile';
 const _frase = 'Compari fra le persone da invitare.';

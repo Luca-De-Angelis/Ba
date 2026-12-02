@@ -50,7 +50,7 @@ Salva sempre come **CSV (UTF-8, delimitato da punto e virgola)**; altrimenti gli
 Lo fa chi sviluppa, **a mano**, e nessuno script scrive gli ARB:
 
 1. Apri `app/lib/l10n/app_<lingua>.arb` e sostituisci il valore della chiave con la `correzione` (stessi segnaposto, stessa chiave).
-2. `flutter gen-l10n` (o `flutter test`, che lo lancia da solo) e i test passano; se la correzione tocca un testo provato da un test (per esempio `app/test/l10n_palco_test.dart`), si aggiorna il test.
+2. `flutter gen-l10n` (o `flutter test`, che lo lancia da solo) e i test passano; se la correzione tocca un testo provato da un test (per esempio `app/test/moduli/l10n_palco.dart`), si aggiorna il test.
 3. **Svuota** la cella `correzione` (e `nota`) di quella riga nel CSV, o rigenera il file (sotto).
 4. Il commit dice quali chiavi e quale lingua.
 

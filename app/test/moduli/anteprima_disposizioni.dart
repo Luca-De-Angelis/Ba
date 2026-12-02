@@ -2,9 +2,9 @@
 //
 // Rigenera design/handoff/005/disposizioni.svg (dalla cartella app/):
 //
-//   GENERA_ANTEPRIMA=1 flutter test test/anteprima_disposizioni_test.dart
+//   GENERA_ANTEPRIMA=1 flutter test test/moduli/anteprima_disposizioni.dart
 //
-// (PowerShell: $env:GENERA_ANTEPRIMA=1; flutter test test/anteprima_disposizioni_test.dart)
+// (PowerShell: $env:GENERA_ANTEPRIMA=1; flutter test test/moduli/anteprima_disposizioni.dart)
 //
 // Senza la variabile il test non scrive nulla: controlla solo che il disegno
 // si costruisca. Non tocca disposizione.dart.

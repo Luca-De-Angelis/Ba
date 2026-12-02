@@ -5,7 +5,7 @@ import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/tokens.dart';
 
 // `inAltro` di BaAzioneBarra (task 034): le azioni segnate vanno in «Altro» qualunque
-// sia la loro posizione. I test della barra (`barra_azioni_test.dart`) non cambiano.
+// sia la loro posizione. I test della barra (`moduli/barra_azioni.dart`) non cambiano.
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
       textDirection: TextDirection.ltr,
