@@ -519,7 +519,8 @@ abstract final class T {
   static const String cambia = 'Cambia';
   static const String zonaAbituale = 'Zona abituale';
   static const String zonaSotto = 'Una zona, mai un indirizzo.';
-  static const String zonaFrase = 'Si usa una zona, mai un indirizzo.';
+  static const String zonaFrase = 'Si usa una zona, mai un indirizzo. La scelta vale subito.';
+  static const String scelteValgonoSubito = 'Le scelte valgono subito.';
   static const String zonaSegnaposto = 'Una zona';
   static const List<String> zoneScelta = ['Milano nord', 'Milano sud', 'Monza'];
 

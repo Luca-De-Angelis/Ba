@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/chip_scelta.dart';
 import 'package:ba/design_system/riga_den.dart';
 import 'package:ba/design_system/tokens.dart';
@@ -181,12 +182,16 @@ void main() {
       expect(find.byType(BaRigaDen), findsNWidgets(stato.denVisibili.length), reason: 'passo: nessuna riga in meno');
     });
 
-    // passo: «Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Indietro» c'è
+    // passo: «Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Chiudi» c'è
     await passo('«Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Indietro» c\'è', () async {
       await tocca(tester, T.cambia);
       expect(stato.corrente.pagina, Pagina.zona, reason: 'passo: la pagina della zona');
       expect(find.byType(BaChipScelta), findsNWidgets(3), reason: 'passo: tre zone');
       expect(find.text(T.zonaFrase), findsOneWidget, reason: 'passo: una zona, mai un indirizzo');
+      expect(find.textContaining('La scelta vale subito.'), findsOneWidget, reason: 'passo: la frase singolare del design');
+      expect(find.text(T.indietro), findsNothing, reason: 'passo: l’azione in fondo è «Chiudi»');
+      expect(pillolaDi(tester, T.chiudi).variante, BaVariantePillola.spenta, reason: 'passo: «Chiudi» è il filetto delle altre azioni');
+      expect(pillolaDi(tester, T.chiudi).onTap, isNotNull, reason: 'passo: «Chiudi» è attiva');
       await tester.enterText(find.byType(EditableText).first, 'mon');
       await tester.pump();
       expect(find.byType(BaChipScelta), findsOneWidget, reason: 'passo: la ricerca restringe');
@@ -196,7 +201,7 @@ void main() {
       expect(stato.zona, 'Milano sud', reason: 'passo: scelta');
       final scelti = tester.widgetList<BaChipScelta>(find.byType(BaChipScelta)).where((c) => c.scelto).map((c) => c.testo);
       expect(scelti, ['Milano sud'], reason: 'passo: una sola zona');
-      await tocca(tester, T.indietro);
+      await tocca(tester, T.chiudi);
       expect(find.text(T.zonaAbitualeMessaggio('Milano sud')), findsOneWidget, reason: 'passo: la home dice la nuova zona');
       final sud = stato.denVisibili.where((d) => d.zona == 'Milano sud').length;
       expect(_marcatore('zona abituale · '), findsNWidgets(sud), reason: 'passo: i DEN di Milano sud');

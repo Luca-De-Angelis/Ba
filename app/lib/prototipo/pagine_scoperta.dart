@@ -47,15 +47,16 @@ class PaginaScelta extends StatelessWidget {
               ),
           ],
         ),
+        const Frase(T.scelteValgonoSubito, piccola: true),
       ],
-      azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
+      azioni: [pillola(T.chiudi, stato.indietro, variante: BaVariantePillola.spenta)],
     );
   }
 }
 
 /// «Zona abituale» (task 024e, 031 Z4): una zona, a livello di città o quartiere, mai un indirizzo. Una ricerca e tre
 /// zone di prova (Milano nord, Milano sud, Monza), a scelta singola (bordo spesso e cerchio pieno, non solo il
-/// colore). Come «Temi», la scelta vale subito (il 031 disegna «Salva» e «Non ora»: proposta); «Indietro» ancorato.
+/// colore). Come «Temi», la scelta vale subito, e lo dice una frase (038: nessun «Salva» né «Non ora»); «Chiudi» ancorato.
 class PaginaZona extends StatefulWidget {
   const PaginaZona({super.key});
 
@@ -96,7 +97,7 @@ class _PaginaZonaState extends State<PaginaZona> {
         ),
         const Frase(T.zonaFrase, piccola: true),
       ],
-      azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
+      azioni: [pillola(T.chiudi, stato.indietro, variante: BaVariantePillola.spenta)],
     );
   }
 }
