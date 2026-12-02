@@ -13,7 +13,7 @@ import 'package:ba/design_system/tokens.dart';
 // Import oltre widgets.dart (solo in questo test): `package:flutter/services.dart`, per `FontLoader`
 // e `rootBundle` (come `misure_font_vero_test.dart`); nessun import nuovo in `lib/`.
 
-const _titolo = 'Sei disponibile a chiacchierare';
+const _titolo = '● Disponibile';
 const _frase = 'Compari fra le persone da invitare.';
 
 Future<void> _caricaFont() async {
@@ -23,7 +23,7 @@ Future<void> _caricaFont() async {
   }
 }
 
-Widget _app({double testo = 1.0, double larghezza = 360, VoidCallback? onAzione}) => Directionality(
+Widget _app({double testo = 1.0, double larghezza = 360, VoidCallback? onAzione, String titolo = _titolo, String frase = _frase, String azione = 'Spegni'}) => Directionality(
       textDirection: TextDirection.ltr,
       child: MediaQuery(
         data: MediaQueryData(size: Size(larghezza, 800), textScaler: TextScaler.linear(testo)),
@@ -31,11 +31,23 @@ Widget _app({double testo = 1.0, double larghezza = 360, VoidCallback? onAzione}
           alignment: Alignment.topLeft,
           child: SizedBox(
             width: larghezza - 2 * BaLayoutTokens.margine(larghezza),
-            child: BaRigaImpostazione.stato(titolo: _titolo, frase: _frase, azione: 'Spegni', onAzione: onAzione ?? () {}),
+            child: BaRigaImpostazione.stato(titolo: titolo, frase: frase, azione: azione, onAzione: onAzione ?? () {}),
           ),
         ),
       ),
     );
+
+// Nessuna parola dei testi dati è più larga del Text che la contiene (una parola spezzata andrebbe a capo a metà).
+void _nessunaParolaSpezzata(WidgetTester tester, double testo, List<String> testi) {
+  for (final t in tester.widgetList<Text>(find.byType(Text)).where((t) => testi.contains(t.data))) {
+    final larghezza = tester.getSize(find.byWidget(t)).width;
+    for (final parola in t.data!.split(' ')) {
+      final p = TextPainter(text: TextSpan(text: parola, style: t.style), textDirection: TextDirection.ltr, textScaler: TextScaler.linear(testo))..layout();
+      expect(p.width, lessThanOrEqualTo(larghezza + 0.01), reason: '«$parola» a $testo');
+      p.dispose();
+    }
+  }
+}
 
 void main() {
   setUpAll(_caricaFont);
@@ -49,7 +61,8 @@ void main() {
     expect(azione.top, closeTo(titolo.top, 0.5), reason: 'in alto, accanto al titolo');
     expect(azione.top, lessThan(titolo.bottom), reason: 'sulla riga del titolo');
     expect(azione.height, lessThan(BaControlloTokens.areaMinima + 16), reason: 'la pillola non si allunga: altezza naturale');
-    // Misurato con il font vero (360 dp, colonna 320): il titolo vuole 219,5 dp e ne restano 213,6: va a capo; la pillola (94,4) resta a destra.
+    // Il titolo è «● Disponibile» (task 038): sta su una riga a 360 dp a 1,0 e non spinge l'azione.
+    expect(titolo.height, lessThan(BaTestoTokens.corpo.fontSize! * 1.6), reason: 'il titolo è su una riga sola');
     expect(azione.right, lessThanOrEqualTo(360 - BaLayoutTokens.margine(360) + 0.01), reason: 'al bordo destro della colonna');
     expect(frase.top, greaterThanOrEqualTo(titolo.bottom));
     expect(azione.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
@@ -87,6 +100,22 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('a 360 dp con il font vero nessuna parola si spezza a 1,0, 1,4 e 2,0 (task 038)', (tester) async {
+    for (final testo in [1.0, 1.4, BaScalaTokens.maxTesto]) {
+      await tester.pumpWidget(_app(testo: testo));
+      expect(tester.takeException(), isNull);
+      _nessunaParolaSpezzata(tester, testo, [_titolo, _frase, 'Spegni']);
+    }
+  });
+
+  testWidgets('in tedesco a 2,0 (le stringhe del design 038) nessuna parola si spezza e l\x27azione sta sotto', (tester) async {
+    const titolo = '● Verfügbar', frase = 'Du erscheinst bei den Personen zum Einladen.', azione = 'Ausschalten';
+    await tester.pumpWidget(_app(testo: BaScalaTokens.maxTesto, titolo: titolo, frase: frase, azione: azione));
+    expect(tester.takeException(), isNull);
+    _nessunaParolaSpezzata(tester, BaScalaTokens.maxTesto, [titolo, frase, azione]);
+    expect(tester.getRect(find.widgetWithText(BaPillola, azione)).top, greaterThanOrEqualTo(tester.getRect(find.text(frase)).bottom));
   });
 
   testWidgets('la semantica legge titolo e frase, l\'azione è un pulsante, mai «negat…»', (tester) async {

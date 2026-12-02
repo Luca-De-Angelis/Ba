@@ -467,7 +467,7 @@ abstract final class T {
   static const String disponibileP3 = 'Si spegne con un tocco, e da solo quando entri in un DEN.';
   static const String accendi = 'Accendi';
   static const String spegni = 'Spegni';
-  static const String statoDisponibileTitolo = 'Sei disponibile a chiacchierare';
+  static const String statoDisponibileTitolo = '● Disponibile';
   static const String statoDisponibileFrase = 'Compari fra le persone da invitare.';
   static const String disponibileIntrovabile = 'Sei disponibile, ma con «Nessuno» non ti trova nessuno. Scegli «Chi conosco» o «Tutti» per ricevere inviti.';
   static const String cambiaChiPuoTrovarmi = 'Cambia chi può trovarmi';

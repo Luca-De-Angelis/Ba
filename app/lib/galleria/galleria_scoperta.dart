@@ -220,7 +220,7 @@ class _GalleriaScopertaState extends State<GalleriaScoperta> {
           ] else ...[
             _etichetta('acceso: la riga di stato, una frase e «Spegni»'),
             BaRigaImpostazione.stato(
-              titolo: 'Sei disponibile a chiacchierare',
+              titolo: '● Disponibile',
               frase: 'Compari fra le persone da invitare.',
               azione: 'Spegni',
               onAzione: () => setState(() => _disponibile = false),
