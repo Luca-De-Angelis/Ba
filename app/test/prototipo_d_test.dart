@@ -70,6 +70,7 @@ void main() {
     await passo('«Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta', () async {
       await tocca(tester, 'Impostazioni');
       expect(find.text('Lingue'), findsNothing, reason: 'passo: la riga non si chiama «Lingue»: c\'è già «Lingua»');
+      expect(find.text('Lingue dei DEN'), findsOneWidget, reason: 'passo: 038 punto 5, la riga delle impostazioni si chiama «Lingue dei DEN»');
       await tocca(tester, T.temiRiga);
       expect(_taglia(tester, T.temiTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
       await tocca(tester, 'Musica');
@@ -84,6 +85,8 @@ void main() {
       await tocca(tester, T.chiudi);
       expect(find.text('1 scelto'), findsNWidgets(2), reason: 'passo: le righe «Temi» e «Lingue dei DEN» mostrano il valore al ritorno (un tema, una lingua)');
       await tocca(tester, T.lingueRiga);
+      expect(find.text('Lingue dei DEN'), findsWidgets, reason: 'passo: 038 punto 5, anche il titolo della pagina');
+      expect(find.text('Lingue'), findsNothing, reason: 'passo: 038 punto 5, mai «Lingue» da sole');
       expect(_taglia(tester, T.lingueTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
       await tocca(tester, 'Italiano');
       expect(stato.lingue, isEmpty, reason: 'passo: «Italiano» tolto');
@@ -206,6 +209,9 @@ void main() {
       await sale(tester);
       expect(inFoglio('Invita Davide'), findsOneWidget, reason: 'passo: il foglio');
       expect(inFoglio(T.creaDenPerInvitareFrase('Davide')), findsOneWidget, reason: 'passo: la proposta');
+      expect(inFoglio("Per invitare Davide serve un DEN. Creane uno e Davide sarà nell'invito."), findsOneWidget, reason: 'passo: 038 punto 6, parola per parola');
+      expect(find.descendant(of: find.byType(BaFoglio), matching: find.text('Invita Davide')), findsWidgets, reason: 'passo: titolo del foglio');
+      expect(tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.creaUnDen)).first).variante, BaVariantePillola.attiva, reason: 'passo: 038 punto 6, «Crea un DEN» a filetto (si può non farlo)');
       expect(find.textContaining('Cena senza fretta'), findsNothing, reason: 'passo: nessun DEN che non c\'è');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);

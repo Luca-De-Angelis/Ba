@@ -53,6 +53,8 @@ void main() {
       expect(_taglia(tester, T.autorizzazioniTitolo), stanza, reason: 'passo: titolo di flusso');
       expect(find.text(T.autorizzazioneRiga), findsOneWidget, reason: 'passo: cosa');
       expect(find.text(T.autorizzazioneRiepilogo), findsOneWidget, reason: 'passo: quando e con quale numero');
+      expect(find.text('Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.'), findsOneWidget, reason: 'passo: 038 punto 8, parola per parola');
+      expect(find.textContaining('Data il'), findsNothing, reason: 'passo: 038 punto 8, non «Data il…»');
       expect(find.text(T.soloAscolto), findsOneWidget, reason: 'passo: chi ascolta soltanto non è registrato');
       expect(find.text(T.soloQuandoParli), findsOneWidget, reason: 'passo: la registrazione solo quando parli');
       expect(BaAutorizzazioniTokens.revocaConFiletto, isTrue, reason: 'passo: la regola');
