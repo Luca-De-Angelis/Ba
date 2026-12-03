@@ -344,12 +344,12 @@ class _PercorsoState extends State<_Percorso> {
   BaPassoFoglio get _passoCorrente => switch (_passo) {
         0 => BaPassoFoglio.avviso(
             id: 'avviso',
-            titolo: widget.creaDen ? 'Per creare un DEN bisogna diventare partecipante' : 'Vuoi salire sul palco?',
+            titolo: widget.creaDen ? "Per creare un DEN serve l'autorizzazione a parlare" : 'Vuoi salire sul palco?',
             paragrafi: [
               BaParagrafoPasso(
                 widget.creaDen
                     ? 'Servono un numero di telefono verificato e il consenso a parlare.'
-                    : 'Per parlare bisogna diventare partecipante. Servono un numero di telefono verificato e il consenso a parlare.',
+                    : "Per parlare serve l'autorizzazione: un numero di telefono verificato e il consenso a parlare.",
               ),
               const BaParagrafoPasso(
                 'Mentre parli, la tua voce si registra per poco tempo e si trascrive; il testo serve alla moderazione e a costruire il tuo profilo.',
@@ -382,7 +382,7 @@ class _PercorsoState extends State<_Percorso> {
             paragrafi: const [
               BaParagrafoPasso('Acconsenti che, mentre parli, la tua voce si registri per poco tempo e si trascriva.'),
               BaParagrafoPasso(
-                'Con il consenso il tuo account passa da ascoltatore a partecipante.',
+                'Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.',
                 evidenza: true,
               ),
             ],

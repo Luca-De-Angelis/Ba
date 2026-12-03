@@ -668,7 +668,7 @@ void main() {
       await tester.pump();
       await _tocca(tester, 'Conferma');
       expect(find.text('Vuoi parlare?'), findsOneWidget);
-      expect(find.text('Con il consenso il tuo account passa da ascoltatore a partecipante.'), findsOneWidget);
+      expect(find.text('Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.'), findsOneWidget);
       expect(find.text('Salirai a microfono spento.'), findsOneWidget);
 
       // «Indietro (di prova)» torna al codice; «Non ora» chiude il foglio.
@@ -683,7 +683,7 @@ void main() {
       await apri(tester);
       await _tocca(tester, 'Crea un DEN');
       await sale(tester);
-      expect(find.text('Per creare un DEN bisogna diventare partecipante'), findsOneWidget);
+      expect(find.text("Per creare un DEN serve l'autorizzazione a parlare"), findsOneWidget);
       await _tocca(tester, 'Continua');
       await tester.enterText(find.byType(EditableText), '320 000 0000');
       await tester.pump();
@@ -1050,7 +1050,7 @@ void main() {
 
     testWidgets('le impostazioni: la conseguenza scritta, lo stato negato con la via d\'uscita, l\'interruttore che cambia', (tester) async {
       await apri(tester);
-      expect(find.text('Non potrai più parlare. Se stai parlando, esci dalla stanza.'), findsOneWidget);
+      expect(find.text('Non potrai più parlare finché non dai di nuovo l\'autorizzazione.'), findsOneWidget);
       expect(find.text('Negate — senza queste non posso avvisarti'), findsOneWidget);
       expect(find.text('Apri'), findsNWidgets(2));
       final spenti = find.text('SPENTO').evaluate().length;

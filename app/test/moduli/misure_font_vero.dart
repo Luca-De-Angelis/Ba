@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/campo_testo.dart';
+import 'package:ba/design_system/conferma_revoca.dart';
+import 'package:ba/design_system/pagina_autorizzazioni.dart';
 import 'package:ba/design_system/interruttore_riga.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/riga_coda.dart';
@@ -93,6 +95,31 @@ BaBarraAzioni _barra(List<String> testi) => BaBarraAzioni(
 int _righe(WidgetTester tester, String testo) {
   final p = tester.renderObject<RenderParagraph>(find.text(testo));
   return (p.size.height / _altezzaUnaRiga(p.text.style!, scala: p.textScaler.scale(1))).round();
+}
+
+/// I testi del 037 (V2, V3, R1, D1, D3) in una lingua.
+class _TestiAut {
+  const _TestiAut({
+    required this.marcatore,
+    required this.titolo,
+    required this.rigaTitolo,
+    required this.riepilogo,
+    required this.nonData,
+    required this.ascolto,
+    required this.registrazione,
+    required this.revoca,
+    required this.revocaL,
+    required this.nonOra,
+    required this.titoloRevoca,
+    required this.rv1,
+    required this.rv2,
+    required this.rv3,
+    required this.dentroA,
+    required this.dentroB,
+  });
+
+  final String marcatore, titolo, rigaTitolo, riepilogo, nonData, ascolto, registrazione, revoca, revocaL, nonOra;
+  final String titoloRevoca, rv1, rv2, rv3, dentroA, dentroB;
 }
 
 void main() {
@@ -614,6 +641,232 @@ void main() {
           expect(pillola.right, lessThanOrEqualTo(riga.right + 0.01));
           expect(pillola.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
         });
+      }
+    }
+  });
+
+  group('BaPaginaAutorizzazioni e BaConfermaRevoca a 360 dp con il font vero: it e de, testo 1,0 / 1,3 / 2,0 (task 039e)', () {
+    // Le stringhe sono quelle di design/handoff/037/Autorizzazioni 037.dc.html (italiano e tedesco). Le righe di
+    // ogni testo, lo scorrimento e la posizione di «Revoca» sono i valori MISURATI con il font vero: nessun `if`
+    // salta il controllo.
+    const it = _TestiAut(
+      marcatore: 'Impostazioni · Privacy',
+      titolo: 'Autorizzazioni',
+      rigaTitolo: 'Autorizzazione a parlare',
+      riepilogo: 'Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.',
+      nonData: 'Non l’hai data. La dai quando vuoi parlare.',
+      ascolto: 'Se ascolti soltanto, non registriamo niente.',
+      registrazione: 'La registrazione e la trascrizione esistono solo quando parli.',
+      revoca: 'Revoca',
+      revocaL: 'Revoca l’autorizzazione',
+      nonOra: 'Non ora',
+      titoloRevoca: 'Revocare l’autorizzazione?',
+      rv1: 'Non potrai più parlare finché non dai di nuovo l’autorizzazione.',
+      rv2: 'Quello che hai già detto resta fino a quando è stato elaborato per la moderazione, poi si cancella.',
+      rv3: 'Per riaverla rifai il passaggio completo: numero, codice e consenso.',
+      dentroA: 'Se stai parlando, scendi dal palco: la voce si ferma. Resti in ascolto.',
+      dentroB: 'Uscirai da questo DEN.',
+    );
+    const de = _TestiAut(
+      marcatore: 'Einstellungen · Datenschutz',
+      titolo: 'Berechtigungen',
+      rigaTitolo: 'Erlaubnis zu sprechen',
+      riepilogo: 'Erteilt am 12. November 2026, mit der Nummer +39 ••• ••• 0000.',
+      nonData: 'Du hast sie nicht erteilt. Du erteilst sie, wenn du sprechen willst.',
+      ascolto: 'Wenn du nur zuhörst, nehmen wir nichts auf.',
+      registrazione: 'Aufnahme und Transkription gibt es nur, wenn du sprichst.',
+      revoca: 'Widerrufen',
+      revocaL: 'Erlaubnis widerrufen',
+      nonOra: 'Nicht jetzt',
+      titoloRevoca: 'Erlaubnis widerrufen?',
+      rv1: 'Du kannst nicht mehr sprechen, bis du die Erlaubnis erneut erteilst.',
+      rv2: 'Was du bereits gesagt hast, bleibt, bis es für die Moderation verarbeitet wurde; danach wird es gelöscht.',
+      rv3: 'Um sie wieder zu erhalten, durchläufst du den ganzen Ablauf noch einmal: Nummer, Code und Einwilligung.',
+      dentroA: 'Wenn du gerade sprichst, gehst du von der Bühne: die Stimme stoppt. Du hörst weiter zu.',
+      dentroB: 'Du verlässt diesen DEN.',
+    );
+
+    // caso|scala → (righe dei testi nell'ordine dichiarato, la pagina scorre). Valori misurati con il font vero.
+    // Pagina con: riga titolo, riepilogo, ascolto, registrazione, «Revoca». Pagina senza: riga titolo, riepilogo, ascolto.
+    // Conferma: titolo (solo la pagina), paragrafi, «Revoca l'autorizzazione», «Non ora».
+    const attese = <String, (List<int>, bool)>{
+      'pagina con it|1.0': ([1, 2, 1, 2, 1], false),
+      'pagina senza it|1.0': ([1, 1, 1], false),
+      'conferma pagina it|1.0': ([1, 2, 3, 2, 1, 1], false),
+      'conferma foglio A it|1.0': ([1, 2, 2, 2, 1, 1], false),
+      'conferma foglio B it|1.0': ([1, 2, 1, 2, 1, 1], false),
+      'pagina con it|1.3': ([1, 2, 2, 2, 1], false),
+      'pagina senza it|1.3': ([1, 2, 2], false),
+      'conferma pagina it|1.3': ([2, 2, 3, 2, 1, 1], false),
+      'conferma foglio A it|1.3': ([1, 2, 2, 3, 1, 1], false),
+      'conferma foglio B it|1.3': ([1, 2, 1, 3, 1, 1], false),
+      'pagina con it|2.0': ([2, 3, 3, 3, 1], false),
+      'pagina senza it|2.0': ([2, 2, 2], false),
+      'conferma pagina it|2.0': ([3, 4, 6, 4, 2, 1], true),
+      'conferma foglio A it|2.0': ([2, 4, 4, 5, 2, 1], true),
+      'conferma foglio B it|2.0': ([2, 4, 2, 5, 2, 1], true),
+      'pagina con de|1.0': ([1, 2, 2, 2, 1], false),
+      'pagina senza de|1.0': ([1, 2, 1], false),
+      'conferma pagina de|1.0': ([1, 2, 3, 3, 1, 1], false),
+      'conferma foglio A de|1.0': ([1, 2, 3, 3, 1, 1], false),
+      'conferma foglio B de|1.0': ([1, 2, 1, 3, 1, 1], false),
+      'pagina con de|1.3': ([1, 2, 2, 2, 1], false),
+      'pagina senza de|1.3': ([1, 2, 2], false),
+      'conferma pagina de|1.3': ([1, 3, 4, 3, 1, 1], false),
+      'conferma foglio A de|1.3': ([1, 3, 3, 3, 1, 1], false),
+      'conferma foglio B de|1.3': ([1, 3, 1, 3, 1, 1], false),
+      'pagina con de|2.0': ([2, 3, 3, 3, 1], true),
+      'pagina senza de|2.0': ([2, 3, 2], false),
+      'conferma pagina de|2.0': ([2, 4, 7, 5, 2, 1], true),
+      'conferma foglio A de|2.0': ([2, 4, 5, 5, 2, 1], true),
+      'conferma foglio B de|2.0': ([2, 4, 2, 5, 2, 1], true),
+    };
+
+    // I casi in cui il titolo del chiamante (stile di `TitoloPagina`) ha una parola più larga della colonna e va a
+    // capo a metà parola: è del titolo del prototipo, non del componente (il design non lo prevede a testo 2,0).
+    const titoloSpezzato = <String>{'it|2.0'};
+
+    // Come sopra, per il titolo «Autorizzazioni» / «Berechtigungen» della pagina (con e senza). Misurato: «Autorizzazioni»
+    // sta sempre (289,4 dp a 2,0, colonna 320); «Berechtigungen» a 2,0 no (331,5 dp contro 320).
+    const titoloPaginaSpezzato = <String>{'de|2.0'};
+
+    /// Il titolo va a capo a metà parola: la sua larghezza è minore di quella della parola più lunga.
+    bool titoloASpezzato(WidgetTester tester, String titolo) {
+      final p = tester.renderObject<RenderParagraph>(find.text(titolo));
+      final lunga = titolo.split(' ').reduce((a, b) => a.length >= b.length ? a : b);
+      return tester.getRect(find.text(titolo)).width < _larghezzaTesto(lunga, p.text.style!, scala: p.textScaler.scale(1)) - 0.5;
+    }
+
+    void vista(WidgetTester tester, double scala) {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scala;
+      addTearDown(() {
+        tester.view.reset();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+    }
+
+    Widget app(Widget figlio) => WidgetsApp(
+          color: BaColorTokens.fondoApp,
+          pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (context, _, _) => builder(context),
+          ),
+          home: figlio,
+        );
+
+    /// La parola più lunga di [testo] sta nella larghezza che il testo ha davvero (altrimenti è spezzata).
+    void senzaParoleSpezzate(WidgetTester tester, String testo) {
+      final p = tester.renderObject<RenderParagraph>(find.text(testo));
+      final lunga = testo.split(RegExp(r'[ ·]+')).reduce((a, b) => a.length >= b.length ? a : b);
+      expect(tester.getRect(find.text(testo)).width, greaterThanOrEqualTo(_larghezzaTesto(lunga, p.text.style!, scala: p.textScaler.scale(1)) - 0.5), reason: '«$lunga» non va spezzata');
+    }
+
+    /// Controlli comuni: ogni testo dentro lo schermo (360), nessuna parola spezzata, pillole alte almeno quanto l'area minima.
+    void controlli(WidgetTester tester, List<String> testi) {
+      for (final t in testi) {
+        expect(tester.getRect(find.text(t)).right, lessThanOrEqualTo(360.01), reason: '«$t» non esce dallo schermo');
+        senzaParoleSpezzate(tester, t);
+      }
+      for (final p in tester.widgetList<BaPillola>(find.byType(BaPillola))) {
+        expect(tester.getRect(find.byWidget(p)).height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+        expect(tester.getRect(find.byWidget(p)).right, lessThanOrEqualTo(360.01));
+        expect(tester.getRect(find.byWidget(p)).bottom, lessThanOrEqualTo(800.01), reason: 'le azioni non escono dallo schermo');
+      }
+    }
+
+    bool scorre(WidgetTester tester) => tester.state<ScrollableState>(find.byType(Scrollable).first).position.maxScrollExtent > 0;
+
+    void registra(String chiave, List<int> righe, bool scorreLaPagina) {
+      final atteso = attese[chiave]!;
+      expect(righe, atteso.$1, reason: chiave);
+      expect(scorreLaPagina, atteso.$2, reason: chiave);
+    }
+
+    for (final (lingua, t) in [('it', it), ('de', de)]) {
+      for (final scala in [1.0, 1.3, 2.0]) {
+        testWidgets('$lingua, testo $scala: la pagina con l\'autorizzazione', (tester) async {
+          vista(tester, scala);
+          await tester.pumpWidget(app(BaPaginaAutorizzazioni.con(
+            titolo: Text(t.titolo, style: BaTestoTokens.stanza),
+            marcatore: t.marcatore,
+            rigaTitolo: t.rigaTitolo,
+            riepilogo: t.riepilogo,
+            fraseAscolto: t.ascolto,
+            fraseRegistrazione: t.registrazione,
+            revocaTesto: t.revoca,
+            onRevoca: () {},
+          )));
+          expect(tester.takeException(), isNull);
+          final testi = [t.rigaTitolo, t.riepilogo, t.ascolto, t.registrazione, t.revoca];
+          controlli(tester, testi);
+          expect(titoloASpezzato(tester, t.titolo), titoloPaginaSpezzato.contains('$lingua|$scala'), reason: 'il titolo con, $lingua a testo $scala');
+          registra('pagina con $lingua|$scala', [for (final x in testi) _righe(tester, x)], scorre(tester));
+        });
+
+        testWidgets('$lingua, testo $scala: la pagina senza autorizzazione (nessun tasto)', (tester) async {
+          vista(tester, scala);
+          await tester.pumpWidget(app(BaPaginaAutorizzazioni.senza(
+            titolo: Text(t.titolo, style: BaTestoTokens.stanza),
+            marcatore: t.marcatore,
+            rigaTitolo: t.rigaTitolo,
+            riepilogo: t.nonData,
+            fraseAscolto: t.ascolto,
+          )));
+          expect(tester.takeException(), isNull);
+          expect(find.byType(BaPillola), findsNothing);
+          final testi = [t.rigaTitolo, t.nonData, t.ascolto];
+          controlli(tester, testi);
+          expect(titoloASpezzato(tester, t.titolo), titoloPaginaSpezzato.contains('$lingua|$scala'), reason: 'il titolo senza, $lingua a testo $scala');
+          registra('pagina senza $lingua|$scala', [for (final x in testi) _righe(tester, x)], scorre(tester));
+        });
+
+        testWidgets('$lingua, testo $scala: la conferma come pagina', (tester) async {
+          vista(tester, scala);
+          await tester.pumpWidget(app(BaConfermaRevoca.pagina(
+            titolo: Text(t.titoloRevoca, style: BaTestoTokens.stanza),
+            paragrafi: [t.rv1, t.rv2],
+            paragrafiMinori: [t.rv3],
+            revocaTesto: t.revocaL,
+            nonOraTesto: t.nonOra,
+            onRevoca: () {},
+            onNonOra: () {},
+          )));
+          expect(tester.takeException(), isNull);
+          // Il titolo è del chiamante (qui lo stile di `TitoloPagina`): se ne misura se una parola va spezzata.
+          final testi = [t.rv1, t.rv2, t.rv3, t.revocaL, t.nonOra];
+          controlli(tester, testi);
+          final titolo = tester.renderObject<RenderParagraph>(find.text(t.titoloRevoca));
+          final lunga = t.titoloRevoca.split(' ').reduce((a, b) => a.length >= b.length ? a : b);
+          final spezzato = tester.getRect(find.text(t.titoloRevoca)).width < _larghezzaTesto(lunga, titolo.text.style!, scala: titolo.textScaler.scale(1)) - 0.5;
+          expect(spezzato, titoloSpezzato.contains('$lingua|$scala'), reason: 'il titolo, $lingua a testo $scala');
+          registra('conferma pagina $lingua|$scala', [_righe(tester, t.titoloRevoca), for (final x in testi) _righe(tester, x)], scorre(tester));
+        });
+
+        for (final (nome, dentro) in [('A', t.dentroA), ('B', t.dentroB)]) {
+          testWidgets('$lingua, testo $scala: la conferma come foglio, frase $nome', (tester) async {
+            vista(tester, scala);
+            await tester.pumpWidget(app(Align(
+              alignment: Alignment.bottomCenter,
+              child: BaConfermaRevoca.foglio(
+                titoloFoglio: t.titoloRevoca,
+                paragrafi: [t.rv1],
+                fraseDaDentro: dentro,
+                paragrafiMinori: [t.rv2],
+                revocaTesto: t.revocaL,
+                nonOraTesto: t.nonOra,
+                onRevoca: () {},
+                onNonOra: () {},
+              ),
+            )));
+            await tester.pump();
+            expect(tester.takeException(), isNull);
+            final testi = [t.titoloRevoca, t.rv1, dentro, t.rv2, t.revocaL, t.nonOra];
+            controlli(tester, testi);
+            registra('conferma foglio $nome $lingua|$scala', [for (final x in testi) _righe(tester, x)], scorre(tester));
+          });
+        }
       }
     }
   });

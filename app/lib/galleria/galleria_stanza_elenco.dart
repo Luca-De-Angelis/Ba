@@ -231,8 +231,8 @@ class _GalleriaStanzaElencoState extends State<GalleriaStanzaElenco> {
             onCambia: (v) => setState(() => _avvisami = v),
           ),
           BaRigaImpostazione.azione(
-            titolo: "Torna all'ascolto",
-            conseguenza: 'Non potrai più parlare. Se stai parlando, esci dalla stanza.',
+            titolo: 'Revoca',
+            conseguenza: 'Non potrai più parlare finché non dai di nuovo l\'autorizzazione.',
             onTap: () {},
           ),
           BaRigaImpostazione.negata(

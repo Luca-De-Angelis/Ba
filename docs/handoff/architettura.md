@@ -17,7 +17,7 @@ app/lib/
 └── main.dart        l'app: ancora uno schermo vuoto del colore di fondo
 ```
 
-- **`design_system/`** è tutto ciò che esiste oggi di prodotto: i token e 45 file di componenti (58 classi widget `Ba…` e `showBaFoglio`; più i quattro file esenti dal test: `tokens.dart`, `forma.dart`, `palco/disposizione.dart`, `passi_creazione.dart`). L'elenco completo, riga per riga, è in [componenti](componenti.md).
+- **`design_system/`** è tutto ciò che esiste oggi di prodotto: i token e 47 file di componenti (60 classi widget `Ba…` e `showBaFoglio`; più i quattro file esenti dal test: `tokens.dart`, `forma.dart`, `palco/disposizione.dart`, `passi_creazione.dart`). L'elenco completo, riga per riga, è in [componenti](componenti.md).
 - **`design_system/palco/disposizione.dart`** non è un widget: è la **funzione pura** `disponiPalco(persone, scatola, larghezzaSchermo)` che restituisce diametro e centri delle presenze (`BaDisposizionePalco`: `diametro`, `centri`, `sfora`). `BaPalco` la usa; i test la provano da sola (`palco_disposizione_test.dart`).
 - **`prototipo/`** è il prototipo navigabile (28 file): lo stato finto (`stato.dart`, `StatoProto`), le pagine e i fogli che compongono i componenti, i testi in un solo file (`testi.dart`, classe `T`), la cornice e il pannello dello strumento (`cornice.dart`), il punto da sostituire per le persone (`ganci.dart`). **Non è l'app**: compone `design_system/` con dati finti, non lo tocca e non è tradotto (un test vieta le dipendenze dalla galleria e dall'l10n). Come si naviga: [prototipo](prototipo.md).
 - **`galleria/`** è uno strumento di sviluppo, fuori dall'app e fuori dalle traduzioni (D-030). Non si porta in produzione: vedi [produzione](produzione.md).

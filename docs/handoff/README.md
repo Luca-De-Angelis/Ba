@@ -34,7 +34,7 @@ Le **fonti di verità, in ordine** (`CLAUDE.md`): [`docs/DECISIONS.md`](../DECIS
 
 ## Che cos'è il prototipo, e che cosa non è
 
-**È:** un **design system in Flutter** (i token e 58 componenti `Ba…` più `showBaFoglio`, ciascuno con i suoi test), una **galleria** per vederli in Chrome e un **prototipo navigabile** in Chrome (task 024, 037c): parte dal login, collega le pagine e i fogli già costruiti con dati finti, e permette di provare l'accesso, l'elenco, la stanza, la coda, creare e gestire un DEN, le persone e gli inviti, la scoperta, gli avvisi e la posizione, e l'autorizzazione a parlare con la sua revoca. Più la documentazione di progetto. Il lavoro è stato fatto con Claude Code, un task alla volta ([`docs/tasks/`](../tasks/README.md), con un report per ciascuno in [`docs/reports/`](../reports/)).
+**È:** un **design system in Flutter** (i token e 60 componenti `Ba…` più `showBaFoglio`, ciascuno con i suoi test), una **galleria** per vederli in Chrome e un **prototipo navigabile** in Chrome (task 024, 037c): parte dal login, collega le pagine e i fogli già costruiti con dati finti, e permette di provare l'accesso, l'elenco, la stanza, la coda, creare e gestire un DEN, le persone e gli inviti, la scoperta, gli avvisi e la posizione, e l'autorizzazione a parlare con la sua revoca. Più la documentazione di progetto. Il lavoro è stato fatto con Claude Code, un task alla volta ([`docs/tasks/`](../tasks/README.md), con un report per ciascuno in [`docs/reports/`](../reports/)).
 
 **Non è:**
 

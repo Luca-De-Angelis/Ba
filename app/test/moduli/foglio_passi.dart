@@ -16,7 +16,7 @@ const _tNumero = 'Il tuo numero';
 const _tCodice = 'Il codice';
 
 const _lungo =
-    'Per parlare bisogna diventare partecipante. Servono un numero di telefono verificato e il consenso '
+    'Per parlare serve l\'autorizzazione: un numero di telefono verificato e il consenso '
     'a parlare. Mentre parli, la tua voce si registra per poco tempo e si trascrive; il testo serve alla '
     'moderazione e a costruire il tuo profilo. Nessuna conversazione si può riascoltare.';
 
