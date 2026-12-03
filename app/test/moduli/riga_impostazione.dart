@@ -19,7 +19,7 @@ Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Direc
       ),
     );
 
-const _conseguenza = 'Non potrai più parlare. Se stai parlando, esci dalla stanza.';
+const _conseguenza = "Non potrai più parlare finché non dai di nuovo l'autorizzazione.";
 const _negata = 'Negate — senza queste non posso avvisarti';
 
 BaRigaImpostazione _neg({VoidCallback? onApri}) =>
@@ -66,11 +66,11 @@ void main() {
   });
 
   group('azione con la conseguenza scritta', () {
-    testWidgets('«Torna all\'ascolto» mostra la frase di conseguenza e chiama onTap', (tester) async {
+    testWidgets('«Revoca» mostra la frase di conseguenza e chiama onTap', (tester) async {
       var tocchi = 0;
-      await tester.pumpWidget(_app(BaRigaImpostazione.azione(titolo: "Torna all'ascolto", conseguenza: _conseguenza, onTap: () => tocchi++)));
+      await tester.pumpWidget(_app(BaRigaImpostazione.azione(titolo: 'Revoca', conseguenza: _conseguenza, onTap: () => tocchi++)));
       expect(find.byType(BaRigaAzione), findsOneWidget);
-      expect(find.text("Torna all'ascolto"), findsOneWidget);
+      expect(find.text('Revoca'), findsOneWidget);
       expect(find.text(_conseguenza), findsOneWidget);
       await tester.tap(find.byType(BaRigaAzione));
       expect(tocchi, 1);
@@ -78,8 +78,8 @@ void main() {
 
     testWidgets('la conseguenza è nella semantica, prima del tocco', (tester) async {
       final semantica = tester.ensureSemantics();
-      await tester.pumpWidget(_app(BaRigaImpostazione.azione(titolo: "Torna all'ascolto", conseguenza: _conseguenza, onTap: () {})));
-      expect(find.bySemanticsLabel("Torna all'ascolto. $_conseguenza"), findsOneWidget);
+      await tester.pumpWidget(_app(BaRigaImpostazione.azione(titolo: 'Revoca', conseguenza: _conseguenza, onTap: () {})));
+      expect(find.bySemanticsLabel('Revoca. $_conseguenza'), findsOneWidget);
       semantica.dispose();
     });
   });
@@ -130,7 +130,7 @@ void main() {
         for (final riga in <Widget>[
           BaRigaImpostazione.valore(titolo: 'Persone bloccate', valore: '3 persone', sottotitolo: 'Restano finché non le sblocchi.'),
           BaRigaImpostazione.interruttore(titolo: 'Avvisami', descrizione: 'Quando si libera un posto.', acceso: true, parolaAcceso: 'Acceso', parolaSpento: 'Spento', onCambia: (_) {}),
-          BaRigaImpostazione.azione(titolo: "Torna all'ascolto", conseguenza: _conseguenza, onTap: () {}),
+          BaRigaImpostazione.azione(titolo: 'Revoca', conseguenza: _conseguenza, onTap: () {}),
           _neg(onApri: () {}),
         ]) {
           await tester.pumpWidget(_app(riga, testo: BaScalaTokens.maxTesto, larghezza: larghezza));

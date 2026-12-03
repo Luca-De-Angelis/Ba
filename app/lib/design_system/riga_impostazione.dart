@@ -3,8 +3,8 @@
 //   - `.valore`      «Lingua · Italiano», «Persone bloccate · 3 persone ›»;
 //   - `.interruttore` una riga con un interruttore (la parola «Acceso» o
 //     «Spento» sta accanto, mai il solo colore);
-//   - `.azione`      un'azione **con la conseguenza scritta** sotto («Torna
-//     ascoltatore» e la frase di che cosa succede);
+//   - `.azione`      un'azione **con la conseguenza scritta** sotto («Revoca» e la frase
+//     di che cosa succede);
 //   - `.negata`      lo stato **negato dal sistema** (il permesso rifiutato) con
 //     la sua **via d'uscita** («Apri»).
 //   - `.stato`       lo stato **di una scelta dell'utente** (task 034: «Sei disponibile a
@@ -17,13 +17,13 @@
 // `.negata` è nuova. Nessun prototipo ha una riga con interruttore (l'Inventario la
 // elenca): è lì perché il componente la prevede. **Nessuno stato «deciso dalla
 // stanza»** (un DEN non impone impostazioni) e **nessun interruttore della
-// trascrizione** (D-003): il consenso a parlare si ritira con «Torna all'ascolto».
+// trascrizione** (D-003): il consenso a parlare si ritira con «Revoca» (037, `BaPaginaAutorizzazioni`).
 //
 // Il negato sta nelle parole («Negate — senza queste non posso avvisarti»), non nel
 // colore: nel prototipo 004 la riga non ha un colore d'errore. La via d'uscita è
 // una `BaPillola` spenta alta almeno `areaMinima`, come l'uscita di `BaRigaCoda`.
 // Il testo di ogni forma arriva dal chiamante; nessuna logica: dove va «Apri» o
-// «Torna all'ascolto» è del prototipo navigabile (task 024).
+// «Revoca» è del chiamante (task 037c, 039e).
 //
 // Valori che i token non hanno (segnalati nel report del task 029): l'altezza
 // minima della riga negata (48 come `BaRigaValore`: `BaControlloTokens.coppia`).

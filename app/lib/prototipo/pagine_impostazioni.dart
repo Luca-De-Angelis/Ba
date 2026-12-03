@@ -1,7 +1,7 @@
 // Le impostazioni (task 024a, prototipo 001 5d) e la pagina «Persone bloccate» (001 5j). Righe: lingua e
 // microfono (di sola lettura, chiaramente inattive), «Persone bloccate», «Parlare» (037 N3, N4: una frase ferma, senza
 // «ascoltatore» né «partecipante»), «Privacy e autorizzazioni» (la pagina e la revoca, in `pagine_autorizzazioni.dart`),
-// «Esci da BA» (porta al login: proposta del task 024, nessun documento dice dove si va). «Torna all'ascolto» e le sue
+// «Esci da BA» (porta al login: proposta del task 024, nessun documento dice dove si va). L'azione con la conseguenza scritta che c'era prima (task 024) e le sue
 // due conferme non ci sono più: D-056 le sostituisce con la revoca in un solo passo (task 037c).
 //
 // Il permesso del microfono negato (simulazione del pannello) mostra «Negato» con «Apri» (001).

@@ -41,7 +41,7 @@ BaPassoFoglio _avviso({String titolo = 'Vuoi salire sul palco?'}) => BaPassoFogl
       id: 'avviso',
       titolo: titolo,
       paragrafi: const [
-        BaParagrafoPasso('Per parlare bisogna diventare partecipante.'),
+        BaParagrafoPasso("Per parlare serve l'autorizzazione."),
         BaParagrafoPasso('Mentre parli, la tua voce si registra per poco tempo.'),
         BaParagrafoPasso('Nessuna conversazione si può riascoltare.', evidenza: true),
       ],
@@ -84,7 +84,7 @@ BaPassoFoglio _consenso({String? rigaSale = 'Salirai a microfono spento.', Strin
       titolo: 'Vuoi parlare?',
       paragrafi: const [
         BaParagrafoPasso('Acconsenti che, mentre parli, la tua voce si registri per poco tempo.'),
-        BaParagrafoPasso('Con il consenso il tuo account passa da ascoltatore a partecipante.', evidenza: true),
+        BaParagrafoPasso('Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.', evidenza: true),
       ],
       rigaSale: rigaSale,
       azione: _azione(azione),
@@ -102,7 +102,7 @@ void main() {
       _vista(tester);
       await _mostra(tester, _avviso());
       expect(find.text('Vuoi salire sul palco?'), findsOneWidget);
-      expect(find.text('Per parlare bisogna diventare partecipante.'), findsOneWidget);
+      expect(find.text("Per parlare serve l'autorizzazione."), findsOneWidget);
       expect(_pillola(tester, 'Continua').variante, BaVariantePillola.chiara,
           reason: 'è il gesto che nessuno può fare al posto della persona (BaRegole 1)');
       expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.spenta);
@@ -112,13 +112,13 @@ void main() {
       _vista(tester);
       await _mostra(tester, _avviso());
       expect(_coloreTesto(tester, 'Nessuna conversazione si può riascoltare.'), BaColorTokens.testoPrimo);
-      expect(_coloreTesto(tester, 'Per parlare bisogna diventare partecipante.'), BaColorTokens.testoSecondo);
+      expect(_coloreTesto(tester, "Per parlare serve l'autorizzazione."), BaColorTokens.testoSecondo);
     });
 
     testWidgets('R1 è lo stesso passo con un altro titolo', (tester) async {
       _vista(tester);
-      await _mostra(tester, _avviso(titolo: 'Per creare un DEN bisogna diventare partecipante'));
-      expect(find.text('Per creare un DEN bisogna diventare partecipante'), findsOneWidget);
+      await _mostra(tester, _avviso(titolo: "Per creare un DEN serve l'autorizzazione a parlare"));
+      expect(find.text("Per creare un DEN serve l'autorizzazione a parlare"), findsOneWidget);
       expect(find.text('Vuoi salire sul palco?'), findsNothing);
     });
   });
@@ -224,7 +224,7 @@ void main() {
     testWidgets('P4: la riga «Salirai a microfono spento» e l\'azione che dice cosa succede', (tester) async {
       _vista(tester);
       await _mostra(tester, _consenso());
-      expect(find.text('Con il consenso il tuo account passa da ascoltatore a partecipante.'), findsOneWidget);
+      expect(find.text('Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.'), findsOneWidget);
       expect(find.text('Salirai a microfono spento.'), findsOneWidget);
       expect(find.text('Acconsento e salgo'), findsOneWidget);
       expect(_pillola(tester, 'Acconsento e salgo').variante, BaVariantePillola.chiara);
@@ -236,7 +236,7 @@ void main() {
       expect(find.text('Salirai a microfono spento.'), findsNothing);
       expect(find.text('Acconsento e continuo'), findsOneWidget);
       final corpo = find.descendant(of: find.byType(SingleChildScrollView), matching: find.byType(Column)).first;
-      final ultimo = find.text('Con il consenso il tuo account passa da ascoltatore a partecipante.');
+      final ultimo = find.text('Con il consenso puoi parlare. Se ascolti soltanto, non registriamo niente.');
       expect(tester.getRect(corpo).bottom, closeTo(tester.getRect(ultimo).bottom, 0.5));
     });
 
