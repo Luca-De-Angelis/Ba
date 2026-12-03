@@ -172,20 +172,7 @@ Il consolidamento 3 è stato consegnato il 2 dicembre 2026 (`design/handoff/038/
 
 ## H. Il debito dei test: l'avviso `warnIfMissed` di flutter_test
 
-L'avviso «pass `warnIfMissed: false` to `tap()`» compare **13 volte in otto file** nella suite di oggi (`flutter test` su `main` a `80f5530`); il numero e le righe si leggono dallo stack trace dell'avviso, non dalle chiamate che già passano `warnIfMissed: false` (quelle sono **silenziate** e non sono debito: sono 12, in nove file, tre in `prototipo_aiuti.dart`). Nessun avviso compare nei test del prototipo (`prototipo_*_test.dart`). I test passano e verificano l'effetto del tocco: il tocco arriva alla riga toccabile, ma **il centro del testo cercato non cade sul testo stesso** (misurato con `hitTestOnBinding` in `galleria_test.dart`: sotto il centro c'è la descrizione della stessa riga o il bersaglio che la contiene). Non è un buco di sicurezza. Nel task 034 furono corretti `moduli/galleria_stato_font_vero.dart`, `galleria_scoperta_test.dart` e, con una sola modifica all'aiuto condiviso `_tocca`, i 13 di `galleria_test.dart`. **Restano 13**, in otto file che non hanno un aiuto condiviso (ognuno chiama `tester.tap(find.text(...))`); non modificati:
-
-| File:riga | Bersaglio cercato | Il test verifica l'effetto dopo il tocco? |
-|---|---|---|
-| `moduli/fogli_coda.dart:169`, `:172` | «Fammi entrare automaticamente», «Aspetta con altri» | sì: «ACCESO» compare 1 e 2 volte |
-| `moduli/interruttore_riga.dart:85`, `:87` | testo «Fammi entrare automaticamente» (non il toccabile); parola «SPENTO» | sì: `valori == [true]` e `[true, true]` |
-| `moduli/riga_consenso.dart:63`, `:71` | nome «Marta» | sì: `onCambia(true)` / `(false)` |
-| `moduli/riga_persona_persone.dart:212`, `:215` | nome «Marta» | sì: `ultimo` vero / falso |
-| `moduli/riga_valore.dart:59` | «Descrizione» | sì: `tocchi == 1` |
-| `moduli/scelta_den.dart:88` | «Pubblico» | sì: `scelte == [1, 0]` |
-| `moduli/scheda_persona.dart:88`, `:89` | «Blocca», «Segnala» | sì: `(blocca, segnala) == (1, 1)` |
-| `moduli/touchable.dart:271` | `SizedBox` con la chiave `contenuto` | sì: nessun anello di focus, nessun focus |
-
-**Dal task 038d i file che li contengono stanno in `app/test/moduli/` (i nomi sono già aggiornati qui, le righe sono le stesse; il numero resta 13: stessi file e stesse righe, riletti dallo stack trace prima e dopo lo spostamento).** La causa è dedotta dallo stesso schema (stessi componenti di `galleria_test.dart`), **non misurata uno per uno**. **Proposta** (task a parte, nessun `expect` tolto): un aiuto condiviso `test/aiuti_tocco.dart` con `tocca(tester, finder)` che tocca il `BaTouchable` antenato se c'è; mai `warnIfMissed: false` per tacere l'avviso. **Stato: aperta.**
+**Stato: chiusa (task 039d): zero avvisi** (erano 13 in otto file, letti dallo stack trace di `flutter test` prima e dopo). L'avviso «pass `warnIfMissed: false` to `tap()`» diceva che il centro del testo cercato non cade sul testo. **Causa confermata uno per uno con `hitTestOnBinding`** (percorso del tocco al centro del testo e al centro del `BaTouchable` antenato): sotto il centro del testo c'era un altro testo della stessa riga (la descrizione: `fogli_coda` 193 e 196, `interruttore_riga` 85 e 87, `scelta_den` 88), il fondo della riga senza testo (`riga_consenso` 63 e 71, `riga_persona_persone` 212 e 215, `riga_valore` 59, `scheda_persona` 88 e 89) o il `BaTouchable` stesso, che è il bersaglio e non il riquadro cercato (`touchable` 271, chiave `contenuto`). **In tutti e 13 il `BaTouchable` antenato esiste e il tocco al suo centro arriva alla riga**: stesso `expect`, nessun tocco a coordinate, nessun `warnIfMissed: false`. **Soluzione:** l'aiuto `app/test/aiuti_tocco.dart` (non è un `_test.dart`), `toccaIlBersaglio(tester, finder)`, che tocca il `BaTouchable` antenato più vicino se c'è e altrimenti il finder; usato nei 13 punti. Le 12 chiamate che passavano già `warnIfMissed: false` (nove file, tre in `prototipo_aiuti.dart`) sono rimaste com'erano: sono silenziate e non erano debito. **Regola per i test nuovi:** per toccare una riga o un pulsante si usa `toccaIlBersaglio`; mai `warnIfMissed: false` per tacere l'avviso.
 
 ## Da tenere presente
 
