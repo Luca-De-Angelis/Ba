@@ -7,6 +7,7 @@ import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/campo_testo.dart';
 import 'package:ba/design_system/interruttore_riga.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/riga_coda.dart';
 import 'package:ba/design_system/riga_persona.dart';
 import 'package:ba/design_system/riga_impostazione.dart';
 import 'package:ba/design_system/riga_valore.dart';
@@ -548,5 +549,74 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(_righe(tester, 'Due chiacchiere dopo cena, senza un argomento fisso.'), greaterThan(1));
     });
+  });
+
+  group('BaRigaCoda a 360 dp con il font vero: «In coda» e «In attesa», it e de, testo 1,0 / 1,3 / 2,0 (task 039d)', () {
+    // I testi sono quelli di design/handoff/039/testi.md (code.riga.coda, code.riga.attesa, coda.esci,
+    // attesa.esci), nelle due lingue del design. Il nome è quello di una riga di prova.
+    // Il layout atteso (l'uscita accanto al nome o a capo sotto, le righe di ogni testo) è il valore
+    // MISURATO con il font vero: nessun `if` salta il controllo.
+    const nome = 'Cucina di notte';
+    const casi = <(String, String, String, String)>[
+      ('it · coda', 'In coda · entri a microfono spento', 'Esci dalla coda', 'it'),
+      ('it · attesa', 'In attesa · ti avvisiamo quando arriva qualcuno', 'Esci dall’attesa', 'it'),
+      ('de · coda', 'In der Warteschlange · du trittst mit ausgeschaltetem Mikrofon ein', 'Warteschlange verlassen', 'de'),
+      ('de · attesa', 'Wartend · wir sagen dir Bescheid, wenn jemand kommt', 'Warten beenden', 'de'),
+    ];
+    // Righe misurate (stato, uscita) per caso e scala; il nome sta sempre su una riga e l'uscita sempre
+    // **a capo, sotto il nome**: a 360 dp lo stato più corto («In coda · entri a microfono spento», 210 dp a
+    // testo 1,0) più l'uscita (151) e lo spazio (12) non entrano in 320.
+    const righe = <String, (int, int)>{
+      'it · coda|1.0': (1, 1), 'it · coda|1.3': (1, 1), 'it · coda|2.0': (2, 1),
+      'it · attesa|1.0': (1, 1), 'it · attesa|1.3': (2, 1), 'it · attesa|2.0': (2, 1),
+      'de · coda|1.0': (2, 1), 'de · coda|1.3': (2, 1), 'de · coda|2.0': (4, 2),
+      'de · attesa|1.0': (2, 1), 'de · attesa|1.3': (2, 1), 'de · attesa|2.0': (3, 1),
+    };
+
+    /// La parola più lunga di [testo] sta nella larghezza che il testo ha davvero (altrimenti è spezzata).
+    void nessunaParolaSpezzata(WidgetTester tester, String testo) {
+      final p = tester.renderObject<RenderParagraph>(find.text(testo));
+      final lunga = testo.split(RegExp(r'[ ·]+')).reduce((a, b) => a.length >= b.length ? a : b);
+      expect(tester.getRect(find.text(testo)).width, greaterThanOrEqualTo(_larghezzaTesto(lunga, p.text.style!, scala: p.textScaler.scale(1)) - 0.5), reason: '«$lunga» non va spezzata');
+    }
+
+    Widget app(Widget riga, {required double testo}) => Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(size: const Size(360, 800), textScaler: TextScaler.linear(testo)),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(width: BaLayoutTokens.larghezzaColonna(360), child: SingleChildScrollView(child: riga)),
+            ),
+          ),
+        );
+
+    for (final (etichetta, stato, uscita, _) in casi) {
+      for (final scala in [1.0, 1.3, 2.0]) {
+        testWidgets('$etichetta a testo $scala', (tester) async {
+          await tester.pumpWidget(app(BaRigaCoda(nome: nome, stato: stato, uscitaTesto: uscita, onEsci: () {}), testo: scala));
+          expect(tester.takeException(), isNull);
+          final riga = tester.getRect(find.byType(BaRigaCoda));
+          final n = tester.getRect(find.text(nome));
+          final s = tester.getRect(find.text(stato));
+          final u = tester.getRect(find.text(uscita));
+          final pillola = tester.getRect(find.widgetWithText(BaPillola, uscita));
+          final attesoRighe = righe['$etichetta|$scala']!;
+          // ignore: avoid_print
+          print('MISURA039d $etichetta $scala: uscita sotto=${pillola.top >= s.bottom - 0.5} righe nome=${_righe(tester, nome)} stato=${_righe(tester, stato)} uscita=${_righe(tester, uscita)} pillola=${pillola.width.toStringAsFixed(1)}x${pillola.height.toStringAsFixed(1)} stato.right=${s.right.toStringAsFixed(1)} riga.right=${riga.right.toStringAsFixed(1)}');
+          expect(pillola.top, greaterThanOrEqualTo(s.bottom - 0.5), reason: "l'uscita va a capo sotto il nome e lo stato");
+          expect(_righe(tester, nome), 1);
+          expect(_righe(tester, stato), attesoRighe.$1);
+          expect(_righe(tester, uscita), attesoRighe.$2);
+          nessunaParolaSpezzata(tester, stato);
+          nessunaParolaSpezzata(tester, uscita);
+          expect(n.right, lessThanOrEqualTo(riga.right + 0.01));
+          expect(s.right, lessThanOrEqualTo(riga.right + 0.01));
+          expect(u.right, lessThanOrEqualTo(riga.right + 0.01));
+          expect(pillola.right, lessThanOrEqualTo(riga.right + 0.01));
+          expect(pillola.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+        });
+      }
+    }
   });
 }
