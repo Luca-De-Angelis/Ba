@@ -196,3 +196,79 @@ class BaFoglioPassaDiQua extends StatelessWidget {
         azioni: [_pillola(passa, BaVariantePillola.attiva), _pillola(restaQui, BaVariantePillola.spenta)],
       );
 }
+
+/// «Mettiti in attesa» (039 A2): si aspetta un DEN **vuoto**, che arrivi qualcuno. La frase dice
+/// che cosa succede, [nelFrattempo] che si può fare altro (e si entra a microfono spento).
+/// Nessun «Fammi entrare automaticamente»: non c'è un posto da prendere (ipotesi, D-060).
+/// «Mettiti in attesa» è a filetto (`attiva`: si può non farlo), «Non ora» è `spenta`.
+class BaFoglioMettitiInAttesa extends StatelessWidget {
+  const BaFoglioMettitiInAttesa({
+    super.key,
+    required this.titolo,
+    required this.frase,
+    required this.nelFrattempo,
+    required this.mettitiInAttesa,
+    required this.nonOra,
+  });
+
+  final String titolo;
+  final String frase;
+  final String nelFrattempo;
+  final BaAzioneFoglio mettitiInAttesa;
+  final BaAzioneFoglio nonOra;
+
+  @override
+  Widget build(BuildContext context) => BaFoglio(
+        semanticsLabel: titolo,
+        corpo: _corpo(titolo, [_frase(BaParagrafoPasso(frase)), _frase(BaParagrafoPasso(nelFrattempo, evidenza: true))]),
+        azioni: [_pillola(mettitiInAttesa, BaVariantePillola.attiva), _pillola(nonOra, BaVariantePillola.spenta)],
+      );
+}
+
+/// «Hai molte code aperte» (039 K1 ter): il tetto delle code (`BaCodaTokens.codeContemporaneePartenza`).
+/// **Il numero non c'è**: né nel titolo né nella frase. L'azione porta a «Le tue code e attese».
+class BaFoglioTettoCode extends StatelessWidget {
+  const BaFoglioTettoCode({
+    super.key,
+    required this.titolo,
+    required this.frase,
+    required this.leTueCode,
+    required this.chiudi,
+  });
+
+  final String titolo;
+  final String frase;
+  final BaAzioneFoglio leTueCode;
+  final BaAzioneFoglio chiudi;
+
+  @override
+  Widget build(BuildContext context) => BaFoglio(
+        semanticsLabel: titolo,
+        corpo: _corpo(titolo, [_frase(BaParagrafoPasso(frase))]),
+        azioni: [_pillola(leTueCode, BaVariantePillola.attiva), _pillola(chiudi, BaVariantePillola.spenta)],
+      );
+}
+
+/// «Il tuo turno in {DEN} è scaduto» (039 T1): alla riapertura, un fatto fermo, senza colpa e
+/// senza conto alla rovescia. Si è fuori dalla coda; «Mettiti in coda di nuovo» è a filetto.
+class BaFoglioTurnoScaduto extends StatelessWidget {
+  const BaFoglioTurnoScaduto({
+    super.key,
+    required this.titolo,
+    required this.frase,
+    required this.mettitiDiNuovo,
+    required this.chiudi,
+  });
+
+  final String titolo;
+  final String frase;
+  final BaAzioneFoglio mettitiDiNuovo;
+  final BaAzioneFoglio chiudi;
+
+  @override
+  Widget build(BuildContext context) => BaFoglio(
+        semanticsLabel: titolo,
+        corpo: _corpo(titolo, [_frase(BaParagrafoPasso(frase))]),
+        azioni: [_pillola(mettitiDiNuovo, BaVariantePillola.attiva), _pillola(chiudi, BaVariantePillola.spenta)],
+      );
+}
