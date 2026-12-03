@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/interruttore_riga.dart';
 import 'package:ba/design_system/tokens.dart';
+import '../aiuti_tocco.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
       textDirection: TextDirection.ltr,
@@ -82,9 +83,9 @@ void main() {
       final valori = <bool>[];
       await tester.pumpWidget(_app(_riga(acceso: false, onCambia: valori.add)));
       // Tocco sul testo, lontano dall'interruttore.
-      await tester.tap(find.text('Fammi entrare automaticamente'));
+      await toccaIlBersaglio(tester, find.text('Fammi entrare automaticamente'));
       expect(valori, [true]);
-      await tester.tap(find.text('SPENTO'));
+      await toccaIlBersaglio(tester, find.text('SPENTO'));
       expect(valori, [true, true]);
     });
 
