@@ -1009,6 +1009,12 @@ class BaCodaTokens {
   static const Duration postoConservatoPro = Duration(minutes: 3); // eccezione: C06, ipotesi (3 o 5 minuti: si usa 3)
   static const Duration permanenzaMassima = Duration(minutes: 60); // eccezione: B05, tempi da definire (D-044)
   static const Duration postoOffertoFinestra = Duration(seconds: 30); // eccezione: D-042, valore variabile. Si mostra «pochi secondi», mai un conto alla rovescia
+  // più code insieme (task 039, D-060). Il tetto è un parametro: si cambia senza toccare il design e il numero non si mostra
+  static const int codeContemporaneeMin = 10; // eccezione: D-060, confine inferiore del parametro
+  static const int codeContemporaneeMax = 20; // eccezione: D-060, confine superiore del parametro
+  static const int codeContemporaneePartenza = 15; // eccezione: D-060, ipotesi di partenza fra 10 e 20
+  static const bool alScadereLaFinestraSiEsceDallaCoda = true; // eccezione: D-060 (sostituisce l'ipotesi del 015: si restava in coda)
+  static const bool attesaVuotoAvvisaTutti = true; // eccezione: D-060, ipotesi: nessuna finestra né turno per l'attesa su un DEN vuoto
 
   /// Il tempo non promette mai più del reale. Sotto i due minuti non si mostra
   /// un'ora: la frase dice «ancora per un momento». Da due minuti in su l'ora è
