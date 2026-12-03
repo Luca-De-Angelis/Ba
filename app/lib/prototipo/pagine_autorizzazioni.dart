@@ -12,20 +12,18 @@
 // della variante: **A** si resta in ascolto, **B** si esce dal DEN. Nessun testo promette la cancellazione dei dati.
 import 'package:flutter/widgets.dart';
 
+import '../design_system/conferma_revoca.dart';
 import '../design_system/foglio.dart';
-import '../design_system/marcatore.dart';
+import '../design_system/pagina_autorizzazioni.dart';
 import '../design_system/pillola.dart';
-import '../design_system/riga_impostazione.dart';
-import '../design_system/tokens.dart';
 import 'fogli_partecipante.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
 import 'testi.dart';
 import 'util.dart';
 
-/// Quante conferme chiede la revoca: una (D-058). Se il token cambiasse, serve un secondo passo.
-const int _passiDiConferma = BaAutorizzazioniTokens.revocaPassiDiConferma;
-
+/// V2 e V3: la pagina «Autorizzazioni». Compone `BaPaginaAutorizzazioni` (task 039e) con lo stato finto: sceglie il
+/// caso (con o senza autorizzazione), passa i testi di `T` e tiene «Indietro», che è navigazione e non è del design.
 class PaginaAutorizzazioni extends StatelessWidget {
   const PaginaAutorizzazioni({super.key});
 
@@ -33,25 +31,36 @@ class PaginaAutorizzazioni extends StatelessWidget {
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
     final ha = stato.haAutorizzazione;
-    return PaginaProto(
+    // Dopo una revoca fuori da un DEN: una frase ferma, nessun tasto per riaverla qui (R2).
+    final dopoRevoca = stato.revocaFatta == EsitoRevoca.fuoriDaUnDen ? T.haiRevocato : null;
+    final indietro = pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta);
+    return PaginaGuscio(
       nome: T.autorizzazioniNome,
-      titolo: T.autorizzazioniTitolo,
-      corpo: [
-        const BaMarcatore(testo: T.privacyMarcatore),
-        // Dopo una revoca fuori da un DEN: una frase ferma, nessun tasto per riaverla qui (R2).
-        if (stato.revocaFatta == EsitoRevoca.fuoriDaUnDen) const Frase(T.haiRevocato, evidenza: true),
-        BaRigaImpostazione.valore(
-          titolo: T.autorizzazioneRiga,
-          sottotitolo: ha ? T.autorizzazioneRiepilogo : T.autorizzazioneNonData,
-        ),
-        Frase(T.soloAscolto, piccola: !ha),
-        if (ha) const Frase(T.soloQuandoParli, piccola: true),
-      ],
-      azioni: [
-        // La revoca non si agevola: a filetto (variante `attiva`), mai `chiara`; sta sopra «Indietro» e non ha altro.
-        if (ha) pillola(T.revoca, () => _revoca(context, stato), variante: BaVariantePillola.attiva),
-        pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta),
-      ],
+      figlio: (context, titoloFocus) {
+        final titolo = TitoloPagina(focus: titoloFocus, testo: T.autorizzazioniTitolo);
+        return ha
+            ? BaPaginaAutorizzazioni.con(
+                titolo: titolo,
+                marcatore: T.privacyMarcatore,
+                rigaTitolo: T.autorizzazioneRiga,
+                riepilogo: T.autorizzazioneRiepilogo,
+                fraseAscolto: T.soloAscolto,
+                fraseRegistrazione: T.soloQuandoParli,
+                revocaTesto: T.revoca,
+                onRevoca: () => _revoca(context, stato),
+                fraseDopoRevoca: dopoRevoca,
+                azioniInPiu: [indietro],
+              )
+            : BaPaginaAutorizzazioni.senza(
+                titolo: titolo,
+                marcatore: T.privacyMarcatore,
+                rigaTitolo: T.autorizzazioneRiga,
+                riepilogo: T.autorizzazioneNonData,
+                fraseAscolto: T.soloAscolto,
+                fraseDopoRevoca: dopoRevoca,
+                azioniInPiu: [indietro],
+              );
+      },
     );
   }
 
@@ -65,26 +74,28 @@ class PaginaAutorizzazioni extends StatelessWidget {
   }
 }
 
-/// R1: l'unico passo di conferma, fuori da un DEN. Titolo 22 (è un flusso). «Revoca l'autorizzazione» e «Non ora» alla
-/// pari; la terza frase, più piccola, dice come riaverla.
+/// R1: l'unico passo di conferma, fuori da un DEN. Compone `BaConfermaRevoca.pagina` (task 039e): titolo 22 (è un
+/// flusso), «Revoca l'autorizzazione» e «Non ora» alla pari; la terza frase, più piccola, dice come riaverla.
 class PaginaRevoca extends StatelessWidget {
   const PaginaRevoca({super.key});
 
   @override
   Widget build(BuildContext context) {
-    assert(_passiDiConferma == 1, 'la revoca ha un solo passo di conferma (D-058): con più passi serve una pagina in più');
     final stato = ProtoScope.of(context);
-    return PaginaProto(
+    return PaginaGuscio(
       nome: T.revocaTitolo,
-      titolo: T.revocaTitolo,
-      corpo: const [Frase(T.revocaP1), Frase(T.revocaP2), Frase(T.revocaP3, piccola: true)],
-      azioni: [
-        pillola(T.revocaAzione, () {
+      figlio: (context, titoloFocus) => BaConfermaRevoca.pagina(
+        titolo: TitoloPagina(focus: titoloFocus, testo: T.revocaTitolo),
+        paragrafi: const [T.revocaP1, T.revocaP2],
+        paragrafiMinori: const [T.revocaP3],
+        revocaTesto: T.revocaAzione,
+        nonOraTesto: T.nonOra,
+        onRevoca: () {
           stato.revocaLAutorizzazione();
           stato.indietro();
-        }, variante: BaVariantePillola.attiva),
-        pillola(T.nonOra, stato.indietro, variante: BaVariantePillola.attiva),
-      ],
+        },
+        onNonOra: stato.indietro,
+      ),
     );
   }
 }
@@ -96,14 +107,16 @@ Future<void> apriRevocaDaDentro(BuildContext context) async {
   final conferma = await showBaFoglio<bool>(
     context,
     etichettaVelo: T.chiudi,
-    builder: (foglio) => BaFoglio.richiesta(
-      titolo: T.revocaTitolo,
-      paragrafi: [T.revocaP1, stato.revocaDaDentroRestaInAscolto ? T.revocaDentroA : T.revocaDentroB],
+    // La frase della variante la sceglie il prototipo: il componente non decide fra A e B (A38).
+    builder: (foglio) => BaConfermaRevoca.foglio(
+      titoloFoglio: T.revocaTitolo,
+      paragrafi: const [T.revocaP1],
+      fraseDaDentro: stato.revocaDaDentroRestaInAscolto ? T.revocaDentroA : T.revocaDentroB,
       paragrafiMinori: const [T.revocaP2],
-      azioni: [
-        azioneFoglio(T.revocaAzione, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.attiva),
-        azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false), variante: BaVariantePillola.attiva),
-      ],
+      revocaTesto: T.revocaAzione,
+      nonOraTesto: T.nonOra,
+      onRevoca: () => Navigator.of(foglio).pop(true),
+      onNonOra: () => Navigator.of(foglio).pop(false),
     ),
   );
   if (conferma == true) stato.revocaLAutorizzazione();
