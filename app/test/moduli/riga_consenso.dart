@@ -7,6 +7,7 @@ import 'package:ba/design_system/riga_consenso.dart';
 import 'package:ba/design_system/riga_persona.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import '../aiuti_tocco.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
       textDirection: TextDirection.ltr,
@@ -60,7 +61,7 @@ void main() {
     testWidgets('toccare una riga spenta chiama onCambia(true) e non accende da sé', (tester) async {
       bool? voluto;
       await tester.pumpWidget(_app(_riga(acceso: false, onCambia: (v) => voluto = v)));
-      await tester.tap(find.text('Marta'));
+      await toccaIlBersaglio(tester, find.text('Marta'));
       expect(voluto, isTrue);
       expect(find.text('SPENTO'), findsOneWidget, reason: 'resta spenta finché chi la usa non passa acceso: true');
     });
@@ -68,7 +69,7 @@ void main() {
     testWidgets('toccare una riga accesa chiama onCambia(false)', (tester) async {
       bool? voluto;
       await tester.pumpWidget(_app(_riga(acceso: true, onCambia: (v) => voluto = v)));
-      await tester.tap(find.text('Marta'));
+      await toccaIlBersaglio(tester, find.text('Marta'));
       expect(voluto, isFalse);
     });
 

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import '../aiuti_tocco.dart';
 
 /// Un'app minima: direzione del testo, MediaQuery e le scorciatoie di
 /// WidgetsApp (Enter e spazio → ActivateIntent), come nell'app vera.
@@ -268,7 +269,7 @@ void main() {
       await tester.pumpWidget(_app(
         BaTouchable(semanticsLabel: 'f', onTap: () {}, child: _contenuto(100)),
       ));
-      await tester.tap(find.byKey(_chiave));
+      await toccaIlBersaglio(tester, find.byKey(_chiave));
       await tester.pump();
       expect(_anello(), findsNothing);
       expect(_nodoDelTouchable().hasFocus, isFalse);

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/riga_valore.dart';
 import 'package:ba/design_system/tokens.dart';
+import '../aiuti_tocco.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
       textDirection: TextDirection.ltr,
@@ -56,7 +57,7 @@ void main() {
       expect(find.descendant(of: find.byType(BaRigaValore), matching: find.byType(CustomPaint)), findsOneWidget);
       // La freccia non è un carattere.
       expect(_testi(tester).join(), isNot(contains('›')));
-      await tester.tap(find.text('Descrizione'));
+      await toccaIlBersaglio(tester, find.text('Descrizione'));
       expect(tocchi, 1);
     });
 

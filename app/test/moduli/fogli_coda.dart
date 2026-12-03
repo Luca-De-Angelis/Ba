@@ -8,6 +8,7 @@ import 'package:ba/design_system/interruttore_riga.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/riga_coda.dart';
 import 'package:ba/design_system/tokens.dart';
+import '../aiuti_tocco.dart';
 
 // I contenuti dei fogli della coda e dell'attesa (task 023a): K2, W1, K1, S1, K6.
 
@@ -190,10 +191,10 @@ void main() {
       _vista(tester);
       await _mostra(tester, const _MettitiVivo());
       expect(find.text('SPENTO'), findsNWidgets(2));
-      await tester.tap(find.text('Fammi entrare automaticamente'));
+      await toccaIlBersaglio(tester, find.text('Fammi entrare automaticamente'));
       await tester.pump();
       expect(find.text('ACCESO'), findsOneWidget);
-      await tester.tap(find.text('Aspetta con altri'));
+      await toccaIlBersaglio(tester, find.text('Aspetta con altri'));
       await tester.pump();
       expect(find.text('ACCESO'), findsNWidgets(2));
     });

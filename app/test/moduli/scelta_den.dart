@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/scelta_den.dart';
 import 'package:ba/design_system/tokens.dart';
+import '../aiuti_tocco.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
       textDirection: TextDirection.ltr,
@@ -85,7 +86,7 @@ void main() {
     testWidgets('toccare una riga chiama onScelta con il suo indice', (tester) async {
       final scelte = <int>[];
       await tester.pumpWidget(_app(_scelta(scelta: 0, onScelta: scelte.add)));
-      await tester.tap(find.text('Pubblico'));
+      await toccaIlBersaglio(tester, find.text('Pubblico'));
       await tester.tap(find.text('Si entra solo su invito.'));
       expect(scelte, [1, 0]);
     });
