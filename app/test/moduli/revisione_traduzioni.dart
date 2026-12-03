@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import '../tool/revisione_traduzioni.dart';
+import '../../tool/revisione_traduzioni.dart';
 
 // Lo script che prepara il foglio di revisione delle traduzioni (task 035): una riga per chiave in
 // ogni lingua, segnaposto che coincidono, formato (BOM, «;», virgolette), e il rifiuto di

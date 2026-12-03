@@ -322,7 +322,7 @@ void main() {
     });
 
     // Task 036: con Ahem «Scendi dal palco» + «Esci» + «Altro» non stanno in una riga di 360 dp (col font
-    // vero sì: vedi `misure_font_vero_test.dart`); qui etichette brevi, che in riga stanno anche in Ahem.
+    // vero sì: vedi `moduli/misure_font_vero.dart`); qui etichette brevi, che in riga stanno anche in Ahem.
     testWidgets('con il testo normale la disposizione non cambia: «Altro» 48 × 48 e tre pillole',
         (tester) async {
       await tester.pumpWidget(_app(barra(['Microfono', 'Scendi', 'Esci', 'Invita'])));

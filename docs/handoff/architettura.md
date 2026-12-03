@@ -25,10 +25,10 @@ app/lib/
 - **`core/` e `features/`** sono vuote. L'`app/README.md` le descrive come il posto dell'audio e del servizio (`core/`) e di accesso, home, stanza e impostazioni (`features/`); sono indicazioni di struttura, non codice esistente. Chi le riempie decide la forma: **da verificare** con il team.
 - **`main.dart`** avvia `BaApp`, un `WidgetsApp` con uno schermo vuoto, i delegati di traduzione e il blocco in verticale (D-020). Nient'altro: **l'app vera non esiste**; il prototipo ha il suo punto d'ingresso (`lib/prototipo/main_prototipo.dart`).
 
-I test stanno in `app/test/`: un file per componente (più i test dei token, delle traduzioni, della galleria, del prototipo e della disposizione del palco, e quello della documentazione di handoff). Sono test di widget, **senza golden**; niente immagini di riferimento nella repo. Due cose da sapere:
+I test stanno in `app/test/`: un file per componente (più i test dei token, delle traduzioni, della galleria, del prototipo e della disposizione del palco, e quello della documentazione di handoff). **Dal task 038d i file piccoli stanno in `app/test/moduli/`** (senza il suffisso `_test`) e cinque file `gruppo_*_test.dart` li lanciano insieme, perché ogni file `_test.dart` costa circa 1 s di avvio: la regola è in [regole](regole.md). Sono test di widget, **senza golden**; niente immagini di riferimento nella repo. Due cose da sapere:
 
 - Alcuni test dipendono dal tempo (animazioni con durate esatte): la regola è «durata + 1 ms», perché un `AnimationController` finisce solo al primo fotogramma oltre la durata (lo dice anche la voce «Aggiornamento di Flutter» in [`DECISIONS.md`](../DECISIONS.md)).
-- `anteprima_disposizioni_test.dart` **scrive** il file `design/handoff/005/disposizioni.svg` quando gira: se l'output cambia, dopo `flutter test` quel file risulta modificato in `git status`.
+- `moduli/anteprima_disposizioni.dart` **scrive** il file `design/handoff/005/disposizioni.svg` quando gira: se l'output cambia, dopo `flutter test` quel file risulta modificato in `git status`.
 
 ## I principi
 
@@ -61,7 +61,7 @@ Tre cose, tutte in `tokens.dart` (fine del file, sezioni «tempo, payload» e «
 3. **Solo token.** Colori, misure, durate e proporzioni da `tokens.dart`. Se manca un valore: lo si aggiunge lì (vedi sotto) e si segnala nel report. Nessun numero di design scritto a mano.
 4. **Nessuna stringa fissa.** Il componente riceve i testi e le etichette per lo screen reader dal chiamante.
 5. **Accessibilità.** Etichetta di semantica, area di almeno `BaControlloTokens.areaMinima` (44), «riduci movimento» rispettato, e lo stato critico mai affidato al solo colore. Dentro un `BaTouchable` se si tocca.
-6. **Un test** in `app/test/<nome>_test.dart`: widget test senza golden, con i casi degli stati e un caso a testo 2,0.
+6. **Un test** in `app/test/moduli/<nome>.dart` e nel suo gruppo `app/test/gruppo_*_test.dart` (un file `_test.dart` a sé solo se pesa o calcola molto alla dichiarazione): widget test senza golden, con i casi degli stati e un caso a testo 2,0.
 7. **La galleria.** Una voce nella pagina giusta di `app/lib/galleria/` (o una pagina nuova, registrata in `main_galleria.dart`), con i controlli di sempre.
 8. **La documentazione.** Una riga in [componenti](componenti.md) (il test `app/test/documentazione_test.dart` fallisce se manca) e, se serve, `app/README.md`.
 9. **Prima della pull request:** `flutter analyze`, `flutter test`, e il report in `docs/reports/NNN.md` (lo fa il comando `/verify NNN` descritto in `.claude/commands/verify.md`).
@@ -70,6 +70,6 @@ Tre cose, tutte in `tokens.dart` (fine del file, sezioni «tempo, payload» e «
 
 1. **Dove.** In `tokens.dart`, nella sezione che gli compete (colore, forma, presenza, tipografia, spazio e controlli, movimento…). Le classi di token finiscono in `Tokens`.
 2. **Due livelli.** Se esiste una primitiva (`BaPaletteTokens`, `BaPrimitiveTokens`), il token semantico la richiama (`_P.pietra100`, `_S.sp4`); non si scrive un valore nuovo. Se non esiste, è un'**eccezione**: un numero nel nome o un commento con il motivo. I colori non hanno un colore nuovo se si può comporre con le primitive (alfa compresa).
-3. **Il test.** Un caso in `tokens_test.dart` che fissa il valore e, dove serve, le relazioni (per esempio «la riga non scende sotto `areaMinima`»).
+3. **Il test.** Un caso in `moduli/tokens.dart` che fissa il valore e, dove serve, le relazioni (per esempio «la riga non scende sotto `areaMinima`»).
 4. **Il design.** `design/system/md/token.md` e il `.dc.html` corrispondente sono la motivazione e vengono da Claude Design: sono **copie di lettura**, e se divergono vince `tokens.dart`. Un cambiamento di valore si registra nel report e nella pull request («Decisioni e token»), non si fa in silenzio.
 5. **Le decisioni.** Se il cambiamento tocca una decisione di [`DECISIONS.md`](../DECISIONS.md), ci si ferma e si chiede: una decisione non si cambia, se ne aggiunge una nuova che la supera.

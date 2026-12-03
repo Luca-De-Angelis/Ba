@@ -30,6 +30,6 @@ Misura sulla macchina di lavoro di oggi (carica: oscilla da ~44 a ~64 s a parit�
 | 15 | prototipo_test.dart :: l'elenco e la stanza il microfono si accende e si spegne; si scende dal palco | 1.16 | 1.14 |
 | 16 | prototipo_test.dart :: l'elenco e la stanza da ascoltatore «Sali sul palco» apre i quattro passi e si sal… | 1.03 | 1.15 |
 | 17 | prototipo_test.dart :: l'accesso dal login all'elenco, da ascoltatore, con tocchi e testo | 1.01 | 0.96 |
-| 18 | foglio_gestisci_test.dart :: menu (G1) le quattro voci nell'ordine del prototipo e solo «Chiudi» in fondo… | 0.99 | 0.62 |
+| 18 | moduli/foglio_gestisci.dart :: menu (G1) le quattro voci nell'ordine del prototipo e solo «Chiudi» in fondo… | 0.99 | 0.62 |
 | 19 | galleria_test.dart :: la pagina «Fogli e messaggi»: ogni foglio si apre e si chiude, 2,0, 744 e il messag… | 0.99 | 0.94 |
 | 20 | prototipo_test.dart :: l'elenco e la stanza «Blocca» dalla scheda: la scheda si chiude, la persona sul pa… | 0.98 | 1.10 |
