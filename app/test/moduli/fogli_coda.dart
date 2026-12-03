@@ -33,6 +33,30 @@ Widget _app(Widget foglio) => WidgetsApp(
       home: foglio,
     );
 
+BaPillola _pillolaConTesto(WidgetTester tester, String testo) => tester.widget<BaPillola>(find.widgetWithText(BaPillola, testo));
+
+BaFoglioMettitiInAttesa _inAttesa({VoidCallback? onMetti, VoidCallback? onNonOra}) => BaFoglioMettitiInAttesa(
+      titolo: 'Mettiti in attesa',
+      frase: 'Nessuno è sul palco adesso. Se arriva qualcuno, te lo diciamo.',
+      nelFrattempo: 'Puoi fare altro nel frattempo, anche in un altro DEN. Entri a microfono spento.',
+      mettitiInAttesa: _azione('Mettiti in attesa', onTap: onMetti),
+      nonOra: _azione('Non ora', onTap: onNonOra),
+    );
+
+BaFoglioTettoCode _tetto() => BaFoglioTettoCode(
+      titolo: 'Hai molte code aperte',
+      frase: 'Per aspettare un altro DEN, esci prima da una delle tue code o attese.',
+      leTueCode: _azione('Le tue code e attese'),
+      chiudi: _azione('Chiudi'),
+    );
+
+BaFoglioTurnoScaduto _scaduto() => BaFoglioTurnoScaduto(
+      titolo: 'Il tuo turno in Cucina di notte è scaduto',
+      frase: 'Non è arrivata una risposta in tempo, così il posto è andato al prossimo. Sei fuori dalla coda.',
+      mettitiDiNuovo: _azione('Mettiti in coda di nuovo'),
+      chiudi: _azione('Chiudi'),
+    );
+
 Future<void> _mostra(WidgetTester tester, Widget foglio) async {
   await tester.pumpWidget(_app(foglio));
   await tester.pump();
@@ -224,6 +248,42 @@ void main() {
     });
   });
 
+  group('attesa su un DEN vuoto, tetto e turno scaduto (039, D-060)', () {
+    testWidgets('«Mettiti in attesa»: la frase, «nel frattempo», nessun ingresso automatico; «Non ora» chiude', (tester) async {
+      _vista(tester);
+      var messo = false;
+      var chiuso = false;
+      await _mostra(tester, _inAttesa(onMetti: () => messo = true, onNonOra: () => chiuso = true));
+      expect(find.text('Nessuno è sul palco adesso. Se arriva qualcuno, te lo diciamo.'), findsOneWidget);
+      expect(find.text('Puoi fare altro nel frattempo, anche in un altro DEN. Entri a microfono spento.'), findsOneWidget);
+      expect(find.byType(BaInterruttoreRiga), findsNothing, reason: "nessun ingresso automatico per l'attesa");
+      await tester.tap(find.widgetWithText(BaPillola, 'Mettiti in attesa'));
+      await tester.tap(find.widgetWithText(BaPillola, 'Non ora'));
+      expect(messo, isTrue);
+      expect(chiuso, isTrue);
+    });
+
+    testWidgets('il tetto: «Hai molte code aperte» e la frase non mostrano nessun numero', (tester) async {
+      _vista(tester);
+      await _mostra(tester, _tetto());
+      final testi = [for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? ''];
+      expect(testi, containsAll(['Hai molte code aperte', 'Per aspettare un altro DEN, esci prima da una delle tue code o attese.']));
+      for (final t in testi) {
+        expect(RegExp(r'\d').hasMatch(t), isFalse, reason: 'il tetto non si mostra: «$t»');
+      }
+      expect(_pillolaConTesto(tester, 'Le tue code e attese').variante, BaVariantePillola.attiva);
+    });
+
+    testWidgets('il turno scaduto: un fatto fermo, senza colpa e senza conto alla rovescia', (tester) async {
+      _vista(tester);
+      await _mostra(tester, _scaduto());
+      expect(find.text('Il tuo turno in Cucina di notte è scaduto'), findsOneWidget);
+      expect(find.textContaining('Sei fuori dalla coda'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'\d')), findsNothing, reason: 'nessun numero, nessun conto alla rovescia');
+      expect(_pillolaConTesto(tester, 'Mettiti in coda di nuovo').variante, BaVariantePillola.attiva, reason: 'a filetto, non la chiara');
+    });
+  });
+
   group('tutti i fogli a testo 2,0 e sul tablet', () {
     final fogli = <String, Widget Function()>{
       'mettiti in coda': () => _mettiti(conAspetta: true),
@@ -232,6 +292,9 @@ void main() {
       'le tue code': _code,
       'coda piena': _piena,
       'passa di qua': _passa,
+      'mettiti in attesa': _inAttesa,
+      'tetto delle code': _tetto,
+      'turno scaduto': _scaduto,
     };
     for (final MapEntry(key: nome, value: foglio) in fogli.entries) {
       testWidgets('$nome: a 2,0 si costruisce e l\'ultima azione resta a vista', (tester) async {

@@ -15,6 +15,7 @@ import '../design_system/alone.dart';
 import '../design_system/banda_posto.dart';
 import '../design_system/barra_azioni.dart';
 import '../design_system/fascia_attesa.dart';
+import '../design_system/fascia_coda.dart';
 import '../design_system/foglio.dart';
 import '../design_system/intestazione.dart';
 import '../design_system/palco.dart';
@@ -81,6 +82,17 @@ class _PaginaStanzaState extends State<PaginaStanza> {
     }
     if (!context.mounted) return;
     await _conFoglio(() => apriMettitiInCoda(context));
+  }
+
+  /// «Mettiti in attesa» (A1, A2): un DEN vuoto. Da ascoltatore prima «diventa partecipante»: si entra sul palco.
+  Future<void> _mettitiInAttesa(BuildContext context) async {
+    final stato = ProtoScope.leggi(context);
+    if (!stato.puoParlare) {
+      await _conFoglio(() => apriFoglioPartecipante(context, perCreare: false, alTermine: stato.daiLAutorizzazione));
+      if (!stato.puoParlare || !context.mounted) return;
+    }
+    if (!context.mounted) return;
+    await _conFoglio(() => apriMettitiInAttesa(context));
   }
 
   /// Il microfono: acceso solo con il permesso. Negato, il foglio di Fase 2 («Senza microfono non posso farti parlare»).
@@ -188,7 +200,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
           onTap: onTap,
         );
     final inAltroVoci = [
-      if (stato.code.isNotEmpty) inAltro(T.codeTitolo, () => _conFoglio(() => apriLeTueCode(context))),
+      if (stato.codeAperte > 0) inAltro(T.codeTitolo, () => _conFoglio(() => apriLeTueCode(context))),
       if (den != null && den.creatoDaMe) ...[
         inAltro(T.gestisci, () => _conFoglio(() => apriGestisci(context))),
         inAltro(T.sottoDenNuovo, () => _conFoglio(() => apriSottoDen(context, den.id))),
@@ -241,13 +253,6 @@ class _PaginaStanzaState extends State<PaginaStanza> {
             variante: BaVariantePillola.chiara,
             onTap: () => _sali(context),
           ),
-        // K4 bis: il posto è passato, si resta in coda: «In coda», inattiva.
-        Posto.scaduto => BaAzioneBarra(
-            ruolo: BaRuoloAzione.primaria,
-            testo: T.inCoda,
-            semanticsLabel: T.inCoda,
-            variante: BaVariantePillola.spenta,
-          ),
         Posto.nessuno => BaAzioneBarra(
             ruolo: BaRuoloAzione.primaria,
             testo: T.esciDallaCoda,
@@ -273,7 +278,26 @@ class _PaginaStanzaState extends State<PaginaStanza> {
         onTap: () => _sali(context),
       );
     }
-    return [primaria, esci, ...inAltroVoci];
+    // 039 A1, A3: se il DEN è vuoto, accanto a «Esci», «Mettiti in attesa» (secondaria: non è luminosa) e, in attesa,
+    // «Esci dall'attesa». «Sali sul palco» resta possibile.
+    final attesa = stato.ruolo == Ruolo.inAttesa
+        ? BaAzioneBarra(
+            ruolo: BaRuoloAzione.secondaria,
+            testo: T.esciDallAttesa,
+            semanticsLabel: T.esciDallAttesa,
+            fissa: true,
+            onTap: () => stato.esciDallAttesa(den?.id ?? ''),
+          )
+        : (stato.ruolo == Ruolo.pubblico && stato.denVuoto
+            ? BaAzioneBarra(
+                ruolo: BaRuoloAzione.secondaria,
+                testo: T.mettitiInAttesa,
+                semanticsLabel: T.mettitiInAttesa,
+                fissa: true,
+                onTap: () => _mettitiInAttesa(context),
+              )
+            : null);
+    return [primaria, ?attesa, esci, ...inAltroVoci];
   }
 
   // ------------------------------------------------------------------ la pagina
@@ -284,12 +308,23 @@ class _PaginaStanzaState extends State<PaginaStanza> {
     if (stato.lineaPersa) {
       return const BaBandaPosto(testo: T.lineaPersaBanda, sottotesto: T.lineaPersaSotto, annuncia: true);
     }
+    // 039: in attesa la fascia (A3); dopo «Entra» la frase di chi ha lasciato un altro DEN (N6); dopo l'uscita dall'attesa
+    // la frase che lo dice (A4). Fatti fermi.
+    if (stato.ruolo == Ruolo.inAttesa) {
+      return const BaFasciaCoda(stato: T.attesaStato, frase: T.attesaStatoFrase, annuncia: true);
+    }
+    if (stato.ruolo == Ruolo.sulPalco && stato.passaggioDa != null) {
+      return BaBandaPosto(testo: T.passaggioFrase(stato.passaggioDa!), annuncia: true);
+    }
+    final uscita = stato.uscitaAttesaDen == null ? null : stato.denPerId(stato.uscitaAttesaDen!);
+    if (uscita != null && stato.ruolo == Ruolo.pubblico) {
+      return BaBandaPosto(testo: T.attesaUscita(uscita.nome), annuncia: true);
+    }
     return switch (stato.ritorno) {
       Ritorno.postoRimasto => const BaBandaPosto(testo: T.ritornoP2, annuncia: true),
       Ritorno.postoPreso => const BaBandaPosto(testo: T.ritornoP3, annuncia: true),
       Ritorno.nessuno => switch (stato.postoQui) {
           Posto.offerto => const BaBandaPosto(testo: T.postoOfferto, annuncia: true),
-          Posto.scaduto => const BaBandaPosto(testo: T.postoScaduto, annuncia: true),
           Posto.nessuno => null,
         },
     };
@@ -354,7 +389,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
               alignment: Alignment.centerLeft,
               child: BaRigaStato(
                 fatti: T.suIlPalco(n),
-                mie: inCoda ? T.codeStato : (!sulPalco ? T.seiInAscolto : (stato.micAcceso ? T.tuMicAcceso : T.tuMicSpento)),
+                mie: inCoda ? T.codeStato : stato.ruolo == Ruolo.inAttesa ? T.attesaStato : (!sulPalco ? T.seiInAscolto : (stato.micAcceso ? T.tuMicAcceso : T.tuMicSpento)),
               ),
             ),
           ),

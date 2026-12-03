@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../design_system/foglio_passi.dart';
+import '../design_system/pillola.dart';
 import '../design_system/schermata_copertura.dart';
 import '../design_system/tokens.dart';
 import '../design_system/touchable.dart';
@@ -25,6 +26,7 @@ class BannerNotifica extends StatelessWidget {
     final chi = contattoPerId(b.chi ?? '')?.nome ?? T.ciccio;
     return switch (b.tipo) {
       TipoBanner.postoLibero => T.bannerPosto(nome),
+      TipoBanner.attesaVuoto => T.bannerAttesa(nome),
       TipoBanner.richiamo => T.bannerRichiamo(chi, nome),
       TipoBanner.invito => T.bannerInvito(nome, chi),
       TipoBanner.avviso => _fraseAvviso(stato, stato.denPerId(b.den)),
@@ -44,35 +46,75 @@ class BannerNotifica extends StatelessWidget {
     final frase = testo(stato, banner);
     // Un avviso ha il nome del DEN come titolo (031 N6 e N6 bis): il banner non ha azioni e non nomina mai una persona.
     final tit = banner.tipo == TipoBanner.avviso ? stato.denPerId(banner.den)?.nome : null;
+    final testi = tit == null
+        ? Text(frase, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo))
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(tit, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo)),
+              const SizedBox(height: BaSpazioTokens.xxs),
+              Text(frase, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
+            ],
+          );
+    Widget riquadro(Widget figlio) => Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: BaSpazioTokens.md, vertical: BaSpazioTokens.m),
+          decoration: BoxDecoration(
+            color: BaColorTokens.fondoApp,
+            borderRadius: BorderRadius.circular(BaRaggioTokens.foglio),
+            border: Border.all(color: BaColorTokens.filettoMarcato),
+          ),
+          child: figlio,
+        );
+    Widget tocco(Widget figlio) => BaTouchable(
+          semanticsLabel: tit == null ? frase : '$tit. $frase',
+          onTap: () => usaBanner(stato),
+          raggio: BaRaggioTokens.foglio,
+          child: figlio,
+        );
+    // 039 N1–N5: l'avviso del turno ha due pulsanti a filetto, «Entra» (un tap, a microfono spento) e l'uscita. Nessun
+    // nome, nessuna posizione, nessun conteggio. È il segnaposto della notifica di sistema, che il prototipo non
+    // crea: il componente è `BaAvvisoTurno`, in galleria. Un tocco non sta dentro un altro (BaTouchable inoltra ogni
+    // tocco al proprio centro): il corpo è un tocco, i due pulsanti sono accanto, non sopra.
+    final turno = banner.tipo == TipoBanner.postoLibero || banner.tipo == TipoBanner.attesaVuoto;
+    final uscita = banner.tipo == TipoBanner.postoLibero ? T.esciDallaCoda : T.esciDallAttesa;
     return Padding(
       padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.m, margine, 0),
       child: Semantics(
         liveRegion: true,
-        child: BaTouchable(
-          semanticsLabel: tit == null ? frase : '$tit. $frase',
-          onTap: () => usaBanner(stato),
-          raggio: BaRaggioTokens.foglio,
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: BaSpazioTokens.md, vertical: BaSpazioTokens.m),
-            decoration: BoxDecoration(
-              color: BaColorTokens.fondoApp,
-              borderRadius: BorderRadius.circular(BaRaggioTokens.foglio),
-              border: Border.all(color: BaColorTokens.filettoMarcato),
-            ),
-            child: tit == null
-                ? Text(frase, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo))
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(tit, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo)),
-                      const SizedBox(height: BaSpazioTokens.xxs),
-                      Text(frase, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
-                    ],
-                  ),
-          ),
-        ),
+        child: turno
+            ? riquadro(
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Align(alignment: Alignment.centerLeft, child: tocco(testi)),
+                    const SizedBox(height: BaSpazioTokens.m),
+                    Wrap(spacing: BaSpazioTokens.s, runSpacing: BaSpazioTokens.s, children: [
+                      BaPillola(
+                        testo: T.entra,
+                        semanticsLabel: T.entra,
+                        variante: BaVariantePillola.attiva,
+                        onTap: stato.entraDaAvviso,
+                        allarga: false,
+                        altezzaMinima: BaCodaTokens.uscitaAltezza,
+                      ),
+                      BaPillola(
+                        testo: uscita,
+                        semanticsLabel: uscita,
+                        variante: BaVariantePillola.spenta,
+                        onTap: () => banner.tipo == TipoBanner.postoLibero
+                            ? stato.esciDallaCoda(banner.den)
+                            : stato.esciDallAttesa(banner.den),
+                        allarga: false,
+                        altezzaMinima: BaCodaTokens.uscitaAltezza,
+                      ),
+                    ]),
+                  ],
+                ),
+              )
+            : tocco(riquadro(testi)),
       ),
     );
   }
@@ -102,6 +144,7 @@ void usaBanner(StatoProto stato) {
     verso: d,
     titolo: switch (b.tipo) {
       TipoBanner.postoLibero => T.passaTitolo(d.nome),
+      TipoBanner.attesaVuoto => T.bannerAttesa(d.nome),
       TipoBanner.avviso => T.avvisoTitolo(d.nome),
       _ => T.richiamoTitolo(contattoPerId(b.chi ?? '')?.nome ?? T.ciccio, d.nome),
     },

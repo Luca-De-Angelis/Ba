@@ -15,18 +15,19 @@ import '../design_system/tokens.dart';
 enum EsitoRevoca { fuoriDaUnDen, restaInAscolto, uscitoDalDen }
 
 /// Il proprio ruolo nella stanza in cui si è.
-enum Ruolo { pubblico, inCoda, sulPalco }
+/// [inAttesa]: si aspetta un DEN **vuoto** (039, D-060); [inCoda]: un DEN pieno.
+enum Ruolo { pubblico, inCoda, inAttesa, sulPalco }
 
-/// Il posto offerto a chi è in coda (015 K4): offerto, o scaduto (K4 bis, «il posto è passato alla
-/// persona dopo di te»). Nessun conto alla rovescia: scade quando il pannello dice che scade.
-enum Posto { nessuno, offerto, scaduto }
+/// Il posto offerto a chi è in coda (015 K4). Nessun conto alla rovescia: scade quando il pannello dice che
+/// scade, e **alla scadenza si esce dalla coda** (039 T1, D-060: sostituisce la K4 bis del 015, dove si restava).
+enum Posto { nessuno, offerto }
 
 /// L'account chiuso dalla moderazione (027): B1 «Account chiuso» o B1 bis «Blocco temporaneo».
 enum Chiusura { chiuso, sospeso }
 
 /// Che cosa dice il banner delle notifiche: un posto che si libera (K3), un richiamo (K7), un invito (030) o un avviso
 /// su un DEN (031 N6: dice il tema, mai una persona).
-enum TipoBanner { postoLibero, richiamo, invito, avviso }
+enum TipoBanner { postoLibero, attesaVuoto, richiamo, invito, avviso }
 
 /// Lo stato di un invito (030 I2, I3, I3 bis): valido, scaduto (dopo 7 giorni, ipotesi) o annullato.
 enum StatoInvito { valido, scaduto, annullato }
@@ -414,6 +415,8 @@ class StatoProto extends ChangeNotifier {
     postoPreso = false;
     ritorno = Ritorno.nessuno;
     inPausa = false;
+    passaggioDa = null;
+    uscitaAttesaDen = null;
   }
 
   /// Entra in una stanza **come pubblico** (D-006), con il microfono spento; chi è già in coda lì ci resta.
@@ -423,7 +426,7 @@ class StatoProto extends ChangeNotifier {
     denCorrente = d;
     _azzeraStanza();
     palco = _palcoDi(d);
-    ruolo = code.contains(d.id) ? Ruolo.inCoda : Ruolo.pubblico;
+    ruolo = _ruoloPer(d.id);
     parla = d.id == 'cucina' ? 'mb' : null;
     if (banner != null && banner!.den == d.id) banner = null;
     vai(Rotta(Pagina.stanza, den: d.id));
@@ -450,7 +453,7 @@ class StatoProto extends ChangeNotifier {
     denCorrente = d;
     _azzeraStanza();
     palco = _palcoDi(d);
-    ruolo = code.contains(d.id) ? Ruolo.inCoda : Ruolo.pubblico;
+    ruolo = _ruoloPer(d.id);
     final r = Rotta(Pagina.stanza, den: d.id);
     if (corrente.pagina == Pagina.stanza) {
       sostituisci(r);
@@ -466,12 +469,14 @@ class StatoProto extends ChangeNotifier {
     final id = denCorrente?.id;
     if (id != null) {
       code = [for (final c in code) if (c != id) c];
+      attese = [for (final a in attese) if (a != id) a];
       if (postoDen == id) {
         postoDen = null;
         posto = Posto.nessuno;
       }
       if (banner != null && banner!.den == id) banner = null;
     }
+    uscitaAttesaDen = null;
     ruolo = Ruolo.sulPalco;
     micAcceso = false;
     inGruppo = false;
@@ -480,6 +485,7 @@ class StatoProto extends ChangeNotifier {
   }
 
   void scendiDalPalco() {
+    passaggioDa = null;
     palco = [for (final p in palco) if (p.id != 'io') p];
     ruolo = Ruolo.pubblico;
     micAcceso = false;
@@ -539,16 +545,68 @@ class StatoProto extends ChangeNotifier {
     return null;
   }
 
-  /// «Mettiti in coda»: si resta nel pubblico, in coda. [ingruppo]: dopo «Entra nel gruppo» (W1).
+  /// I DEN in cui si aspetta un DEN **vuoto** (039 A: «In attesa»), nell'ordine in cui ci si è messi. Non
+  /// escludono le code e viceversa: nel frattempo si fa altro (D-060).
+  List<String> attese = [];
+
+  /// Quante code e attese sono aperte insieme: il tetto le conta tutte, e il numero non si mostra mai.
+  int get codeAperte => code.length + attese.length;
+
+  /// Il tetto: un parametro (`BaCodaTokens.codeContemporaneePartenza`, ipotesi 15; fra 10 e 20).
+  bool get tettoRaggiunto => codeAperte >= BaCodaTokens.codeContemporaneePartenza;
+
+  /// Il palco di questa stanza è vuoto: nessuno sta parlando, si può aspettare qualcuno (039 A1).
+  bool get denVuoto => denCorrente != null && palco.isEmpty;
+
+  Ruolo _ruoloPer(String id) => code.contains(id)
+      ? Ruolo.inCoda
+      : attese.contains(id)
+          ? Ruolo.inAttesa
+          : Ruolo.pubblico;
+
+  /// «Mettiti in coda»: si resta nel pubblico, in coda. [ingruppo]: dopo «Entra nel gruppo» (W1). Oltre il tetto non fa
+  /// niente (chi chiama apre prima «Hai molte code aperte»).
   void mettitiInCoda({bool ingruppo = false}) {
     final d = denCorrente;
-    if (d == null || d.codaPiena || ruolo != Ruolo.pubblico) return;
+    if (d == null || d.codaPiena || ruolo != Ruolo.pubblico || tettoRaggiunto) return;
     code = [...code, d.id];
     ruolo = Ruolo.inCoda;
     inGruppo = ingruppo;
     ritorno = Ritorno.nessuno;
     notifyListeners();
   }
+
+  /// «Mettiti in coda di nuovo» (039 T1): dal foglio del turno scaduto, anche se ora si è altrove.
+  void mettitiInCodaDi(String id) {
+    final d = denPerId(id);
+    if (d == null || d.codaPiena || code.contains(id) || tettoRaggiunto) return;
+    code = [...code, id];
+    if (denCorrente?.id == id && ruolo == Ruolo.pubblico) ruolo = Ruolo.inCoda;
+    notifyListeners();
+  }
+
+  /// «Mettiti in attesa» (039 A2): un DEN vuoto, che arrivi qualcuno. Si resta nel pubblico.
+  void mettitiInAttesa() {
+    final d = denCorrente;
+    if (d == null || ruolo != Ruolo.pubblico || !denVuoto || tettoRaggiunto || attese.contains(d.id)) return;
+    attese = [...attese, d.id];
+    ruolo = Ruolo.inAttesa;
+    notifyListeners();
+  }
+
+  /// «Esci dall'attesa»: da K1, dalla stanza o dall'avviso. Resta una frase che lo dice (A4).
+  void esciDallAttesa(String id) {
+    attese = [for (final a in attese) if (a != id) a];
+    if (denCorrente?.id == id && ruolo == Ruolo.inAttesa) {
+      ruolo = Ruolo.pubblico;
+      uscitaAttesaDen = id;
+    }
+    if (banner != null && banner!.den == id && banner!.tipo == TipoBanner.attesaVuoto) banner = null;
+    notifyListeners();
+  }
+
+  /// Il DEN da cui si è appena usciti dall'attesa: la stanza dice «Hai lasciato l'attesa di …» (A4).
+  String? uscitaAttesaDen;
 
   /// «Esci dalla coda»: da K1 o dalla stanza.
   void esciDallaCoda(String id) {
@@ -603,20 +661,86 @@ class StatoProto extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Simulazione «il posto scade» (K4 bis): il posto passa alla persona dopo di te e si resta in coda.
-  /// Se si è persa la linea (P1), il posto conservato è stato preso (P3).
+  /// Simulazione «il posto scade» (039 T1, D-060): il posto passa alla persona dopo di te **e si esce dalla
+  /// coda** (la K4 bis del 015 la teneva). Il DEN resta in [turnoScadutoDen]: il foglio «Il tuo turno … è
+  /// scaduto» lo dice. Se si è persa la linea (P1), il posto conservato è stato preso (P3).
   void postoScade() {
     if (lineaPersa && !postoPreso) {
       postoPreso = true;
     } else if (posto == Posto.offerto) {
-      posto = Posto.scaduto;
+      final id = postoDen;
+      posto = Posto.nessuno;
+      postoDen = null;
+      if (BaCodaTokens.alScadereLaFinestraSiEsceDallaCoda && id != null) {
+        code = [for (final c in code) if (c != id) c];
+        if (denCorrente?.id == id && ruolo == Ruolo.inCoda) ruolo = Ruolo.pubblico;
+      }
+      turnoScadutoDen = id;
       if (banner != null && banner!.tipo == TipoBanner.postoLibero) banner = null;
       // Il posto passa a un'altra persona: sul palco torna pieno.
-      if (denCorrente?.id == postoDen && palco.length < palcoMax) {
+      if (denCorrente?.id == id && palco.length < palcoMax) {
         final r = _rimpiazzo();
         if (r != null) palco = [...palco, r];
       }
     }
+    notifyListeners();
+  }
+
+  /// Il DEN del turno scaduto (T1): lo legge il foglio, che poi lo azzera con [turnoScadutoVisto].
+  String? turnoScadutoDen;
+
+  void turnoScadutoVisto() {
+    turnoScadutoDen = null;
+    notifyListeners();
+  }
+
+  /// Simulazione «arriva qualcuno» (039, ipotesi D-060): dove si aspetta un DEN **vuoto** arriva una persona e
+  /// l'avviso va a **tutti** quelli in attesa, senza finestra e senza turno (`attesaVuotoAvvisaTutti`). Nessun nome.
+  bool get puoArrivareQualcuno => attese.isNotEmpty && banner?.tipo != TipoBanner.attesaVuoto;
+
+  void arrivaQualcuno() {
+    if (!puoArrivareQualcuno) return;
+    final id = denCorrente != null && attese.contains(denCorrente!.id) ? denCorrente!.id : attese.first;
+    if (denCorrente?.id == id && palco.isEmpty) {
+      final r = _rimpiazzo();
+      if (r != null) palco = [r];
+    }
+    banner = BannerProto(TipoBanner.attesaVuoto, id);
+    notifyListeners();
+  }
+
+  /// Simulazione «l'avviso si chiude» (039, regola di Andrea: «ignori e il sistema ti toglie dalla coda»): chi ignora
+  /// o chiude l'avviso **esce**. Dalla coda: come alla scadenza (T1). Dall'attesa: senza finestra e senza turno.
+  bool get puoChiudereAvviso => banner?.tipo == TipoBanner.postoLibero || banner?.tipo == TipoBanner.attesaVuoto;
+
+  void chiudiAvviso() {
+    final b = banner;
+    if (b == null) return;
+    if (b.tipo == TipoBanner.attesaVuoto) {
+      banner = null;
+      attese = [for (final a in attese) if (a != b.den) a];
+      if (denCorrente?.id == b.den && ruolo == Ruolo.inAttesa) ruolo = Ruolo.pubblico;
+      notifyListeners();
+    } else if (b.tipo == TipoBanner.postoLibero) {
+      postoScade();
+    }
+  }
+
+  /// Il DEN lasciato con «Entra» (N6, N7): la stanza lo dice. Nullo se non c'era un altro DEN.
+  String? passaggioDa;
+
+  /// «Entra» dall'avviso (039 N6, N7): **un tap**, nessun foglio. Se si era in un altro DEN lo si lascia (D-042), si
+  /// entra sul palco **a microfono spento** (D-007) e la stanza lo dice.
+  void entraDaAvviso() {
+    final b = banner;
+    if (b == null || (b.tipo != TipoBanner.postoLibero && b.tipo != TipoBanner.attesaVuoto)) return;
+    final d = denPerId(b.den);
+    if (d == null) return;
+    final lasciato = denCorrente != null && denCorrente!.id != d.id ? denCorrente!.nome : null;
+    banner = null;
+    if (denCorrente?.id != d.id) passaA(d);
+    saliSulPalco();
+    passaggioDa = lasciato;
     notifyListeners();
   }
 

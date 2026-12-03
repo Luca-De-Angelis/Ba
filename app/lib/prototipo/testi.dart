@@ -194,17 +194,38 @@ abstract final class T {
   static const String entraNelGruppo = 'Entra nel gruppo';
   static const String fasciaAttesa = 'Parli al gruppo di chi aspetta. Il palco non ti sente.';
   static const String lasciaIlGruppo = 'Lascia il gruppo';
-  static const String codeTitolo = 'Le tue code';
-  static const String codeFrase = 'Ti avvisiamo quando si libera un posto.';
+  static const String codeTitolo = 'Le tue code e attese';
+  static const String codeFrase = 'Ti avvisiamo quando tocca a te. Intanto puoi fare altro.';
+  static const String codeRigaAttesa = 'In attesa · ti avvisiamo quando arriva qualcuno';
+  static const String codeVuotaFrase = 'Non aspetti nessun DEN. Da un DEN pieno puoi metterti in coda, da uno vuoto in attesa.';
   static const String codeStato = 'In coda · entri a microfono spento';
   static const String esciDallaCoda = 'Esci dalla coda';
+
+  // ------------------------------------------------------------- l'attesa su un DEN vuoto, il tetto, il turno (039, D-060)
+  // I nomi «attesa» e «Spalla a spalla» sono proposte di Andrea o ipotesi del design: nel prototipo non c'è un segno
+  // visivo per le ipotesi (il design ha i segni tratteggiati solo nelle sue schermate), stanno in aperte.md.
+  static const String mettitiInAttesa = 'Mettiti in attesa';
+  static const String attesaFrase = 'Nessuno è sul palco adesso. Se arriva qualcuno, te lo diciamo.';
+  static const String attesaNelFrattempo = 'Puoi fare altro nel frattempo, anche in un altro DEN. Entri a microfono spento.';
+  static const String attesaStato = 'In attesa';
+  static const String attesaStatoFrase = 'Ti avvisiamo quando arriva qualcuno.';
+  static const String esciDallAttesa = 'Esci dall’attesa';
+  static String attesaUscita(String den) => 'Hai lasciato l’attesa di $den.';
+  static const String tettoTitolo = 'Hai molte code aperte';
+  static const String tettoFrase = 'Per aspettare un altro DEN, esci prima da una delle tue code o attese.';
+  static String bannerAttesa(String den) => 'C’è qualcuno in $den';
+  static const String entra = 'Entra';
+  static String passaggioFrase(String den) => 'Hai lasciato $den. Sei sul palco, il microfono è spento.';
+  static String turnoScadutoTitolo(String den) => 'Il tuo turno in $den è scaduto';
+  static const String turnoScadutoFrase =
+      'Non è arrivata una risposta in tempo, così il posto è andato al prossimo. Sei fuori dalla coda.';
+  static const String mettitiInCodaDiNuovo = 'Mettiti in coda di nuovo';
   static const String codaPienaTitolo = 'La coda è piena adesso';
   static const String codaPienaFrase = 'Resti nel pubblico e ascolti. Riprova fra poco.';
   static const String inCoda = 'In coda';
 
   // Il posto offerto (K4, K4 bis, K5) e «Vuoi passare di qua?» (K6)
   static const String postoOfferto = 'Si è liberato un posto sul palco. Hai pochi secondi per salire. Salirai a microfono spento.';
-  static const String postoScaduto = 'Il posto è passato alla persona dopo di te. Resti in coda.';
   static String bannerPosto(String den) => '$den · Si è liberato un posto sul palco. Hai pochi secondi per salire.';
   static String passaTitolo(String den) => 'Si è liberato un posto in $den';
   static const String passaP1 = 'Vuoi passare di qua? Salirai a microfono spento.';
@@ -397,7 +418,6 @@ abstract final class T {
   static String bannerInvito(String den, String chi) => '$den · Invito di $chi.';
   static String invitoTitolo(String chi, String den) => 'Invito di $chi a $den';
   static const String invitoFrase = 'Entri ad ascoltare.';
-  static const String entra = 'Entra';
   static const String invitoScadutoTitolo = 'Questo invito è scaduto';
   static String invitoScadutoFrase(String chi) => 'Chiedi a $chi di invitarti di nuovo.';
   static const String invitoAnnullatoTitolo = 'Questo invito non è più valido';
@@ -424,6 +444,8 @@ abstract final class T {
   static const String simParla = 'qualcuno parla';
   static const String simLiberaPosto = 'si libera un posto';
   static const String simPostoScade = 'il posto scade';
+  static const String simArrivaQualcuno = 'arriva qualcuno';
+  static const String simAvvisoSiChiude = "l'avviso si chiude";
   static const String simPerdoLinea = 'perdo la linea';
   static const String simTornoInLinea = 'torno in linea';
   static const String simRichiamo = 'una persona che ho scelto entra in un DEN pubblico';

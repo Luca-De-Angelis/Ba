@@ -23,6 +23,7 @@ import 'fogli_avvisi.dart';
 import 'fuori_app.dart';
 import 'navigatore.dart';
 import 'schermo_bloccato.dart';
+import 'fogli_coda.dart';
 import 'stato.dart';
 import 'strati.dart';
 import 'testi.dart';
@@ -332,6 +333,9 @@ class _SimulazioniState extends State<_Simulazioni> {
       stato.posto,
       stato.puoLiberarePosto,
       stato.puoScadere,
+      stato.puoArrivareQualcuno,
+      stato.puoChiudereAvviso,
+      stato.turnoScadutoDen,
       stato.lineaPersa,
       stato.puoPerdereLinea,
       stato.banner?.tipo,
@@ -389,8 +393,18 @@ class _SimulazioniState extends State<_Simulazioni> {
       ),
       _Comando(
         testo: T.simPostoScade,
-        acceso: stato.posto == Posto.scaduto,
-        onTap: se(stato.puoScadere, stato.postoScade, '«${T.simPostoScade}»: serve un posto offerto o la linea persa'),
+        acceso: stato.turnoScadutoDen != null,
+        onTap: se(stato.puoScadere, () => scattaScadenza(stato, avvisoChiuso: false), '«${T.simPostoScade}»: serve un posto offerto o la linea persa'),
+      ),
+      _Comando(
+        testo: T.simArrivaQualcuno,
+        acceso: stato.banner?.tipo == TipoBanner.attesaVuoto,
+        onTap: se(stato.puoArrivareQualcuno, stato.arrivaQualcuno, '«${T.simArrivaQualcuno}»: serve un’attesa su un DEN vuoto («Mettiti in attesa»)'),
+      ),
+      _Comando(
+        testo: T.simAvvisoSiChiude,
+        acceso: false,
+        onTap: se(stato.puoChiudereAvviso, () => scattaScadenza(stato, avvisoChiuso: true), '«${T.simAvvisoSiChiude}»: serve un avviso di turno o di attesa'),
       ),
       _Comando(
         testo: T.simPerdoLinea,
