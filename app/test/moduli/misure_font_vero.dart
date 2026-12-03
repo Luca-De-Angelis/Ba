@@ -602,8 +602,6 @@ void main() {
           final u = tester.getRect(find.text(uscita));
           final pillola = tester.getRect(find.widgetWithText(BaPillola, uscita));
           final attesoRighe = righe['$etichetta|$scala']!;
-          // ignore: avoid_print
-          print('MISURA039d $etichetta $scala: uscita sotto=${pillola.top >= s.bottom - 0.5} righe nome=${_righe(tester, nome)} stato=${_righe(tester, stato)} uscita=${_righe(tester, uscita)} pillola=${pillola.width.toStringAsFixed(1)}x${pillola.height.toStringAsFixed(1)} stato.right=${s.right.toStringAsFixed(1)} riga.right=${riga.right.toStringAsFixed(1)}');
           expect(pillola.top, greaterThanOrEqualTo(s.bottom - 0.5), reason: "l'uscita va a capo sotto il nome e lo stato");
           expect(_righe(tester, nome), 1);
           expect(_righe(tester, stato), attesoRighe.$1);

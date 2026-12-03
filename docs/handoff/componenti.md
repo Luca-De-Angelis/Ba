@@ -6,6 +6,8 @@ Torna all'[indice](README.md). Per sapere come si costruisce un componente nuovo
 
 **Come si legge.** «Token» sono le classi di [`tokens.dart`](../../app/lib/design_system/tokens.dart) che il file cita; i valori stanno lì. «Fonte di design» è la sezione di [`design/system/md/inventario-componenti.md`](../../design/system/md/inventario-componenti.md) (la copia di lettura dell'Inventario di Claude Design) e il prototipo in `design/handoff/`. In caso di divergenza fanno fede il codice e `tokens.dart`.
 
+**Nessun componente importa le traduzioni.** I testi arrivano dal chiamante: le traduzioni si usano nelle schermate (`app/lib/l10n/`, [regole](regole.md)). I campi di testo non hanno il menù di selezione né le maniglie (richiederebbero Material o Cupertino): vedi `BaCampoTesto` e `BaCampoCodice` qui sotto.
+
 ## La tabella
 
 | Componente | File | A che cosa serve | Stati e varianti | Token | Test |
