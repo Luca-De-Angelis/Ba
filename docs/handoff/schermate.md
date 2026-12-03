@@ -155,8 +155,8 @@ Chi ascolta **può diventare parlante al volo** (D-056, che supera D-040): non c
 
 | Schermata | Che cosa mostra | Esistono | Mancano |
 | --- | --- | --- | --- |
-| V1–V3 · pagina «Autorizzazioni» | Dove si trova (riga «Privacy e autorizzazioni»); con autorizzazione (riepilogo: cosa, quando, numero in parte nascosto; «Revoca» a filetto in fondo); senza (una frase, nessun tasto) | `BaRigaImpostazione` | collegata nel prototipo (**037c**); il componente `BaPaginaAutorizzazioni` non c'è |
-| R1–R3 · revoca | Un solo passo di conferma («Revoca l'autorizzazione» a filetto, «Non ora» alla pari); lo stato dopo; il rientro con il flusso completo | pagina composta dal chiamante, `BaPillola` | collegata nel prototipo (**037c**); il componente `BaConfermaRevoca` non c'è |
+| V1–V3 · pagina «Autorizzazioni» | Dove si trova (riga «Privacy e autorizzazioni»); con autorizzazione (riepilogo: cosa, quando, numero in parte nascosto; «Revoca» a filetto in fondo); senza (una frase, nessun tasto) | `BaRigaImpostazione` | collegata nel prototipo (**037c**); componente `BaPaginaAutorizzazioni` (039e) |
+| R1–R3 · revoca | Un solo passo di conferma («Revoca l'autorizzazione» a filetto, «Non ora» alla pari); lo stato dopo; il rientro con il flusso completo | `BaConfermaRevoca`, `BaPillola` | collegata nel prototipo (**037c**); componente `BaConfermaRevoca` (039e) |
 | D1–D4 · revoca da dentro un DEN | **A** resta in ascolto (principale) · **B** esce | `BaFoglio.richiesta` | collegata nel prototipo con A e B (**037c**); decide Andrea con lo sviluppo |
 | G1–G3 · fine registrazione | «Vuoi poter parlare?» con «Verifica il numero ora» e «Non ora» alla pari; il consenso con «Acconsento e continuo»; «Non ora» all'elenco in ascolto (D-057) | `BaFoglioPassi`, `BaPillola` | collegata nel prototipo (**037c**) |
 | N1–N4 · nomi | Il marcatore dell'elenco («PUOI PARLARE» / «IN ASCOLTO»); la riga «Parlare» delle impostazioni (due frasi ferme) | `BaIntestazione`, `BaRigaImpostazione` | collegata nel prototipo (**037c**) |
@@ -180,6 +180,6 @@ Mettendo insieme le tabelle, i componenti che servono alle schermate e **non esi
 | la **fascia «chi mi sente»** | il sotto-DEN (002) | nessun nome nell'Inventario; token `BaAscoltoTokens` |
 | `BaCardLive`, `BaIsola`, `BaNotificaAndroid` | superfici di sistema | C5 (non sono widget Flutter) |
 | `BaControlliBloccato` | i controlli a schermo bloccato (027: L1–L4): l'Inventario lo mette in C4, ma sono superfici di sistema (come C5), non un widget Flutter | C4 |
-| `BaPaginaAutorizzazioni`, `BaConfermaRevoca` | la pagina «Autorizzazioni» e la conferma della revoca (037): **debito dell'handoff**, il prototipo li compone con componenti esistenti ([componenti](componenti.md), A46 in [aperte](aperte.md)) | C4 (037) |
+| `BaPaginaAutorizzazioni`, `BaConfermaRevoca` | la pagina «Autorizzazioni» e la conferma della revoca (037): costruiti nel task 039e (A46 chiusa); il prototipo li compone ([componenti](componenti.md)) | C4 (037) |
 
 Oltre ai componenti, **mancano le schermate di prodotto**, la navigazione, l'accesso, l'audio, la connessione, il server: vedi [produzione](produzione.md). Nell'elenco dei task (`docs/tasks/README.md`) i task 022 (i nove componenti), 023a (i fogli dell'accesso e della coda), 023b (i fogli di creare e gestire i DEN), 029 (i componenti della stanza e dell'elenco), 033 (persone e inviti) e 034 (la scoperta) sono conclusi (o, dove l'elenco lo dice, in corso); il prototipo navigabile è il 024 (a, b, c, d, e), concluso, con l'autorizzazione a parlare del 037c.
