@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ba/design_system/riga_persona.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import '../aiuti_tocco.dart';
 
 // L'estensione di BaRigaPersona del task 033 (prototipo 030): alias, voci e
 // interruttore. I test del task 023b (`moduli/riga_persona.dart`) e quelli di
@@ -209,10 +210,10 @@ void main() {
     testWidgets('tutta la riga è toccabile e chiama onCambia con il valore nuovo', (tester) async {
       bool? ultimo;
       await tester.pumpWidget(_app(riga(acceso: false, onCambia: (v) => ultimo = v)));
-      await tester.tap(find.text('Marta'));
+      await toccaIlBersaglio(tester, find.text('Marta'));
       expect(ultimo, isTrue);
       await tester.pumpWidget(_app(riga(acceso: true, onCambia: (v) => ultimo = v)));
-      await tester.tap(find.text('Marta'));
+      await toccaIlBersaglio(tester, find.text('Marta'));
       expect(ultimo, isFalse);
       expect(tester.getSize(find.byType(BaTouchable)).height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
     });
