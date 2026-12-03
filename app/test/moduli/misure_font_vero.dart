@@ -726,6 +726,17 @@ void main() {
     // capo a metà parola: è del titolo del prototipo, non del componente (il design non lo prevede a testo 2,0).
     const titoloSpezzato = <String>{'it|2.0'};
 
+    // Come sopra, per il titolo «Autorizzazioni» / «Berechtigungen» della pagina (con e senza). Misurato: «Autorizzazioni»
+    // sta sempre (289,4 dp a 2,0, colonna 320); «Berechtigungen» a 2,0 no (331,5 dp contro 320).
+    const titoloPaginaSpezzato = <String>{'de|2.0'};
+
+    /// Il titolo va a capo a metà parola: la sua larghezza è minore di quella della parola più lunga.
+    bool titoloASpezzato(WidgetTester tester, String titolo) {
+      final p = tester.renderObject<RenderParagraph>(find.text(titolo));
+      final lunga = titolo.split(' ').reduce((a, b) => a.length >= b.length ? a : b);
+      return tester.getRect(find.text(titolo)).width < _larghezzaTesto(lunga, p.text.style!, scala: p.textScaler.scale(1)) - 0.5;
+    }
+
     void vista(WidgetTester tester, double scala) {
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
@@ -790,6 +801,7 @@ void main() {
           expect(tester.takeException(), isNull);
           final testi = [t.rigaTitolo, t.riepilogo, t.ascolto, t.registrazione, t.revoca];
           controlli(tester, testi);
+          expect(titoloASpezzato(tester, t.titolo), titoloPaginaSpezzato.contains('$lingua|$scala'), reason: 'il titolo con, $lingua a testo $scala');
           registra('pagina con $lingua|$scala', [for (final x in testi) _righe(tester, x)], scorre(tester));
         });
 
@@ -806,6 +818,7 @@ void main() {
           expect(find.byType(BaPillola), findsNothing);
           final testi = [t.rigaTitolo, t.nonData, t.ascolto];
           controlli(tester, testi);
+          expect(titoloASpezzato(tester, t.titolo), titoloPaginaSpezzato.contains('$lingua|$scala'), reason: 'il titolo senza, $lingua a testo $scala');
           registra('pagina senza $lingua|$scala', [for (final x in testi) _righe(tester, x)], scorre(tester));
         });
 
