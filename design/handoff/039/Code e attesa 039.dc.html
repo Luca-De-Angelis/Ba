@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#0A0A09; color:#F2EEE9; font-family:'Instrument Sans',system-ui,sans-serif; }
+  a { color:#D9CFA8; text-decoration:none; }
+  a:hover { color:#EDE7DC; }
+</style>
+</helmet>
+
+<div style="--ts: {{ ts }};background:#0A0A09;color:#F2EEE9;display:flex;flex-direction:column">
+
+<div style="padding:40px 56px 32px;border-bottom:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:12px">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8A837B">BA · task 039 · code e attesa · D-060 · 360 dp e 744 dp</div>
+  <div style="font-size:34px;font-weight:600;letter-spacing:-0.02em;line-height:1.15">Si aspetta un DEN pieno o vuoto, su più DEN insieme</div>
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:900px;font-size:16px;line-height:1.5;color:#A09890;text-wrap:pretty">
+    <div><strong style="font-weight:600;color:#F2EEE9">Cosa cambia.</strong> «In coda» per un DEN pieno (che si liberi un posto), «In attesa» per un DEN vuoto (che arrivi qualcuno), su più DEN insieme: una attesa non esclude le altre. Resta un solo DEN attivo (D-042). Quando tocca a te arriva un avviso e con un tap si passa al DEN, a microfono spento; finestra di 30 secondi, poi il turno va al prossimo e si esce dalla coda. Il tetto resta, parametrizzato fra 10 e 20, e non si mostra.</div>
+    <div>Gli avvisi non nominano nessuno (D-059) e non mostrano posizione né conteggio. Il tempo è un fatto fermo, mai un conto alla rovescia. I nomi di Andrea sono provvisori: le proposte portano il segno tratteggiato (proprietà <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#F2EEE9">segniIpotesi</span>). Altre proprietà: <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#F2EEE9">lingua</span>, <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#F2EEE9">testo</span> (fino a 2,0), <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#F2EEE9">scorri</span>.</div>
+    <div style="color:#D9CFA8">{{ scorriNota }}</div>
+  </div>
+</div>
+
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<section data-screen-label="{{ g.label }}" style="padding:44px 56px 56px;display:flex;flex-direction:column;gap:40px;border-bottom:1px solid rgba(242,238,233,0.10)">
+  <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:26px;font-weight:600;letter-spacing:-0.01em">{{ g.titolo }}</div><div style="font-size:15px;line-height:1.5;color:#A09890;max-width:820px;text-wrap:pretty">{{ g.nota }}</div></div>
+  <sc-for list="{{ g.screens }}" as="s" hint-placeholder-count="4">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#100F0E;background:#D9CFA8;padding:3px 8px;border-radius:999px">{{ s.num }}</div><div style="font-size:22px;font-weight:600;letter-spacing:-0.01em">{{ s.name }}</div></div>
+    <div style="font-size:14px;line-height:1.5;color:#A09890;max-width:760px;text-wrap:pretty">{{ s.note }}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+      <sc-for list="{{ s.frames }}" as="f" hint-placeholder-count="2">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#A09890">{{ f.label }}</div>
+        <div id="f-{{ f.id }}" style="position:relative;width:{{ f.w }}px;height:{{ f.h }}px;background:#0A0A09;border-radius:28px;border:{{ f.frameBorder }};overflow:hidden;display:flex;flex-direction:column">
+          <div style="height:{{ f.statusH }}px;flex:none;display:flex;align-items:flex-end;padding:0 {{ f.m }}px 8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B">21:40</div>
+          <sc-if value="{{ f.backdrop }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:0;right:0;top:{{ f.statusH }}px;bottom:0;background:linear-gradient(180deg,#171413 0%,#100F0E 52%,#0B0A09 100%);display:flex;flex-direction:column">
+              <div style="padding:4px {{ f.m }}px 0;display:flex;flex-direction:column;gap:5px">
+                <div style="font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-0.26px">{{ f.bdTitle }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#A09890">{{ f.bdS1 }}</div>
+                <sc-if value="{{ f.bdNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:16px;line-height:1.4;color:#F2EEE9;text-wrap:pretty;margin-top:4px">{{ f.bdNote }}</div></sc-if>
+                <sc-if value="{{ f.bdTag }}" hint-placeholder-val="{{ false }}"><div style="display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin-top:6px;padding:8px 14px;border-radius:16px;border:1px dashed rgba(217,207,168,0.42);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#D9CFA8;line-height:1.3">{{ f.bdTag }}</div></sc-if>
+              </div>
+              <sc-if value="{{ f.bandOn }}" hint-placeholder-val="{{ false }}"><div style="margin:12px {{ f.m }}px 0;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:{{ f.bandBd }};display:flex;flex-direction:column;gap:4px"><div style="font-size:16px;line-height:1.4;color:#F2EEE9;text-wrap:pretty">{{ f.bandT }}</div><div style="font-size:14px;line-height:1.43;color:#A09890;text-wrap:pretty">{{ f.bandSub }}</div></div></sc-if>
+              <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:17px"><sc-for list="{{ f.bdBlobs }}" as="o" hint-placeholder-count="2"><div style="position:relative;width:{{ f.bdD }}px;height:{{ f.bdD }}px"><div style="box-sizing:border-box;width:100%;height:100%;border-radius:{{ o.br }};background:{{ o.bg }};opacity:{{ o.op }};filter:{{ o.gr }}"></div><sc-if value="{{ o.mine }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;box-sizing:border-box;border-radius:999px;background:#D9CFA8;border:1.5px solid #100F0E;display:flex;align-items:center;justify-content:center"><div style="position:relative;width:14px;height:20px;display:flex;align-items:center;justify-content:center"><div style="width:8px;height:13px;box-sizing:border-box;border:2px solid #1B1917;border-radius:5px"></div><div style="position:absolute;width:2px;height:22px;background:#1B1917;transform:rotate(-45deg)"></div></div></div></sc-if></div></sc-for></div>
+              <sc-if value="{{ f.stripOn }}" hint-placeholder-val="{{ false }}"><div style="margin:0 {{ f.m }}px 12px;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:1px solid rgba(242,238,233,0.32);display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:6px"><sc-for list="{{ f.stripBlobs }}" as="o" hint-placeholder-count="3"><div style="width:32px;height:32px;border-radius:{{ o.br }};background:{{ o.bg }}"></div></sc-for></div><div style="font-size:14px;line-height:1.43;color:#F2EEE9;text-wrap:pretty">{{ f.stripT }}</div><div style="min-height:44px;display:flex;align-items:center;font-size:14px;color:#A09890">{{ f.stripAct }}</div></div></sc-if>
+              <div style="padding:0 {{ f.m }}px 24px"><div style="width:100%;max-width:{{ f.col }}px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
+                <div style="box-sizing:border-box;width:100%;min-height:56px;padding:8px 20px;border-radius:999px;background:{{ f.bdPBg }};border:1px solid {{ f.bdPBd }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(16px * var(--ts, 1));line-height:1.2;font-weight:500;color:{{ f.bdPC }};word-break:keep-all;overflow-wrap:normal;hyphens:none">{{ f.bdP }}</div>
+                <sc-if value="{{ f.barRow }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:stretch;gap:10px"><sc-for list="{{ f.secs }}" as="s" hint-placeholder-count="2"><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#A09890;word-break:keep-all;overflow-wrap:normal;hyphens:none">{{ s.t }}</div></sc-for><div style="flex:none;align-self:center;width:48px;height:48px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.32);display:flex;align-items:center;justify-content:center;gap:3px"><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div></div></div></sc-if>
+                <sc-if value="{{ f.barStack }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{ f.secsInit }}" as="s" hint-placeholder-count="1"><div style="min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#A09890;word-break:keep-all;overflow-wrap:normal;hyphens:none">{{ s.t }}</div></sc-for><div style="display:flex;align-items:stretch;gap:10px"><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#A09890;word-break:keep-all;overflow-wrap:normal;hyphens:none">{{ f.secLast }}</div><div style="flex:none;align-self:center;width:48px;height:48px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.32);display:flex;align-items:center;justify-content:center;gap:3px"><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div></div></div></div></sc-if>
+              </div></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ f.lock }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#1E1B19 0%,#0F0E0D 70%);display:flex;flex-direction:column;align-items:center;padding:{{ f.lockTop }}px {{ f.m }}px 24px;box-sizing:border-box;gap:28px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:64px;line-height:1;font-weight:500;letter-spacing:-1px;color:#F2EEE9">21:40</div><div style="font-size:16px;color:#A09890">{{ f.lockDate }}</div></div>
+            <div style="width:100%;max-width:{{ f.col }}px;box-sizing:border-box;padding:14px 16px;border-radius:{{ f.lockRad }}px;background:rgba(58,54,51,0.82);border:1px solid rgba(242,238,233,0.12);display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#A09890"><span>{{ f.lockApp }}</span><span>{{ f.lockWhen }}</span></div>
+              <div style="font-size:16px;line-height:1.3;font-weight:600;color:#F2EEE9;text-wrap:pretty">{{ f.lockTitle }}</div>
+              <div style="font-size:14px;line-height:1.43;color:#C9C2BA;text-wrap:pretty">{{ f.lockBody }}</div>
+              <sc-if value="{{ f.lockAct }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;border-top:1px solid rgba(242,238,233,0.12);min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#F2EEE9">{{ f.lockAct }}</div></sc-if>
+              <sc-if value="{{ f.lockBtn1 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:{{ f.lockDir }};gap:10px;margin-top:8px"><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.32);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.2;font-weight:600;color:#F2EEE9;word-break:keep-all;overflow-wrap:normal">{{ f.lockBtn1 }}</div><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.14);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.2;font-weight:500;color:#A09890;word-break:keep-all;overflow-wrap:normal">{{ f.lockBtn2 }}</div></div></sc-if>
+            </div>
+            <div style="font-size:14px;line-height:1.43;color:#8A837B;text-align:center;max-width:{{ f.col }}px;text-wrap:pretty">{{ f.lockNote }}</div>
+          </div></sc-if>
+          <sc-if value="{{ f.isl }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;right:0;top:12px;padding:0 {{ f.m }}px"><div style="width:100%;max-width:{{ f.col }}px;margin:0 auto;box-sizing:border-box;padding:16px;border-radius:40px;background:#000;border:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:12px"><div style="flex:none;width:44px;height:44px;border-radius:12px;border:1px dashed rgba(217,207,168,0.42);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8">BA</div><div style="min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#D9CFA8">{{ f.lockApp }}</div><div style="font-size:16px;line-height:1.3;font-weight:600;color:#F2EEE9">{{ f.lockTitle }}</div></div></div><div style="font-size:14px;line-height:1.43;color:#C9C2BA;text-wrap:pretty">{{ f.lockBody }}</div><div style="display:flex;flex-direction:{{ f.lockDir }};gap:10px;margin-top:8px"><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.32);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.2;font-weight:600;color:#F2EEE9;word-break:keep-all;overflow-wrap:normal">{{ f.lockBtn1 }}</div><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.14);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.2;font-weight:500;color:#A09890;word-break:keep-all;overflow-wrap:normal">{{ f.lockBtn2 }}</div></div></div></div><div style="position:absolute;left:0;right:0;bottom:168px;padding:0 {{ f.m }}px"><div style="max-width:{{ f.col }}px;margin:0 auto;font-size:14px;line-height:1.43;color:#8A837B;text-align:center;text-wrap:pretty">{{ f.lockNote }}</div></div></sc-if>
+          <sc-if value="{{ f.sheet }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(8,7,6,0.62)"></div></sc-if>
+          <div style="{{ f.panelStyle }}">
+            <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;justify-content:{{ f.justify }};padding:{{ f.padTop }}px {{ f.m }}px 12px">
+              <div style="width:100%;max-width:{{ f.col }}px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+                <sc-for list="{{ f.blocks }}" as="b" hint-placeholder-count="4">
+                  <div>
+                    <sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><div style="font-size:calc({{ b.size }}px * var(--ts, 1));line-height:1.25;font-weight:600;letter-spacing:-0.26px;text-wrap:pretty;overflow-wrap:anywhere">{{ b.t }}</div></sc-if>
+                    <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ false }}"><div style="font-size:calc({{ b.size }}px * var(--ts, 1));line-height:1.5;color:{{ b.c }};text-wrap:pretty">{{ b.t }}</div></sc-if>
+                    <sc-if value="{{ b.isMark }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B;line-height:1.3">{{ b.t }}</div></sc-if>
+                    <sc-if value="{{ b.isField }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:8px">
+                        <div style="font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B">{{ b.label }}</div>
+                        <div style="min-height:{{ b.minH }}px;box-sizing:border-box;padding:{{ b.padV }}px 0;display:flex;align-items:{{ b.alignI }};gap:12px;border-bottom:2px {{ b.lineS }} {{ b.lineC }};font-size:calc(20px * var(--ts, 1));letter-spacing:0.01em;flex-wrap:wrap;overflow-wrap:anywhere"><span style="color:#A09890">{{ b.pre }}</span><span style="color:{{ b.vc }}">{{ b.value }}</span></div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:8px">
+                        <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6"><div style="flex:1 1 0;min-width:0;height:56px;box-sizing:border-box;border-radius:16px;border:{{ c.bd }};display:flex;align-items:center;justify-content:center;font-size:22px;color:#F2EEE9">{{ c.t }}</div></sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ b.isErr }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:flex-start;gap:10px">
+                        <div style="flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:999px;border:2px solid #E4705B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#E4705B;line-height:1;margin-top:1px">!</div>
+                        <div style="font-size:calc(16px * var(--ts, 1));line-height:1.4;color:#E4705B;text-wrap:pretty">{{ b.t }}</div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ b.isLink }}" hint-placeholder-val="{{ false }}"><div style="min-height:48px;box-sizing:border-box;padding:8px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:calc(16px * var(--ts, 1));line-height:1.3"><span>{{ b.t }}</span><span style="color:#A09890">›</span></div></sc-if>
+                    <sc-if value="{{ b.isTxtAct }}" hint-placeholder-val="{{ false }}"><div style="min-height:44px;display:flex;align-items:center;font-size:calc(14px * var(--ts, 1));line-height:1.3;color:{{ b.c }}">{{ b.t }}</div></sc-if>
+                    <sc-if value="{{ b.isTag }}" hint-placeholder-val="{{ false }}"><div style="display:block;width:fit-content;max-width:min(100%,26em);box-sizing:border-box;padding:8px 14px;border-radius:16px;border:1px dashed rgba(217,207,168,0.42);text-wrap:pretty;font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#D9CFA8;line-height:1.3">{{ b.t }}</div></sc-if>
+                    <sc-if value="{{ b.isHead }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><div style="font-size:calc(22px * var(--ts, 1));line-height:1.2;font-weight:600;letter-spacing:-0.26px">{{ b.t }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B">{{ b.mark }}</div></div></sc-if>
+                    <sc-if value="{{ b.isDen }}" hint-placeholder-val="{{ false }}">
+                      <div style="padding:14px 0;border-top:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:8px">
+                        <div style="font-size:calc(18px * var(--ts, 1));line-height:1.3;font-weight:600;letter-spacing:-0.18px;text-wrap:pretty">{{ b.t }}</div>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                          <div style="display:flex;gap:4px"><sc-for list="{{ b.blobs }}" as="o" hint-placeholder-count="2"><div style="width:22px;height:22px;border-radius:{{ o.br }};background:{{ o.bg }}"></div></sc-for></div>
+                          <div style="font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B;line-height:1.4">{{ b.info }}</div>
+                        </div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ b.isCh }}" hint-placeholder-val="{{ false }}">
+                      <div style="min-height:56px;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:{{ b.bd }};display:flex;align-items:flex-start;gap:14px">
+                        <div style="flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:999px;border:2px solid {{ b.rc }};display:flex;align-items:center;justify-content:center;margin-top:1px"><div style="width:10px;height:10px;border-radius:999px;background:{{ b.dot }}"></div></div>
+                        <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3;font-weight:600">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890;text-wrap:pretty">{{ b.sub }}</div></div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ b.isChips }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ b.chips }}" as="c" hint-placeholder-count="4"><div style="min-height:48px;box-sizing:border-box;padding:6px 18px;border-radius:999px;border:{{ c.bd }};display:flex;align-items:center;gap:8px;font-size:calc(16px * var(--ts, 1));line-height:1.2;color:#F2EEE9"><span style="display:{{ c.ck }}">✓</span><span>{{ c.t }}</span></div></sc-for></div>
+                    </sc-if>
+                    <sc-if value="{{ b.isAgg }}" hint-placeholder-val="{{ false }}">
+                      <div style="min-height:48px;box-sizing:border-box;padding:10px 14px;border:1px dashed rgba(242,238,233,0.28);border-radius:16px;display:flex;flex-direction:column;gap:4px;justify-content:center"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3">{{ b.t }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B;line-height:1.3">{{ b.sub }}</div></div>
+                    </sc-if>
+                    <sc-if value="{{ b.isPer }}" hint-placeholder-val="{{ false }}">
+                      <div style="min-height:56px;box-sizing:border-box;padding:10px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;align-items:center;gap:12px"><div style="flex:none;width:32px;height:32px;border-radius:{{ b.br }};background:{{ b.bg }}"></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3;overflow-wrap:anywhere">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890;overflow-wrap:anywhere">{{ b.sub }}</div></div><div style="flex:none;font-size:calc(14px * var(--ts, 1));line-height:1.3;color:#F2EEE9">{{ b.v }}</div></div>
+                    </sc-if>
+                    <sc-if value="{{ b.isSw }}" hint-placeholder-val="{{ false }}">
+                      <div style="min-height:56px;box-sizing:border-box;padding:10px 0;border-top:1px dashed rgba(242,238,233,0.22);display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B">{{ b.label }}</div><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3;color:#8A837B">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#8A837B;text-wrap:pretty">{{ b.sub }}</div></div><div style="flex:none;width:44px;height:26px;box-sizing:border-box;border-radius:999px;border:1px dashed rgba(242,238,233,0.32);display:flex;align-items:center;padding:0 4px"><div style="width:16px;height:16px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.32)"></div></div></div>
+                    </sc-if>
+                    <sc-if value="{{ b.isTog }}" hint-placeholder-val="{{ false }}">
+                      <div style="min-height:56px;box-sizing:border-box;padding:12px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;align-items:flex-start;justify-content:space-between;gap:14px"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3;font-weight:600;overflow-wrap:anywhere">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890;text-wrap:pretty">{{ b.sub }}</div></div><div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:44px;height:26px;box-sizing:border-box;border-radius:999px;border:{{ b.tbd }};background:{{ b.tbg }};display:flex;align-items:center;justify-content:{{ b.tjc }};padding:0 4px"><div style="width:16px;height:16px;box-sizing:border-box;border-radius:999px;background:{{ b.tdot }}"></div></div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:{{ b.tc }}">{{ b.tw }}</div></div></div>
+                    </sc-if>
+                    <sc-if value="{{ b.isActW }}" hint-placeholder-val="{{ false }}"><div style="min-height:56px;box-sizing:border-box;padding:10px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;align-items:center;gap:12px"><div style="flex:1 1 7em;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890;text-wrap:pretty">{{ b.sub }}</div></div><div style="flex:0 0 auto;min-height:44px;box-sizing:border-box;padding:8px 16px;border-radius:24px;border:1px solid rgba(242,238,233,0.14);display:flex;align-items:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#F2EEE9;white-space:nowrap">{{ b.v }}</div></div></sc-if>
+                    <sc-if value="{{ b.isActS }}" hint-placeholder-val="{{ false }}"><div style="min-height:56px;box-sizing:border-box;padding:10px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;flex-direction:column;align-items:flex-start;gap:8px"><div style="flex:1 1 7em;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890;text-wrap:pretty">{{ b.sub }}</div></div><div style="flex:0 0 auto;min-height:44px;box-sizing:border-box;padding:8px 16px;border-radius:24px;border:1px solid rgba(242,238,233,0.14);display:flex;align-items:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#F2EEE9;white-space:nowrap">{{ b.v }}</div></div></sc-if>
+                    <sc-if value="{{ b.isRow }}" hint-placeholder-val="{{ false }}">
+                      <div style="min-height:48px;box-sizing:border-box;padding:10px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;flex-direction:column;justify-content:center;gap:4px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:calc(16px * var(--ts, 1));line-height:1.3;color:{{ b.c }}"><span style="overflow-wrap:anywhere">{{ b.t }}</span><span style="color:#A09890">{{ b.v }}</span></div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890;text-wrap:pretty">{{ b.sub }}</div></div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="flex:none;padding:12px {{ f.m }}px 24px">
+              <div style="width:100%;max-width:{{ f.col }}px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
+                <sc-if value="{{ f.act1 }}" hint-placeholder-val="{{ true }}"><div style="min-height:56px;padding:8px 20px;box-sizing:border-box;border-radius:999px;background:{{ f.pBg }};border:1px solid {{ f.pBd }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(16px * var(--ts, 1));line-height:1.3;font-weight:500;color:{{ f.pC }};text-wrap:pretty">{{ f.act1T }}</div></sc-if>
+                <sc-if value="{{ f.act2 }}" hint-placeholder-val="{{ false }}"><div style="min-height:48px;padding:6px 14px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.3;color:#A09890">{{ f.act2T }}</div></sc-if>
+                <sc-if value="{{ f.slot }}" hint-placeholder-val="{{ false }}"><div style="min-height:48px;box-sizing:border-box;padding:8px 14px;border:1px dashed rgba(242,238,233,0.22);border-radius:999px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B;line-height:1.3">{{ f.slotT }}</div></sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-for>
+</section>
+</sc-for>
+
+</div>
+<section style="padding:40px 56px 64px;border-top:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:16px"><div style="font-size:22px;font-weight:600">Tabella dei testi nuovi</div><div style="font-size:16px;line-height:1.5;color:#A09890;max-width:900px">Tutte le stringhe nuove in un punto: chiave, italiano, tedesco, dove compare. Le stesse sono in <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#F2EEE9">testi.md</span>. Le righe marcate «proposta» sono nomi provvisori di Andrea.</div><div style="display:flex;flex-direction:column;border-top:1px solid rgba(242,238,233,0.12)"><sc-for list="{{ texts }}" as="r" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,2fr) minmax(0,1.6fr);gap:20px;padding:12px 0;border-bottom:1px solid rgba(242,238,233,0.12);font-size:14px;line-height:1.43"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;overflow-wrap:anywhere">{{ r.k }}</div><div style="color:#F2EEE9">{{ r.it }}</div><div style="color:#C9C2BA">{{ r.de }}</div><div style="color:#8A837B">{{ r.where }}</div></div></sc-for></div></section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lingua&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;it&quot;,&quot;de&quot;],&quot;default&quot;:&quot;it&quot;,&quot;tsType&quot;:&quot;'it'|'de'&quot;},&quot;testo&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:1,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;},&quot;scorri&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;inizio&quot;,&quot;fine&quot;],&quot;default&quot;:&quot;inizio&quot;,&quot;tsType&quot;:&quot;'inizio'|'fine'&quot;},&quot;segniIpotesi&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const de = this.props.lingua === 'de';
+    const ts = Math.min(2, Math.max(1, Number(this.props.testo ?? 1)));
+    const ip = this.props.segniIpotesi !== false;
+    const fine = this.props.scorri === 'fine';
+    const t = (a, b) => (de ? b : a);
+    const C1 = '#A09890', C0 = '#F2EEE9';
+    const H = (s, size = 22) => ({ isH: true, t: s, size });
+    const P = (s, c = C1, size = 16) => ({ isP: true, t: s, c, size });
+    const MK = s => ({ isMark: true, t: s });
+    const TAG = s => ({ isTag: true, t: s });
+    const TOG = (tt, sub, on) => ({ isTog: true, t: tt, sub, tbd: on ? '2px solid #D9CFA8' : '1px solid rgba(242,238,233,0.32)', tbg: on ? 'rgba(217,207,168,0.16)' : 'transparent', tjc: on ? 'flex-end' : 'flex-start', tdot: on ? '#D9CFA8' : 'rgba(242,238,233,0.5)', tw: on ? t('Acceso', 'An') : t('Spento', 'Aus'), tc: on ? '#D9CFA8' : '#8A837B' });
+    const ROW = (tt, sub, v = '', c = C0) => ({ isAct: false, isRow: true, t: tt, sub, v, c });
+    const ACT = (tt, sub, v) => ({ isAct: true, t: tt, sub, v });
+    const TAGIP = s => (ip ? [TAG(s)] : []);
+    const tIp = {
+      ag: t("ipotesi · l'attesa su un DEN vuoto avvisa tutti quelli in attesa insieme, senza finestra né turno (da riconfermare con Andrea)", "Annahme · das Warten auf einen leeren DEN benachrichtigt alle Wartenden zugleich, ohne Frist und Zug (mit Andrea zu klären)"),
+      tetto: t("ipotesi · tetto di 15 code insieme, fra 10 e 20: un parametro, il numero non si mostra", "Annahme · Obergrenze von 15 Warteschlangen gleichzeitig, zwischen 10 und 20: ein Parameter, die Zahl wird nicht gezeigt"),
+      scad: t("D-060 · alla scadenza dei 30 secondi si esce dalla coda e il turno va al prossimo (sostituisce 015 K4 bis)", "D-060 · nach den 30 Sekunden verlässt man die Warteschlange, der Zug geht an die nächste Person (ersetzt 015 K4 bis)"),
+      priv: t("ipotesi · coda e attesa solo per chi è invitato (DEN privati)", "Annahme · Warteschlange und Warten nur für Eingeladene (private DEN)"),
+      nome: t("proposta · nome provvisorio di Andrea", "Vorschlag · vorläufiger Name von Andrea"),
+      claim: t("proposta · in conflitto con «nessuna pressione»: da decidere con Andrea", "Vorschlag · im Widerspruch zu «kein Druck»: mit Andrea zu klären"),
+      att: t("ipotesi · il sotto-DEN d'attesa è a scelta, non predefinito", "Annahme · der Warte-Unter-DEN ist wählbar, nicht voreingestellt")
+    };
+    const den = 'Cucina di notte';
+    const cont = t('Continua', 'Weiter'), nonOra = t('Non ora', 'Nicht jetzt'), chiudi = t('Chiudi', 'Schließen');
+    const salirai = t('Salirai a microfono spento.', 'Du steigst mit ausgeschaltetem Mikrofon auf.');
+    const mettiti = t('Mettiti in coda', 'In die Warteschlange'), accendi = t('Accendi il microfono', 'Mikrofon einschalten'), sali = t('Sali sul palco', 'Auf die Bühne'), esciCoda = t('Esci dalla coda', 'Warteschlange verlassen');
+    const pieno = t('8 sul palco · pieno', '8 auf der Bühne · voll'), sul3 = t('3 sul palco', '3 auf der Bühne');
+    const S = [];
+    const add = (g, id, num, name, note, o) => S.push({ g, id, num, name, note, ...o });
+    const TXT = [{"k":"attesa.vuoto.azione","it":"Mettiti in attesa","de":"In die Warteliste","where":"Barra della stanza vuota (A1); foglio (A2)"},{"k":"attesa.vuoto.titolo","it":"Mettiti in attesa","de":"In die Warteliste","where":"Titolo del foglio (A2)"},{"k":"attesa.vuoto.frase","it":"Nessuno è sul palco adesso. Se arriva qualcuno, te lo diciamo.","de":"Im Moment ist niemand auf der Bühne. Wenn jemand kommt, sagen wir es dir.","where":"Foglio (A2)"},{"k":"attesa.nelfrattempo","it":"Puoi fare altro nel frattempo, anche in un altro DEN. Entri a microfono spento.","de":"Du kannst derweil etwas anderes tun, auch in einem anderen DEN. Du trittst mit ausgeschaltetem Mikrofon ein.","where":"Foglio (A2)"},{"k":"attesa.stato","it":"In attesa","de":"Wartend","where":"Fascia della stanza (A3)"},{"k":"attesa.stato.frase","it":"Ti avvisiamo quando arriva qualcuno.","de":"Wir sagen dir Bescheid, wenn jemand kommt.","where":"Fascia della stanza (A3)"},{"k":"attesa.esci","it":"Esci dall’attesa","de":"Warten beenden","where":"Barra (A3), riga (K1), avviso (N2, N4)"},{"k":"attesa.uscita.frase","it":"Hai lasciato l’attesa di {DEN}.","de":"Du hast das Warten auf {DEN} beendet.","where":"Stanza dopo l’uscita (A4)"},{"k":"coda.stato","it":"In coda","de":"In der Warteschlange","where":"Riga di «Le tue code e attese» (K1)"},{"k":"coda.esci","it":"Esci dalla coda","de":"Warteschlange verlassen","where":"Riga (K1), avviso (N1, N3, N5)"},{"k":"code.titolo","it":"Le tue code e attese","de":"Deine Warteschlangen und Wartelisten","where":"Titolo del foglio (K1)"},{"k":"code.intro","it":"Ti avvisiamo quando tocca a te. Intanto puoi fare altro.","de":"Wir sagen dir Bescheid, wenn du dran bist. Du kannst derweil etwas anderes tun.","where":"Foglio (K1)"},{"k":"code.riga.coda","it":"In coda · entri a microfono spento","de":"In der Warteschlange · du trittst mit ausgeschaltetem Mikrofon ein","where":"Riga (K1)"},{"k":"code.riga.attesa","it":"In attesa · ti avvisiamo quando arriva qualcuno","de":"Wartend · wir sagen dir Bescheid, wenn jemand kommt","where":"Riga (K1)"},{"k":"code.vuota.frase","it":"Non aspetti nessun DEN. Da un DEN pieno puoi metterti in coda, da uno vuoto in attesa.","de":"Du wartest auf keinen DEN. Bei einem vollen DEN kannst du dich anstellen, bei einem leeren warten.","where":"Foglio senza code (K1 bis)"},{"k":"tetto.titolo","it":"Hai molte code aperte","de":"Du hast viele Warteschlangen offen","where":"Foglio al raggiungimento del tetto (K1 ter)"},{"k":"tetto.frase","it":"Per aspettare un altro DEN, esci prima da una delle tue code o attese.","de":"Um auf einen weiteren DEN zu warten, verlasse zuerst eine deiner Warteschlangen oder Wartelisten.","where":"Foglio al tetto (K1 ter): non mostra il numero"},{"k":"tetto.azione","it":"Le tue code e attese","de":"Deine Warteschlangen und Wartelisten","where":"Azione del foglio al tetto (K1 ter)"},{"k":"avviso.coda.etichetta","it":"BA · in coda","de":"BA · in der Warteschlange","where":"Isola e notifica (N1, N3, N5)"},{"k":"avviso.coda.frase","it":"Si è liberato un posto in {DEN}","de":"In {DEN} ist ein Platz frei geworden","where":"Isola e notifica (N1, N3, N5)"},{"k":"avviso.coda.tempo","it":"Hai pochi secondi per entrare.","de":"Du hast nur wenige Sekunden, um einzutreten.","where":"Notifica della coda: fatto fermo, mai un conto alla rovescia"},{"k":"avviso.attesa.etichetta","it":"BA · in attesa","de":"BA · wartend","where":"Isola e notifica (N2, N4)"},{"k":"avviso.attesa.frase","it":"C’è qualcuno in {DEN}","de":"In {DEN} ist jemand","where":"Isola e notifica (N2, N4)"},{"k":"avviso.entra","it":"Entra","de":"Eintreten","where":"Azione dell’avviso (N1–N5): un tap, a microfono spento"},{"k":"avviso.nota","it":"Entri a microfono spento. Nessun nome e nessuna posizione.","de":"Du trittst mit ausgeschaltetem Mikrofon ein. Kein Name und keine Position.","where":"Nota fuori dalla notifica (solo nelle schermate)"},{"k":"passaggio.frase","it":"Hai lasciato {DEN}. Sei sul palco, il microfono è spento.","de":"Du hast {DEN} verlassen. Du bist auf der Bühne, das Mikrofon ist aus.","where":"Stanza dopo «Entra» (N6, N7)"},{"k":"turno.scaduto.titolo","it":"Il tuo turno in {DEN} è scaduto","de":"Dein Zug in {DEN} ist abgelaufen","where":"Foglio alla riapertura (T1)"},{"k":"turno.scaduto.frase","it":"Non è arrivata una risposta in tempo, così il posto è andato al prossimo. Sei fuori dalla coda.","de":"Es kam keine Antwort rechtzeitig, deshalb ging der Platz an die nächste Person. Du bist nicht mehr in der Warteschlange.","where":"Foglio alla riapertura (T1)"},{"k":"turno.scaduto.azione","it":"Mettiti in coda di nuovo","de":"Wieder anstellen","where":"Azione del foglio (T1), a filetto"},{"k":"spalla.titolo","it":"Spalla a spalla (proposta)","de":"Schulter an Schulter (Vorschlag)","where":"Nome proposto per il sotto-DEN d’attesa (M1)"},{"k":"spalla.frase","it":"Un gruppo di chi aspetta come te, fino a 8. Sentite il DEN e parlate fra voi. Dal palco nessuno vi sente.","de":"Eine Gruppe von Wartenden wie du, bis zu 8. Ihr hört den DEN und sprecht untereinander. Von der Bühne aus hört euch niemand.","where":"Foglio (M1), invariato rispetto al 015 W1"},{"k":"spalla.azione","it":"Entra nel gruppo","de":"Der Gruppe beitreten","where":"Azione (M1), ora a filetto"},{"k":"claim","it":"Dovevi esserci! (proposta)","de":"Du hättest dabei sein sollen! (Vorschlag)","where":"Pagina web d’arrivo di un invito (M2); mai negli avvisi"}];
+    const x = (k, d_) => { const r = TXT.find(v => v.k === k); const v = de ? r.de : r.it; return d_ ? v.split('{DEN}').join(d_) : v; };
+    const room = { backdrop: true, bdTitle: den, bdN: 3, bdBar: true };
+    const den2 = 'Radio insonni', den3 = 'Fra due turni';
+    const esciL = t('Esci', 'Verlassen');
+    const mettitiAtt = x('attesa.vuoto.azione'), esciAtt = x('attesa.esci'), entra = x('avviso.entra');
+    const vuoto = t('nessuno sul palco', 'niemand auf der Bühne');
+    const bdV = { ...room, bdTitle: den2, bdN: 0, bdS1: vuoto };
+    const surf = (kind, app, den_, frase, tempo, b2, note) => ({ lock: kind !== 'isl', isl: kind === 'isl', ...(kind === 'isl' ? room : {}), bdTitle: den3, bdS1: t('3 sul palco', '3 auf der Bühne'), bdP: sali, bdLine: true, lockRad: kind === 'ios-lock' ? 36 : 28, lockApp: app, lockWhen: t('adesso', 'jetzt'), lockTitle: den_, lockBody: frase + '.' + (tempo ? ' ' + tempo : ''), lockBtn1: entra, lockBtn2: b2, lockNote: note, blocks: [], panelOff: true });
+    const nota = x('avviso.nota');
+
+    add('att', 'vuoto-stanza', 'A1', t('DEN vuoto · accanto a «Mettiti in coda»', 'Leerer DEN · neben «In die Warteschlange»'), "Un DEN senza nessuno sul palco: la barra ha «Sali sul palco» e, accanto, «Mettiti in attesa», con lo stesso gesto di «Mettiti in coda» nel DEN pieno. È una secondaria: non è luminosa. Si aspetta qualcuno con cui parlare, senza dover salire da soli. «In coda» resta per il DEN pieno.",
+      { ...bdV, bdP: sali, bdSecs: [mettitiAtt, esciL], panelOff: true, blocks: [], bdNote: t('Non c’è nessuno sul palco.', 'Auf der Bühne ist niemand.') });
+    add('att', 'vuoto-foglio', 'A2', t('Mettiti in attesa · il foglio', 'In die Warteliste · das Blatt'), "Il foglio dice cosa succede: ti avvisiamo se arriva qualcuno, si può fare altro e si entra a microfono spento (D-007). «Mettiti in attesa» ha il filetto: si può non farlo. Nessun ingresso automatico per l'attesa: nessun posto da prendere (ipotesi).",
+      { ...bdV, bdP: sali, bdLine: true, sheet: true, blocks: [H(x('attesa.vuoto.titolo'), 20), P(x('attesa.vuoto.frase')), P(x('attesa.nelfrattempo'), C0), ...TAGIP(tIp.ag), ...TAGIP(tIp.priv)], a1: mettitiAtt, a1Line: true, a2: nonOra });
+    add('att', 'vuoto-in-attesa', 'A3', t('In attesa · lo stato nella stanza', 'Wartend · der Zustand im Raum'), "Una fascia ferma, con la parola «In attesa» e la frase; l'uscita è «Esci dall'attesa» (secondaria). Il colore non porta l'informazione: la parola e il bordo spesso. «Sali sul palco» resta possibile.",
+      { ...bdV, bdP: sali, bdLine: true, band: { t: x('attesa.stato'), sub: x('attesa.stato.frase') }, bdSecs: [esciAtt, esciL], panelOff: true, blocks: [] });
+    add('att', 'vuoto-uscita', 'A4', t("Uscita dall'attesa", 'Warten beenden'), "Un tocco su «Esci dall'attesa» e si torna al DEN vuoto, con la frase che lo dice. Si può ricominciare quando si vuole.",
+      { ...bdV, bdP: sali, bdLine: true, bdNote: x('attesa.uscita.frase', den2), bdSecs: [mettitiAtt, esciL], panelOff: true, blocks: [] });
+
+    add('code', 'code-attese', 'K1', t('Le tue code e attese', 'Deine Warteschlangen und Wartelisten'), "Una sola superficie per tutto quello che aspetti, dall'«Altro» della barra: ogni riga ha il DEN, la parola «In coda» o «In attesa» e la sua uscita. Più code insieme, nessuna esclude le altre (D-060); resta un solo DEN attivo (D-042). Nessuna posizione, nessun conteggio di posti, nessun timer.",
+      { ...room, bdS1: pieno, bdP: mettiti, bdLine: true, sheet: true, blocks: [H(x('code.titolo'), 20), P(x('code.intro')), ACT(den, x('code.riga.coda'), esciCoda), ACT(den2, x('code.riga.attesa'), esciAtt), ACT(den3, x('code.riga.coda'), esciCoda)], a2: chiudi });
+    add('code', 'code-nessuna', 'K1 bis', t('Nessuna coda', 'Keine Warteschlange'), "Senza code né attese la superficie dice come se ne apre una. Nessun invito a farlo.",
+      { ...room, bdS1: pieno, bdP: mettiti, bdLine: true, sheet: true, blocks: [H(x('code.titolo'), 20), P(x('code.vuota.frase'))], a2: chiudi });
+    add('code', 'code-tetto', 'K1 ter', t('Tetto raggiunto', 'Obergrenze erreicht'), "Il tetto resta (D-060) ma il numero non si mostra e non si può contare: il messaggio dice cosa fare. «Le tue code e attese» ha il filetto. Il valore è un parametro fra 10 e 20 (di partenza 15), da cambiare senza toccare il design.",
+      { ...room, bdS1: pieno, bdP: mettiti, bdLine: true, sheet: true, blocks: [H(x('tetto.titolo'), 20), P(x('tetto.frase')), ...TAGIP(tIp.tetto)], a1: x('tetto.azione'), a1Line: true, a2: chiudi });
+
+    add('avv', 'avviso-ios-coda', 'N1', t('Avviso · coda · isola dinamica su iOS', 'Hinweis · Warteschlange · Dynamic Island (iOS)'), "L'isola dinamica espansa (struttura dell'allegato di Andrea: icona, titolo, frase, due pulsanti; testi e numeri del mockup ignorati). Dice il DEN e il fatto, mai una persona, mai una posizione. «Entra» è un tap e porta al DEN a microfono spento: dal telefono non si accende mai (D-025). I pulsanti hanno il filetto: nessuno è luminoso.",
+      surf('isl', x('avviso.coda.etichetta'), den, x('avviso.coda.frase', den), x('avviso.coda.tempo'), esciCoda, nota));
+    add('avv', 'avviso-ios-attesa', 'N2', t('Avviso · attesa · isola dinamica su iOS', 'Hinweis · Warten · Dynamic Island (iOS)'), "L'attesa su un DEN vuoto: «C'è qualcuno in {DEN}», senza frase dei secondi (nessuna finestra: ipotesi, da riconfermare). L'uscita è «Esci dall'attesa».",
+      surf('isl', x('avviso.attesa.etichetta'), den2, x('avviso.attesa.frase', den2), '', esciAtt, nota));
+    add('avv', 'avviso-android-coda', 'N3', t('Avviso · coda · notifica espansa su Android', 'Hinweis · Warteschlange · erweiterte Benachrichtigung (Android)'), "La notifica espansa, anche a schermo bloccato: stessa struttura, due azioni, nessun'azione sul microfono (D-025). Con testo grande le due azioni vanno una sotto l'altra, senza spezzare una parola.",
+      surf('android', x('avviso.coda.etichetta'), den, x('avviso.coda.frase', den), x('avviso.coda.tempo'), esciCoda, nota));
+    add('avv', 'avviso-android-attesa', 'N4', t('Avviso · attesa · notifica espansa su Android', 'Hinweis · Warten · erweiterte Benachrichtigung (Android)'), "Come N3, per l'attesa: «C'è qualcuno in {DEN}», senza la frase dei secondi.",
+      surf('android', x('avviso.attesa.etichetta'), den2, x('avviso.attesa.frase', den2), '', esciAtt, nota));
+    add('avv', 'avviso-ios-lock', 'N5', t('Avviso · coda · iOS a schermo bloccato', 'Hinweis · Warteschlange · iOS gesperrt'), "Su iOS a schermo bloccato l'avviso è un'attività in primo piano con la stessa struttura. Da bloccato «Entra» apre il DEN dopo lo sblocco del telefono, sempre a microfono spento (D-025).",
+      surf('ios-lock', x('avviso.coda.etichetta'), den, x('avviso.coda.frase', den), x('avviso.coda.tempo'), esciCoda, nota));
+    add('avv', 'passaggio-coda', 'N6', t('Dopo «Entra» · chi lascia un altro DEN', 'Nach «Eintreten» · wer einen anderen DEN verlässt'), "Un tap e basta: chi era in Fra due turni lo lascia (resta un solo DEN attivo, D-042), entra in Cucina di notte sul palco a microfono spento, e una frase lo dice. Nessun foglio di conferma: «Entra» è già il gesto. Se si tocca il corpo della notifica e non il pulsante, si apre il foglio «Vuoi passare di qua?» del 015 (K6).",
+      { ...room, bdN: 3, bdMine: true, bdDim: true, bdS1: t('3 sul palco', '3 auf der Bühne'), stage: true, bdP: accendi, bdLine: true, bdNote: x('passaggio.frase', den3), panelOff: true, blocks: [] });
+    add('avv', 'passaggio-attesa', 'N7', t('Dopo «Entra» · DEN che era vuoto', 'Nach «Eintreten» · DEN, der leer war'), "Lo stesso per l'attesa: si entra sul palco, a microfono spento, con chi è arrivato. Nessun nome.",
+      { ...room, bdTitle: den2, bdN: 2, bdMine: true, bdDim: true, bdS1: t('2 sul palco', '2 auf der Bühne'), stage: true, bdP: accendi, bdLine: true, bdNote: x('passaggio.frase', den3), panelOff: true, blocks: [] });
+
+    add('turno', 'turno-scaduto', 'T1', t('Chi non risponde · alla riapertura', 'Keine Antwort · beim erneuten Öffnen'), "Dopo 30 secondi senza risposta (o con l'avviso chiuso) si esce dalla coda e il turno va al prossimo (D-060, sostituisce 015 K4 bis: lì si restava in coda). Alla riapertura un foglio lo dice come fatto fermo, senza conto alla rovescia, senza colpa e senza il nome di chi è entrato. «Mettiti in coda di nuovo» ha il filetto.",
+      { ...room, bdTitle: den3, bdN: 3, bdS1: t('3 sul palco', '3 auf der Bühne'), bdP: sali, bdLine: true, sheet: true, blocks: [H(x('turno.scaduto.titolo', den), 20), P(x('turno.scaduto.frase')), ...TAGIP(tIp.scad)], a1: x('turno.scaduto.azione'), a1Line: true, a2: chiudi });
+
+    add('nomi', 'spalla-a-spalla', 'M1', t("«Spalla a spalla» · il sotto-DEN d'attesa", '«Schulter an Schulter» · der Warte-Unter-DEN'), "Proposta: «Spalla a spalla» è il nome del sotto-DEN d'attesa (un gruppo di chi aspetta, alla pari). Così «attesa» indica solo lo stato (aspetti un DEN vuoto) e il gruppo ha un nome suo. Il foglio è quello del 015 (W1), con il titolo cambiato e «Entra nel gruppo» a filetto.",
+      { ...room, bdS1: pieno, bdP: mettiti, bdLine: true, sheet: true, blocks: [H(x('spalla.titolo').replace(' (proposta)', '').replace(' (Vorschlag)', ''), 20), P(x('spalla.frase')), P(t('Quando tocca a te, lasci il gruppo ed entri a microfono spento.', 'Wenn du dran bist, verlässt du die Gruppe und trittst mit ausgeschaltetem Mikrofon ein.'), C0), ...TAGIP(tIp.nome), ...TAGIP(tIp.att)], a1: x('spalla.azione'), a1Line: true, a2: nonOra });
+    add('nomi', 'claim', 'M2', t('«Dovevi esserci!» · il claim', '«Du hättest dabei sein sollen!» · der Claim'), "Proposta: il claim sta solo nella pagina web d'arrivo di un invito (030 I5), mai negli avvisi: dice «ti sei perso qualcosa», cioè pressione, e il design non ne ha («il tempo è solo adesso», nessuna colpa). Conflitto con la regola: da decidere con Andrea.",
+      { blocks: [MK(t("Pagina web · fuori dall'app", 'Webseite · außerhalb der App')), H(t('Invito di Marta a Cena senza fretta', 'Einladung von Marta zu Cena senza fretta'), 22), P(t('Dovevi esserci!', 'Du hättest dabei sein sollen!'), C0), P(t('Per entrare crei un account con la tua email. Non serve altro.', 'Zum Eintreten erstellst du ein Konto mit deiner E-Mail. Mehr braucht es nicht.')), ...TAGIP(tIp.claim)], a1: t('Continua con la email', 'Weiter mit der E-Mail'), a1Line: true });
+
+    const GR = [
+      { id: 'att', label: 'Attesa', titolo: 'In attesa: il DEN vuoto', nota: "Si aspetta che arrivi qualcuno. «In attesa» per il DEN vuoto, «In coda» per il pieno. Stessa posizione di «Mettiti in coda» (D-060)." },
+      { id: 'code', label: 'Code', titolo: 'Più code insieme', nota: "Le code e le attese non si escludono. Una superficie le elenca con l'uscita; il tetto non mostra il numero." },
+      { id: 'avv', label: 'Avviso', titolo: "L'avviso: tocca a te", nota: "Isola dinamica (iOS) e notifica espansa (Android), anche a schermo bloccato. Nessun nome, nessuna posizione, nessun conto alla rovescia; un tap, a microfono spento." },
+      { id: 'turno', label: 'Turno', titolo: 'Chi non risponde', nota: "Dopo 30 secondi si esce dalla coda e il turno va al prossimo. Un fatto fermo." },
+      { id: 'nomi', label: 'Nomi', titolo: 'I nomi di Andrea: proposte', nota: "«Spalla a spalla» e «Dovevi esserci!»; gli altri nomi sono nella tabella dei testi." }
+    ];
+    const BL = [['56% 44% 51% 49% / 47% 53% 53% 47%', '#A83E2E', '#6E251C'], ['47% 53% 58% 42% / 55% 45% 42% 58%', '#23735A', '#14473A'], ['52% 48% 42% 58% / 43% 57% 54% 46%', '#2A6894', '#1B4463'], ['45% 55% 56% 44% / 53% 47% 52% 48%', '#96621A', '#5F3C0B']];
+    const make = (d, w) => {
+      const tablet = w >= 600;
+      const h = tablet ? 1133 : 740, m = tablet ? 32 : 20, col = tablet ? 512 : 320;
+      const sheetH = Math.round(h * (tablet ? 0.62 : 0.8));
+      const sheet = !!d.sheet, inatt = !!d.inatt || !!d.bdInatt;
+      const panelStyle = d.panelOff ? 'display:none' : sheet
+        ? 'position:absolute;left:0;right:0;bottom:0;max-height:' + sheetH + 'px;display:flex;flex-direction:column;background:#161412;border:1px solid rgba(242,238,233,0.12);border-bottom:none;border-radius:24px 24px 0 0;' + (tablet ? 'margin:0 auto;max-width:' + (col + 2 * m) + 'px;' : '')
+        : 'flex:1;min-height:0;display:flex;flex-direction:column';
+      const blocks = (d.blocks || []).map(b => { const o = { size: 16, c: '#A09890', label: '', pre: '', vc: '#F2EEE9', value: '', mark: '', cells: [], blobs: [], chips: [], info: '', sub: '', v: '', t: '', minH: 56, padV: 0, alignI: 'center', lineS: 'solid', lineC: '#D9CFA8', ...b }; o.isActW = !!o.isAct && ts < 1.3; o.isActS = !!o.isAct && ts >= 1.3; return o; });
+      const n = d.bdN === undefined ? 3 : d.bdN;
+      const bdBlobs = [];
+      for (let i = 0; i < n; i++) { const mine = !!d.bdMine && i === n - 1; bdBlobs.push({ br: BL[i][0], bg: 'linear-gradient(155deg,' + BL[i][1] + ' 0%,' + BL[i][2] + ' 100%)', mine, op: mine && d.bdDim ? 0.34 : 1, gr: mine && d.bdDim ? 'grayscale(1)' : 'none' }); }
+      const st = d.strip, bd = d.band;
+      const scendiL = t('Scendi dal palco', 'Von der Bühne gehen');
+      const secsL = d.bdSecs || (d.stage ? [scendiL, esciL] : [esciL]);
+      const nS = secsL.length, pillW = (col - 48 - 10 * nS) / nS - 24;
+      const longest = Math.max(...secsL.map(x => Math.max(...x.split(' ').map(w => w.length))));
+      const barW = secsL.reduce((a, v) => a + v.length * 6.5 * ts + 24, 0) + 48 + 10 * (nS + 1);
+      const stack = !!d.bdBar && (d.bdSecs ? barW > col : longest * 0.52 * 14 * ts > pillW);
+      const barRow = !!d.bdBar && !stack;
+      return {
+        id: d.id + '-' + w, w, h, m, col, statusH: tablet ? 32 : 46, label: tablet ? '744 dp · tablet, verticale' : '360 dp · telefono',
+        frameBorder: '1px solid rgba(242,238,233,0.12)',
+        backdrop: sheet || !!d.backdrop, sheet, bdS1: d.bdS1 || '', bdTitle: d.bdTitle || den, bdD: tablet ? 130 : 88, bdBlobs, bdBar: !!d.bdBar, bdEsci: '', bdNote: d.bdNote || '', bdTag: d.bdTag || '', bdP: d.bdP || '',
+        barRow, barStack: stack, secs: secsL.map(x => ({ t: x })), secsInit: secsL.slice(0, -1).map(x => ({ t: x })), secLast: secsL[secsL.length - 1],
+        bdPBg: d.bdLine || d.bdInatt ? 'transparent' : 'linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%)', bdPBd: d.bdInatt ? 'rgba(242,238,233,0.10)' : d.bdLine ? 'rgba(242,238,233,0.14)' : 'transparent', bdPC: d.bdInatt ? '#8A837B' : d.bdLine ? '#F2EEE9' : '#100F0E',
+        bandOn: !!bd, bandT: bd ? bd.t : '', bandSub: bd ? bd.sub : '', bandBd: bd && bd.dashed ? '1px dashed rgba(217,207,168,0.42)' : '1px solid rgba(242,238,233,0.32)',
+        stripOn: !!st, stripT: st ? st.t : '', stripAct: st ? st.act : '', stripBlobs: st ? [0, 1, 2, 0].slice(0, st.n).map(i => ({ br: BL[i][0], bg: 'linear-gradient(155deg,' + BL[i][1] + ' 0%,' + BL[i][2] + ' 100%)' })) : [],
+        lock: !!d.lock, lockTop: tablet ? 120 : 72, lockRad: d.lockRad || 24, lockDate: t('mercoledì 2 dicembre', 'Mittwoch, 2. Dezember'), lockWhen: d.lockWhen || '', lockTitle: d.lockTitle || '', lockBody: d.lockBody || '', lockAct: d.lockAct || '', lockNote: d.lockNote || '', lockApp: d.lockApp || 'BA', lockBtn1: d.lockBtn1 || '', lockBtn2: d.lockBtn2 || '', lockDir: ts >= 1.6 ? 'column' : 'row', isl: !!d.isl,
+        panelStyle, justify: fine ? 'flex-end' : 'flex-start', padTop: sheet ? 24 : (tablet ? 56 : 40),
+        blocks,
+        act1: !!d.a1, act1T: d.a1 || '', pBg: inatt || d.a1Line ? 'transparent' : 'linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%)', pBd: inatt ? 'rgba(242,238,233,0.10)' : d.a1Line ? 'rgba(242,238,233,0.14)' : 'transparent', pC: inatt ? '#8A837B' : d.a1Line ? '#F2EEE9' : '#100F0E',
+        act2: !!d.a2, act2T: d.a2 || '', slot: false, slotT: ''
+      };
+    };
+    const groups = GR.map(g => ({ ...g, screens: S.filter(s => s.g === g.id).map(s => ({ num: s.num, name: s.name, note: s.note, frames: [make(s, 360), make(s, 744)] })) }));
+    return {
+      ts: String(ts), groups, texts: TXT,
+      scorriNota: fine ? 'Il prototipo non scorre: questo è lo stato scrollato in fondo. Con scorri = inizio si vede lo stato iniziale.' : 'Il prototipo non scorre: con testo grande, scorri = fine mostra lo stato scrollato in fondo; le azioni restano ancorate.'
+    };
+  }
+}
+</script>
+</body>
+</html>
