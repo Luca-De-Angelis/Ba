@@ -34,7 +34,7 @@ Le **fonti di verità, in ordine** (`CLAUDE.md`): [`docs/DECISIONS.md`](../DECIS
 
 ## Che cos'è il prototipo, e che cosa non è
 
-**È:** un **design system in Flutter** (i token e 53 componenti `Ba…` più `showBaFoglio`, ciascuno con i suoi test), una **galleria** per vederli in Chrome e un **prototipo navigabile** in Chrome (task 024, 037c): parte dal login, collega le pagine e i fogli già costruiti con dati finti, e permette di provare l'accesso, l'elenco, la stanza, la coda, creare e gestire un DEN, le persone e gli inviti, la scoperta, gli avvisi e la posizione, e l'autorizzazione a parlare con la sua revoca. Più la documentazione di progetto. Il lavoro è stato fatto con Claude Code, un task alla volta ([`docs/tasks/`](../tasks/README.md), con un report per ciascuno in [`docs/reports/`](../reports/)).
+**È:** un **design system in Flutter** (i token e 58 componenti `Ba…` più `showBaFoglio`, ciascuno con i suoi test), una **galleria** per vederli in Chrome e un **prototipo navigabile** in Chrome (task 024, 037c): parte dal login, collega le pagine e i fogli già costruiti con dati finti, e permette di provare l'accesso, l'elenco, la stanza, la coda, creare e gestire un DEN, le persone e gli inviti, la scoperta, gli avvisi e la posizione, e l'autorizzazione a parlare con la sua revoca. Più la documentazione di progetto. Il lavoro è stato fatto con Claude Code, un task alla volta ([`docs/tasks/`](../tasks/README.md), con un report per ciascuno in [`docs/reports/`](../reports/)).
 
 **Non è:**
 
@@ -50,7 +50,7 @@ Il team di sviluppo ha il suo server e il suo audio: **non stanno in questa repo
 | File | Che cosa trovi |
 | --- | --- |
 | [avvio.md](avvio.md) | Come farlo girare: la versione di Flutter, le dipendenze, la galleria in Chrome, analisi e test |
-| [prototipo.md](prototipo.md) | Il prototipo navigabile in Chrome: come si lancia e si naviga, il pannello di prova, i percorsi 1–42 da provare, che cosa è finto, quali schermate sono collegate |
+| [prototipo.md](prototipo.md) | Il prototipo navigabile in Chrome: come si lancia e si naviga, il pannello di prova, i percorsi 1–46 da provare, che cosa è finto, quali schermate sono collegate |
 | [architettura.md](architettura.md) | Come è fatto: la struttura di `app/lib/`, i principi, il modello della stanza, come si aggiunge un componente o un token |
 | [componenti.md](componenti.md) | La tabella dei componenti, ricavata dal codice: stati, token, test, fonte di design, note per la produzione; e quelli non ancora costruiti |
 | [schermate.md](schermate.md) | Dalle schermate dei prototipi ai componenti: quali esistono e quali no |
@@ -64,7 +64,7 @@ Il team di sviluppo ha il suo server e il suo audio: **non stanno in questa repo
 
 **Se sviluppi il server o l'audio.** Parti da [produzione](produzione.md): che cosa si aspettano i componenti in ingresso (`BaPersonaPalco`, `parla`, `ampiezza`, `BaPayloadStanza`), che cosa non esiste, e il suono e la vibrazione. Poi [regole](regole.md) (D-025 il microfono si spegne solo da fuori, D-029 lo stato del microfono appartiene alla connessione, D-034 gli annunci) e le voci A57 (Live Activity e controlli a schermo bloccato) e A59 (podcast e microfono) in [aperte](aperte.md). Del prototipo ti serve sapere che cosa è finto e dove si sostituisce: [prototipo](prototipo.md) e [produzione](produzione.md). La tabella degli eventi di suono e vibrazione è in [`design/handoff/015/suono-e-vibrazione.md`](../../design/handoff/015/suono-e-vibrazione.md).
 
-**Se gestisci il prodotto.** Parti da [prototipo](prototipo.md): i percorsi 1–42 si provano in Chrome senza installare altro che Flutter e Chrome ([avvio](avvio.md)); poi [aperte](aperte.md) (una sola lista, con lo stato di ogni voce: quali domande hanno avuto risposta, quali sono aperte, quali sono per il legale), [schermate](schermate.md) e [regole](regole.md); per le funzionalità il registro [`docs/FEATURES.md`](../FEATURES.md) e per le decisioni [`docs/DECISIONS.md`](../DECISIONS.md).
+**Se gestisci il prodotto.** Parti da [prototipo](prototipo.md): i percorsi 1–46 si provano in Chrome senza installare altro che Flutter e Chrome ([avvio](avvio.md)); poi [aperte](aperte.md) (una sola lista, con lo stato di ogni voce: quali domande hanno avuto risposta, quali sono aperte, quali sono per il legale), [schermate](schermate.md) e [regole](regole.md); per le funzionalità il registro [`docs/FEATURES.md`](../FEATURES.md) e per le decisioni [`docs/DECISIONS.md`](../DECISIONS.md).
 
 ## Come si tiene aggiornata
 
