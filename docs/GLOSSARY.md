@@ -86,3 +86,16 @@ Il tedesco usa già le forme inclusive («Zuhörer:in», «Co-Administrator:in»
 | Concessa | L'autorizzazione a parlare nel riepilogo: «Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.». Non «Data», che si legge come un sostantivo (task 038) |
 
 **Nomi di chi parla (D-059).** Un nome non esce dalla stanza senza il consenso di chi lo porta: l'elenco, «Aperti ora» e «Proposti per te» dicono solo i numeri («2 sul palco»), mai «Marta sta parlando». I nomi valgono dentro la stanza, nel richiamo (consenso per persona) e nell'invito («Invito di Marta»). Gli avvisi sui DEN dicono il nome del DEN, mai una persona.
+
+## Code e attese (task 039, D-060)
+
+| Termine | Significato |
+| --- | --- |
+| Coda · «In coda» | Si aspetta un DEN **pieno**: che si liberi un posto sul palco. Si può essere in più code insieme |
+| Attesa · «In attesa» | Si aspetta un DEN **vuoto**: che arrivi qualcuno. Non esclude le altre attese né le code |
+| Avviso (di turno) | La notifica «tocca a te» (coda) o «c'è qualcuno» (attesa): isola dinamica espansa su iOS, notifica espansa Android, attività iOS a schermo bloccato. **Superfici di sistema**: il prototipo non le crea (`BaAvvisoTurno` è la sola struttura). Non nomina nessuno e non mostra posizione né conteggio. «Entra» è un tap, a microfono spento |
+| Finestra | I 30 secondi per rispondere all'avviso della coda. Si dice «pochi secondi», mai un conto alla rovescia. Alla scadenza (o con l'avviso chiuso) **si esce dalla coda** e il turno va al prossimo |
+| Tetto delle code | Il massimo di code e attese insieme, un parametro fra 10 e 20 (di partenza 15, ipotesi). **Non si mostra**: «Hai molte code aperte» |
+| Spalla a spalla (proposta) | Nome proposto per il **sotto-DEN d'attesa** (il gruppo di chi aspetta, fino a 8; nel codice `BaFasciaAttesa`). Lo distingue dallo stato «In attesa» (`BaFasciaCoda`). Non compare in nessuna schermata |
+
+**Da non usare:** «Gruppi» e «Amici» per i DEN; una posizione in coda («2°») e un conteggio di posti («8/11»); «è entrato / è uscito qualcuno» negli avvisi (nomina e ha un participio che segue il genere); «Dovevi esserci!» nell'app (mette pressione: solo la pagina web d'arrivo di un invito, proposta di Andrea).

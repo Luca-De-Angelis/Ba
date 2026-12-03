@@ -82,10 +82,10 @@ Mettersi in coda con l'ingresso automatico, «Le tue code», la notifica del pos
 | Schermata | Che cosa mostra | Esistono | Mancano |
 | --- | --- | --- | --- |
 | K2 · metti-in-coda | Mettiti in coda, con l'ingresso automatico | `BaFoglioMettitiInCoda` (K2, K2 bis, K2 ter: la seconda riga solo con la capacità), `BaInterruttoreRiga` | — |
-| K1 · code | «Le tue code» | `BaFoglioLeTueCode`, `BaRigaCoda`, `BaIntestazione` | — |
+| K1 · code | «Le tue code e attese» (dal 039: righe «In coda» e «In attesa», ognuna con la sua uscita) | `BaFoglioLeTueCode`, `BaRigaCoda`, `BaIntestazione` | — |
 | K3 · posto-libero-notifica | Notifica di sistema del posto offerto: «Hai pochi secondi per salire» (30 secondi, frase ferma, mai un conto alla rovescia, D-042); ingresso automatico spento | — | la **notifica**: `BaNotificaAndroid` e la Live Activity non esistono (C5) |
 | K4 · posto-libero-stanza | Nella stanza: «Si è liberato un posto. Hai pochi secondi per salire» | `BaPalco`, `BaPillola`, `BaBarraAzioni` | — |
-| K4 bis · posto-scaduto | «Il posto è passato alla persona dopo di te. Resti in coda» (**ipotesi**) | `BaMessaggio` o `BaBandaPosto` (**da verificare**) | — |
+| K4 bis · posto-scaduto | **Superata dal 039 (D-060):** alla scadenza **si esce dalla coda** e si vede T1 (4 bis-ter); non più «Resti in coda» | — | — |
 | K6 · vuoi-passare-di-qua | Già in un DEN: «Si è liberato un posto in X. Vuoi passare di qua?», con «Passa» e «Resta qui» | `BaFoglioPassaDiQua` | — |
 | K7 · K8 · richiamo | Il richiamo come notifica a schermo bloccato (non un annuncio in stanza, D-034); la riga «Richiamo» spenta nelle impostazioni (**ipotesi**) | `BaRigaImpostazione` | la **notifica** (C5) |
 | K5 · ingresso-auto-stanza | Ingresso automatico: sul palco | `BaPalco` | — |
@@ -94,6 +94,20 @@ Mettersi in coda con l'ingresso automatico, «Le tue code», la notifica del pos
 | P1 · linea-persa · P2 · posto-tornato · P3 · posto-passato | Il posto resta tuo; la linea è tornata, il posto c'è o è passato | `BaBandaPosto`, `BaStatoPalco.congelato`, `BaPresenza` (persa), `BaCodaTokens.oraDelPosto` | — |
 | M1 · M1 bis · permanenza-massima | Permanenza massima per ascoltatori e parlatori, tempi da definire (D-044); M1 bis sul palco; punto di aggancio | `BaBandaPosto` (variante tratteggiata), `BaPuntoAggancio` | — |
 | S1 · coda-piena · S2 · uscita-coda | Stati della coda (la vecchia «non puoi metterti in coda» è stata tolta: nessun limite in alpha e beta, D-042) | `BaFoglioCodaPiena` (S1); S2 è la stanza con una frase | — |
+
+
+### 4 bis-ter. Code e attese: [Code e attese 039](../../design/handoff/039/Code%20e%20attesa%20039.dc.html) (task 039, D-060)
+
+Si aspetta un DEN **pieno** («In coda») o **vuoto** («In attesa»), su più DEN insieme; resta un solo DEN attivo (D-042). **L'avviso non nomina nessuno** (D-059) e non ha posizione né conteggio. Note in [`changelog.md`](../../design/handoff/039/changelog.md) e [`testi.md`](../../design/handoff/039/testi.md) (35 testi). **Costruite nel prototipo e in galleria (039c).**
+
+| Schermata | Che cosa mostra | Esistono | Mancano |
+| --- | --- | --- | --- |
+| A1–A4 · attesa su un DEN vuoto | La barra con «Sali sul palco» e, secondaria, «Mettiti in attesa»; il foglio (nessun ingresso automatico); la fascia «In attesa» con la frase e «Esci dall'attesa»; la frase dopo l'uscita | `BaFoglioMettitiInAttesa`, `BaFasciaCoda`, `BaBarraAzioni` | collegata nel prototipo (**039c**, «Radio insonni») |
+| K1 bis, K1 ter · le code senza e al tetto | Il foglio vuoto; «Hai molte code aperte» (senza numero) con «Le tue code e attese» a filetto | `BaFoglioLeTueCode`, `BaFoglioTettoCode` | collegata (**039c**); il tetto di partenza è 15, ipotesi |
+| N1–N5 · l'avviso | Icona, titolo (il DEN), frase, due pulsanti a filetto («Entra» e l'uscita); isola iOS, notifica Android, attività iOS bloccata | `BaAvvisoTurno` | **superfici di sistema: il prototipo non le crea.** Struttura in galleria («Code e attese»); nel prototipo il banner ha i due pulsanti |
+| N6, N7 · dopo «Entra» | Un tap, nessun foglio: si lascia l'altro DEN, si sale sul palco a microfono spento, una frase lo dice | `BaBandaPosto` | collegata (**039c**) |
+| T1 · chi non risponde | Dopo 30 secondi o con l'avviso chiuso si esce dalla coda; il foglio «Il tuo turno in {DEN} è scaduto» con «Mettiti in coda di nuovo» a filetto | `BaFoglioTurnoScaduto` | collegata, **senza `Timer`** (lo scatta il pannello); il foglio compare subito, non «alla riapertura» |
+| M1, M2 · i nomi di Andrea | «Spalla a spalla» (proposta) per il sotto-DEN; «Dovevi esserci!» (proposta) solo nella pagina web d'arrivo | — | **non nel prototipo**: provvisori (A115) |
 
 ## 4 bis. Account chiuso e controlli a schermo bloccato: [Account e controlli 027](../../design/handoff/027/Account%20e%20controlli%20027.dc.html)
 

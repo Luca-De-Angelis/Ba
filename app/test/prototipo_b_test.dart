@@ -117,7 +117,7 @@ void main() {
       await passo('«Le tue code»: la riga con «Esci dalla coda»; la coda piena apre S1 e si resta nel pubblico', () async {
         final stato = await _inCoda(tester);
         await _altro(tester);
-        await _nelFoglio(tester, 'Le tue code');
+        await _nelFoglio(tester, 'Le tue code e attese');
         await _sale(tester);
         expect(_inFoglio('Tavolo lungo'), findsOneWidget);
         expect(_inFoglio('In coda · entri a microfono spento'), findsOneWidget);
@@ -188,9 +188,9 @@ void main() {
             expect(find.text('Accendi il microfono'), findsOneWidget);
           },
         );
-        // passo: il posto scade (K4 bis): resti in coda, «In coda» è inattiva
+        // passo: il posto scade (039 T1, D-060): si esce dalla coda e il foglio lo dice
         await passo(
-          'il posto scade (K4 bis): resti in coda, «In coda» è inattiva',
+          'il posto scade (039 T1, D-060): si esce dalla coda e il foglio lo dice',
           () async {
             final stato = await _inCoda(tester);
             expect(
@@ -200,15 +200,18 @@ void main() {
             );
             await _tocca(tester, 'si libera un posto');
             await _tocca(tester, 'il posto scade');
+            await _sale(tester);
             expect(
-              find.text(
-                'Il posto è passato alla persona dopo di te. Resti in coda.',
-              ),
+              _inFoglio('Il tuo turno in Tavolo lungo è scaduto'),
               findsOneWidget,
             );
-            expect(_pillola(tester, 'In coda').onTap, isNull);
-            expect(stato.ruolo, Ruolo.inCoda);
-            // Ripetibile: il posto si libera di nuovo.
+            expect(stato.code, isEmpty, reason: 'alla scadenza si esce dalla coda');
+            expect(stato.ruolo, Ruolo.pubblico);
+            expect(stato.posto, Posto.nessuno);
+            // Ripetibile: «Mettiti in coda di nuovo», poi il posto si libera ancora.
+            await _nelFoglio(tester, 'Mettiti in coda di nuovo');
+            await _sale(tester);
+            expect(stato.code, ['tavolo']);
             await _tocca(tester, 'si libera un posto');
             expect(stato.posto, Posto.offerto);
           },
@@ -243,6 +246,9 @@ void main() {
           );
           // Il posto scade e si libera di nuovo: stavolta si passa.
           await _tocca(tester, 'il posto scade');
+          await _sale(tester);
+          await _nelFoglio(tester, 'Mettiti in coda di nuovo');
+          await _sale(tester);
           await _tocca(tester, 'si libera un posto');
           await _tocca(
             tester,
