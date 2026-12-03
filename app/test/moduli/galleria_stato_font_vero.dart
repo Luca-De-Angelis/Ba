@@ -8,7 +8,7 @@ import 'package:ba/design_system/touchable.dart';
 import 'package:ba/galleria/main_galleria.dart';
 
 // La riga di stato della disponibilità nella galleria «Scoperta», con il **font vero** e la larghezza
-// reale della pagina (task 034): il test con Ahem di `galleria_moduli/scoperta.dart` non dimostra dove sta
+// reale della pagina (task 034): il test con Ahem di `galleria_scoperta_test.dart` non dimostra dove sta
 // «Spegni». Import oltre widgets.dart solo qui: `services.dart` per `FontLoader` e `rootBundle`.
 
 const _titolo = '● Disponibile';

@@ -240,4 +240,46 @@ void main() {
       expect(presenti, [..._attesi]..sort());
     });
   });
+
+  group('test dei moduli', () {
+    // I file di test/moduli/ non girano da soli: li lancia un gruppo_*_test.dart.
+    final moduli = Directory('test/moduli');
+    final gruppi = [
+      for (final f in Directory('test').listSync().whereType<File>())
+        if (RegExp(r'gruppo_\w+_test\.dart$').hasMatch(f.path)) f,
+    ];
+    final importRe = RegExp(r"import 'moduli/(\w+)\.dart' as (\w+);");
+
+    test('ogni file di test/moduli/ è importato da un solo gruppo_*_test.dart', () {
+      final nomi = [
+        for (final f in moduli.listSync().whereType<File>())
+          if (f.path.endsWith('.dart')) f.uri.pathSegments.last.replaceAll('.dart', ''),
+      ];
+      for (final nome in nomi) {
+        final dove = [
+          for (final g in gruppi)
+            if (importRe.allMatches(g.readAsStringSync()).any((m) => m.group(1) == nome)) g.uri.pathSegments.last,
+        ];
+        expect(dove, hasLength(1), reason: 'moduli/$nome.dart deve stare in un solo gruppo (import + group), trovato in: $dove');
+      }
+    });
+
+    test('ogni import di un gruppo ha il suo group(\'<nome>_test\', ...)', () {
+      for (final g in gruppi) {
+        final testo = g.readAsStringSync();
+        for (final m in importRe.allMatches(testo)) {
+          expect(testo, contains("group('${m.group(1)}_test', ${m.group(2)}.main)"),
+              reason: '${g.uri.pathSegments.last}: manca group(\'${m.group(1)}_test\', ${m.group(2)}.main)');
+        }
+      }
+    });
+
+    test('i file importati dai gruppi sono 60', () {
+      final importati = {
+        for (final g in gruppi)
+          for (final m in importRe.allMatches(g.readAsStringSync())) m.group(1),
+      };
+      expect(importati, hasLength(60), reason: 'se aggiungi un modulo, aggiorna questo numero e regole.md');
+    });
+  });
 }
