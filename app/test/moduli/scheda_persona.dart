@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ba/design_system/scheda_persona.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import '../aiuti_tocco.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
       textDirection: TextDirection.ltr,
@@ -85,8 +86,8 @@ void main() {
   testWidgets('blocca e segnala chiamano le loro callback', (tester) async {
     var blocca = 0, segnala = 0;
     await tester.pumpWidget(_app(_scheda(onBlocca: () => blocca++, onSegnala: () => segnala++)));
-    await tester.tap(find.text('Blocca'));
-    await tester.tap(find.text('Segnala'));
+    await toccaIlBersaglio(tester, find.text('Blocca'));
+    await toccaIlBersaglio(tester, find.text('Segnala'));
     expect((blocca, segnala), (1, 1));
   });
 
