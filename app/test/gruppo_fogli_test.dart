@@ -18,6 +18,7 @@ import 'moduli/foglio.dart' as foglio;
 import 'moduli/foglio_gestisci.dart' as foglio_gestisci;
 import 'moduli/foglio_invito.dart' as foglio_invito;
 import 'moduli/foglio_passi.dart' as foglio_passi;
+import 'moduli/galleria_autorizzazioni.dart' as galleria_autorizzazioni;
 import 'moduli/pagina_autorizzazioni.dart' as pagina_autorizzazioni;
 import 'moduli/passi_creazione.dart' as passi_creazione;
 import 'moduli/passi_partecipante.dart' as passi_partecipante;
@@ -37,6 +38,7 @@ void main() {
   group('foglio_gestisci_test', foglio_gestisci.main);
   group('foglio_invito_test', foglio_invito.main);
   group('foglio_passi_test', foglio_passi.main);
+  group('galleria_autorizzazioni_test', galleria_autorizzazioni.main);
   group('pagina_autorizzazioni_test', pagina_autorizzazioni.main);
   group('passi_creazione_test', passi_creazione.main);
   group('passi_partecipante_test', passi_partecipante.main);
