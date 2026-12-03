@@ -274,12 +274,12 @@ void main() {
       }
     });
 
-    test('i file importati dai gruppi sono 63', () {
+    test('i file importati dai gruppi sono 65', () {
       final importati = {
         for (final g in gruppi)
           for (final m in importRe.allMatches(g.readAsStringSync())) m.group(1),
       };
-      expect(importati, hasLength(63), reason: 'se aggiungi un modulo, aggiorna questo numero e regole.md');
+      expect(importati, hasLength(65), reason: 'se aggiungi un modulo, aggiorna questo numero e regole.md');
     });
   });
 }
