@@ -1059,18 +1059,19 @@ void main() {
       expect(find.text('SPENTO').evaluate().length, spenti - 1);
     });
 
-    testWidgets('le persone bloccate: «Sblocca» passa a «Sblocco…», inattivo, e la riga sbloccata sparisce', (tester) async {
+    testWidgets('le persone bloccate: «Sblocca» passa a «Sblocco in corso» e a «✓ Sblocco fatto», parole senza contorno, e la riga resta (040)', (tester) async {
       await apri(tester);
       expect(find.byType(BaRigaBloccata), findsNWidgets(2));
       await tester.ensureVisible(find.text('Sblocca').first);
       await tester.pump();
       await tester.tap(find.text('Sblocca').first);
       await tester.pump();
-      expect(find.text('Sblocco…'), findsOneWidget);
-      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Sblocco…')).onTap, isNull);
+      expect(find.text('Sblocco in corso'), findsOneWidget);
+      expect(find.widgetWithText(BaPillola, 'Sblocco in corso'), findsNothing, reason: 'senza contorno: non è una pillola');
       await _tocca(tester, 'Dario V.: sbloccoInCorso');
-      expect(find.text('Dario V.'), findsNothing, reason: 'sbloccata: esce dall\'elenco');
-      expect(find.byType(BaRigaBloccata), findsNWidgets(2), reason: 'il widget resta, non disegna niente');
+      expect(find.text('✓ Sblocco fatto'), findsOneWidget);
+      expect(find.text('Dario V.'), findsOneWidget, reason: 'sbloccata: la riga resta finché il chiamante non la toglie');
+      expect(find.byType(BaRigaBloccata), findsNWidgets(2));
       expect(find.byType(BaPillola).evaluate().where((e) => (e.widget as BaPillola).testo == 'Sblocca').length, 1);
     });
 

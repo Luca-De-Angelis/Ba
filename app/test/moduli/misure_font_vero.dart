@@ -9,6 +9,7 @@ import 'package:ba/design_system/conferma_revoca.dart';
 import 'package:ba/design_system/pagina_autorizzazioni.dart';
 import 'package:ba/design_system/interruttore_riga.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/riga_bloccata.dart';
 import 'package:ba/design_system/riga_coda.dart';
 import 'package:ba/design_system/riga_persona.dart';
 import 'package:ba/design_system/riga_impostazione.dart';
@@ -670,6 +671,76 @@ void main() {
           for (final parola in intro.split(' ')) {
             expect(_larghezzaTesto(parola, BaTestoTokens.corpo, scala: scala), lessThanOrEqualTo(colonna), reason: parola);
           }
+        });
+      }
+    }
+  });
+
+  group('BaRigaBloccata a 360 dp con il font vero: i tre stati, it e de, testo 1,0 / 1,3 / 2,0 (task 040c)', () {
+    // I testi sono quelli del 040 (changelog punto 7, GLOSSARY «Sblocco in corso» e «Sblocco fatto»): in italiano «Sblocco in
+    // corso» e «✓ Sblocco fatto», in tedesco «Wird entsperrt» e «✓ Entsperrt». Il layout misurato: da che testo la voce
+    // va sotto il nome e quante righe fa; nessun `if` salta il controllo.
+    const casi = <(String, BaStatoRigaBloccata, String, String, String)>[
+      ('it · bloccata', BaStatoRigaBloccata.bloccata, 'Sblocca', 'Dario V.', 'dal 12 aprile'),
+      ('it · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Sblocco in corso', 'Dario V.', 'dal 12 aprile'),
+      ('it · fatto', BaStatoRigaBloccata.sbloccata, '✓ Sblocco fatto', 'Dario V.', 'dal 12 aprile'),
+      ('de · bloccata', BaStatoRigaBloccata.bloccata, 'Entsperren', 'Dario V.', 'seit 12. April'),
+      ('de · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Wird entsperrt', 'Dario V.', 'seit 12. April'),
+      ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'seit 12. April'),
+    ];
+    // (la voce sta sotto il nome?, righe della voce) per caso e scala: valori misurati.
+    // Misurato: a 1,0 la voce sta già sotto il nome in quasi tutti i casi (la data è in mono, larga: «DAL 12 APRILE»), non accanto
+    // fino a 1,2 come nello schermo del design (data in corpo normale); l'unico accanto è «✓ Entsperrt» in tedesco. Ogni voce
+    // sta su una riga, a ogni taglia: nessuna parola spezzata.
+    const attese = <String, (bool, int)>{
+      'it · bloccata|1.0': (true, 1), 'it · bloccata|1.3': (true, 1), 'it · bloccata|2.0': (true, 1),
+      'it · in corso|1.0': (true, 1), 'it · in corso|1.3': (true, 1), 'it · in corso|2.0': (true, 1),
+      'it · fatto|1.0': (true, 1), 'it · fatto|1.3': (true, 1), 'it · fatto|2.0': (true, 1),
+      'de · bloccata|1.0': (true, 1), 'de · bloccata|1.3': (true, 1), 'de · bloccata|2.0': (true, 1),
+      'de · in corso|1.0': (true, 1), 'de · in corso|1.3': (true, 1), 'de · in corso|2.0': (true, 1),
+      'de · fatto|1.0': (false, 1), 'de · fatto|1.3': (true, 1), 'de · fatto|2.0': (true, 1),
+    };
+
+    Widget app(Widget riga, {required double testo}) => Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(size: const Size(360, 800), textScaler: TextScaler.linear(testo)),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(width: BaLayoutTokens.larghezzaColonna(360), child: SingleChildScrollView(child: riga)),
+            ),
+          ),
+        );
+
+    for (final (etichetta, stato, voce, nome, data) in casi) {
+      for (final scala in [1.0, 1.3, 2.0]) {
+        testWidgets('$etichetta a testo $scala', (tester) async {
+          await tester.pumpWidget(app(
+            BaRigaBloccata(
+              nome: nome,
+              iniziali: 'DV',
+              data: data,
+              stato: stato,
+              sbloccaTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.bloccata).$3,
+              sbloccoInCorsoTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.sbloccoInCorso).$3,
+              sbloccoFattoTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.sbloccata).$3,
+              onSblocca: () {},
+            ),
+            testo: scala,
+          ));
+          expect(tester.takeException(), isNull);
+          final riga = tester.getRect(find.byType(BaRigaBloccata));
+          final n = tester.getRect(find.text(nome));
+          final v = tester.getRect(find.text(voce));
+          final sotto = v.top >= n.bottom - 0.5;
+          expect(v.right, lessThanOrEqualTo(riga.right + 0.01), reason: 'la voce non esce dalla riga');
+          expect(n.right, lessThanOrEqualTo(riga.right + 0.01));
+          final p = tester.renderObject<RenderParagraph>(find.text(voce));
+          final lunga = voce.split(' ').reduce((a, b) => a.length >= b.length ? a : b);
+          expect(tester.getRect(find.text(voce)).width, greaterThanOrEqualTo(_larghezzaTesto(lunga, p.text.style!, scala: p.textScaler.scale(1)) - 0.5), reason: '«$lunga» non va spezzata');
+          final atteso = attese['$etichetta|$scala']!;
+          expect(sotto, atteso.$1, reason: 'sotto il nome, $etichetta a testo $scala');
+          expect(_righe(tester, voce), atteso.$2, reason: 'righe della voce, $etichetta a testo $scala');
         });
       }
     }
