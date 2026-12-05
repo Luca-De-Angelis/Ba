@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/presenza.dart';
 import 'package:ba/design_system/riga_bloccata.dart';
+import 'package:ba/design_system/touchable.dart';
 import 'package:ba/design_system/tokens.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
@@ -65,7 +66,8 @@ void main() {
       expect(find.text('Sblocco in corso'), findsOneWidget);
       expect(find.text('Sblocca'), findsNothing);
       expect(find.byType(BaPillola), findsNothing, reason: 'senza contorno: non è un pulsante, non si tocca due volte');
-      await tester.tap(find.text('Sblocco in corso'), warnIfMissed: false);
+      // La sagoma (BaPresenza) ha il suo BaTouchable: conta quello sopra la parola, che non c'è.
+      expect(find.ancestor(of: find.text('Sblocco in corso'), matching: find.byType(BaTouchable)), findsNothing, reason: 'la parola non è dentro nessuna area toccabile');
       expect(sbloccate, 0);
       expect(tester.widget<Text>(find.text('Sblocco in corso')).style?.color, BaColorTokens.testoSecondo);
       expect(tester.binding.transientCallbackCount, 0);
