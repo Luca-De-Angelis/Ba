@@ -70,7 +70,7 @@ class Component extends DCLogic {
       });
       let bar = {};
       if (o.bar) {
-        const secs = o.bar.secs, w = secs.reduce((a, x) => a + x.length * 6.5 * ts + 24, 0) + 48 + 10 * secs.length;
+        const secs = o.bar.secs, w = secs.reduce((a, x) => a + x.length * 7.35 * ts + 24, 0) + 48 + 10 * secs.length;
         const stack = w > COL, e = (x) => ({ t: x });
         bar = { hasBar: true, prim: o.bar.prim, barRow: !stack, barStack: stack, secs: secs.map(e), secsInit: secs.slice(0, -1).map(e), secLast: secs[secs.length - 1] };
       }
@@ -82,7 +82,7 @@ class Component extends DCLogic {
     const F = (label, txt, mode, ph, note, mh) => ({ k: 'fld', label, txt, mode, ph, note: note || '', mh });
     const campi = [F('Email', 'nome@esempio.it', 'ell', true, 'segnaposto: puntini'), F('Email', 'nome.cognome@esempio.it', 'end', false, 'scritto: scorre, si vede la fine'), F('Numero', '+39 320 000 0000', 'end', false, 'scritto: scorre'), F('Nome del sotto-DEN', 'Tavolo lungo con gli amici', 'end', false, 'scritto: scorre'), F('Cerca', 'Nickname, alias, email o numero', 'wrap', true, 'segnaposto di più parole: a capo fra le parole'), F('Descrizione', 'Di cosa si parla, in una frase', 'multi', true, 'multilinea: va a capo', 96)];
     const sp = (stage) => ({ prim: stage ? 'Accendi il microfono' : 'Sali sul palco', secs: stage ? ['Scendi dal palco', 'Esci'] : ['Esci'] });
-    const spDe = { prim: 'Mikrofon einschalten', secs: ['Von der Bühne gehen', 'Verlassen'] };
+    const spDe = { prim: 'Mikrofon einschalten', secs: ['Bühne verlassen', 'Verlassen'] };
     const st = (id, l, ts, bar, cap) => fr(id, l, ts, { bar, h: 330, cap });
     return { sections: [
       { title: 'A · Le righe di una lista hanno la stessa disposizione', note: 'Da testo 1,3 (BaPersoneTokens.azioneSottoDa) in ogni riga di una lista: la voce, il valore o l\'interruttore stanno sotto il nome, allineati a sinistra; la descrizione dell\'interruttore è a tutta larghezza e l\'interruttore con la parola sta sotto. Valgono per tutte le righe, anche quando una sola non starebbe in linea: la lista non cambia forma da una riga all\'altra. Sotto 1,3 niente cambia.', frames: [
@@ -93,7 +93,7 @@ class Component extends DCLogic {
       { title: 'B · I campi di una riga non vanno a capo e non spezzano una parola', note: 'Email, numero, nickname, nome del DEN e del sotto-DEN: una riga sola. Il segnaposto si tronca con i puntini; il testo scritto scorre in orizzontale e si vede la fine. Vanno a capo solo il campo multilinea (descrizione) e il segnaposto di più parole (la ricerca), fra le parole e mai a metà.', frames: [
         fr('b-campi-20', 'Campi · 2,0', 2, { rows: campi, h: 900, cap: '«nome@esempio.it» resta su una riga e finisce con i puntini.' }),
         fr('b-campi-10', 'Campi · 1,0 (invariato)', 1, { rows: campi, h: 520, cap: 'A 1,0 tutto sta; lo stesso comportamento.' })] },
-      { title: 'C · La barra si ripiega appena una secondaria non sta su una riga', note: 'Regola: la barra resta in riga (due secondarie e «Altro» a destra) finché ogni secondaria sta intera su una riga; appena una non ci sta, le secondarie vanno una sotto l\'altra a tutta larghezza e «Altro» sta a destra sulla riga dell\'ultima. Nessuna parola si spezza. Non c\'è una soglia fissa: si misura. A 360 dp, in italiano, la barra del palco resta in riga fino a 1,5 e si ripiega da 1,6; in tedesco («Von der Bühne gehen») si ripiega già da 1,2. L\'ascoltatore ha una sola secondaria («Esci»): non si ripiega mai.', frames: [
+      { title: 'C · La barra si ripiega appena una secondaria non sta su una riga', note: 'Regola: la barra resta in riga (due secondarie e «Altro» a destra) finché ogni secondaria sta intera su una riga; appena una non ci sta, le secondarie vanno una sotto l\'altra a tutta larghezza e «Altro» sta a destra sulla riga dell\'ultima. Nessuna parola si spezza. Non c\'è una soglia fissa: si misura. A 360 dp, in italiano, la barra del palco resta in riga fino a 1,5 e si ripiega da 1,6; in tedesco («Bühne verlassen») si ripiega già da 1,2. L\'ascoltatore ha una sola secondaria («Esci»): non si ripiega mai.', frames: [
         st('c-ascoltatore-10', 'Ascoltatore · 1,0', 1, sp(false), 'Primaria, «Esci» e «Altro».'),
         st('c-ascoltatore-14', 'Ascoltatore · 1,4', 1.4, sp(false), 'In riga.'),
         st('c-ascoltatore-20', 'Ascoltatore · 2,0', 2, sp(false), 'In riga: una secondaria sola sta sempre.'),

@@ -107,7 +107,7 @@
             <div style="flex:none;padding:12px {{ f.m }}px 24px">
               <div style="width:100%;max-width:{{ f.col }}px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
                 <sc-if value="{{ f.act1 }}" hint-placeholder-val="{{ true }}"><div style="min-height:56px;padding:8px 20px;box-sizing:border-box;border-radius:999px;background:{{ f.pBg }};border:1px solid {{ f.pBd }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(16px * var(--ts, 1));line-height:1.3;font-weight:500;color:{{ f.pC }};text-wrap:pretty">{{ f.act1T }}</div></sc-if>
-                <sc-if value="{{ f.act2 }}" hint-placeholder-val="{{ false }}"><div style="min-height:48px;padding:6px 14px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.3;color:#A09890">{{ f.act2T }}</div></sc-if>
+                <sc-if value="{{ f.act2 }}" hint-placeholder-val="{{ false }}"><div style="min-height:{{ f.a2H }}px;padding:{{ f.a2P }};box-sizing:border-box;border-radius:999px;border:1px solid {{ f.a2Bd }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc({{ f.a2Fs }}px * var(--ts, 1));line-height:1.3;font-weight:{{ f.a2W }};color:{{ f.a2C }};word-break:keep-all;overflow-wrap:normal">{{ f.act2T }}</div></sc-if>
                 <sc-if value="{{ f.slot }}" hint-placeholder-val="{{ false }}"><div style="min-height:48px;box-sizing:border-box;padding:8px 14px;border:1px dashed rgba(242,238,233,0.22);border-radius:999px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B;line-height:1.3">{{ f.slotT }}</div></sc-if>
               </div>
             </div>
@@ -213,7 +213,7 @@ class Component extends DCLogic {
         panelStyle, justify: fine ? 'flex-end' : (d.center && !tablet ? 'flex-start' : (d.center ? 'center' : 'flex-start')), padTop: sheet ? 24 : (d.rowsOnly ? 8 : (tablet ? 56 : 40)),
         blocks,
         act1: act1, act1T: d.a1 || '', pBg: inatt || d.a1Line ? 'transparent' : 'linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%)', pBd: inatt ? 'rgba(242,238,233,0.10)' : d.a1Line ? 'rgba(242,238,233,0.14)' : 'transparent', pC: inatt ? '#8A837B' : d.a1Line ? '#F2EEE9' : '#100F0E',
-        act2: !!d.a2, act2T: d.a2 || '', slot: !!d.slot, slotT: d.slot || ''
+        act2: !!d.a2, act2T: d.a2 || '', a2H: !inatt && d.a1Line ? 56 : 48, a2P: !inatt && d.a1Line ? '8px 20px' : '6px 14px', a2Bd: !inatt && d.a1Line ? 'rgba(242,238,233,0.14)' : 'rgba(242,238,233,0.10)', a2Fs: !inatt && d.a1Line ? 16 : 14, a2W: !inatt && d.a1Line ? 500 : 400, a2C: !inatt && d.a1Line ? '#F2EEE9' : '#A09890', slot: !!d.slot, slotT: d.slot || ''
       };
     };
     const groups = GR.map(g => ({ ...g, screens: S.filter(s => s.g === g.id).map(s => ({ num: s.num, name: s.name, note: s.note, frames: [make(s, 360), make(s, 744)] })) }));

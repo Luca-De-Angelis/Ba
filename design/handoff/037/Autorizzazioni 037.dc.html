@@ -151,7 +151,7 @@
             <div style="flex:none;padding:12px {{ f.m }}px 24px">
               <div style="width:100%;max-width:{{ f.col }}px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
                 <sc-if value="{{ f.act1 }}" hint-placeholder-val="{{ true }}"><div style="min-height:56px;padding:8px 20px;box-sizing:border-box;border-radius:999px;background:{{ f.pBg }};border:1px solid {{ f.pBd }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(16px * var(--ts, 1));line-height:1.3;font-weight:500;color:{{ f.pC }};text-wrap:pretty">{{ f.act1T }}</div></sc-if>
-                <sc-if value="{{ f.act2 }}" hint-placeholder-val="{{ false }}"><div style="min-height:48px;padding:6px 14px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.3;color:#A09890">{{ f.act2T }}</div></sc-if>
+                <sc-if value="{{ f.act2 }}" hint-placeholder-val="{{ false }}"><div style="min-height:{{ f.a2H }}px;padding:{{ f.a2P }};box-sizing:border-box;border-radius:999px;border:1px solid {{ f.a2Bd }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc({{ f.a2Fs }}px * var(--ts, 1));line-height:1.3;font-weight:{{ f.a2W }};color:{{ f.a2C }};word-break:keep-all;overflow-wrap:normal">{{ f.act2T }}</div></sc-if>
                 <sc-if value="{{ f.slot }}" hint-placeholder-val="{{ false }}"><div style="min-height:48px;box-sizing:border-box;padding:8px 14px;border:1px dashed rgba(242,238,233,0.22);border-radius:999px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:calc(12px * min(var(--ts, 1), 1.6));letter-spacing:0.06em;text-transform:uppercase;color:#8A837B;line-height:1.3">{{ f.slotT }}</div></sc-if>
               </div>
             </div>
@@ -278,7 +278,7 @@ class Component extends DCLogic {
       const bdBlobs = [];
       for (let i = 0; i < n; i++) { const mine = !!d.bdMine && i === n - 1; bdBlobs.push({ br: BL[i][0], bg: 'linear-gradient(155deg,' + BL[i][1] + ' 0%,' + BL[i][2] + ' 100%)', mine, op: mine && d.bdDim ? 0.34 : 1, gr: mine && d.bdDim ? 'grayscale(1)' : 'none' }); }
       const st = d.strip, bd = d.band;
-      const esciL = t('Esci', 'Verlassen'), scendiL = t('Scendi dal palco', 'Von der Bühne gehen');
+      const esciL = t('Esci', 'Verlassen'), scendiL = t('Scendi dal palco', 'Bühne verlassen');
       const secsL = d.stage ? [scendiL, esciL] : [esciL];
       const nS = secsL.length, pillW = (col - 48 - 10 * nS) / nS - 24;
       const longest = Math.max(...secsL.map(x => Math.max(...x.split(' ').map(w => w.length))));
@@ -296,7 +296,7 @@ class Component extends DCLogic {
         panelStyle, justify: fine ? 'flex-end' : 'flex-start', padTop: sheet ? 24 : (tablet ? 56 : 40),
         blocks,
         act1: !!d.a1, act1T: d.a1 || '', pBg: inatt || d.a1Line ? 'transparent' : 'linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%)', pBd: inatt ? 'rgba(242,238,233,0.10)' : d.a1Line ? 'rgba(242,238,233,0.14)' : 'transparent', pC: inatt ? '#8A837B' : d.a1Line ? '#F2EEE9' : '#100F0E',
-        act2: !!d.a2, act2T: d.a2 || '', slot: false, slotT: ''
+        act2: !!d.a2, act2T: d.a2 || '', a2H: !inatt && d.a1Line ? 56 : 48, a2P: !inatt && d.a1Line ? '8px 20px' : '6px 14px', a2Bd: !inatt && d.a1Line ? 'rgba(242,238,233,0.14)' : 'rgba(242,238,233,0.10)', a2Fs: !inatt && d.a1Line ? 16 : 14, a2W: !inatt && d.a1Line ? 500 : 400, a2C: !inatt && d.a1Line ? '#F2EEE9' : '#A09890', slot: false, slotT: ''
       };
     };
     const groups = GR.map(g => ({ ...g, screens: S.filter(s => s.g === g.id).map(s => ({ num: s.num, name: s.name, note: s.note, frames: [make(s, 360), make(s, 744)] })) }));
