@@ -152,7 +152,7 @@ void main() {
       final passaDi = tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.passa)).first);
       final restaDi = tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.restaQui)).first);
       expect(passaDi.variante, BaVariantePillola.attiva, reason: 'passo: K6, «Passa» a filetto (come il 015: 038 punto 7)');
-      expect(restaDi.variante, BaVariantePillola.spenta, reason: 'passo: K6, «Resta qui» come nel 015');
+      expect(restaDi.variante, BaVariantePillola.attiva, reason: 'passo: K6, «Resta qui» alla pari di «Passa» (040: attiva e attiva)');
       expect(passaDi.onTap, isNotNull, reason: 'passo: K6, «Passa» attiva');
       expect(restaDi.onTap, isNotNull, reason: 'passo: K6, «Resta qui» attiva');
       expect(find.textContaining('pochi secondi'), findsNothing, reason: 'passo: nessuna finestra di secondi');

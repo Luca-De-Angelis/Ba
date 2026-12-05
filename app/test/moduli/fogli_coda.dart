@@ -201,12 +201,12 @@ void main() {
   });
 
   group('«Aspetta con altri» (W1)', () {
-    testWidgets('due paragrafi, «Entra nel gruppo» chiara e «Non ora»', (tester) async {
+    testWidgets('due paragrafi, «Entra nel gruppo» e «Non ora» alla pari: attiva e attiva (040)', (tester) async {
       _vista(tester);
       await _mostra(tester, _attesa());
       expect(find.textContaining('Sentite il DEN'), findsOneWidget);
-      expect(_variante(tester, 'Entra nel gruppo'), BaVariantePillola.chiara);
-      expect(_variante(tester, 'Non ora'), BaVariantePillola.spenta);
+      expect(_variante(tester, 'Entra nel gruppo'), BaVariantePillola.attiva);
+      expect(_variante(tester, 'Non ora'), BaVariantePillola.attiva);
     });
   });
 
@@ -226,23 +226,43 @@ void main() {
   });
 
   group('«La coda è piena adesso» (S1)', () {
-    testWidgets('la frase e «Ho capito» (chiara, come nel prototipo)', (tester) async {
+    testWidgets('la frase e «Ho capito», a filetto: azione sola, mai la chiara (040)', (tester) async {
       _vista(tester);
       await _mostra(tester, _piena());
       expect(find.text('La coda è piena adesso'), findsOneWidget);
       expect(find.text('Resti nel pubblico e ascolti. Riprova fra poco.'), findsOneWidget);
-      expect(_variante(tester, 'Ho capito'), BaVariantePillola.chiara);
+      expect(_variante(tester, 'Ho capito'), BaVariantePillola.attiva);
       expect(find.byType(BaPillola), findsOneWidget);
+    });
+
+    testWidgets('il foglio si chiude anche toccando fuori: «Ho capito» a filetto non è l’unica uscita (040)', (tester) async {
+      _vista(tester);
+      await tester.pumpWidget(_app(Builder(
+        builder: (context) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          key: const ValueKey('apri'),
+          onTap: () => showBaFoglio<void>(context, builder: (_) => _piena(), etichettaVelo: 'Chiudi'),
+          child: const SizedBox(width: 100, height: 60),
+        ),
+      )));
+      await tester.tap(find.byKey(const ValueKey('apri')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Ho capito'), findsOneWidget);
+      await tester.tapAt(const Offset(180, 40));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Ho capito'), findsNothing, reason: 'un tocco sul velo chiude il foglio');
     });
   });
 
   group('«Vuoi passare di qua?» (K6)', () {
-    testWidgets('«Passa» attiva, «Resta qui» spenta e una frase ferma, senza conto alla rovescia', (tester) async {
+    testWidgets('«Passa» e «Resta qui» alla pari: attiva e attiva, e una frase ferma, senza conto alla rovescia (040)', (tester) async {
       _vista(tester);
       await _mostra(tester, _passa());
       expect(find.text('Hai pochi secondi per decidere.'), findsOneWidget);
       expect(_variante(tester, 'Passa'), BaVariantePillola.attiva);
-      expect(_variante(tester, 'Resta qui'), BaVariantePillola.spenta);
+      expect(_variante(tester, 'Resta qui'), BaVariantePillola.attiva);
       expect(tester.binding.transientCallbackCount, 0);
       await tester.pump(const Duration(seconds: 40));
       expect(find.text('Hai pochi secondi per decidere.'), findsOneWidget, reason: 'nessun timer: la frase non cambia');
