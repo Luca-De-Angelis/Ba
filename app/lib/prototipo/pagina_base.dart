@@ -77,6 +77,7 @@ class TitoloPagina extends StatelessWidget {
         excludeSemantics: true,
         child: Text(
           testo,
+          textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
           style: BaTestoTokens.stanza.copyWith(color: BaColorTokens.testoPrimo),
         ),
       ),

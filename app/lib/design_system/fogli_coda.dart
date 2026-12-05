@@ -35,7 +35,14 @@ Widget _pillola(BaAzioneFoglio a, BaVariantePillola predefinita) => BaPillola(
 Widget _corpo(String titolo, List<Widget> voci) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(titolo, style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
+        // Il titolo cresce fino a `BaScalaTokens.maxTitolo` (task 040): serve il contesto.
+        Builder(
+          builder: (context) => Text(
+            titolo,
+            textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
+            style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo),
+          ),
+        ),
         for (final v in voci) ...[
           const SizedBox(height: BaSpazioTokens.m),
           v,

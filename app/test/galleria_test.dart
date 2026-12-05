@@ -174,11 +174,11 @@ void main() {
     expect(find.byType(BaPresenza), findsNWidgets(8));
     expect(diametro(), 88);
 
-    // Testo di sistema 2,0 e altezza della stanza 960 → 920 → 890 → 860: il
+    // Testo di sistema 2,0 e altezza della stanza 940 → 900 → 870 → 840: il
     // palco cede in modo continuo, nessuna presenza sparisce.
     await _tocca(tester, 'Testo 1,0');
     final diametri = [diametro()];
-    for (final altezza in [960, 920, 890]) {
+    for (final altezza in [940, 900, 870]) {
       await _tocca(tester, 'Altezza: $altezza');
       diametri.add(diametro());
       expect(find.byType(BaPresenza), findsNWidgets(8), reason: 'altezza $altezza');
@@ -194,7 +194,7 @@ void main() {
     // bordo e non copre le presenze.
     await tester.pump();
     _controllaStanza(tester);
-    await _tocca(tester, 'Altezza: 860'); // torna a 960
+    await _tocca(tester, 'Altezza: 840'); // torna a 940
     await _tocca(tester, 'Testo 2,0');
 
     // Tablet: presenze più grandi (otto: 132).
@@ -257,7 +257,7 @@ void main() {
     _controllaStanza(tester);
 
     // A ogni altezza della stanza, il palco parte sotto l'intestazione.
-    for (final altezza in [960, 920, 890]) {
+    for (final altezza in [940, 900, 870]) {
       await _tocca(tester, 'Altezza: $altezza');
       await tester.pump();
       _controllaStanza(tester);

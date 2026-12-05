@@ -311,7 +311,7 @@ class _PassoState extends State<_Passo> {
             liveRegion: widget.annuncia,
             label: widget.titolo,
             excludeSemantics: true,
-            child: Text(widget.titolo, style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
+            child: Text(widget.titolo, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
           ),
         ),
         for (final w in widget.corpo) ...[

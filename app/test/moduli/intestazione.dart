@@ -75,4 +75,11 @@ void main() {
     await tester.pumpWidget(_app(const BaIntestazione(nome: 'A', marcatore: 'b', stato: BaStatoIntestazione.inIngresso)));
     expect(tester.binding.transientCallbackCount, 0);
   });
+
+  testWidgets('il nome cresce con il testo ma si ferma a maxTitolo (task 040)', (tester) async {
+    for (final (testo, atteso) in [(1.0, 1.0), (1.3, 1.3), (2.0, BaScalaTokens.maxTitolo)]) {
+      await tester.pumpWidget(_app(const BaIntestazione(nome: 'Serata sul balcone', marcatore: 'entra chiunque', stato: BaStatoIntestazione.pubblica), testo: testo));
+      expect(tester.widget<Text>(find.text('Serata sul balcone')).textScaler, TextScaler.linear(atteso), reason: 'testo $testo');
+    }
+  });
 }

@@ -51,6 +51,7 @@ class BaIntestazione extends StatelessWidget {
         children: [
           Text(
             nome,
+            textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
             style: BaTestoTokens.stanza.copyWith(
               color: spenta ? BaColorTokens.testoTerzo : BaColorTokens.testoPrimo,
             ),

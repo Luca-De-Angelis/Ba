@@ -316,4 +316,12 @@ void main() {
       });
     }
   });
+
+  testWidgets('il titolo del foglio cresce con il testo ma si ferma a maxTitolo (task 040)', (tester) async {
+    for (final (testo, atteso) in [(1.0, 1.0), (1.3, 1.3), (2.0, BaScalaTokens.maxTitolo)]) {
+      _vista(tester, testo: testo);
+      await _mostra(tester, _piena());
+      expect(tester.widget<Text>(find.text('La coda è piena adesso')).textScaler, TextScaler.linear(atteso), reason: 'testo $testo');
+    }
+  });
 }

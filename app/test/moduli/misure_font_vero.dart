@@ -15,6 +15,7 @@ import 'package:ba/design_system/riga_impostazione.dart';
 import 'package:ba/design_system/riga_valore.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import 'package:ba/prototipo/testi.dart';
 
 // Misure con il **font vero** (task 032c). I widget test, da soli, disegnano con Ahem, in cui ogni
 // lettera è larga quanto la taglia: «Scendi dal palco» a 14 vale 224 dp invece di 104, e «una riga»
@@ -702,7 +703,7 @@ void main() {
       'conferma foglio B it|1.3': ([1, 2, 1, 3, 1, 1], false),
       'pagina con it|2.0': ([2, 3, 3, 3, 1], false),
       'pagina senza it|2.0': ([2, 2, 2], false),
-      'conferma pagina it|2.0': ([3, 4, 6, 4, 2, 1], true),
+      'conferma pagina it|2.0': ([2, 4, 6, 4, 2, 1], true),
       'conferma foglio A it|2.0': ([2, 4, 4, 5, 2, 1], true),
       'conferma foglio B it|2.0': ([2, 4, 2, 5, 2, 1], true),
       'pagina con de|1.0': ([1, 2, 2, 2, 1], false),
@@ -715,20 +716,25 @@ void main() {
       'conferma pagina de|1.3': ([1, 3, 4, 3, 1, 1], false),
       'conferma foglio A de|1.3': ([1, 3, 3, 3, 1, 1], false),
       'conferma foglio B de|1.3': ([1, 3, 1, 3, 1, 1], false),
-      'pagina con de|2.0': ([2, 3, 3, 3, 1], true),
+      'pagina con de|2.0': ([2, 3, 3, 3, 1], false),
       'pagina senza de|2.0': ([2, 3, 2], false),
       'conferma pagina de|2.0': ([2, 4, 7, 5, 2, 1], true),
       'conferma foglio A de|2.0': ([2, 4, 5, 5, 2, 1], true),
       'conferma foglio B de|2.0': ([2, 4, 2, 5, 2, 1], true),
     };
 
-    // I casi in cui il titolo del chiamante (stile di `TitoloPagina`) ha una parola più larga della colonna e va a
-    // capo a metà parola: è del titolo del prototipo, non del componente (il design non lo prevede a testo 2,0).
-    const titoloSpezzato = <String>{'it|2.0'};
+    // I casi in cui il titolo del chiamante (come lo disegna `TitoloPagina`: stile stanza, taglia `BaScalaTokens.titolo`)
+    // ha una parola più larga della colonna e va a capo a metà parola. Con il tetto a 1,6 (task 040c) **nessuno**: prima
+    // del tetto, a 2,0, «l'autorizzazione?» (336,9 dp) in italiano e «Berechtigungen» (331,5 dp) in tedesco, contro 320.
+    const titoloSpezzato = <String>{};
 
-    // Come sopra, per il titolo «Autorizzazioni» / «Berechtigungen» della pagina (con e senza). Misurato: «Autorizzazioni»
-    // sta sempre (289,4 dp a 2,0, colonna 320); «Berechtigungen» a 2,0 no (331,5 dp contro 320).
-    const titoloPaginaSpezzato = <String>{'de|2.0'};
+    // Come sopra, per il titolo «Autorizzazioni» / «Berechtigungen» della pagina (con e senza).
+    const titoloPaginaSpezzato = <String>{};
+
+    /// Il titolo del chiamante, come lo disegna il prototipo: lo stile stanza e la taglia dei titoli, ferma a 1,6.
+    Widget titoloDelChiamante(String testo) => Builder(
+          builder: (c) => Text(testo, textScaler: TextScaler.linear(BaScalaTokens.titolo(c)), style: BaTestoTokens.stanza),
+        );
 
     /// Il titolo va a capo a metà parola: la sua larghezza è minore di quella della parola più lunga.
     bool titoloASpezzato(WidgetTester tester, String titolo) {
@@ -749,7 +755,7 @@ void main() {
 
     Widget app(Widget figlio) => WidgetsApp(
           color: BaColorTokens.fondoApp,
-          pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          pageRouteBuilder: <X>(settings, builder) => PageRouteBuilder<X>(
             settings: settings,
             pageBuilder: (context, _, _) => builder(context),
           ),
@@ -789,7 +795,7 @@ void main() {
         testWidgets('$lingua, testo $scala: la pagina con l\'autorizzazione', (tester) async {
           vista(tester, scala);
           await tester.pumpWidget(app(BaPaginaAutorizzazioni.con(
-            titolo: Text(t.titolo, style: BaTestoTokens.stanza),
+            titolo: titoloDelChiamante(t.titolo),
             marcatore: t.marcatore,
             rigaTitolo: t.rigaTitolo,
             riepilogo: t.riepilogo,
@@ -808,7 +814,7 @@ void main() {
         testWidgets('$lingua, testo $scala: la pagina senza autorizzazione (nessun tasto)', (tester) async {
           vista(tester, scala);
           await tester.pumpWidget(app(BaPaginaAutorizzazioni.senza(
-            titolo: Text(t.titolo, style: BaTestoTokens.stanza),
+            titolo: titoloDelChiamante(t.titolo),
             marcatore: t.marcatore,
             rigaTitolo: t.rigaTitolo,
             riepilogo: t.nonData,
@@ -825,7 +831,7 @@ void main() {
         testWidgets('$lingua, testo $scala: la conferma come pagina', (tester) async {
           vista(tester, scala);
           await tester.pumpWidget(app(BaConfermaRevoca.pagina(
-            titolo: Text(t.titoloRevoca, style: BaTestoTokens.stanza),
+            titolo: titoloDelChiamante(t.titoloRevoca),
             paragrafi: [t.rv1, t.rv2],
             paragrafiMinori: [t.rv3],
             revocaTesto: t.revocaL,
@@ -869,5 +875,110 @@ void main() {
         }
       }
     }
+  });
+  group('tutti i titoli a 360 dp con il font vero, testo 1,0 / 1,3 / 2,0, con il tetto 1,6 (task 040c)', () {
+    // I titoli del prototipo (italiano, `T`) e i tedeschi delle tabelle dei testi (037, 039, 040), misurati negli
+    // stili dei tre titoli (foglio 20, stanza 22, titoloSchermata 28). Ogni parola deve stare nei 320 dp della colonna
+    // alla taglia che il titolo ha davvero: `BaScalaTokens.titolo` = la taglia del testo, ferma a 1,6.
+    const den = 'Radio insonni', chi = 'Marta B.', nome = 'Marta B.';
+    final titoli = <String>[
+      T.emailTitolo,
+      T.codiceTitolo,
+      T.onboardingTitolo,
+      T.terminiTitolo,
+      T.nicknameTitolo,
+      T.elencoTitolo,
+      T.paAvvisoTitolo,
+      T.paAvvisoCreaTitolo,
+      T.paNumeroTitolo,
+      T.paCodiceTitolo,
+      T.paConsensoTitolo,
+      T.impostazioniTitolo,
+      T.autorizzazioniTitolo,
+      T.revocaTitolo,
+      T.vuoiParlareTitolo,
+      T.bloccateTitolo,
+      T.ingressoTitolo,
+      T.aspettaTitolo,
+      T.codeTitolo,
+      T.tettoTitolo,
+      T.codaPienaTitolo,
+      T.creaTipoTitolo,
+      T.creaNomeTitolo,
+      T.creaQuandoTitolo,
+      T.creaDettagliTitolo,
+      T.creaInvitatiTitolo,
+      T.creaRiepilogoTitolo,
+      T.nonCreatoTitolo,
+      T.gestisciTitolo,
+      T.terminaTitolo,
+      T.micFaseTitolo,
+      T.chiusoTitolo,
+      T.sospesoTitolo,
+      T.linkTitolo,
+      T.rubricaTitolo,
+      T.invitoScadutoTitolo,
+      T.invitoAnnullatoTitolo,
+      T.simulazioniTitolo,
+      T.temiTitolo,
+      T.lingueTitolo,
+      T.disponibileTitolo,
+      T.disponibileConfermaTitolo,
+      T.avvisiTitolo,
+      T.avvisiSpentiTitolo,
+      T.posRichiestaTitolo,
+      T.viciniTitolo,
+      T.turnoScadutoTitolo(den),
+      T.passaTitolo(den),
+      T.richiamoTitolo(chi, den),
+      T.rimuoviTitolo(nome),
+      T.avvisareTitolo(nome),
+      T.invitoTitolo(chi, den),
+      T.invitaATitolo(nome, den),
+      T.creaDenPerInvitareTitolo(nome),
+      T.avvisoTitolo(den),
+      'Berechtigungen',
+      'Erlaubnis widerrufen?',
+      'Deine Warteschlangen und Wartelisten',
+      'Du hast viele Warteschlangen offen',
+      'Dein Zug in Radio insonni ist abgelaufen',
+      'In die Warteliste',
+      'Schulter an Schulter (Vorschlag)',
+    ];
+    // Il titolo di una pagina o di un foglio può essere qualunque (stanza 22 e foglio 20); i titoli a 28 sono solo quelli
+    // della copertura dell'account (`BaSchermataCopertura`) e della pagina d'arrivo di un invito (`fuori_app`).
+    final titoliA28 = <String>[T.chiusoTitolo, T.sospesoTitolo, T.revisioneTitolo, T.invitoTitolo(chi, den), T.invitoScadutoTitolo, T.invitoAnnullatoTitolo];
+    final stili = {
+      'foglio': (BaTestoTokens.foglio, titoli),
+      'stanza': (BaTestoTokens.stanza, titoli),
+      'titoloSchermata': (BaTestoTokens.titoloSchermata, titoliA28),
+    };
+    const colonna = 360 - 2 * BaSpazioTokens.margineSchermo;
+    // I titoli con una parola più larga della colonna: valore misurato, nessun `if`.
+    const spezzati = <String>{};
+
+    for (final scala in [1.0, 1.3, 2.0]) {
+      test('a testo $scala nessuna parola di nessun titolo supera la colonna', () {
+        final taglia = BaScalaTokens.maxTitolo < scala ? BaScalaTokens.maxTitolo : scala;
+        final fuori = <String>{};
+        for (final MapEntry(key: nomeStile, value: (stile, elenco)) in stili.entries) {
+          for (final t in elenco) {
+            for (final parola in t.split(' ')) {
+              final w = _larghezzaTesto(parola, stile, scala: taglia);
+              if (w > colonna) fuori.add('$nomeStile|$parola');
+            }
+          }
+        }
+        expect(fuori, spezzati, reason: 'a testo $scala');
+      });
+    }
+
+    test('a 2,0 il titolo si ferma a 1,6: la taglia dei titoli', () {
+      expect(BaScalaTokens.maxTitolo, 1.6);
+      expect(_larghezzaTesto('Berechtigungen', BaTestoTokens.stanza, scala: 1.6), lessThanOrEqualTo(colonna));
+      expect(_larghezzaTesto('Berechtigungen', BaTestoTokens.stanza, scala: 2.0), greaterThan(colonna), reason: 'senza il tetto si spezzerebbe');
+      expect(_larghezzaTesto('l’autorizzazione?', BaTestoTokens.stanza, scala: 1.6), lessThanOrEqualTo(colonna));
+      expect(_larghezzaTesto('l’autorizzazione?', BaTestoTokens.stanza, scala: 2.0), greaterThan(colonna), reason: 'senza il tetto si spezzerebbe');
+    });
   });
 }

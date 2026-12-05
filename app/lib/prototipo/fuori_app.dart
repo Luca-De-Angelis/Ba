@@ -56,6 +56,7 @@ class PaginaFuoriApp extends StatelessWidget {
                         header: true,
                         child: Text(
                           T.invitoTitolo(chi, den),
+                          textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
                           style: BaTestoTokens.titoloSchermata.copyWith(
                             color: BaColorTokens.testoPrimo,
                           ),

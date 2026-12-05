@@ -285,7 +285,7 @@ class BaFoglioSottoDen extends StatelessWidget {
       corpo: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(titolo, style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
+          Text(titolo, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
           const SizedBox(height: BaSpazioTokens.m),
           BaCampoTesto(
             controller: controller,
