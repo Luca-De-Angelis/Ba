@@ -504,12 +504,15 @@ class BaScalaTokens {
 
   static const double maxTesto = 2.0; // frasi, titoli, controlli
   static const double maxMarcatore = 1.6; // mono: etichette accanto a numeri
+  static const double maxTitolo = 1.6; // titoli: a 2,0 una parola lunga non starebbe in 320 dp (task 040)
   static const double iniziali = 1.0; // non scalano mai: sono un ritratto
 
   static double testo(BuildContext c) =>
       MediaQuery.textScalerOf(c).scale(1.0).clamp(1.0, maxTesto);
   static double marcatore(BuildContext c) =>
       MediaQuery.textScalerOf(c).scale(1.0).clamp(1.0, maxMarcatore);
+  static double titolo(BuildContext c) =>
+      MediaQuery.textScalerOf(c).scale(1.0).clamp(1.0, maxTitolo);
 }
 
 // ------------------------------------------------------------ spazio, controlli
@@ -633,11 +636,11 @@ class BaMovimentoTokens {
   /// Ripiego statico: movimento ridotto e screen reader. Non è una modalità
   /// nostra, è quella del telefono. È l'unico punto da cui passa la regola:
   /// ogni durata dell'app esce da durata(). Il degrado termico non è un segnale
-  /// di Flutter e non è una regola (task 036).
-  static bool statico(BuildContext c) {
-    final mq = MediaQuery.of(c);
-    return mq.disableAnimations || mq.accessibleNavigation;
-  }
+  /// di Flutter e non è una regola (task 036). Legge solo i due aspetti che
+  /// servono, con disableAnimationsOf e accessibleNavigationOf: un componente
+  /// che lo chiama non si ricostruisce per tastiera o dimensione (task 040).
+  static bool statico(BuildContext c) =>
+      MediaQuery.disableAnimationsOf(c) || MediaQuery.accessibleNavigationOf(c);
 
   static Duration durata(BuildContext c, Duration d) =>
       statico(c) ? Duration.zero : d;
