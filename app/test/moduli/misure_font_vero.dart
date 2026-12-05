@@ -428,7 +428,7 @@ void main() {
     // Nessun numero per lingua nel codice: la barra resta in riga finché ogni secondaria sta intera su
     // una riga. Qui si misura con il font vero, a 360 dp (riga di 320), e le soglie si stampano.
     const palcoIt = ['Accendi il microfono', 'Scendi dal palco', 'Esci', 'Impostazioni'];
-    const palcoDe = ['Mikrofon einschalten', 'Von der Bühne gehen', 'Verlassen', 'Einstellungen'];
+    const palcoDe = ['Mikrofon einschalten', 'Bühne verlassen', 'Verlassen', 'Einstellungen'];
 
     Widget barraDe(List<String> testi, {bool ascoltatore = false}) => BaBarraAzioni(
           azioni: [
@@ -464,7 +464,7 @@ void main() {
       return null;
     }
 
-    testWidgets('italiano: «Scendi dal palco» su una riga a 1,4 e a 1,5; si ripiega da circa 1,6 e non peggiora a 2,0', (tester) async {
+    testWidgets('italiano: «Scendi dal palco» su una riga a 1,4 e a 1,5; si ripiega da 1,55 (misurato) e non peggiora a 2,0', (tester) async {
       for (final scala in [1.4, 1.5]) {
         await tester.pumpWidget(_app(_barra(palcoIt), testo: scala));
         expect(_righe(tester, 'Scendi dal palco'), 1, reason: 'a $scala una riga');
@@ -477,6 +477,9 @@ void main() {
       expect(soglia, isNotNull);
       expect(soglia, greaterThan(1.5), reason: 'il design: in riga fino a 1,5');
       expect(soglia, lessThanOrEqualTo(1.7), reason: 'il design: ripiegata da 1,6');
+      // Misurato (task 040c): la stima del 040 ('in riga fino a circa 1,3, ripiegata da circa 1,4', 7,35 dp per carattere) è smentita:
+      // «Scendi dal palco» sta in riga fino a 1,50 e la barra si ripiega da 1,55.
+      expect(soglia, closeTo(1.55, 0.001), reason: 'la soglia italiana misurata');
       // A 2,0 non peggiora: in colonna, a tutta larghezza, nessuna parola spezzata, niente che sborda.
       await tester.pumpWidget(_app(_barra(palcoIt), testo: 2.0));
       expect(ripiegata(tester), isTrue);
@@ -489,7 +492,7 @@ void main() {
       expect(ripiegata(tester), isTrue, reason: 'a 1,4 in tedesco la barra è a colonna');
       final scendi = tester.getRect(find.byType(BaPillola).at(1));
       final utile = scendi.width - 2 * BaSpazioTokens.m - 2;
-      for (final parola in 'Von der Bühne gehen'.split(' ')) {
+      for (final parola in 'Bühne verlassen'.split(' ')) {
         expect(_larghezzaTesto(parola, BaTestoTokens.azione, scala: 1.4), lessThanOrEqualTo(utile), reason: parola);
       }
       final barra = tester.getRect(find.byType(BaBarraAzioni));
@@ -503,6 +506,13 @@ void main() {
       expect(de, isNotNull);
       expect(de, lessThan(it!), reason: 'la soglia dipende dalla lingua: nessun numero fisso');
       expect(de, lessThanOrEqualTo(1.3), reason: 'il design: da 1,2 circa');
+      // Misurato (task 040c) con «Bühne verlassen»: ripiegata da 1,2 (in riga fino a 1,15), come stima il 040. A 1,0 sta in
+      // riga (con la vecchia stringa, più lunga, era già ripiegata: A89).
+      expect(de, closeTo(1.2, 0.001), reason: 'la soglia tedesca misurata');
+      await tester.pumpWidget(_app(barraDe(palcoDe), testo: 1.0));
+      expect(ripiegata(tester), isFalse, reason: 'a 1,0 il tedesco sta in riga (A89)');
+      await tester.pumpWidget(_app(barraDe(palcoDe), testo: 1.15));
+      expect(ripiegata(tester), isFalse, reason: 'a 1,15 il tedesco sta ancora in riga');
     });
 
     testWidgets('l\'ascoltatore (una sola secondaria, «Esci», e «Altro») non si ripiega mai, nemmeno a 2,0', (tester) async {
