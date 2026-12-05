@@ -588,17 +588,21 @@ void main() {
     const casi = <(String, String, String, String)>[
       ('it · coda', 'In coda · entri a microfono spento', 'Esci dalla coda', 'it'),
       ('it · attesa', 'In attesa · ti avvisiamo quando arriva qualcuno', 'Esci dall’attesa', 'it'),
-      ('de · coda', 'In der Warteschlange · du trittst mit ausgeschaltetem Mikrofon ein', 'Warteschlange verlassen', 'de'),
-      ('de · attesa', 'Wartend · wir sagen dir Bescheid, wenn jemand kommt', 'Warten beenden', 'de'),
+      // Tedesco dal 040 (design/handoff/040/testi.md): lo stato corto (la frase sul microfono sta nell'introduzione) e
+      // l'uscita corta della riga (coda.esci.riga «Verlassen»; attesa.esci «Warten beenden»).
+      ('de · coda', 'In der Warteschlange', 'Verlassen', 'de'),
+      ('de · attesa', 'Wartend', 'Warten beenden', 'de'),
     ];
-    // Righe misurate (stato, uscita) per caso e scala; il nome sta sempre su una riga e l'uscita sempre
-    // **a capo, sotto il nome**: a 360 dp lo stato più corto («In coda · entri a microfono spento», 210 dp a
-    // testo 1,0) più l'uscita (151) e lo spazio (12) non entrano in 320.
-    const righe = <String, (int, int)>{
-      'it · coda|1.0': (1, 1), 'it · coda|1.3': (1, 1), 'it · coda|2.0': (2, 1),
-      'it · attesa|1.0': (1, 1), 'it · attesa|1.3': (2, 1), 'it · attesa|2.0': (2, 1),
-      'de · coda|1.0': (2, 1), 'de · coda|1.3': (2, 1), 'de · coda|2.0': (4, 2),
-      'de · attesa|1.0': (2, 1), 'de · attesa|1.3': (2, 1), 'de · attesa|2.0': (3, 1),
+    // Righe misurate (stato, uscita, uscita sotto?) per caso e scala; il nome sta sempre su una riga. In italiano
+    // (stati lunghi) l'uscita va sempre **a capo, sotto**: lo stato più corto («In coda · entri a microfono spento»,
+    // 210 dp a testo 1,0) più l'uscita (151) e lo spazio (12) non entrano in 320. In tedesco, dal 040 (stato e
+    // uscita corti), lo stato e l'uscita stanno su **una riga ciascuno a ogni taglia**, e a 1,0 l'uscita sta ancora
+    // **accanto** (il layout è un Wrap: va a capo solo se non entra); la pillola più alta è 61 dp (a 2,0).
+    const righe = <String, (int, int, bool)>{
+      'it · coda|1.0': (1, 1, true), 'it · coda|1.3': (1, 1, true), 'it · coda|2.0': (2, 1, true),
+      'it · attesa|1.0': (1, 1, true), 'it · attesa|1.3': (2, 1, true), 'it · attesa|2.0': (2, 1, true),
+      'de · coda|1.0': (1, 1, false), 'de · coda|1.3': (1, 1, true), 'de · coda|2.0': (1, 1, true),
+      'de · attesa|1.0': (1, 1, false), 'de · attesa|1.3': (1, 1, true), 'de · attesa|2.0': (1, 1, true),
     };
 
     /// La parola più lunga di [testo] sta nella larghezza che il testo ha davvero (altrimenti è spezzata).
@@ -630,7 +634,8 @@ void main() {
           final u = tester.getRect(find.text(uscita));
           final pillola = tester.getRect(find.widgetWithText(BaPillola, uscita));
           final attesoRighe = righe['$etichetta|$scala']!;
-          expect(pillola.top, greaterThanOrEqualTo(s.bottom - 0.5), reason: "l'uscita va a capo sotto il nome e lo stato");
+          expect(pillola.top >= s.bottom - 0.5, attesoRighe.$3, reason: "l'uscita sotto il nome e lo stato, '$etichetta' a testo $scala");
+          if (!attesoRighe.$3) expect(pillola.left, greaterThanOrEqualTo(s.right + BaSpazioTokens.m - 0.5), reason: "accanto: a destra dello stato, con lo spazio");
           expect(_righe(tester, nome), 1);
           expect(_righe(tester, stato), attesoRighe.$1);
           expect(_righe(tester, uscita), attesoRighe.$2);
@@ -641,6 +646,20 @@ void main() {
           expect(u.right, lessThanOrEqualTo(riga.right + 0.01));
           expect(pillola.right, lessThanOrEqualTo(riga.right + 0.01));
           expect(pillola.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+        });
+      }
+    }
+    // L'introduzione del foglio «Le tue code e attese» (code.intro, 040): la frase sul microfono sta qui, non nella riga.
+    for (final (lingua, intro) in const [
+      ('it', 'Ti avvisiamo quando tocca a te. Entri a microfono spento.'),
+      ('de', 'Wir sagen dir Bescheid, wenn du dran bist. Du trittst mit ausgeschaltetem Mikrofon ein.'),
+    ]) {
+      for (final scala in [1.0, 1.3, 2.0]) {
+        test('l\x27introduzione, $lingua a testo $scala: nessuna parola supera la colonna', () {
+          const colonna = 360 - 2 * BaSpazioTokens.margineSchermo;
+          for (final parola in intro.split(' ')) {
+            expect(_larghezzaTesto(parola, BaTestoTokens.corpo, scala: scala), lessThanOrEqualTo(colonna), reason: parola);
+          }
         });
       }
     }
