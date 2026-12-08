@@ -267,7 +267,7 @@ class Component extends DCLogic {
         panelStyle, justify: fine ? 'flex-end' : 'flex-start', padTop: sheet ? 24 : (tablet ? 56 : 40),
         blocks,
         act1: !!d.a1, act1T: d.a1 || '', pBg: inatt || d.a1Line ? 'transparent' : 'linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%)', pBd: inatt ? 'rgba(242,238,233,0.10)' : d.a1Line ? 'rgba(242,238,233,0.14)' : 'transparent', pC: inatt ? '#8A837B' : d.a1Line ? '#F2EEE9' : '#100F0E',
-        act2: !!d.a2, act2T: d.a2 || '', a2H: !inatt && d.a1Line ? 56 : 48, a2P: !inatt && d.a1Line ? '8px 20px' : '6px 14px', a2Bd: !inatt && d.a1Line ? 'rgba(242,238,233,0.14)' : 'rgba(242,238,233,0.10)', a2Fs: !inatt && d.a1Line ? 16 : 14, a2W: !inatt && d.a1Line ? 500 : 400, a2C: !inatt && d.a1Line ? '#F2EEE9' : '#A09890', slot: false, slotT: ''
+        act2: !!d.a2, act2T: d.a2 || '', a2H: !inatt && d.pari ? 56 : 48, a2P: !inatt && d.pari ? '8px 20px' : '6px 14px', a2Bd: !inatt && d.pari ? 'rgba(242,238,233,0.14)' : 'rgba(242,238,233,0.10)', a2Fs: !inatt && d.pari ? 16 : 14, a2W: !inatt && d.pari ? 500 : 400, a2C: !inatt && d.pari ? '#F2EEE9' : '#A09890', slot: false, slotT: ''
       };
     };
     const groups = GR.map(g => ({ ...g, screens: S.filter(s => s.g === g.id).map(s => ({ num: s.num, name: s.name, note: s.note, frames: [make(s, 360), make(s, 744)] })) }));
