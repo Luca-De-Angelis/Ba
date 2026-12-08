@@ -153,9 +153,10 @@ void main() {
       await tester.pump();
       expect(richieste, 1);
       expect(find.text('Richiesta inviata'), findsOneWidget);
-      await tester.tap(find.text('Richiesta inviata'), warnIfMissed: false);
+      // Inattiva: non si tocca, la pillola non ha azione (due controlli, come i due tocchi di prima).
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Richiesta inviata')).onTap, isNull);
       await tester.pump();
-      await tester.tap(find.text('Richiesta inviata'), warnIfMissed: false);
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Richiesta inviata')).onTap, isNull);
       await tester.pump();
       expect(richieste, 1, reason: 'una sola richiesta, anche toccando ancora');
     });

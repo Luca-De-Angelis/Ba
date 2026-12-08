@@ -860,8 +860,8 @@ void main() {
       await _tocca(tester, 'Continua');
       expect(find.text('Scrivi un nome per il DEN.'), findsOneWidget);
       expect(find.text('Come si chiama?'), findsOneWidget);
-      // «Quando» non è un controllo: toccarlo non fa niente.
-      await tester.tap(find.text('Adesso'), warnIfMissed: false);
+      // «Quando» non è un controllo: nessuna area toccabile lo contiene, quindi toccarlo non fa niente.
+      expect(find.ancestor(of: find.text('Adesso'), matching: find.byType(BaTouchable)), findsNothing);
       await tester.pump();
       expect(find.byType(EditableText), findsOneWidget);
       // Scrivere toglie l'errore.

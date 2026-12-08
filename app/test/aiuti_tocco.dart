@@ -11,7 +11,7 @@ import 'package:ba/design_system/touchable.dart';
 /// descrizione della stessa riga, o il riquadro che la contiene), e `tester.tap` avvisa con
 /// `warnIfMissed`. Il tocco vero arriva alla riga: è il `BaTouchable` che lo riceve e che questi test
 /// vogliono provare. Misurato con `hitTestOnBinding` nel task 039d: al centro dell'antenato il percorso
-/// del tocco arriva sempre al `BaTouchable`. Mai `warnIfMissed: false` per tacere l'avviso.
+/// del tocco arriva sempre al `BaTouchable`. Mai tacere l'avviso con `warnIfMissed` a falso: una guardia in `documentazione_test.dart` lo controlla (040d).
 Future<void> toccaIlBersaglio(WidgetTester tester, Finder finder) async {
   final antenati = find.ancestor(of: finder, matching: find.byType(BaTouchable));
   await tester.tap(antenati.evaluate().isNotEmpty ? antenati.first : finder);

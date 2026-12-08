@@ -8,6 +8,7 @@ import 'package:ba/design_system/pillola.dart';
 import 'package:ba/prototipo/cornice.dart';
 import 'package:ba/prototipo/navigatore.dart';
 import 'package:ba/prototipo/stato.dart';
+import 'aiuti_tocco.dart';
 
 // Gli aiuti comuni dei test del prototipo (task 024c): una sola copia, invece di una per file.
 
@@ -37,7 +38,7 @@ Future<StatoProto> avvia(
   if (find.byType(PrototipoApp).evaluate().isNotEmpty) {
     final torna = find.text("Torna all'inizio").first;
     await tester.ensureVisible(torna);
-    await tester.tap(torna, warnIfMissed: false);
+    await toccaIlBersaglio(tester, torna);
     await tester.pump();
   } else {
     await tester.pumpWidget(const PrototipoApp());
@@ -79,7 +80,7 @@ Future<void> tocca(WidgetTester tester, String testo) async {
   final f = find.text(testo).first;
   await tester.ensureVisible(f);
   await tester.pump();
-  await tester.tap(f, warnIfMissed: false);
+  await toccaIlBersaglio(tester, f);
   await tester.pump();
 }
 
@@ -96,7 +97,7 @@ Future<void> nelFoglio(WidgetTester tester, String testo) async {
             .descendant(of: find.byType(BaFoglio), matching: find.text(testo))
             .first;
   await tester.ensureVisible(f);
-  await tester.tap(f, warnIfMissed: false);
+  await toccaIlBersaglio(tester, f);
   await tester.pump();
 }
 

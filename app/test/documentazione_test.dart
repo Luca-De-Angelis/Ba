@@ -281,5 +281,19 @@ void main() {
       };
       expect(importati, hasLength(66), reason: 'se aggiungi un modulo, aggiorna questo numero e regole.md');
     });
+
+    // Task 040d, regola del 039d: un tocco che non arriva si corregge (`toccaIlBersaglio`, un'asserzione senza tocco, `tapAt`),
+    // non si tace. Controlla `test/` e `lib/`.
+    test('nessun test tace l\'avviso del tocco con warnIfMissed a falso', () {
+      final tacitati = RegExp(r'warnIfMissed:\s*false');
+      final trovati = <String>[
+        for (final cartella in ['test', 'lib'])
+          for (final f in Directory(cartella).listSync(recursive: true).whereType<File>())
+            if (f.path.endsWith('.dart'))
+              for (final (i, riga) in f.readAsLinesSync().indexed)
+                if (tacitati.hasMatch(riga)) '${f.path}:${i + 1}',
+      ];
+      expect(trovati, isEmpty, reason: 'usa toccaIlBersaglio, un\'asserzione senza tocco o tapAt: $trovati');
+    });
   });
 }

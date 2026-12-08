@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/interruttore_riga.dart';
 import 'package:ba/design_system/tokens.dart';
+import 'package:ba/design_system/touchable.dart';
 import '../aiuti_tocco.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
@@ -98,7 +99,8 @@ void main() {
 
     testWidgets('senza onCambia è inattivo: il tocco non fa niente', (tester) async {
       await tester.pumpWidget(_app(_riga(acceso: false)));
-      await tester.tap(find.text('Fammi entrare automaticamente'), warnIfMissed: false);
+      final area = find.ancestor(of: find.text('Fammi entrare automaticamente'), matching: find.byType(BaTouchable));
+      expect(tester.widget<BaTouchable>(area.first).onTap, isNull, reason: 'senza onCambia la riga non ha azione');
       expect(tester.takeException(), isNull);
     });
 

@@ -74,7 +74,7 @@ void main() {
     var mute = 0;
     await tester.pumpWidget(_app(_scheda(parla: false, onMuta: () => mute++)));
     expect(find.text('Si può mutare solo mentre parla'), findsOneWidget);
-    await tester.tap(find.text('Muta questa voce'), warnIfMissed: false);
+    // Inattiva: nessun tocco, la prova è `onTap` nullo qui sotto.
     expect(mute, 0);
     final righe = tester.widgetList<BaRigaAzione>(find.byType(BaRigaAzione)).toList();
     expect(righe.first.onTap, isNull);
