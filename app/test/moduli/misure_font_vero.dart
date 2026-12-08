@@ -590,7 +590,7 @@ void main() {
     });
   });
 
-  group('BaRigaCoda a 360 dp con il font vero: «In coda» e «In attesa», it e de, testo 1,0 / 1,3 / 2,0 (task 039d)', () {
+  group('BaRigaCoda a 360 dp con il font vero: «In coda» e «In attesa», it e de, testo 1,0 / 1,3 / 1,4 / 2,0 (task 039d, 041)', () {
     // I testi sono quelli di design/handoff/039/testi.md (code.riga.coda, code.riga.attesa, coda.esci,
     // attesa.esci), nelle due lingue del design. Il nome è quello di una riga di prova.
     // Il layout atteso (l'uscita accanto al nome o a capo sotto, le righe di ogni testo) è il valore
@@ -604,16 +604,15 @@ void main() {
       ('de · coda', 'In der Warteschlange', 'Verlassen', 'de'),
       ('de · attesa', 'Wartend', 'Warten beenden', 'de'),
     ];
-    // Righe misurate (stato, uscita, uscita sotto?) per caso e scala; il nome sta sempre su una riga. In italiano
-    // (stati lunghi) l'uscita va sempre **a capo, sotto**: lo stato più corto («In coda · entri a microfono spento»,
-    // 210 dp a testo 1,0) più l'uscita (151) e lo spazio (12) non entrano in 320. In tedesco, dal 040 (stato e
-    // uscita corti), lo stato e l'uscita stanno su **una riga ciascuno a ogni taglia**, e a 1,0 l'uscita sta ancora
-    // **accanto** (il layout è un Wrap: va a capo solo se non entra); la pillola più alta è 61 dp (a 2,0).
-    const righe = <String, (int, int, bool)>{
-      'it · coda|1.0': (1, 1, true), 'it · coda|1.3': (1, 1, true), 'it · coda|2.0': (2, 1, true),
-      'it · attesa|1.0': (1, 1, true), 'it · attesa|1.3': (2, 1, true), 'it · attesa|2.0': (2, 1, true),
-      'de · coda|1.0': (1, 1, false), 'de · coda|1.3': (1, 1, true), 'de · coda|2.0': (1, 1, true),
-      'de · attesa|1.0': (1, 1, false), 'de · attesa|1.3': (1, 1, true), 'de · attesa|2.0': (1, 1, true),
+    // Righe misurate (righe dello stato, righe dell'uscita) per caso e scala; il nome sta sempre su una riga. **L'uscita sta
+    // sempre sotto** nome e stato, a ogni scala e in ogni lingua (041, A123: una lista non cambia forma da una riga all'altra; era
+    // un Wrap e in tedesco a 1,0 stava accanto). In tedesco stato e uscita corti stanno su una riga ciascuno a ogni taglia; la
+    // pillola più alta è 61 dp (a 2,0).
+    const righe = <String, (int, int)>{
+      'it · coda|1.0': (1, 1), 'it · coda|1.3': (1, 1), 'it · coda|1.4': (1, 1), 'it · coda|2.0': (2, 1),
+      'it · attesa|1.0': (1, 1), 'it · attesa|1.3': (2, 1), 'it · attesa|1.4': (2, 1), 'it · attesa|2.0': (2, 1),
+      'de · coda|1.0': (1, 1), 'de · coda|1.3': (1, 1), 'de · coda|1.4': (1, 1), 'de · coda|2.0': (1, 1),
+      'de · attesa|1.0': (1, 1), 'de · attesa|1.3': (1, 1), 'de · attesa|1.4': (1, 1), 'de · attesa|2.0': (1, 1),
     };
 
     /// La parola più lunga di [testo] sta nella larghezza che il testo ha davvero (altrimenti è spezzata).
@@ -635,7 +634,7 @@ void main() {
         );
 
     for (final (etichetta, stato, uscita, _) in casi) {
-      for (final scala in [1.0, 1.3, 2.0]) {
+      for (final scala in [1.0, 1.3, 1.4, 2.0]) {
         testWidgets('$etichetta a testo $scala', (tester) async {
           await tester.pumpWidget(app(BaRigaCoda(nome: nome, stato: stato, uscitaTesto: uscita, onEsci: () {}), testo: scala));
           expect(tester.takeException(), isNull);
@@ -645,8 +644,8 @@ void main() {
           final u = tester.getRect(find.text(uscita));
           final pillola = tester.getRect(find.widgetWithText(BaPillola, uscita));
           final attesoRighe = righe['$etichetta|$scala']!;
-          expect(pillola.top >= s.bottom - 0.5, attesoRighe.$3, reason: "l'uscita sotto il nome e lo stato, '$etichetta' a testo $scala");
-          if (!attesoRighe.$3) expect(pillola.left, greaterThanOrEqualTo(s.right + BaSpazioTokens.m - 0.5), reason: "accanto: a destra dello stato, con lo spazio");
+          expect(pillola.top, greaterThanOrEqualTo(s.bottom - 0.5), reason: "l'uscita sotto il nome e lo stato, '$etichetta' a testo $scala");
+          expect(pillola.left, closeTo(riga.left, 0.5), reason: "l'uscita a sinistra, '$etichetta' a testo $scala");
           expect(_righe(tester, nome), 1);
           expect(_righe(tester, stato), attesoRighe.$1);
           expect(_righe(tester, uscita), attesoRighe.$2);

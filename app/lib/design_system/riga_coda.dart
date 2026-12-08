@@ -5,12 +5,13 @@
 // dove metterli, quindi non si possono passare. Il tempo non è un fatto da
 // mostrare qui (regola 3: niente contatori che accumulano).
 //
-// Layout come il `flex-wrap` del prototipo: nome e stato a sinistra, uscita a
-// destra; se non stanno insieme (nome lungo, o testo grande), **l'uscita va a
-// capo sotto il nome**. L'uscita è una BaPillola spenta con l'altezza minima
-// `uscitaAltezza` (44): non si riscrive il controllo. Differenze dal
-// prototipo, segnalate nel report del task 022: il testo dell'uscita è 16 (non
-// 14) e il padding è quello della pillola.
+// Layout (task 041, A123): **l'uscita sta sempre sotto** nome e stato, a sinistra, a
+// ogni taglia e in ogni lingua. Una lista non cambia forma da una riga all'altra
+// (T11 bis): con un layout «accanto finché sta» due righe di lunghezza diversa
+// avrebbero forme diverse alla stessa scala (era un `Wrap`). L'uscita è una
+// BaPillola spenta con l'altezza minima `uscitaAltezza` (44): non si riscrive il
+// controllo. Differenze dal prototipo, segnalate nel report del task 022: il testo
+// dell'uscita è 16 (non 14) e il padding è quello della pillola.
 //
 // I testi arrivano dal chiamante. Per lo screen reader la riga ha due elementi:
 // il nome con lo stato, e il bottone di uscita.
@@ -57,11 +58,8 @@ class BaRigaCoda extends StatelessWidget {
       decoration: const BoxDecoration(
         border: Border(top: BorderSide(color: BaColorTokens.filettoDivisorio)),
       ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: BaSpazioTokens.m,
-        runSpacing: BaSpazioTokens.s,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
             container: true,
@@ -77,13 +75,12 @@ class BaRigaCoda extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: BaSpazioTokens.s),
           // container: l'uscita è un nodo suo per lo screen reader, anche quando è
           // inattiva (senza azione, un nodo si fonde con quello accanto).
-          // IntrinsicWidth: la pillola ha un `alignment` e dentro un Wrap, che dà
-          // vincoli limitati ma non stretti, si allargherebbe a tutta la riga e
-          // l'uscita finirebbe sempre a capo. Così prende la larghezza del suo
-          // testo (e, se non entra, va a capo dentro il limite). BaPillola non
-          // si tocca.
+          // IntrinsicWidth: la pillola prende la larghezza del suo testo (e, se non
+          // entra, va a capo dentro il limite), non tutta la riga. BaPillola non si
+          // tocca.
           Semantics(
             container: true,
             child: IntrinsicWidth(
