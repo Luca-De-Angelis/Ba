@@ -550,19 +550,47 @@ void main() {
       },
     );
 
-    testWidgets('«Persone bloccate»: «Sblocca» toglie la riga e il conto', (
+    testWidgets('«Persone bloccate»: «Sblocca» dà «✓ Sblocco fatto» e la riga resta finché si lascia la pagina (041, A121)', (
       tester,
     ) async {
       await alleImpostazioni(tester);
       await _tocca(tester, 'Persone bloccate');
       expect(find.text('Dario V.'), findsOneWidget);
+      expect(find.text('in aprile'), findsOneWidget, reason: 'la data approssimata, non un timestamp');
       expect(find.bySemanticsLabel('Sblocca Dario V.'), findsOneWidget, reason: "l'azione ha il nome della persona");
       // Un solo tocco: prima ce n'erano due, e il primo cadeva quando la pagina ignorava i tocchi (task 040c).
       await _tocca(tester, 'Sblocca');
       await tester.pump();
-      expect(find.text('Dario V.'), findsNothing, reason: 'la prima riga se ne va');
+      expect(find.text('✓ Sblocco fatto'), findsOneWidget, reason: 'senza contorno, una parola');
+      expect(find.text('Dario V.'), findsOneWidget, reason: 'la riga resta finché si lascia la pagina');
+      expect(find.text('Giulio R.'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 60));
+      expect(find.text('✓ Sblocco fatto'), findsOneWidget, reason: 'nessun timer la toglie');
       await _tocca(tester, 'Indietro');
-      expect(find.text('2 persone'), findsOneWidget);
+      expect(find.text('2 persone'), findsOneWidget, reason: 'sbloccata davvero: il conto scende');
+      // Alla riapertura la riga non c'è più.
+      await _tocca(tester, 'Persone bloccate');
+      expect(find.text('Dario V.'), findsNothing);
+      expect(find.text('Giulio R.'), findsOneWidget);
+      expect(find.text('✓ Sblocco fatto'), findsNothing);
+    });
+
+    testWidgets('«Persone bloccate»: sbloccate tutte, alla riapertura la pagina dice «Non hai bloccato nessuno.» (041)', (
+      tester,
+    ) async {
+      await alleImpostazioni(tester);
+      await _tocca(tester, 'Persone bloccate');
+      for (var i = 0; i < 3; i++) {
+        await _tocca(tester, 'Sblocca');
+        await tester.pump();
+      }
+      expect(find.text('✓ Sblocco fatto'), findsNWidgets(3));
+      expect(find.text('Non hai bloccato nessuno.'), findsNothing, reason: 'finché si resta, le righe restano');
+      await _tocca(tester, 'Indietro');
+      expect(find.text('0 persone'), findsOneWidget);
+      await _tocca(tester, 'Persone bloccate');
+      expect(find.text('Non hai bloccato nessuno.'), findsOneWidget);
+      expect(find.text('Restano finché non le sblocchi.'), findsNothing);
     });
 
     testWidgets('«Esci da BA» riporta al login', (tester) async {

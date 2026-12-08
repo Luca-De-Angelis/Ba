@@ -159,6 +159,9 @@ const List<Persona> _personeDiProva = [
   Persona('dm', 'Davide M.', 'DM', 7, 2),
 ];
 
+/// Quando sono state bloccate le persone di partenza (041: data approssimativa, in sans, mai un timestamp).
+const Map<String, String> _quandoDiProva = {'dv': 'in aprile', 'gr': 'a marzo', 'st': 'stasera'};
+
 /// Le tre persone bloccate di partenza (001: «Dario V.», «Giulio R.»).
 const List<Persona> _bloccateDiProva = [
   Persona('dv', 'Dario V.', 'DV', 8, 3),
@@ -209,11 +212,13 @@ class StatoProto extends ChangeNotifier {
   Rotta get corrente => _pila.last;
 
   void vai(Rotta r) {
+    _lasciaPagina();
     _pila = [..._pila, r];
     notifyListeners();
   }
 
   void sostituisci(Rotta r) {
+    _lasciaPagina();
     _pila = [..._pila.sublist(0, _pila.length - 1), r];
     notifyListeners();
   }
@@ -221,6 +226,7 @@ class StatoProto extends ChangeNotifier {
   /// Toglie la pagina in cima (se non è l'ultima rimasta).
   void indietro() {
     if (_pila.length < 2) return;
+    _lasciaPagina();
     _pila = _pila.sublist(0, _pila.length - 1);
     notifyListeners();
   }
@@ -228,12 +234,14 @@ class StatoProto extends ChangeNotifier {
   /// La pagina in cima è stata tolta dal Navigator (gesto «indietro» del sistema).
   void rimossa(Rotta r) {
     if (_pila.length > 1 && _pila.last == r) {
+      _lasciaPagina();
       _pila = _pila.sublist(0, _pila.length - 1);
       notifyListeners();
     }
   }
 
   void azzera(Rotta r) {
+    _lasciaPagina();
     _pila = [r];
     notifyListeners();
   }
@@ -358,6 +366,8 @@ class StatoProto extends ChangeNotifier {
     invitoPendente = false;
     schermoBloccato = false;
     bloccate = [..._bloccateDiProva];
+    _sbloccateInPagina = [];
+    _quandoBloccata = {..._quandoDiProva};
     _azzeraScoperta();
     azzera(const Rotta(Pagina.email));
   }
@@ -1309,15 +1319,47 @@ class StatoProto extends ChangeNotifier {
 
   List<Persona> bloccate = [..._bloccateDiProva];
 
+  /// Quando è stata bloccata ciascuna persona, **approssimato** («in aprile», «stasera»: mai un timestamp, 041).
+  Map<String, String> _quandoBloccata = {..._quandoDiProva};
+
+  String? quandoBloccata(Persona p) => _quandoBloccata[p.id];
+
   void blocca(Persona p) {
     if (bloccate.any((b) => b.id == p.id)) return;
+    _sbloccateInPagina = [for (final s in _sbloccateInPagina) if (s.persona.id != p.id) s];
     bloccate = [...bloccate, p];
+    _quandoBloccata = {..._quandoBloccata, p.id: 'stasera'};
     notifyListeners();
   }
 
+  /// Le persone sbloccate **mentre la pagina «Persone bloccate» è aperta**, con il posto che avevano nell'elenco: la pagina le
+  /// disegna con «✓ Sblocco fatto» finché non si lascia (041, A121). Nessun timer: le toglie `_lasciaPagina`.
+  List<({Persona persona, int posizione})> _sbloccateInPagina = [];
+
+  /// Persona sbloccata davvero: esce subito da [bloccate] (il glifo sul palco, il conto e il resto la vedono sbloccata); la
+  /// pagina la tiene a vista con la riga «✓ Sblocco fatto». Il prototipo non ha rete né attesa: dal tocco si va a «fatto»
+  /// (lo stato «Sblocco in corso» è del componente, non qui).
   void sblocca(Persona p) {
+    final i = bloccate.indexWhere((b) => b.id == p.id);
+    if (i < 0) return;
+    _sbloccateInPagina = [..._sbloccateInPagina, (persona: p, posizione: i)];
     bloccate = [for (final b in bloccate) if (b.id != p.id) b];
     notifyListeners();
+  }
+
+  /// Le righe della pagina «Persone bloccate»: le bloccate, e le appena sbloccate (`fatto`) al posto che avevano.
+  List<({Persona persona, bool fatto})> get righeBloccate {
+    final righe = [for (final b in bloccate) (persona: b, fatto: false)];
+    for (final s in [..._sbloccateInPagina]..sort((a, b) => a.posizione.compareTo(b.posizione))) {
+      righe.insert(s.posizione < righe.length ? s.posizione : righe.length, (persona: s.persona, fatto: true));
+    }
+    return righe;
+  }
+
+  /// Chiamata da ogni cambio di pagina: lasciare «Persone bloccate» toglie le righe «✓ Sblocco fatto». Alla riapertura non ci
+  /// sono più e, se non resta nessuno, la pagina dice «Non hai bloccato nessuno.».
+  void _lasciaPagina() {
+    if (_pila.isNotEmpty && _pila.last.pagina == Pagina.bloccate) _sbloccateInPagina = [];
   }
 }
 
