@@ -84,6 +84,20 @@ void main() {
     });
   });
 
+  group('alla pari (040): stesso aspetto, testo a piena luminosità', () {
+    testWidgets('«Revoca l’autorizzazione» e «Non ora» hanno lo stesso colore del testo: quello pieno, mai il grigio', (tester) async {
+      _vista(tester);
+      for (final contenuto in [_pagina(onRevoca: () {}, onNonOra: () {}), _foglio(onRevoca: () {}, onNonOra: () {})]) {
+        await tester.pumpWidget(_app(contenuto));
+        await tester.pump();
+        Color? colore(String testo) => tester.widget<Text>(find.descendant(of: find.widgetWithText(BaPillola, testo), matching: find.text(testo))).style?.color;
+        expect(colore('Non ora'), BaColorTokens.testoPrimo);
+        expect(colore('Non ora'), colore('Revoca l’autorizzazione'));
+        expect(tester.getRect(find.widgetWithText(BaPillola, 'Non ora')).height, tester.getRect(find.widgetWithText(BaPillola, 'Revoca l’autorizzazione')).height);
+      }
+    });
+  });
+
   group('come pagina (R1, fuori da un DEN)', () {
     testWidgets('titolo, due paragrafi, uno minore; le due azioni ancorate in basso, «Revoca» sopra «Non ora»', (tester) async {
       _vista(tester);

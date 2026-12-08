@@ -3,11 +3,18 @@
 // («in aprile») e «Sblocca». Stati: *bloccata*, *sblocco in corso* e *sbloccata*.
 // Gli stati beta («ricevuto», «rimosso») non ci sono.
 //
-// **Proposte del task 029** (i prototipi disegnano solo la riga bloccata):
-//   - *sblocco in corso*: l'azione è inattiva e il suo testo diventa quello che dà
-//     il chiamante («Sblocco…»): una frase ferma, nessuno spinner e nessun timer;
-//   - *sbloccata*: la persona esce dall'elenco, quindi **la riga non si disegna e
-//     non lascia spazio**.
+// **I due stati dello sblocco (task 040, punto 7).** Al posto della pillola
+// «Sblocca» ci sono due parole **senza contorno**, in testo secondo:
+//   - *sblocco in corso*: «Sblocco in corso» (il testo lo dà il chiamante, anche
+//     nelle altre lingue): una frase ferma, nessuno spinner animato, nessun conto,
+//     nessun timer;
+//   - *sbloccata*: «✓ Sblocco fatto» (un fatto, non «Sbloccata», che segue il
+//     genere): la riga **resta visibile finché il chiamante non la toglie**; nessun
+//     timer la fa sparire (per quanto tempo resta è un punto aperto per il design,
+//     A121). Senza [sbloccoFattoTesto] la riga non si disegna e non lascia spazio
+//     (la proposta del task 029: la persona esce dall'elenco).
+// Da testo 1,3 la parola va sotto il nome, come l'azione delle altre righe di
+// persona (il Wrap).
 //
 // La sagoma è una `BaPresenza` bloccata (tinta che scompare, l'identità no) dentro
 // un `BaDiametro` di `BaPresenzaTokens.minimo` (32): il prototipo 001 ha 44, ma il
@@ -39,6 +46,7 @@ class BaRigaBloccata extends StatelessWidget {
     this.stato = BaStatoRigaBloccata.bloccata,
     required this.sbloccaTesto,
     this.sbloccoInCorsoTesto,
+    this.sbloccoFattoTesto,
     this.onSblocca,
     this.sbloccaSemanticsLabel,
   });
@@ -60,11 +68,15 @@ class BaRigaBloccata extends StatelessWidget {
   /// «Sblocca».
   final String sbloccaTesto;
 
-  /// Il testo dell'azione mentre lo sblocco è in corso («Sblocco…»). Se manca,
-  /// resta [sbloccaTesto].
+  /// Lo stato mentre lo sblocco è in corso («Sblocco in corso»), senza contorno.
+  /// Se manca, resta [sbloccaTesto].
   final String? sbloccoInCorsoTesto;
 
-  /// Nullo = l'azione è inattiva. Con lo sblocco in corso lo è comunque.
+  /// Lo stato a sblocco fatto, già con il segno («✓ Sblocco fatto»), senza contorno.
+  /// Se manca, la riga sbloccata non si disegna.
+  final String? sbloccoFattoTesto;
+
+  /// Nullo = l'azione è inattiva. Solo la riga bloccata ha l'azione.
   final VoidCallback? onSblocca;
 
   /// Se manca: [sbloccaTesto].
@@ -72,11 +84,12 @@ class BaRigaBloccata extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (stato == BaStatoRigaBloccata.sbloccata) return const SizedBox.shrink();
-    final inCorso = stato == BaStatoRigaBloccata.sbloccoInCorso;
-    final testoAzione = inCorso
-        ? (sbloccoInCorsoTesto ?? sbloccaTesto)
-        : sbloccaTesto;
+    if (stato == BaStatoRigaBloccata.sbloccata && sbloccoFattoTesto == null) return const SizedBox.shrink();
+    final parola = switch (stato) {
+      BaStatoRigaBloccata.bloccata => null,
+      BaStatoRigaBloccata.sbloccoInCorso => sbloccoInCorsoTesto ?? sbloccaTesto,
+      BaStatoRigaBloccata.sbloccata => sbloccoFattoTesto,
+    };
     return Container(
       constraints: const BoxConstraints(
         minHeight: BaControlloTokens.primario,
@@ -134,20 +147,30 @@ class BaRigaBloccata extends StatelessWidget {
               ),
             ],
           ),
-          // container: l'azione è un nodo suo, anche se inattiva.
-          Semantics(
-            container: true,
-            child: IntrinsicWidth(
-              child: BaPillola(
-                testo: testoAzione,
-                semanticsLabel: sbloccaSemanticsLabel ?? testoAzione,
-                variante: BaVariantePillola.spenta,
-                onTap: inCorso ? null : onSblocca,
-                allarga: false,
-                altezzaMinima: BaControlloTokens.areaMinima,
+          if (parola == null)
+            // container: l'azione è un nodo suo, anche se inattiva.
+            Semantics(
+              container: true,
+              child: IntrinsicWidth(
+                child: BaPillola(
+                  testo: sbloccaTesto,
+                  semanticsLabel: sbloccaSemanticsLabel ?? sbloccaTesto,
+                  variante: BaVariantePillola.spenta,
+                  onTap: onSblocca,
+                  allarga: false,
+                  altezzaMinima: BaControlloTokens.areaMinima,
+                ),
               ),
+            )
+          else
+            // Una parola sola, senza contorno: lo stato di chi usa l'app (lo sblocco che ha chiesto), letto dallo
+            // screen reader come testo.
+            Semantics(
+              container: true,
+              label: parola,
+              excludeSemantics: true,
+              child: Text(parola, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
             ),
-          ),
         ],
       ),
     );

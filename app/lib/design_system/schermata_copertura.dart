@@ -157,7 +157,7 @@ class _Testi extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text(titolo, style: BaTestoTokens.titoloSchermata.copyWith(color: BaColorTokens.testoPrimo)),
+          child: Text(titolo, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.titoloSchermata.copyWith(color: BaColorTokens.testoPrimo)),
         ),
         for (var i = 0; i < paragrafi.length; i++) ...[
           const SizedBox(height: BaSpazioTokens.l),

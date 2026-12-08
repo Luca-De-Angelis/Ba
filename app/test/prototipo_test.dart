@@ -556,12 +556,11 @@ void main() {
       await alleImpostazioni(tester);
       await _tocca(tester, 'Persone bloccate');
       expect(find.text('Dario V.'), findsOneWidget);
-      await tester.tap(
-        find.bySemanticsLabel('Sblocca Dario V.'),
-        warnIfMissed: false,
-      );
+      expect(find.bySemanticsLabel('Sblocca Dario V.'), findsOneWidget, reason: "l'azione ha il nome della persona");
+      // Un solo tocco: prima ce n'erano due, e il primo cadeva quando la pagina ignorava i tocchi (task 040c).
       await _tocca(tester, 'Sblocca');
       await tester.pump();
+      expect(find.text('Dario V.'), findsNothing, reason: 'la prima riga se ne va');
       await _tocca(tester, 'Indietro');
       expect(find.text('2 persone'), findsOneWidget);
     });

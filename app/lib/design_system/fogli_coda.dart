@@ -7,10 +7,13 @@
 // del posto offerto è la frase ferma «pochi secondi»). Tutti i testi arrivano dal
 // chiamante.
 //
-// Dove la primaria è chiara: solo dove l'app non può proseguire senza quel gesto
-// (`BaRegole` 1). Seguo il prototipo: «Entra nel gruppo» (W1) e «Ho capito» (S1)
-// sono chiare, «Mettiti in coda» (K2) e «Passa» (K6) sono attive («a filo»). La
-// variante di ogni azione si cambia con `BaAzioneFoglio.variante`.
+// La chiara è solo dove l'app non può proseguire senza quel gesto (`BaRegole` 1): qui
+// non c'è. Dal 040 le scelte sono **alla pari** (stessa variante, stesso aspetto):
+// «Passa» e «Resta qui» (K6), «Entra nel gruppo» e «Non ora» (W1) sono attive e
+// attive; «Ho capito» (S1), azione sola, è a filetto (il foglio si chiude anche
+// toccando fuori). «Mettiti in coda» (K2) è attiva, «Non ora» è spenta: un
+// servizio sotto la principale. La variante di ogni azione si cambia con
+// `BaAzioneFoglio.variante`.
 //
 // Importa solo widgets.dart: nessuna eccezione.
 import 'package:flutter/widgets.dart';
@@ -35,7 +38,14 @@ Widget _pillola(BaAzioneFoglio a, BaVariantePillola predefinita) => BaPillola(
 Widget _corpo(String titolo, List<Widget> voci) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(titolo, style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
+        // Il titolo cresce fino a `BaScalaTokens.maxTitolo` (task 040): serve il contesto.
+        Builder(
+          builder: (context) => Text(
+            titolo,
+            textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
+            style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo),
+          ),
+        ),
         for (final v in voci) ...[
           const SizedBox(height: BaSpazioTokens.m),
           v,
@@ -114,7 +124,7 @@ class BaFoglioAspettaConAltri extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [for (final p in paragrafi) _frase(p)]),
-        azioni: [_pillola(entra, BaVariantePillola.chiara), _pillola(nonOra, BaVariantePillola.spenta)],
+        azioni: [_pillola(entra, BaVariantePillola.attiva), _pillola(nonOra, BaVariantePillola.attiva)],
       );
 }
 
@@ -165,7 +175,7 @@ class BaFoglioCodaPiena extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [_frase(BaParagrafoPasso(frase))]),
-        azioni: [_pillola(haCapito, BaVariantePillola.chiara)],
+        azioni: [_pillola(haCapito, BaVariantePillola.attiva)],
       );
 }
 
@@ -193,7 +203,7 @@ class BaFoglioPassaDiQua extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [for (final p in paragrafi) _frase(p)]),
-        azioni: [_pillola(passa, BaVariantePillola.attiva), _pillola(restaQui, BaVariantePillola.spenta)],
+        azioni: [_pillola(passa, BaVariantePillola.attiva), _pillola(restaQui, BaVariantePillola.attiva)],
       );
 }
 

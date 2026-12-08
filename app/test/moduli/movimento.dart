@@ -65,6 +65,26 @@ void main() {
       }
     });
 
+    testWidgets('statico legge solo i due aspetti (task 040): tastiera e dimensione non ricostruiscono, i due segnali sì', (tester) async {
+      var costruzioni = 0;
+      final spia = Builder(builder: (c) {
+        costruzioni++;
+        BaMovimentoTokens.statico(c);
+        return const SizedBox();
+      });
+      Widget con(MediaQueryData dati) => Directionality(textDirection: TextDirection.ltr, child: MediaQuery(data: dati, child: spia));
+      await tester.pumpWidget(con(_dati(false, false)));
+      expect(costruzioni, 1);
+      await tester.pumpWidget(con(_dati(false, false).copyWith(viewInsets: const EdgeInsets.only(bottom: 300))));
+      expect(costruzioni, 1, reason: 'la tastiera non ricostruisce');
+      await tester.pumpWidget(con(_dati(false, false).copyWith(size: const Size(400, 900))));
+      expect(costruzioni, 1, reason: 'la dimensione non ricostruisce');
+      await tester.pumpWidget(con(_dati(true, false)));
+      expect(costruzioni, 2, reason: 'riduci movimento ricostruisce');
+      await tester.pumpWidget(con(_dati(true, true)));
+      expect(costruzioni, 3, reason: 'lo screen reader ricostruisce');
+    });
+
     test('i valori dei token di durata non sono cambiati', () {
       expect(BaMovimentoTokens.foglio, const Duration(milliseconds: 240));
       expect(BaMovimentoTokens.glifo, const Duration(milliseconds: 140));

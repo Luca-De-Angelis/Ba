@@ -159,4 +159,11 @@ void main() {
     );
     semantica.dispose();
   });
+
+  testWidgets('il nome cresce con il testo ma si ferma a maxTitolo (task 040)', (tester) async {
+    for (final (testo, atteso) in [(1.0, 1.0), (1.3, 1.3), (2.0, BaScalaTokens.maxTitolo)]) {
+      await tester.pumpWidget(_app(SingleChildScrollView(child: _scheda()), testo: testo));
+      expect(tester.widget<Text>(find.text('Anna')).textScaler, TextScaler.linear(atteso), reason: 'testo $testo');
+    }
+  });
 }

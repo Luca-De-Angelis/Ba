@@ -60,7 +60,7 @@ class SchermoBloccato extends StatelessWidget {
             children: [
               const BaMarcatore(testo: T.bloccatoSimulazione),
               const SizedBox(height: BaSpazioTokens.xxl),
-              if (den != null) Text(den.nome, style: BaTestoTokens.stanza.copyWith(color: BaColorTokens.testoPrimo)),
+              if (den != null) Text(den.nome, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.stanza.copyWith(color: BaColorTokens.testoPrimo)),
               const SizedBox(height: BaSpazioTokens.s),
               Text(fatto, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoSecondo)),
               const Spacer(),

@@ -14,7 +14,7 @@ Taglie del testo superate dal task 004; fa fede tokens.dart. Fase 2 mostra sempr
 
 </div>
 
-<div class="section" style="padding:56px 56px 96px;display:flex;flex-direction:column;gap:44px">
+<div style="padding:56px 56px 96px;display:flex;flex-direction:column;gap:44px">
 
 <div style="display:flex;flex-direction:column;gap:14px;max-width:800px">
 
@@ -44,7 +44,7 @@ Prima le schermate, poi i token: i ruoli semantici devono emergere da qui invece
 
 </div>
 
-<div id="5p" style="display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(242,238,233,0.12);border-bottom:1px solid rgba(242,238,233,0.12);padding:24px 0">
+<div style="display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(242,238,233,0.12);border-bottom:1px solid rgba(242,238,233,0.12);padding:24px 0">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
 
@@ -72,14 +72,9 @@ le quattro nuove chiudono il caso palco pieno
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#5257AC  
-L 0,118
+#5257AC<br>L 0,118
 
 </div>
 
@@ -87,14 +82,9 @@ L 0,118
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#A83E2E  
-L 0,120
+#A83E2E<br>L 0,120
 
 </div>
 
@@ -102,14 +92,9 @@ L 0,120
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;background:linear-gradient(155deg,#23735A 0%,#14473A 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#23735A  
-L 0,134
+#23735A<br>L 0,134
 
 </div>
 
@@ -117,14 +102,9 @@ L 0,134
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:52% 48% 58% 42% / 43% 57% 46% 54%;background:linear-gradient(155deg,#96621A 0%,#5F3C0B 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#96621A  
-L 0,154
+#96621A<br>L 0,154
 
 </div>
 
@@ -132,14 +112,9 @@ L 0,154
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:57% 43% 48% 52% / 46% 54% 50% 50%;background:linear-gradient(155deg,#2A6894 0%,#1B4463 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#2A6894  
-L 0,131
+#2A6894<br>L 0,131
 
 </div>
 
@@ -147,14 +122,9 @@ L 0,131
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#AC3765 0%,#72203F 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#AC3765  
-L 0,124
+#AC3765<br>L 0,124
 
 </div>
 
@@ -162,14 +132,9 @@ L 0,124
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#557426 0%,#374A18 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#557426  
-L 0,151
+#557426<br>L 0,151
 
 </div>
 
@@ -177,29 +142,19 @@ L 0,151
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:58% 42% 46% 54% / 49% 51% 55% 45%;background:linear-gradient(155deg,#7A3080 0%,#4E1F52 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;text-align:center;line-height:1.5">
 
-\#7A3080  
-L 0,092
+#7A3080<br>L 0,092
 
 </div>
 
 </div>
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
-
-<div style="width:52px;height:52px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:linear-gradient(155deg,#1C6E75 0%,#114448 100%)">
-
-</div>
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-\#1C6E75  
-L 0,129 · nuova
+#1C6E75<br>L 0,129 · nuova
 
 </div>
 
@@ -207,14 +162,9 @@ L 0,129 · nuova
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#9B4A6E 0%,#67304A 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-\#9B4A6E  
-L 0,130 · nuova
+#9B4A6E<br>L 0,130 · nuova
 
 </div>
 
@@ -222,14 +172,9 @@ L 0,130 · nuova
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;background:linear-gradient(155deg,#8A4A2A 0%,#5A2C16 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-\#8A4A2A  
-L 0,106 · nuova
+#8A4A2A<br>L 0,106 · nuova
 
 </div>
 
@@ -237,14 +182,9 @@ L 0,106 · nuova
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:7px;width:88px">
 
-<div style="width:52px;height:52px;border-radius:52% 48% 58% 42% / 43% 57% 46% 54%;background:linear-gradient(155deg,#3F7A34 0%,#26501F 100%)">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-\#3F7A34  
-L 0,153 · nuova
+#3F7A34<br>L 0,153 · nuova
 
 </div>
 
@@ -268,7 +208,7 @@ L 0,153 · nuova
 
 <div style="font-size:14px;line-height:1.55;color:#D9CFA8;max-width:820px;text-wrap:pretty;border:1px dashed rgba(217,207,168,0.42);border-radius:12px;padding:10px 14px">
 
-Code e attesa (task 039, D-060): design/handoff/039/Code e attesa 039.dc.html — «In attesa» per il DEN vuoto, più code insieme, l'avviso (isola e notifica), chi non risponde; sostituisce 015 K4 bis. Consolidamento 3 (task 038): design/handoff/038/ — nomi di chi parla, riga di stato, aggancio 56, temi e zona subito, «Lingue dei DEN», testi confermati. Autorizzazione a parlare (task 037, D-056): «Torna all’ascolto» è sostituita dalla revoca in Privacy → Autorizzazioni; il consenso non cambia il tipo di account: design/handoff/037/Autorizzazioni 037.dc.html. Scoperta (task 031, proposta): design/handoff/031/Scoperta 031.dc.html. Persone, inviti e richiamo (task 030, proposta): design/handoff/030/Persone e inviti 030.dc.html. Aggiornamento dei prototipi 013–015 e due schermate nuove (task 027): account chiuso, controlli a schermo bloccato, in design/handoff/027/. Creare e gestire i DEN (task 014): le schermate sono in design/handoff/014/Creare DEN 014.dc.html. Qui non esiste una schermata equivalente: la home non c'è ancora e 5b resta l'elenco dell'ascoltatore.
+Consolidamento 4 (task 040): design/handoff/040/. Code e attesa (task 039, D-060): design/handoff/039/Code e attesa 039.dc.html — «In attesa» per il DEN vuoto, più code insieme, l'avviso (isola e notifica), chi non risponde; sostituisce 015 K4 bis. Consolidamento 3 (task 038): design/handoff/038/ — nomi di chi parla, riga di stato, aggancio 56, temi e zona subito, «Lingue dei DEN», testi confermati. Autorizzazione a parlare (task 037, D-056): «Torna all’ascolto» è sostituita dalla revoca in Privacy → Autorizzazioni; il consenso non cambia il tipo di account: design/handoff/037/Autorizzazioni 037.dc.html. Scoperta (task 031, proposta): design/handoff/031/Scoperta 031.dc.html. Persone, inviti e richiamo (task 030, proposta): design/handoff/030/Persone e inviti 030.dc.html. Aggiornamento dei prototipi 013–015 e due schermate nuove (task 027): account chiuso, controlli a schermo bloccato, in design/handoff/027/. Creare e gestire i DEN (task 014): le schermate sono in design/handoff/014/Creare DEN 014.dc.html. Qui non esiste una schermata equivalente: la home non c'è ancora e 5b resta l'elenco dell'ascoltatore.
 
 </div>
 
@@ -278,7 +218,7 @@ Coda e attesa (task 015): le schermate, comprese le due superfici di sistema (no
 
 </div>
 
-<div id="5a" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:28px">
 
 <div style="display:flex;flex-direction:column;gap:8px;max-width:820px">
 
@@ -358,7 +298,7 @@ Numero di telefono
 
 <div style="padding:0 20px 24px;display:flex;flex-direction:column;gap:10px">
 
-<div style="min-height:56px;padding:8px 20px;box-sizing:border-box;border-radius:999px;background:linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%);display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;font-weight:500;color:#100F0E;cursor:pointer" style-active="transform:scale(0.98)">
+<div style="min-height:56px;padding:8px 20px;box-sizing:border-box;border-radius:999px;background:linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%);display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;font-weight:500;color:#100F0E;cursor:pointer">
 
 Ricevi il codice
 
@@ -427,18 +367,6 @@ Mandato al +39 ••• ••• 4821.
 <div style="flex:1;height:56px;border-radius:14px;border:1px solid rgba(242,238,233,0.14);display:flex;align-items:center;justify-content:center;font-size:22px">
 
 1
-
-</div>
-
-<div style="flex:1;height:56px;border-radius:14px;border:2px solid #D9CFA8;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:22px">
-
-</div>
-
-<div style="flex:1;height:56px;border-radius:14px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;font-size:22px">
-
-</div>
-
-<div style="flex:1;height:56px;border-radius:14px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;font-size:22px">
 
 </div>
 
@@ -718,8 +646,7 @@ Come ti chiamano?
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.66px;text-transform:uppercase;color:#8A837B;text-align:center;line-height:1.6">
 
-nome, nickname o entrambi  
-da decidere
+nome, nickname o entrambi<br>da decidere
 
 </div>
 
@@ -779,22 +706,6 @@ Cucina di notte
 
 <div style="display:flex;align-items:center;gap:12px">
 
-<div style="display:flex;gap:6px">
-
-<div style="width:22px;height:22px;border-radius:57% 43% 48% 52% / 46% 54% 50% 50%;background:linear-gradient(155deg,#A83E2E,#6E251C)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#2A6894,#1B4463)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#96621A,#5F3C0B)">
-
-</div>
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.66px;text-transform:uppercase;color:#8A837B">
 
 entra chiunque · 5 sul palco
@@ -815,22 +726,6 @@ Fra due turni
 
 <div style="display:flex;align-items:center;gap:12px">
 
-<div style="display:flex;gap:6px">
-
-<div style="width:22px;height:22px;border-radius:57% 43% 48% 52% / 46% 54% 50% 50%;background:linear-gradient(155deg,#23735A,#14473A)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#AC3765,#72203F)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#5257AC,#33367A)">
-
-</div>
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.66px;text-transform:uppercase;color:#8A837B">
 
 entra chiunque · 2 sul palco
@@ -850,22 +745,6 @@ Lettori lenti
 </div>
 
 <div style="display:flex;align-items:center;gap:12px">
-
-<div style="display:flex;gap:6px">
-
-<div style="width:22px;height:22px;border-radius:57% 43% 48% 52% / 46% 54% 50% 50%;background:linear-gradient(155deg,#7A3080,#4E1F52)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#557426,#374A18)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#1C6E75,#114448)">
-
-</div>
-
-</div>
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.66px;text-transform:uppercase;color:#8A837B">
 
@@ -923,22 +802,6 @@ Cucina di notte
 
 <div style="display:flex;align-items:center;gap:12px">
 
-<div style="display:flex;gap:6px">
-
-<div style="width:22px;height:22px;border-radius:57% 43% 48% 52% / 46% 54% 50% 50%;background:linear-gradient(155deg,#A83E2E,#6E251C)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#2A6894,#1B4463)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#96621A,#5F3C0B)">
-
-</div>
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.66px;text-transform:uppercase;color:#8A837B">
 
 entra chiunque · 5 sul palco
@@ -959,22 +822,6 @@ Fra due turni
 
 <div style="display:flex;align-items:center;gap:12px">
 
-<div style="display:flex;gap:6px">
-
-<div style="width:22px;height:22px;border-radius:57% 43% 48% 52% / 46% 54% 50% 50%;background:linear-gradient(155deg,#23735A,#14473A)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#AC3765,#72203F)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#5257AC,#33367A)">
-
-</div>
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.66px;text-transform:uppercase;color:#8A837B">
 
 entra chiunque · 2 sul palco
@@ -994,22 +841,6 @@ Lettori lenti
 </div>
 
 <div style="display:flex;align-items:center;gap:12px">
-
-<div style="display:flex;gap:6px">
-
-<div style="width:22px;height:22px;border-radius:57% 43% 48% 52% / 46% 54% 50% 50%;background:linear-gradient(155deg,#7A3080,#4E1F52)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#557426,#374A18)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#1C6E75,#114448)">
-
-</div>
-
-</div>
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.66px;text-transform:uppercase;color:#8A837B">
 
@@ -1035,7 +866,7 @@ Stesso elenco, stessi DEN. Un marcatore fermo dice il fatto, senza commento e se
 
 </div>
 
-<div id="5b" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:760px">
 
@@ -1131,8 +962,7 @@ AH
 
 <div style="font-size:14px;line-height:1.4;color:#A09890">
 
-5 sul palco, 14 in ascolto  
-<span style="color:#F2EEE9">Marta sta parlando</span>
+5 sul palco, 14 in ascolto<br><span style="color:#F2EEE9">Marta sta parlando</span>
 
 </div>
 
@@ -1164,14 +994,6 @@ su invito
 
 <div style="position:relative;width:34px;height:34px">
 
-<div style="position:absolute;inset:-3px;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;border:3px solid rgba(8,7,6,0.92);animation:{{ animA }}">
-
-</div>
-
-<div style="position:absolute;inset:-5px;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;border:2px solid #F5F1EC;animation:{{ animA }}">
-
-</div>
-
 <div style="width:34px;height:34px;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;background:linear-gradient(155deg,#1C6E75 0%,#114448 100%);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#FFFFFF">
 
 GT
@@ -1190,8 +1012,7 @@ NV
 
 <div style="font-size:14px;line-height:1.4;color:#A09890">
 
-2 sul palco  
-<span style="color:#F2EEE9">Giulia sta parlando</span>
+2 sul palco<br><span style="color:#F2EEE9">Giulia sta parlando</span>
 
 </div>
 
@@ -1217,10 +1038,6 @@ Vuoto. Puoi restare e ti avviso.
 
 </div>
 
-<div style="width:34px;height:34px;flex:0 0 auto;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;border:1px solid rgba(242,238,233,0.14)">
-
-</div>
-
 </div>
 
 <div style="padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(242,238,233,0.09)">
@@ -1241,10 +1058,6 @@ Vuoto. Puoi restare e ti avviso.
 
 </div>
 
-<div style="width:34px;height:34px;flex:0 0 auto;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1px solid rgba(242,238,233,0.14)">
-
-</div>
-
 </div>
 
 <div style="padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(242,238,233,0.09);border-bottom:1px solid rgba(242,238,233,0.09)">
@@ -1262,10 +1075,6 @@ Serra
 Vuoto. Puoi restare e ti avviso.
 
 </div>
-
-</div>
-
-<div style="width:34px;height:34px;flex:0 0 auto;border-radius:58% 42% 46% 54% / 49% 51% 55% 45%;border:1px solid rgba(242,238,233,0.14)">
 
 </div>
 
@@ -1323,7 +1132,7 @@ Il marcatore <span style="font-family:'IBM Plex Mono',monospace">su invito</span
 
 </div>
 
-<div id="5c" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:760px">
 
@@ -1376,10 +1185,6 @@ Radio insonni
 </div>
 
 <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 20px;position:relative">
-
-<div style="position:absolute;left:0;right:0;top:8px;bottom:8px;background:radial-gradient(closest-side at 50% 40%,rgba(230,220,190,0.06),rgba(230,220,190,0.02) 60%,rgba(230,220,190,0) 100%);pointer-events:none">
-
-</div>
 
 <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px">
 
@@ -1469,10 +1274,6 @@ Radio insonni
 
 <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 20px;position:relative">
 
-<div style="position:absolute;left:0;right:0;top:8px;bottom:8px;background:radial-gradient(closest-side at 50% 42%,rgba(230,220,190,0.055),rgba(230,220,190,0.018) 62%,rgba(230,220,190,0) 100%);pointer-events:none">
-
-</div>
-
 <div style="position:relative;width:335px;height:156px;flex:0 0 auto">
 
 <div style="position:absolute;left:0px;top:0px;width:156px;height:156px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%);display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:600;color:#FFFFFF">
@@ -1482,14 +1283,6 @@ SL
 </div>
 
 <div style="position:absolute;left:179px;top:0px;width:156px;height:156px">
-
-<div style="position:absolute;inset:-3px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:3px solid rgba(8,7,6,0.92);animation:{{ animA }}">
-
-</div>
-
-<div style="position:absolute;inset:-5px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:2px solid #F5F1EC;animation:{{ animA }}">
-
-</div>
 
 <div style="width:156px;height:156px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#8A4A2A 0%,#5A2C16 100%);display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:600;color:#FFFFFF">
 
@@ -1581,7 +1374,7 @@ da vuoto a vivo
 
 </div>
 
-<div id="5d" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:760px">
 
@@ -1686,22 +1479,6 @@ Apri
 <div style="min-height:48px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(242,238,233,0.09)">
 
 <div style="display:flex;align-items:center;gap:12px;min-width:0">
-
-<div style="display:flex;gap:5px;flex:0 0 auto">
-
-<div style="width:26px;height:26px;border-radius:52% 48% 43% 57% / 49% 51% 46% 54%;background:linear-gradient(155deg,#3D3B39 0%,#2A2927 100%)">
-
-</div>
-
-<div style="width:26px;height:26px;border-radius:45% 55% 56% 44% / 53% 47% 52% 48%;background:linear-gradient(155deg,#3D3B39 0%,#2A2927 100%)">
-
-</div>
-
-<div style="width:26px;height:26px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:linear-gradient(155deg,#3D3B39 0%,#2A2927 100%)">
-
-</div>
-
-</div>
 
 <div style="font-size:16px">
 
@@ -1825,18 +1602,6 @@ DV
 
 </div>
 
-<div style="position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:999px;background:rgba(8,7,6,0.94);border:1px solid rgba(242,238,233,0.16);display:flex;align-items:center;justify-content:center">
-
-<div style="position:relative;width:11px;height:11px;border-radius:999px;border:1.5px solid rgba(242,238,233,0.62);display:flex;align-items:center;justify-content:center">
-
-<div style="width:12px;height:1.5px;background:rgba(242,238,233,0.62);transform:rotate(-45deg)">
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
@@ -1877,18 +1642,6 @@ PM
 
 </div>
 
-<div style="position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:999px;background:rgba(8,7,6,0.94);border:1px solid rgba(242,238,233,0.16);display:flex;align-items:center;justify-content:center">
-
-<div style="position:relative;width:11px;height:11px;border-radius:999px;border:1.5px solid rgba(242,238,233,0.62);display:flex;align-items:center;justify-content:center">
-
-<div style="width:12px;height:1.5px;background:rgba(242,238,233,0.62);transform:rotate(-45deg)">
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
@@ -1926,18 +1679,6 @@ Sblocca
 <div style="width:44px;height:44px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:linear-gradient(155deg,#3D3B39 0%,#2A2927 100%);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:rgba(242,238,233,0.70)">
 
 KY
-
-</div>
-
-<div style="position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:999px;background:rgba(8,7,6,0.94);border:1px solid rgba(242,238,233,0.16);display:flex;align-items:center;justify-content:center">
-
-<div style="position:relative;width:11px;height:11px;border-radius:999px;border:1.5px solid rgba(242,238,233,0.62);display:flex;align-items:center;justify-content:center">
-
-<div style="width:12px;height:1.5px;background:rgba(242,238,233,0.62);transform:rotate(-45deg)">
-
-</div>
-
-</div>
 
 </div>
 
@@ -2025,7 +1766,7 @@ Le presenze bloccate sono già neutre in elenco, con il glifo a 20 pt: lo stesso
 
 </div>
 
-<div id="5e" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:800px">
 
@@ -2079,22 +1820,6 @@ domenica 26 luglio
 
 <div style="display:flex;align-items:center;gap:8px;min-width:0">
 
-<div style="position:relative;width:24px;height:24px;flex:0 0 auto">
-
-<div style="position:absolute;inset:-4px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:2px solid rgba(8,7,6,0.92)">
-
-</div>
-
-<div style="position:absolute;inset:-5.5px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1.5px solid rgba(245,241,236,0.62)">
-
-</div>
-
-<div style="width:24px;height:24px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:#D9CFA8">
-
-</div>
-
-</div>
-
 <div style="font-size:14px;font-weight:600;letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
 
 Cucina di notte
@@ -2143,8 +1868,7 @@ RK
 
 <div style="font-size:14px;line-height:1.35;color:#A09890;min-width:0">
 
-5 sul palco  
-<span style="color:#F2EEE9">viva dalle 21:02</span>
+5 sul palco<br><span style="color:#F2EEE9">viva dalle 21:02</span>
 
 </div>
 
@@ -2190,26 +1914,6 @@ dynamic island · compact (36 pt)
 
 <div style="height:36px;box-sizing:border-box;border-radius:999px;background:#000000;display:flex;align-items:center;gap:10px;padding:0 14px 0 10px">
 
-<div style="position:relative;width:22px;height:22px">
-
-<div style="position:absolute;inset:-3px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:2px solid #000000">
-
-</div>
-
-<div style="position:absolute;inset:-4.5px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1.5px solid rgba(245,241,236,0.55)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:#D9CFA8">
-
-</div>
-
-</div>
-
-<div style="width:92px;height:22px;border-radius:6px;background:rgba(242,238,233,0.03)">
-
-</div>
-
 <div style="display:flex;align-items:baseline;gap:4px">
 
 <span style="font-size:16px;font-weight:600;color:#F2EEE9">5</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B">sul palco</span>
@@ -2232,30 +1936,6 @@ minimal (≤ 45×36,67 pt)
 
 </div>
 
-<div style="width:120px;height:76px;border-radius:20px;background:linear-gradient(170deg,#171413 0%,#100F0E 100%);border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center">
-
-<div style="width:44px;height:36px;border-radius:999px;background:#000000;display:flex;align-items:center;justify-content:center">
-
-<div style="position:relative;width:20px;height:20px">
-
-<div style="position:absolute;inset:-3px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:2px solid #000000">
-
-</div>
-
-<div style="position:absolute;inset:-4.5px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1.5px solid rgba(245,241,236,0.55)">
-
-</div>
-
-<div style="width:20px;height:20px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:#D9CFA8">
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 <div style="display:flex;flex-direction:column;gap:10px">
@@ -2271,22 +1951,6 @@ espansa (≤ 144 pt) · con azioni (app intents)
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
 
 <div style="display:flex;align-items:center;gap:8px;min-width:0">
-
-<div style="position:relative;width:20px;height:20px;flex:0 0 auto">
-
-<div style="position:absolute;inset:-3px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:2px solid #000000">
-
-</div>
-
-<div style="position:absolute;inset:-4.5px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1.5px solid rgba(245,241,236,0.55)">
-
-</div>
-
-<div style="width:20px;height:20px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:#D9CFA8">
-
-</div>
-
-</div>
 
 <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
 
@@ -2372,22 +2036,6 @@ android · notifica persistente (foreground service)
 
 <div style="display:flex;align-items:center;gap:8px">
 
-<div style="position:relative;width:18px;height:18px;flex:0 0 auto">
-
-<div style="position:absolute;inset:-3px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:2px solid #1A1917">
-
-</div>
-
-<div style="position:absolute;inset:-4.5px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1.5px solid rgba(201,194,185,0.55)">
-
-</div>
-
-<div style="width:18px;height:18px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:#A09890">
-
-</div>
-
-</div>
-
 <div style="font-size:12px;color:#A09890">
 
 BA · in corso
@@ -2422,8 +2070,7 @@ AH
 
 <div style="font-size:14px;line-height:1.35;color:#F2EEE9;min-width:0">
 
-Cucina di notte  
-<span style="font-size:14px;color:#A09890">5 sul palco · viva dalle 21:02</span>
+Cucina di notte<br><span style="font-size:14px;color:#A09890">5 sul palco · viva dalle 21:02</span>
 
 </div>
 
@@ -2466,22 +2113,6 @@ ios 26 · con azioni · app intents
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
 
 <div style="display:flex;align-items:center;gap:8px;min-width:0">
-
-<div style="position:relative;width:24px;height:24px;flex:0 0 auto">
-
-<div style="position:absolute;inset:-4px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:2px solid rgba(8,7,6,0.92)">
-
-</div>
-
-<div style="position:absolute;inset:-5.5px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1.5px solid rgba(245,241,236,0.62)">
-
-</div>
-
-<div style="width:24px;height:24px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:#D9CFA8">
-
-</div>
-
-</div>
 
 <div style="font-size:14px;font-weight:600;letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
 
@@ -2531,8 +2162,7 @@ RK
 
 <div style="font-size:14px;line-height:1.35;color:#A09890;min-width:0">
 
-5 sul palco  
-<span style="color:#F2EEE9">viva dalle 21:02</span>
+5 sul palco<br><span style="color:#F2EEE9">viva dalle 21:02</span>
 
 </div>
 
@@ -2571,22 +2201,6 @@ stessa card, subito dopo il tocco
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
 
 <div style="display:flex;align-items:center;gap:8px;min-width:0">
-
-<div style="position:relative;width:24px;height:24px;flex:0 0 auto">
-
-<div style="position:absolute;inset:-4px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:2px solid rgba(8,7,6,0.92)">
-
-</div>
-
-<div style="position:absolute;inset:-5.5px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;border:1.5px solid rgba(245,241,236,0.62)">
-
-</div>
-
-<div style="width:24px;height:24px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:#D9CFA8">
-
-</div>
-
-</div>
 
 <div style="font-size:14px;font-weight:600;letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
 
@@ -2636,8 +2250,7 @@ RK
 
 <div style="font-size:14px;line-height:1.35;color:#A09890;min-width:0">
 
-5 sul palco  
-<span style="color:#F2EEE9">viva dalle 21:02</span>
+5 sul palco<br><span style="color:#F2EEE9">viva dalle 21:02</span>
 
 </div>
 
@@ -2731,7 +2344,7 @@ La notifica Android non è una scelta: un foreground service che tiene il microf
 
 </div>
 
-<div id="5e-stati" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:28px">
 
 <div style="display:flex;flex-direction:column;gap:8px;max-width:820px">
 
@@ -2775,18 +2388,6 @@ MICROFONO ACCESO · LOCK SCREEN E NOTIFICA ANDROID
 
 <div style="display:flex;align-items:center;gap:12px">
 
-<div style="position:relative;width:36px;height:36px;flex:none">
-
-<div style="position:absolute;inset:-5px;border-radius:56% 44% 51% 49% / 47% 53% 53% 47%;border:2px solid rgba(245,241,236,0.62)">
-
-</div>
-
-<div style="width:36px;height:36px;border-radius:56% 44% 51% 49% / 47% 53% 53% 47%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
-
-</div>
-
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
 
 <div style="font-size:16px;font-weight:600;color:#F2EEE9">
@@ -2826,10 +2427,6 @@ Esci
 <div style="border-radius:24px;background:#1A1917;padding:14px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
 
 <div style="display:flex;align-items:center;gap:10px">
-
-<div style="width:32px;height:32px;flex:none;border-radius:56% 44% 51% 49% / 47% 53% 53% 47%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
 
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
 
@@ -2891,18 +2488,6 @@ MICROFONO SPENTO · LOCK SCREEN E NOTIFICA ANDROID
 
 <div style="display:flex;align-items:center;gap:12px">
 
-<div style="position:relative;width:36px;height:36px;flex:none">
-
-<div style="position:absolute;inset:-5px;border-radius:56% 44% 51% 49% / 47% 53% 53% 47%;border:2px solid rgba(245,241,236,0.62)">
-
-</div>
-
-<div style="width:36px;height:36px;border-radius:56% 44% 51% 49% / 47% 53% 53% 47%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
-
-</div>
-
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
 
 <div style="font-size:16px;font-weight:600;color:#F2EEE9">
@@ -2943,10 +2528,6 @@ Esci
 
 <div style="display:flex;align-items:center;gap:10px">
 
-<div style="width:32px;height:32px;flex:none;border-radius:56% 44% 51% 49% / 47% 53% 53% 47%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
-
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
 
 <div style="font-size:14px;font-weight:600;color:#F2EEE9">
@@ -2966,10 +2547,6 @@ Sei sul palco · microfono spento
 </div>
 
 <div style="display:flex;gap:20px;padding-left:42px">
-
-<div style="min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#D9CFA8">
-
-</div>
 
 <div style="min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#A09890">
 
@@ -2995,7 +2572,7 @@ Stato solo informativo: dal telefono bloccato il microfono si spegne e non si ri
 
 </div>
 
-<div id="5f" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:820px">
 
@@ -3023,14 +2600,9 @@ due di questi fanno nascere il rosso
 
 <div style="display:flex;align-items:center;gap:12px">
 
-<div style="width:34px;height:34px;border-radius:8px;background:#E4705B">
-
-</div>
-
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#E4705B;line-height:1.5">
 
-\#E4705B  
-<span style="color:#8A837B">errore</span>
+#E4705B<br><span style="color:#8A837B">errore</span>
 
 </div>
 
@@ -3074,10 +2646,6 @@ Cucina di notte
 
 <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 20px;position:relative">
 
-<div style="position:absolute;left:0;right:0;top:8px;bottom:8px;background:radial-gradient(closest-side at 50% 42%,rgba(230,220,190,0.05),rgba(230,220,190,0.015) 62%,rgba(230,220,190,0) 100%);pointer-events:none">
-
-</div>
-
 <div style="position:relative;width:335px;height:296px;flex:0 0 auto">
 
 <div style="position:absolute;left:8px;top:0px;width:88px;height:88px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%);display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:600;color:#FFFFFF">
@@ -3087,14 +2655,6 @@ SL
 </div>
 
 <div style="position:absolute;left:122px;top:6px;width:88px;height:88px">
-
-<div style="position:absolute;inset:-3px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:3px solid rgba(8,7,6,0.92);animation:{{ animA }}">
-
-</div>
-
-<div style="position:absolute;inset:-5px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:2px solid #F5F1EC;animation:{{ animA }}">
-
-</div>
 
 <div style="width:88px;height:88px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%);display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:600;color:#FFFFFF">
 
@@ -3143,22 +2703,6 @@ TR
 </div>
 
 <div style="position:relative;display:flex;align-items:center;gap:10px">
-
-<div style="display:flex;gap:6px">
-
-<div style="width:22px;height:22px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:linear-gradient(155deg,#1C6E75 0%,#114448 100%)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#9B4A6E 0%,#67304A 100%)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;background:linear-gradient(155deg,#3F7A34 0%,#26501F 100%)">
-
-</div>
-
-</div>
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B;letter-spacing:0.06em;text-transform:uppercase">
 
@@ -3243,14 +2787,6 @@ Cucina di notte
 <div style="position:relative;width:335px;height:272px;flex:0 0 auto">
 
 <div style="position:absolute;left:20px;top:0px;width:130px;height:130px">
-
-<div style="position:absolute;inset:-3px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:3px solid rgba(8,7,6,0.92)">
-
-</div>
-
-<div style="position:absolute;inset:-5px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:2px solid rgba(245,241,236,0.34)">
-
-</div>
 
 <div style="width:130px;height:130px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:600;color:#FFFFFF">
 
@@ -3464,45 +3000,9 @@ Cucina di notte
 
 </div>
 
-<div style="flex:1;display:flex;align-items:flex-start;justify-content:center;padding:22px 20px 0;opacity:0.22;filter:blur(1.5px)">
-
-<div style="position:relative;width:335px;height:230px;flex:0 0 auto">
-
-<div style="position:absolute;left:20px;top:0px;width:112px;height:112px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
-
-<div style="position:absolute;left:150px;top:8px;width:112px;height:112px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
-<div style="position:absolute;left:70px;top:120px;width:112px;height:112px;border-radius:52% 48% 58% 42% / 43% 57% 46% 54%;background:linear-gradient(155deg,#96621A 0%,#5F3C0B 100%)">
-
-</div>
-
-</div>
-
-</div>
-
 <div style="position:absolute;left:0;right:0;bottom:0;background:#161412;border-top:1px solid rgba(242,238,233,0.10);border-radius:26px 26px 28px 28px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px">
 
 <div style="display:flex;align-items:center;gap:8px">
-
-<div style="position:relative;width:16px;height:16px;flex:0 0 auto">
-
-<div style="position:absolute;left:5px;top:0px;width:6px;height:9px;border-radius:3px;background:#E4705B">
-
-</div>
-
-<div style="position:absolute;left:3px;top:9px;width:10px;height:5px;border-bottom:1.5px solid #E4705B;border-left:1.5px solid #E4705B;border-right:1.5px solid #E4705B;border-radius:0 0 5px 5px">
-
-</div>
-
-<div style="position:absolute;left:-2px;top:7px;width:20px;height:1.5px;background:#E4705B;transform:rotate(-42deg)">
-
-</div>
-
-</div>
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#E4705B;letter-spacing:0.06em;text-transform:uppercase">
 
@@ -3578,26 +3078,6 @@ Corridoio lungo
 
 </div>
 
-<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:0 20px">
-
-<div style="position:relative;width:335px;height:272px;flex:0 0 auto">
-
-<div style="position:absolute;left:20px;top:0px;width:130px;height:130px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:rgba(242,238,233,0.07);animation:{{ animB }}">
-
-</div>
-
-<div style="position:absolute;left:185px;top:8px;width:130px;height:130px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:rgba(242,238,233,0.07);animation:{{ animB }}">
-
-</div>
-
-<div style="position:absolute;left:12px;top:142px;width:130px;height:130px;border-radius:52% 48% 58% 42% / 43% 57% 46% 54%;background:rgba(242,238,233,0.07);animation:{{ animB }}">
-
-</div>
-
-</div>
-
-</div>
-
 <div style="padding:0 20px 24px;display:flex;flex-direction:column;gap:10px">
 
 <div style="height:56px;border-radius:999px;background:linear-gradient(180deg,#1A1917 0%,#100F0E 100%);border:1px solid rgba(242,238,233,0.07);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:#8A837B">
@@ -3662,21 +3142,9 @@ Corridoio lungo
 
 <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:0 20px;position:relative">
 
-<div style="position:absolute;left:0;right:0;top:8px;bottom:8px;background:radial-gradient(closest-side at 50% 44%,rgba(230,220,190,0.055),rgba(230,220,190,0.018) 62%,rgba(230,220,190,0) 100%);pointer-events:none">
-
-</div>
-
 <div style="position:relative;width:335px;height:272px;flex:0 0 auto">
 
 <div style="position:absolute;left:20px;top:0px;width:130px;height:130px">
-
-<div style="position:absolute;inset:-3px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:3px solid rgba(8,7,6,0.92);animation:{{ animA }}">
-
-</div>
-
-<div style="position:absolute;inset:-5px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:2px solid #F5F1EC;animation:{{ animA }}">
-
-</div>
 
 <div style="width:130px;height:130px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:600;color:#FFFFFF">
 
@@ -3776,7 +3244,7 @@ Esci
 
 </div>
 
-<div id="5g" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:820px">
 
@@ -3824,21 +3292,9 @@ Tutti insieme, subito, in 320 ms
 
 <div style="display:flex;align-items:flex-end;gap:10px;height:96px;padding:8px 0">
 
-<div style="flex:0 0 auto;width:76px;height:76px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
 <div style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6862;white-space:nowrap">
 
 →
-
-</div>
-
-<div style="flex:0 0 auto;width:58px;height:58px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
-<div style="flex:0 0 auto;width:58px;height:58px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#8A4A2A 0%,#5A2C16 100%)">
 
 </div>
 
@@ -3874,21 +3330,9 @@ Nessuna transizione, un frame
 
 <div style="display:flex;align-items:flex-end;gap:10px;height:96px;padding:8px 0">
 
-<div style="flex:0 0 auto;width:76px;height:76px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
 <div style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6862;white-space:nowrap">
 
-\|
-
-</div>
-
-<div style="flex:0 0 auto;width:58px;height:58px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
-<div style="flex:0 0 auto;width:58px;height:58px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#8A4A2A 0%,#5A2C16 100%)">
+|
 
 </div>
 
@@ -3942,18 +3386,6 @@ arriva · scala corrente
 
 </div>
 
-<div style="display:flex;align-items:flex-end;gap:6px">
-
-<div style="flex:0 0 auto;width:64px;height:64px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
-<div style="flex:0 0 auto;width:64px;height:64px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#8A4A2A 0%,#5A2C16 100%)">
-
-</div>
-
-</div>
-
 </div>
 
 <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:22px">
@@ -3964,10 +3396,6 @@ arriva · scala corrente
 
 </div>
 
-<div style="width:26px;height:1px;background:rgba(242,238,233,0.22)">
-
-</div>
-
 </div>
 
 <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
@@ -3975,18 +3403,6 @@ arriva · scala corrente
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E6862;white-space:nowrap;letter-spacing:0.06em">
 
 si assestano insieme
-
-</div>
-
-<div style="display:flex;align-items:flex-end;gap:6px">
-
-<div style="flex:0 0 auto;width:52px;height:52px;border-radius:54% 46% 48% 52% / 50% 50% 45% 55%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
-<div style="flex:0 0 auto;width:52px;height:52px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#8A4A2A 0%,#5A2C16 100%)">
-
-</div>
 
 </div>
 
@@ -4046,7 +3462,7 @@ Separa le due notizie: "è arrivato qualcuno" è immediata, "la stanza è divent
 
 </div>
 
-<div id="5i" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:820px">
 
@@ -4109,14 +3525,6 @@ SL
 </div>
 
 <div style="position:absolute;left:112px;top:4px;width:96px;height:96px">
-
-<div style="position:absolute;inset:-3px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:3px solid rgba(8,7,6,0.92);animation:{{ animA }}">
-
-</div>
-
-<div style="position:absolute;inset:-5px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:2px solid #F5F1EC;animation:{{ animA }}">
-
-</div>
 
 <div style="width:96px;height:96px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:#FFFFFF">
 
@@ -4210,14 +3618,6 @@ SL
 
 <div style="position:absolute;left:112px;top:4px;width:96px;height:96px">
 
-<div style="position:absolute;inset:-3px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:3px solid rgba(8,7,6,0.92);animation:{{ animA }}">
-
-</div>
-
-<div style="position:absolute;inset:-5px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:2px solid #F5F1EC;animation:{{ animA }}">
-
-</div>
-
 <div style="width:96px;height:96px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:#FFFFFF">
 
 MB
@@ -4237,18 +3637,6 @@ AH
 </div>
 
 <div style="min-height:74px;display:flex;gap:11px;align-items:flex-start;padding:14px 20px 12px;border-top:1px solid rgba(242,238,233,0.09)">
-
-<div style="position:relative;width:22px;height:22px;flex:0 0 auto;margin-top:3px">
-
-<div style="position:absolute;inset:-3px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;border:1.5px solid rgba(245,241,236,0.85)">
-
-</div>
-
-<div style="width:22px;height:22px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
-
-</div>
 
 <div style="font-size:17px;line-height:1.35;color:#F2EEE9;text-wrap:pretty">
 
@@ -4289,18 +3677,6 @@ poi · un blocco alla volta
 <div style="display:flex;flex-direction:column;gap:8px">
 
 <div style="width:335px;box-sizing:border-box;background:#100F0E;border:1px solid rgba(242,238,233,0.10);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:11px;color:#F2EEE9">
-
-<div style="display:flex;flex:0 0 auto">
-
-<div style="width:22px;height:22px;border-radius:47% 53% 42% 58% / 55% 45% 58% 42%;background:linear-gradient(155deg,#A83E2E 0%,#6E251C 100%)">
-
-</div>
-
-<div style="width:22px;height:22px;margin-left:-8px;border-radius:56% 44% 49% 51% / 47% 53% 47% 53%;background:linear-gradient(155deg,#5257AC 0%,#33367A 100%)">
-
-</div>
-
-</div>
 
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
 
@@ -4343,14 +3719,6 @@ Sottotitoli
 <div style="font-size:14px;color:#8A837B;text-wrap:pretty">
 
 Mostra le voci come testo, sul tuo telefono
-
-</div>
-
-</div>
-
-<div style="width:50px;height:30px;flex:0 0 auto;border-radius:999px;background:rgba(242,238,233,0.10);border:1px solid rgba(242,238,233,0.16);display:flex;align-items:center;padding:0 3px">
-
-<div style="width:24px;height:24px;border-radius:999px;background:#6E6862">
 
 </div>
 
@@ -4426,7 +3794,7 @@ l'unico controllo ammesso · non in v1
 
 </div>
 
-<div id="5j" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:18px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:820px">
 
@@ -4475,10 +3843,6 @@ Fuori dall'alpha: nei DEN pubblici non ci sono amministratori. Esisterà con i D
 </div>
 
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 24px">
-
-<div style="width:96px;height:96px;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;border:1px solid rgba(242,238,233,0.14);background:rgba(242,238,233,0.02)">
-
-</div>
 
 <div style="display:flex;flex-direction:column;gap:12px">
 
@@ -4582,18 +3946,6 @@ DV
 
 </div>
 
-<div style="position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:999px;background:rgba(8,7,6,0.94);border:1px solid rgba(242,238,233,0.16);display:flex;align-items:center;justify-content:center">
-
-<div style="position:relative;width:11px;height:11px;border-radius:999px;border:1.5px solid rgba(242,238,233,0.62);display:flex;align-items:center;justify-content:center">
-
-<div style="width:12px;height:1.5px;background:rgba(242,238,233,0.62);transform:rotate(-45deg)">
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
@@ -4634,18 +3986,6 @@ PM
 
 </div>
 
-<div style="position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:999px;background:rgba(8,7,6,0.94);border:1px solid rgba(242,238,233,0.16);display:flex;align-items:center;justify-content:center">
-
-<div style="position:relative;width:11px;height:11px;border-radius:999px;border:1.5px solid rgba(242,238,233,0.62);display:flex;align-items:center;justify-content:center">
-
-<div style="width:12px;height:1.5px;background:rgba(242,238,233,0.62);transform:rotate(-45deg)">
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
@@ -4681,10 +4021,6 @@ ricevuti · 1
 </div>
 
 <div style="min-height:68px;padding:12px 20px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(242,238,233,0.09)">
-
-<div style="width:44px;height:44px;flex:0 0 auto;border-radius:44% 56% 53% 47% / 57% 43% 49% 51%;border:1px solid rgba(242,238,233,0.14);background:rgba(242,238,233,0.02)">
-
-</div>
 
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
 
@@ -4802,7 +4138,7 @@ In beta la riga in Impostazioni diventa **Blocchi**, con "3 persone · 1 DEN" al
 
 </div>
 
-<div id="5h" style="display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(242,238,233,0.12);padding-top:24px">
+<div style="display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(242,238,233,0.12);padding-top:24px">
 
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:820px">
 

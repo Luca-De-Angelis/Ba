@@ -376,4 +376,14 @@ void main() {
       );
     });
   });
+
+  for (final (testo, atteso) in [(1.0, 1.0), (1.3, 1.3), (2.0, BaScalaTokens.maxTitolo)]) {
+    testWidgets('il titolo a testo $testo ha la taglia $atteso: cresce, ma si ferma a maxTitolo (task 040)', (tester) async {
+      _vista(tester, testo: testo);
+      await tester.pumpWidget(_app((_) => _richiesta()));
+      await _apriFoglio(tester);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tester.widget<Text>(find.text(_titolo)).textScaler, TextScaler.linear(atteso), reason: 'testo $testo');
+    });
+  }
 }

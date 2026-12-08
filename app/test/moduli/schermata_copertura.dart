@@ -274,4 +274,12 @@ void main() {
       expect(tester.getRect(find.widgetWithText(BaPillola, 'Richiesta inviata')).bottom, lessThanOrEqualTo(800));
     });
   });
+
+  testWidgets('il titolo cresce con il testo ma si ferma a maxTitolo (task 040)', (tester) async {
+    for (final (testo, atteso) in [(1.0, 1.0), (1.3, 1.3), (2.0, BaScalaTokens.maxTitolo)]) {
+      _vista(tester, testo: testo);
+      await tester.pumpWidget(_app(_schermata()));
+      expect(tester.widget<Text>(find.text('Questo account non può più usare BA')).textScaler, TextScaler.linear(atteso), reason: 'testo $testo');
+    }
+  });
 }

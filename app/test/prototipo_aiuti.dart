@@ -71,8 +71,14 @@ Future<StatoProto> dentro(
 
 /// Un tocco, con un fotogramma dopo.
 Future<void> tocca(WidgetTester tester, String testo) async {
+  // Il titolo di una pagina prende il focus e il focus fa scorrere la pagina con un movimento: finché dura, la
+  // pagina ignora i tocchi. Lo si lascia finire: un fotogramma per farlo partire e uno lungo per finirlo (il tempo
+  // dei test è finto: non costa nulla).
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
   final f = find.text(testo).first;
   await tester.ensureVisible(f);
+  await tester.pump();
   await tester.tap(f, warnIfMissed: false);
   await tester.pump();
 }

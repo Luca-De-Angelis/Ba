@@ -28,12 +28,12 @@ const double _tablet = 744;
 /// Scelte per il caso del testo 2,0 con otto persone: intestazione, indicatore,
 /// pubblico e barra delle azioni (task 020) prendono circa 700 dp (nei test, con
 /// il font di prova, più largo di quello vero: con quello vero il palco ha più
-/// spazio) e il diametro scende per gradi senza mai sfiorare (88, 74, 63, 52 nei
+/// spazio) e il diametro scende per gradi senza mai sfiorare (88, 81, 70, 59 nei
 /// test). Task 032: con le secondarie a 14 la barra è più bassa e le altezze di
 /// prima (1060 … 910) non facevano più scendere il palco per gradi: ora sono
-/// 960 … 860. Più in basso il palco avrebbe meno dei 150 dp che servono a otto
+/// 960 … 860, poi 940 … 840 (task 040c: il titolo si ferma a 1,6 e l'intestazione è più bassa a 2,0). Più in basso il palco avrebbe meno dei 150 dp che servono a otto
 /// presenze al minimo e uscirebbe sull'intestazione (`sfora`).
-const List<double> _altezze = [960, 920, 890, 860];
+const List<double> _altezze = [940, 900, 870, 840];
 
 /// I due testi del testo di sistema da provare (C6: oltre 2,0 non si scala).
 const double _testoNormale = 1.0;

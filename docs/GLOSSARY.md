@@ -99,3 +99,11 @@ Il tedesco usa già le forme inclusive («Zuhörer:in», «Co-Administrator:in»
 | Spalla a spalla (proposta) | Nome proposto per il **sotto-DEN d'attesa** (il gruppo di chi aspetta, fino a 8; nel codice `BaFasciaAttesa`). Lo distingue dallo stato «In attesa» (`BaFasciaCoda`). Non compare in nessuna schermata |
 
 **Da non usare:** «Gruppi» e «Amici» per i DEN; una posizione in coda («2°») e un conteggio di posti («8/11»); «è entrato / è uscito qualcuno» negli avvisi (nomina e ha un participio che segue il genere); «Dovevi esserci!» nell'app (mette pressione: solo la pagina web d'arrivo di un invito, proposta di Andrea).
+
+## Consolidamento 4 (task 040, 040c)
+
+| Termine | Significato |
+| --- | --- |
+| Alla pari | Due azioni con la stessa variante e lo stesso aspetto: entrambe a filetto (`attiva`), stessa altezza, taglia, peso, testo a piena luminosità. «Spenta» non è «alla pari»: è un'azione di servizio sotto una principale. Vale per K6 («Passa» e «Resta qui»), R1 («Revoca l'autorizzazione» e «Non ora») e W1 («Entra nel gruppo» e «Non ora»); S1 («Ho capito») è un'azione sola, a filetto. Nel codice: `BaVariantePillola.attiva` due volte (task 040c) |
+| Sblocco in corso | Lo stato di una persona mentre si sblocca, nell'elenco «Persone bloccate»: una parola, senza contorno, nessuno spinner animato (de «Wird entsperrt»). Nel codice: `BaRigaBloccata` con `BaStatoRigaBloccata.sbloccoInCorso` |
+| Sblocco fatto | Lo stato di una persona sbloccata: «✓ Sblocco fatto» (de «✓ Entsperrt»), un fatto, senza contorno. Non «Sbloccata», che segue il genere. La riga resta finché il chiamante non la toglie (A121) |

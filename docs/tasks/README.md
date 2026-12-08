@@ -61,7 +61,9 @@ Un file per task, `NNN-nome.md`, al massimo una pagina, nel formato di `_templat
 | 039 | `039-code-attesa-nomi.md` — Code e attesa: «In attesa» per il DEN vuoto, più code insieme con il tetto, l'avviso, chi non risponde, i nomi provvisori di Andrea (D-060) | Claude Design | Concluso |
 | 039c | `039c-applicare-039.md` — Portare code e attesa (039, D-060) nel codice e nei documenti | Claude Code | Concluso |
 | 039d | `039d-debito-test.md` — Il debito dei test: i 13 `warnIfMissed`, il font vero di `BaRigaCoda`, `app/README.md` | Claude Code | Concluso |
-| 039e | `039e-componenti-autorizzazioni.md` — `BaPaginaAutorizzazioni` e `BaConfermaRevoca` (A46) | Claude Code | In corso |
+| 039e | `039e-componenti-autorizzazioni.md` — `BaPaginaAutorizzazioni` e `BaConfermaRevoca` (A46) | Claude Code | Concluso |
+| 040 | `040-consolidamento-4.md` — Consolidamento 4: titoli a 1,6, «alla pari», «Sblocco in corso», testi tedeschi | Claude Design | Concluso |
+| 040c | `040c-applicare-040.md` — Portare il consolidamento 4 (040) nel codice e nei documenti | Claude Code | In corso |
 | 031 | Scoperta: la home, «Disponibile a chiacchierare», gli avvisi sui DEN e la posizione (proposta) | Claude Design | Concluso |
 | 034 | `034-scoperta-codice.md` — Scoperta: applicare il 031 e costruire i componenti (`BaRichiestaPermesso`, il motivo di `BaRigaDen`, «● Disponibile» di `BaRigaPersona`, galleria «Scoperta») | Claude Code | Concluso |
 | 024c | `024c-persone-inviti-prototipo.md` — Persone e inviti nel prototipo, testi allineati ai prototipi, test più leggeri | Claude Code | Concluso |

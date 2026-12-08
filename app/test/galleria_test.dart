@@ -174,11 +174,11 @@ void main() {
     expect(find.byType(BaPresenza), findsNWidgets(8));
     expect(diametro(), 88);
 
-    // Testo di sistema 2,0 e altezza della stanza 960 → 920 → 890 → 860: il
+    // Testo di sistema 2,0 e altezza della stanza 940 → 900 → 870 → 840: il
     // palco cede in modo continuo, nessuna presenza sparisce.
     await _tocca(tester, 'Testo 1,0');
     final diametri = [diametro()];
-    for (final altezza in [960, 920, 890]) {
+    for (final altezza in [940, 900, 870]) {
       await _tocca(tester, 'Altezza: $altezza');
       diametri.add(diametro());
       expect(find.byType(BaPresenza), findsNWidgets(8), reason: 'altezza $altezza');
@@ -194,7 +194,7 @@ void main() {
     // bordo e non copre le presenze.
     await tester.pump();
     _controllaStanza(tester);
-    await _tocca(tester, 'Altezza: 860'); // torna a 960
+    await _tocca(tester, 'Altezza: 840'); // torna a 940
     await _tocca(tester, 'Testo 2,0');
 
     // Tablet: presenze più grandi (otto: 132).
@@ -257,7 +257,7 @@ void main() {
     _controllaStanza(tester);
 
     // A ogni altezza della stanza, il palco parte sotto l'intestazione.
-    for (final altezza in [960, 920, 890]) {
+    for (final altezza in [940, 900, 870]) {
       await _tocca(tester, 'Altezza: $altezza');
       await tester.pump();
       _controllaStanza(tester);
@@ -1059,18 +1059,19 @@ void main() {
       expect(find.text('SPENTO').evaluate().length, spenti - 1);
     });
 
-    testWidgets('le persone bloccate: «Sblocca» passa a «Sblocco…», inattivo, e la riga sbloccata sparisce', (tester) async {
+    testWidgets('le persone bloccate: «Sblocca» passa a «Sblocco in corso» e a «✓ Sblocco fatto», parole senza contorno, e la riga resta (040)', (tester) async {
       await apri(tester);
       expect(find.byType(BaRigaBloccata), findsNWidgets(2));
       await tester.ensureVisible(find.text('Sblocca').first);
       await tester.pump();
       await tester.tap(find.text('Sblocca').first);
       await tester.pump();
-      expect(find.text('Sblocco…'), findsOneWidget);
-      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Sblocco…')).onTap, isNull);
+      expect(find.text('Sblocco in corso'), findsOneWidget);
+      expect(find.widgetWithText(BaPillola, 'Sblocco in corso'), findsNothing, reason: 'senza contorno: non è una pillola');
       await _tocca(tester, 'Dario V.: sbloccoInCorso');
-      expect(find.text('Dario V.'), findsNothing, reason: 'sbloccata: esce dall\'elenco');
-      expect(find.byType(BaRigaBloccata), findsNWidgets(2), reason: 'il widget resta, non disegna niente');
+      expect(find.text('✓ Sblocco fatto'), findsOneWidget);
+      expect(find.text('Dario V.'), findsOneWidget, reason: 'sbloccata: la riga resta finché il chiamante non la toglie');
+      expect(find.byType(BaRigaBloccata), findsNWidgets(2));
       expect(find.byType(BaPillola).evaluate().where((e) => (e.widget as BaPillola).testo == 'Sblocca').length, 1);
     });
 

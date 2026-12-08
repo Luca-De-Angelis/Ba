@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/presenza.dart';
 import 'package:ba/design_system/riga_bloccata.dart';
+import 'package:ba/design_system/touchable.dart';
 import 'package:ba/design_system/tokens.dart';
 
 Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
@@ -17,7 +18,7 @@ Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Direc
       ),
     );
 
-BaRigaBloccata _riga({BaStatoRigaBloccata stato = BaStatoRigaBloccata.bloccata, VoidCallback? onSblocca, String nome = 'Dario V.'}) => BaRigaBloccata(
+BaRigaBloccata _riga({BaStatoRigaBloccata stato = BaStatoRigaBloccata.bloccata, VoidCallback? onSblocca, String nome = 'Dario V.', bool sbloccoFatto = true}) => BaRigaBloccata(
       nome: nome,
       iniziali: 'DV',
       tinta: 1,
@@ -25,7 +26,8 @@ BaRigaBloccata _riga({BaStatoRigaBloccata stato = BaStatoRigaBloccata.bloccata, 
       data: 'in aprile',
       stato: stato,
       sbloccaTesto: 'Sblocca',
-      sbloccoInCorsoTesto: 'Sblocco…',
+      sbloccoInCorsoTesto: 'Sblocco in corso',
+      sbloccoFattoTesto: sbloccoFatto ? '✓ Sblocco fatto' : null,
       onSblocca: onSblocca ?? () {},
     );
 
@@ -58,28 +60,42 @@ void main() {
   });
 
   group('sblocco in corso', () {
-    testWidgets('l\'azione è inattiva e dice la frase ferma del chiamante: nessuno spinner, nessun timer', (tester) async {
+    testWidgets('una parola senza contorno, la frase ferma del chiamante: nessuna pillola, nessuno spinner, nessun timer (040)', (tester) async {
       var sbloccate = 0;
       await tester.pumpWidget(_app(_riga(stato: BaStatoRigaBloccata.sbloccoInCorso, onSblocca: () => sbloccate++)));
-      expect(find.text('Sblocco…'), findsOneWidget);
+      expect(find.text('Sblocco in corso'), findsOneWidget);
       expect(find.text('Sblocca'), findsNothing);
-      expect(_azione(tester).onTap, isNull, reason: 'non si tocca due volte');
-      await tester.tap(find.text('Sblocco…'), warnIfMissed: false);
+      expect(find.byType(BaPillola), findsNothing, reason: 'senza contorno: non è un pulsante, non si tocca due volte');
+      // La sagoma (BaPresenza) ha il suo BaTouchable: conta quello sopra la parola, che non c'è.
+      expect(find.ancestor(of: find.text('Sblocco in corso'), matching: find.byType(BaTouchable)), findsNothing, reason: 'la parola non è dentro nessuna area toccabile');
       expect(sbloccate, 0);
+      expect(tester.widget<Text>(find.text('Sblocco in corso')).style?.color, BaColorTokens.testoSecondo);
       expect(tester.binding.transientCallbackCount, 0);
-      expect(find.text('Dario V.'), findsOneWidget, reason: 'la persona è ancora nell\'elenco');
+      expect(find.text('Dario V.'), findsOneWidget, reason: "la persona è ancora nell'elenco");
     });
 
-    testWidgets('senza un testo suo l\'azione resta «Sblocca», ma inattiva', (tester) async {
+    testWidgets('senza un testo suo la parola resta «Sblocca», ma senza contorno e senza azione', (tester) async {
       await tester.pumpWidget(_app(const BaRigaBloccata(nome: 'Dario V.', stato: BaStatoRigaBloccata.sbloccoInCorso, sbloccaTesto: 'Sblocca')));
       expect(find.text('Sblocca'), findsOneWidget);
-      expect(_azione(tester).onTap, isNull);
+      expect(find.byType(BaPillola), findsNothing);
     });
   });
 
   group('sbloccata', () {
-    testWidgets('esce dall\'elenco: la riga non si disegna e non lascia spazio', (tester) async {
+    testWidgets('«✓ Sblocco fatto» (un fatto, senza contorno): la riga resta finché il chiamante non la toglie (040)', (tester) async {
       await tester.pumpWidget(_app(_riga(stato: BaStatoRigaBloccata.sbloccata)));
+      expect(find.text('✓ Sblocco fatto'), findsOneWidget);
+      expect(find.text('Dario V.'), findsOneWidget, reason: 'la riga resta');
+      expect(find.byType(BaPillola), findsNothing);
+      expect(find.byType(BaPresenza), findsOneWidget);
+      expect(tester.widget<Text>(find.text('✓ Sblocco fatto')).style?.color, BaColorTokens.testoSecondo);
+      expect(tester.binding.transientCallbackCount, 0, reason: 'nessun timer, nessuna animazione');
+      await tester.pump(const Duration(seconds: 60));
+      expect(find.text('✓ Sblocco fatto'), findsOneWidget, reason: 'il tempo non la toglie');
+    });
+
+    testWidgets("esce dall'elenco: senza il testo del fatto la riga non si disegna e non lascia spazio", (tester) async {
+      await tester.pumpWidget(_app(_riga(stato: BaStatoRigaBloccata.sbloccata, sbloccoFatto: false)));
       expect(find.text('Dario V.'), findsNothing);
       expect(find.byType(BaPillola), findsNothing);
       expect(find.byType(BaPresenza), findsNothing);
@@ -96,12 +112,22 @@ void main() {
       expect(tester.getSemantics(find.bySemanticsLabel('Sblocca')).flagsCollection.isButton, isTrue);
       semantica.dispose();
     });
+
+    testWidgets('i due stati dello sblocco si leggono come testo, non come pulsante (040)', (tester) async {
+      final semantica = tester.ensureSemantics();
+      for (final (stato, parola) in [(BaStatoRigaBloccata.sbloccoInCorso, 'Sblocco in corso'), (BaStatoRigaBloccata.sbloccata, '✓ Sblocco fatto')]) {
+        await tester.pumpWidget(_app(_riga(stato: stato)));
+        expect(find.bySemanticsLabel('Dario V.. in aprile'), findsOneWidget);
+        expect(tester.getSemantics(find.bySemanticsLabel(parola)).flagsCollection.isButton, isFalse, reason: parola);
+      }
+      semantica.dispose();
+    });
   });
 
   group('testo grande e larghezze', () {
     for (final larghezza in [360.0, 744.0]) {
       testWidgets('a 2,0 su ${larghezza.round()} dp: un nome lungo non si taglia né sborda', (tester) async {
-        for (final stato in [BaStatoRigaBloccata.bloccata, BaStatoRigaBloccata.sbloccoInCorso]) {
+        for (final stato in BaStatoRigaBloccata.values) {
           await tester.pumpWidget(_app(_riga(stato: stato, nome: 'Maria Antonietta Bianchi-Rossi'), testo: BaScalaTokens.maxTesto, larghezza: larghezza));
           expect(tester.takeException(), isNull);
           final r = tester.getRect(find.byType(BaRigaBloccata));

@@ -22,13 +22,13 @@ Direzione scelta: impacchettamento adattivo con sagome irregolari. Perimetro alp
 
 </div>
 
-## 5.A  Accesso: si entra per ascoltare, il numero serve per parlare <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 013 · D-031</span>
+## 5.A  Accesso: si entra per ascoltare, il numero serve per parlare <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 013 · D-031</span>
 
 L'account di base è da **ascoltatore**: email, codice via email, onboarding con l'avviso su voce e testo (D-013), termini e privacy, nickname obbligatorio e «ho almeno 18 anni» (task 027, D-052), elenco dei DEN pubblici. Una sola azione per schermata. L'elenco mostra solo i DEN pubblici e il marcatore fermo «in ascolto», senza invito a cambiare. Numero, SMS e consenso a parlare non si chiedono più all'ingresso: sostituiscono il flusso 5a del task 001. Il codice ha gli stati sbagliato, scaduto e nuovo invio con attesa, ciascuno in una frase e con il segno «!»; l'attesa non ha un conto alla rovescia. La schermata dell'email lascia sotto l'azione il posto per «Continua con…» (A02, dopo l'alpha), senza essere ridisegnata.
 
 **Diventare partecipante** (D-024, A03) si fa dalla stanza, in un foglio con un passo per volta: avviso su voce e testo, numero, codice SMS, consenso a parlare; poi si sale a microfono spento. Ogni passo ha una sola azione e «Non ora», senza conseguenze. Il passo SMS può sparire (verifica tramite operatore) senza ridisegnare gli altri. Il consenso cambia il tipo di account (D-040) e «Torna all’ascolto» è il cambio inverso, con doppia conferma; il caso del numero già verificato non esiste più. Un ascoltatore entra anche in un DEN privato, se invitato (D-041). Ipotesi aperte: età minima 18 con l'obiettivo di 16, e un nuovo accesso al cambio di tipo. Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/013/</span>.
 
-## 5.B  Creare e gestire i DEN <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 014 · D01–D04, D08 · D-005, D-007, D-011, D-024, D-031</span>
+## 5.B  Creare e gestire i DEN <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 014 · D01–D04, D08 · D-005, D-007, D-011, D-024, D-031</span>
 
 **Creare.** Si parte dall'elenco con l'azione «Crea un DEN» (la home non c'è ancora). L'ascoltatore passa prima dal percorso «diventa partecipante» del 013 (avviso, numero, SMS, consenso), senza schermate duplicate. Poi un passo per schermata: tipo (privato o pubblico), nome, descrizione con tema e lingua, invitati (solo il privato), riepilogo con «Crea il DEN». Il DEN pubblico non ha un amministratore e lo modera l'app (D-011): la frase lo dice come un fatto. Per chi è ancora ascoltatore, il percorso del 013 cambia in due testi: l'avviso iniziale («Per creare un DEN bisogna diventare partecipante», al posto di «Vuoi salire sul palco?») e il consenso («Acconsento e continuo», senza «Salirai a microfono spento»); dopo il consenso si prosegue con la scelta del tipo. «Crea un DEN» nell'elenco e «Aggiungi un co-amministratore» sono pillole con filetto (BaRegole 1: la chiara solo dove l'app non può proseguire senza quel gesto). Il passo del nome porta il campo «Quando», spento e tratteggiato: è il punto di aggancio per D07 e non cambia il passo quando si accenderà.
 
@@ -36,7 +36,7 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Stati.** Limite di DEN attivi raggiunto (una frase, senza numero e senza spinta all'acquisto), creazione non riuscita, nome vuoto, nome già usato: ciascuno con una frase e un segno «!», mai il solo colore. Quattro ipotesi in attesa dei soci portano il segno tratteggiato: chi crea entra sul palco a microfono spento; la fonte degli invitati non è decisa (D-014); la lista dei temi è di prova; il numero di DEN attivi insieme non è deciso. Dedotte e segnate: chi crea il DEN crea i sotto-DEN, cosa succede dopo la rimozione, i nomi unici. Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/014/</span>. Token: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaCreazioneTokens</span>.
 
-## 5.C  Coda e attesa <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 015 · C02–C06, B05 · D-007, D-025, D-029, D-034</span>
+## 5.C  Coda e attesa <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 015 · C02–C06, B05 · D-007, D-025, D-029, D-034</span>
 
 **Code (C02).** Le code sono un fatto di sfondo: l'app non ne parla finché non serve. Una superficie minima, «Le tue code», dall'«Altro» della barra e solo quando si è in coda: una riga per DEN, con l'uscita «Esci dalla coda». Nessuna posizione, nessun conteggio e nessun numero massimo (non è deciso). «Mettiti in coda» porta l'interruttore «Fammi entrare automaticamente» (C04), spento: spento, la notifica porta alla stanza; acceso, si sale da soli. In entrambi i casi si sale sempre a microfono spento (D-007). Dal telefono bloccato la notifica non ha azioni sul microfono (D-025).
 
@@ -44,7 +44,7 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Posto conservato (C06).** Dopo la linea persa il microfono è spento e resta spento (D-029). Il tempo non promette mai più del reale e non è un conto alla rovescia: sotto i due minuti la banda dice «Il posto resta tuo ancora per un momento» (30 secondi, Free); da due minuti in su, un'ora arrotondata per difetto al minuto («fino alle 21:43», 3 minuti, Pro, ipotesi). La stessa banda regge entrambi i casi. Al ritorno: il posto c'era, si è sul palco a microfono spento; oppure è passato, si è fra il pubblico e la coda è proposta con una pillola con filetto. **Permanenza massima (B05, in revisione):** solo un punto di aggancio, tratteggiato, con un messaggio calmo («fino alle 22:40. Poi puoi rientrare») per chi sta fra il pubblico (ipotesi). Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/015/</span>. Token: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaCodaTokens</span>.
 
-## 5.D  Aggiornamento dopo le risposte degli stakeholder <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 027 · D-040…D-054</span>
+## 5.D  Aggiornamento dopo le risposte degli stakeholder <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 027 · D-040…D-054</span>
 
 **Vale questo, dove diverge dalle sezioni 5.A, 5.B e 5.C.** Registrazione: nickname obbligatorio, anche ripetibile, e «ho almeno 18 anni» come frase sopra «Accetto» (età minima 18, obiettivo 16: ipotesi). Consenso: cambia il tipo di account; «Torna all’ascolto» è un cambio di tipo con doppia conferma e, se si parla, si esce dalla stanza; può servire un nuovo accesso (ipotesi). Un ascoltatore entra in un DEN privato se invitato. Un DEN pubblico creato da un utente ha come amministratore chi lo crea, e «Gestisci» c'è anche per i pubblici.
 
@@ -52,7 +52,7 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Due schermate nuove.** Account chiuso (D-049): copre tutto, «Richiedi revisione» come unica azione, nessun ban lieve; il blocco temporaneo è un'ipotesi. Controlli a schermo bloccato (D-050): sul palco «Spegni il microfono» spegne e non può accendere (D-025), fra il pubblico «Pausa» e al ritorno si riprende dal vivo, «Esci» è lo stop, «Prossimo DEN» ha una fonte da definire (ipotesi). Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/027/</span>. Token: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaSchermoBloccatoTokens</span>, <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaCodaTokens.postoOffertoFinestra</span>.
 
-## 5.E  Persone, inviti e richiamo (proposta) <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 030 · D-038, D-039, D-041, D-042</span>
+## 5.E  Persone, inviti e richiamo (proposta) <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 030 · D-038, D-039, D-041, D-042</span>
 
 **Principio che non si rompe.** Nessuna schermata mostra o lascia dedurre che una persona è online o in un DEN senza il suo consenso esplicito. Niente contatori, niente stato «online», niente «visto da». Il richiamo parte spento.
 
@@ -64,7 +64,13 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Richiamo (D-042).** Proposta: spento di partenza; un consenso per persona (chi puoi avvisare) e, dall'altro lato, la scelta di ricevere l'avviso (chi può avvisarti). Solo DEN pubblici. L'avviso dice che una persona è entrata in un DEN pubblico e solo allora: non si vede quando è online. Il richiamo come notifica è nel 015 (K7). Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/030/</span>. Token: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaPersoneTokens</span>.
 
-## 5.K  Code e attesa <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 039 · D-060 · estende D-042</span>
+## 5.L  Consolidamento 4 <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 040</span>
+
+**Misure.** I titoli smettono di crescere a 1,6 (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaScalaTokens.maxTitolo</span>). La pagina tedesca «Autorizzazioni» resta «Berechtigungen» (265 dp a 1,6). L'uscita di «Le tue code e attese» sta sempre sotto il nome e lo stato, a ogni taglia (vale il codice). A 2,0 il corpo (16) e il titolo di un foglio (20, fermo a 1,6) fanno entrambi 32 e si distinguono solo per il peso: accettato. In tedesco «Bühne verlassen» sostituisce «Von der Bühne gehen» e la barra si ripiega quando le secondarie non stanno intere: stima con 7,35 dp per carattere, da confermare con il font vero.
+
+**«Alla pari» (T9 bis).** Stessa variante e stesso aspetto: attiva e attiva per K6 («Passa», «Resta qui»), R1 («Revoca l'autorizzazione», «Non ora»), W1 («Entra nel gruppo», «Non ora»); S1 «Ho capito» è un'azione sola, a filetto. **Schermate e nomi:** invito scaduto e annullato (I3, I3 bis) sono fogli nell'app, pagine solo sulla pagina web d'arrivo; «Persone bloccate» ha la sagoma a 32 e due stati nuovi, «Sblocco in corso» e «✓ Sblocco fatto»; <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">statico</span> usa <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">disableAnimationsOf</span> e <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">accessibleNavigationOf</span>; nell'Inventario la riga «● Disponibile · Spegni» si chiama <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaRigaImpostazione · stato</span>, e <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaRigaStato</span> resta la coppia «fatti / mie preferenze» della stanza. Non toccati: A38, A104, A114, A115, A117 e i punti per il legale.
+
+## 5.K  Code e attesa <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 039 · D-060 · estende D-042</span>
 
 **Coda e attesa.** Si aspetta un DEN pieno («In coda»: che si liberi un posto) o un DEN vuoto («In attesa»: che arrivi qualcuno), e su più DEN insieme: una attesa non esclude le altre. Resta un solo DEN attivo (D-042): gli altri generano solo avvisi. «Mettiti in attesa» sta accanto alla posizione di «Mettiti in coda»: nel DEN vuoto la barra ha «Sali sul palco» e, come secondaria, «Mettiti in attesa». La fascia «In attesa» dice la parola e la frase; l'uscita è «Esci dall'attesa». Una superficie, «Le tue code e attese», le elenca con l'uscita (nessuna posizione, nessun conteggio di posti, nessun timer). Il tetto resta ma non si mostra: il messaggio dice «Hai molte code aperte» e cosa fare; il valore è un parametro fra 10 e 20 (di partenza 15), <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaCodaTokens.codeContemporaneeMin / Max / Partenza</span>.
 
@@ -72,13 +78,13 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Nomi di Andrea (proposte).** *Sul palco* è già il palco. *Spalla a spalla* = il sotto-DEN d'attesa (così «attesa» indica solo lo stato). *Sali / scendi* = «Sali sul palco» / «Scendi dal palco». *Entra / esci* = l'azione dell'avviso e «Esci». *Parla / ascolta* = «Accendi il microfono» e lo stato «in ascolto». *«Dovevi esserci!»* = solo la pagina web d'arrivo di un invito, mai negli avvisi (dice «ti sei perso qualcosa»: pressione). Tutti provvisori. Testi: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/039/testi.md</span>. Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/039/</span>.
 
-## 5.J  Consolidamento 3 <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 038</span>
+## 5.J  Consolidamento 3 <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 038</span>
 
 **Nomi di chi parla.** Un nome non esce dalla stanza senza il consenso di chi lo porta. Nell'**elenco**, in «Aperti ora» e in «Proposti per te» la riga dice solo i numeri («2 sul palco»), mai «Marta sta parlando». Valgono i nomi solo (a) **dentro la stanza**, dove chi parla sa di essere ascoltato da chi c'è; (b) nel **richiamo** («In Famiglia c'è Ciccio»), perché Ciccio lo ha scelto persona per persona; (c) nell'**invito** («Invito di Marta»), perché è un gesto di Marta. Gli avvisi sui DEN (tema, lingua, apertura da una stanza) dicono il nome del DEN, mai una persona.
 
-**Riga di stato.** Titolo di una o due parole, la frase nel sottotitolo: «● Disponibile» e non «Sei disponibile a chiacchierare». Altezza minima del punto di aggancio: 56 (il minimo di una riga di lista). Zona abituale e temi valgono subito, senza «Salva» e «Non ora». La scelta delle lingue si chiama «Lingue dei DEN», perché «Lingua» è quella dell'app. Testi confermati: «Per invitare Marta serve un DEN. Creane uno e Marta sarà nell'invito.»; avviso per lingua «Si è aperto un DEN in italiano.»; da una stanza «Si è aperto \<DEN\>» e «Vuoi passare di qua? Entri ad ascoltare.», senza finestra di secondi (D-042 la prevede solo per il posto liberato); riepilogo «Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.» e «Revoca» a filetto.
+**Riga di stato.** Titolo di una o due parole, la frase nel sottotitolo: «● Disponibile» e non «Sei disponibile a chiacchierare». Altezza minima del punto di aggancio: 56 (il minimo di una riga di lista). Zona abituale e temi valgono subito, senza «Salva» e «Non ora». La scelta delle lingue si chiama «Lingue dei DEN», perché «Lingua» è quella dell'app. Testi confermati: «Per invitare Marta serve un DEN. Creane uno e Marta sarà nell'invito.»; avviso per lingua «Si è aperto un DEN in italiano.»; da una stanza «Si è aperto <DEN>» e «Vuoi passare di qua? Entri ad ascoltare.», senza finestra di secondi (D-042 la prevede solo per il posto liberato); riepilogo «Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.» e «Revoca» a filetto.
 
-## 5.I  Autorizzazione a parlare <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 037 · D-056, D-057, D-058 · sostituisce D-040</span>
+## 5.I  Autorizzazione a parlare <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 037 · D-056, D-057, D-058 · sostituisce D-040</span>
 
 **Vale questo, dove diverge da 5.A, 5.B e 5.D.** Chi ascolta può parlare al volo (D-056). Il consenso dà l'**autorizzazione a parlare**: non cambia il tipo di account e non richiede un nuovo accesso. Il flusso (avviso, numero, codice, consenso) si apre sopra il DEN, è sempre uguale e non si ridisegna (013 P1–P4, 014 R1–R2): cambiano i testi. Si aggiunge «Se ascolti soltanto, non registriamo niente.» e cade «Con il consenso il tuo account passa da ascoltatore a partecipante». Il tracciamento esiste solo quando si parla.
 
@@ -86,7 +92,7 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Registrazione (D-057) e nomi.** Veloce, con un passo facoltativo a fine registrazione: «Vuoi poter parlare?» con «Verifica il numero ora» e «Non ora» alla pari; «Non ora» porta all'elenco in ascolto. Lo stato si dice in modo descrittivo: «PUOI PARLARE» e «IN ASCOLTO» nell'elenco e una frase nelle impostazioni, senza «ascoltatore» né «partecipante». Nessun nome nuovo: Andrea farà una lista. Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/037/</span>. Token: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaAutorizzazioniTokens</span>.
 
-## 5.H  Scoperta (proposta) <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 031 · D-038, D-042, D-055</span>
+## 5.H  Scoperta (proposta) <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 031 · D-038, D-042, D-055</span>
 
 **Principi.** Nessuna persona è classificata. Nessuna schermata mostra o lascia dedurre che una persona è online o in un DEN senza il suo consenso: «Disponibile» è uno stato dichiarato da chi lo accende, mai rilevato, e porta sempre una parola. Nessun segno del pagante. Il tempo è solo «adesso»: nessun timer, nessuna serie.
 
@@ -96,46 +102,46 @@ L'account di base è da **ascoltatore**: email, codice via email, onboarding con
 
 **Avvisi sui DEN (G09) e posizione (G15).** Gli avvisi sono per DEN su temi o lingue scelti, mai per persone (per quelle c'è il richiamo, spento). Entrambi i permessi hanno un foglio con rifiuto alla pari, uno stato dopo il rifiuto e uno stato «spento dal telefono». La posizione abituale è una zona, mai un indirizzo; senza GPS si usa la zona abituale e lo si dice; mai distanze da persone. **Ipotesi:** cosa vuol dire «trovabile e invitabile»; che «disponibile» si spenga da sola all'ingresso; dove si vedono le persone disponibili; la lista dei temi (di prova); la zona e il raggio fisso (G05, solo annotato); il numero di proposte e di avvisi; tema, lingua e zona abituale come memorie in più da dichiarare nell'informativa. Schermate: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/031/</span>. Token: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaScopertaTokens</span>.
 
-## 5.G  Consolidamento 2 <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 036</span>
+## 5.G  Consolidamento 2 <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 036</span>
 
 **Regole nate dal codice** (T11 bis): le righe di una lista hanno la stessa disposizione da testo 1,3; i campi di una riga non vanno a capo e non spezzano una parola; la barra si ripiega appena una secondaria non sta su una riga, misurando. **Titoli:** 28 per una schermata che sostituisce tutto, 22 per una di un flusso o di impostazioni. **Nomi di ruolo:** «partecipante» è già neutro; «ascoltatore» e «co-amministratore» restano come termini di tipo di account, dichiarati come eccezione nel glossario, e non compaiono come predicato di una persona («sei ascoltatore» diventa «in ascolto», «Torna ascoltatore» diventa «Torna all’ascolto»). **Movimento:** il ripiego statico passa da <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaMovimentoTokens.statico</span>, anche con lo screen reader (T8).
 
-## 5.F  Consolidamento del design <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 032</span>
+## 5.F  Consolidamento del design <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 032</span>
 
 **Dove design e codice divergono, vale la decisione scritta nel changelog del task 032** (colonna «cambia il codice?»). Titolo di una schermata intera a 28 (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">titoloSchermata</span>); azione dell'account chiuso larga come la colonna; azione di una riga di persona a raggio 24; secondarie della barra a 14 e larghe quanto il testo; curva del foglio senza rimbalzo (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">curvaFoglio</span>); «Rimuovi», «Termina il DEN» e «Entra» con il filetto.
 
 **Genere grammaticale.** L'interfaccia italiana non usa participi o aggettivi che dipendano dal genere di una persona nominata o di chi usa l'app. Si scrive «Invito di Marta», «In Famiglia c'è Ciccio · vuoi passare?», «✓ In lista», «Persona bloccata», «Sei dentro», «Sei sul palco», «Hai lasciato la coda». Gli accordi con un sostantivo (posto passato, persona aggiunta) sono ammessi, ma non accanto al nome di una persona. I nomi di ruolo (ascoltatore, partecipante, co-amministratore) sono termini del glossario: la forma neutra è una questione aperta.
 
-## 7.1  Come si rappresenta una persona
+## 7.1  Come si rappresenta una persona
 
 La persona è rappresentata dall'**immagine che ha scelto**, usata come riempimento della sagoma assegnata dalla stanza. Le **iniziali su tinta assegnata** sono il ripiego. In alpha il ripiego è il caso dominante: è progettato come principale, e ogni stato deve leggersi identico nelle due varianti. Nessun nome visibile accanto alle presenze.
 
-## 7.2  Colore e forma li assegna la stanza
+## 7.2  Colore e forma li assegna la stanza
 
 Entrando in un DEN si riceve una tinta libera e una sagoma libera, valide finché si è dentro. Palette e repertorio di sagome sono **chiusi e disegnati**: nessun valore generato da hash dell'ID. Assegnare per stanza garantisce l'unicità dove serve e rende tinta e forma effimere come tutto il resto. Corollario: la forma non identifica una persona fra sessioni diverse, e non deve diventarlo.
 
-## 7.3  Luminanza: il tetto vale anche per le immagini
+## 7.3  Luminanza: il tetto vale anche per le immagini
 
 Le presenze stanno nella metà bassa della scala di luminanza; la parte alta resta allo stato. Sui dischi il tetto è **luminanza relativa ≤ 0,18**, che garantisce iniziali bianche a 4,5:1 senza eccezioni. Con le sfumature il vincolo vale sullo *stop più chiaro*. Sulle immagini il tetto è un velo piatto <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">rgba(8,7,6,.34)</span> dentro la sagoma — un <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">ColorFiltered</span>, non un blur: qualunque foto smette di abbagliare al buio.
 
 | Presenza   | stop chiaro | stop scuro | L (stop chiaro) |
 |------------|-------------|------------|-----------------|
-| indaco     | \#5257AC    | \#33367A   | 0,118           |
-| terracotta | \#A83E2E    | \#6E251C   | 0,120           |
-| verde      | \#23735A    | \#14473A   | 0,134           |
-| ocra       | \#96621A    | \#5F3C0B   | 0,154           |
-| blu        | \#2A6894    | \#1B4463   | 0,131           |
-| magenta    | \#AC3765    | \#72203F   | 0,124           |
-| oliva      | \#557426    | \#374A18   | 0,151           |
-| prugna     | \#7A3080    | \#4E1F52   | 0,092           |
+| indaco     | #5257AC     | #33367A    | 0,118           |
+| terracotta | #A83E2E     | #6E251C    | 0,120           |
+| verde      | #23735A     | #14473A    | 0,134           |
+| ocra       | #96621A     | #5F3C0B    | 0,154           |
+| blu        | #2A6894     | #1B4463    | 0,131           |
+| magenta    | #AC3765     | #72203F    | 0,124           |
+| oliva      | #557426     | #374A18    | 0,151           |
+| prugna     | #7A3080     | #4E1F52    | 0,092           |
 
 Otto tinte disegnate su dodici previste: le quattro mancanti vanno disegnate in Fase 2 nella stessa banda (L 0,09–0,16), non oltre. I valori di L sono calcolati, non stimati; vanno riverificati sul dispositivo con profilo colore reale.
 
-## 7.4  Sagome irregolari
+## 7.4  Sagome irregolari
 
 Raggi asimmetrici entro **±8% dal cerchio** (nessun raggio oltre 58% né sotto 42%): abbastanza per non leggersi come geometria, poco per non leggersi come illustrazione. Cinque sagome in repertorio, assegnate per posto. La sagoma è anche la maschera dell'immagine e il tracciato dell'anello. *Da verificare con volti reali*: se la sagoma più asimmetrica taglia mento o fronte, l'escursione scende a ±5% e la regola diventa "nessun raggio sotto il 46%".
 
-## 7.5  Disposizione: la scala è del gruppo
+## 7.5  Disposizione: la scala è del gruppo
 
 Le presenze si impacchettano in posizioni irregolari, senza griglia e senza posti vuoti disegnati: **il palco non ha sedie, solo persone**. La dimensione dice quante sono, e appartiene al gruppo: dimensioni diverse fra persone sarebbero rango.
 
@@ -149,13 +155,13 @@ Le presenze si impacchettano in posizioni irregolari, senza griglia e senza post
 
 **Sul tablet, da 600 dp di larghezza, la scala cresce di una mezza volta**: 312, 234, 195, 168, 132, iniziali 92, 69, 58, 50, 39 (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaPresenzaTokens.scalaTablet</span>). Rapporti, luce di 17 e fondo dei 32 restano quelli. Alla misura del telefono, a 744 dp il gruppo occuperebbe un terzo della larghezza: un tablet si guarda da più lontano, spesso appoggiato, e il palco deve leggersi a colpo d'occhio. Il palco prende la larghezza meno 2 × 32 e accetta fino a quattro presenze per riga (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">perRigaMax</span>); a testo grande cede con la stessa catena del telefono.
 
-## 7.6  Distanza minima: è un token, non un layout
+## 7.6  Distanza minima: è un token, non un layout
 
 Distanza fra i centri ≥ diametro + banda anello (5) + crescita al picco (4) + respiro (8) = **17 pt di luce fra le sagome**. È il vincolo che tiene l'anello di chi parla fuori dal vicino anche al massimo dell'escursione. Se l'algoritmo di impacchettamento scende sotto questa soglia, il segnale si degrada: la soglia va imposta al packing, non corretta a valle.
 
 **Ricontrollato sulla baseline vera, che è 360 dp e non 375 pt.** Con 320 dp di larghezza utile, una fila di tre a 92 chiedeva 328 dp — otto di troppo, e a pagarli sarebbe stato l'anello del bordo esterno. **Il fondo della scala scende quindi a 88** (tre in fila: 316 dp, quattro di margine). Conseguenza sull'impacchettamento: la coppia a 156 non sta affiancata a questa larghezza e va in diagonale — è un vincolo del packing, non una scala nuova. Il conto per riga, la tabella dei casi e la formula stanno in *BA · Token*, T6 bis.
 
-## 7.7  "Sta parlando": anello a doppio tratto
+## 7.7  "Sta parlando": anello a doppio tratto
 
 Chi parla porta un anello che segue la propria sagoma, reattivo al livello audio, distinto per **luminanza e movimento, mai per tinta** — la tinta è occupata dall'identità, e la luminanza è il canale che sopravvive a schermo piccolo, luce scarsa e daltonismo. L'anello porta con sé il proprio sfondo: keyline scura adiacente alla sagoma e tratto chiaro sopra, così il segnale non dipende dall'immagine sotto né da quella del vicino. Non è un tracciato d'onda.
 
@@ -166,37 +172,37 @@ Chi parla porta un anello che segue la propria sagoma, reattivo al livello audio
 |                 |                                                                  |
 |-----------------|------------------------------------------------------------------|
 | keyline interna | 3 pt · rgba(8,7,6,.92) · adiacente alla sagoma                   |
-| tratto chiaro   | 2 pt · \#F5F1EC · esterno alla keyline                           |
+| tratto chiaro   | 2 pt · #F5F1EC · esterno alla keyline                            |
 | banda totale    | 5 pt · crescita al picco +4 pt                                   |
 | inviluppo       | comparsa 70 ms, solo canale veloce · rilascio del respiro 600 ms |
 | escursione      | scala 1,00 → 1,075 · opacità 0,28 → 0,95                         |
 | implementazione | un ticker per schermata · CustomPainter con repaint: Listenable  |
 
-## 7.8  Più voci insieme: un limiter sulla grafica
+## 7.8  Più voci insieme: un limiter sulla grafica
 
 Con più voci contemporanee l'escursione di ciascun anello si comprime, così l'energia visiva totale resta costante: a due voci il massimo per anello scende a 1,042 di scala e 0,66 di opacità. **Oltre le due**, ciascun anello riceve l'escursione a una voce moltiplicata per 1,12/n, dove n è il numero di voci: l'energia visiva totale resta quella a due voci, e a otto voci ogni anello respira appena (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">BaPresenzaTokens.quotaEscursione</span>). L'albero di Natale diventa impossibile per costruzione, non sconsigliato per buon gusto.
 
-## 7.9  Voce mutata da me — vale per la sessione
+## 7.9  Voce mutata da me — vale per la sessione
 
-La presenza **perde saturazione ma tiene una traccia della propria tinta** (esempio dichiarato, non un token: la prugna con <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">mutataSaturazione</span> e <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">mutataOpacita</span> si legge circa <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">\#4A3F4A→#332B33</span>; con immagine, velo al 66%), le iniziali restano all'80% e l'identità resta leggibile. Occupa comunque un posto sul palco. **Non ha anello, nemmeno ridotto**: l'anello significa "questa voce ti sta arrivando", e su una voce mutata direbbe il falso. La sua attività passa su un canale separato — un altoparlante barrato che si accende quando quella persona parla, per sola opacità (0,45 → 1 in 140 ms lineari), senza seguire il livello audio. Il glifo usa la stessa logica a doppio tratto dell'anello: casing scuro sotto la barra chiara. Vive solo sul palco: nelle bolle da 22 pt del pubblico sarebbe sotto la soglia di leggibilità, e lì resta la sola desaturazione. Si legge come "mutata", non come "punita".
+La presenza **perde saturazione ma tiene una traccia della propria tinta** (esempio dichiarato, non un token: la prugna con <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">mutataSaturazione</span> e <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">mutataOpacita</span> si legge circa <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">#4A3F4A→#332B33</span>; con immagine, velo al 66%), le iniziali restano all'80% e l'identità resta leggibile. Occupa comunque un posto sul palco. **Non ha anello, nemmeno ridotto**: l'anello significa "questa voce ti sta arrivando", e su una voce mutata direbbe il falso. La sua attività passa su un canale separato — un altoparlante barrato che si accende quando quella persona parla, per sola opacità (0,45 → 1 in 140 ms lineari), senza seguire il livello audio. Il glifo usa la stessa logica a doppio tratto dell'anello: casing scuro sotto la barra chiara. Vive solo sul palco: nelle bolle da 22 pt del pubblico sarebbe sotto la soglia di leggibilità, e lì resta la sola desaturazione. Si legge come "mutata", non come "punita".
 
-## 7.10  Bloccata — permanente, ovunque, dichiarata
+## 7.10  Bloccata — permanente, ovunque, dichiarata
 
-La presenza è **neutra piena** (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">\#3D3B39→#2A2927</span>, iniziali al 70%: la tinta scompare, l'identità no), porta un glifo diverso — cerchio barrato — e **nessun segnale di attività**. Entrando in un DEN dove c'è una persona bloccata la vedo *marcata, non nascosta*: il posto resta occupato e il palco resta contato correttamente.
+La presenza è **neutra piena** (<span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">#3D3B39→#2A2927</span>, iniziali al 70%: la tinta scompare, l'identità no), porta un glifo diverso — cerchio barrato — e **nessun segnale di attività**. Entrando in un DEN dove c'è una persona bloccata la vedo *marcata, non nascosta*: il posto resta occupato e il palco resta contato correttamente.
 
 Il blocco è **l'unica cosa che l'app ricorda di una persona per tua scelta, finché non la togli**: il testo trascritto resta per un periodo e poi va, il blocco resta. È un'eccezione dichiarata al principio dell'effimero: va scritta all'utente nel momento in cui blocca, non nascosta in un'informativa, e non protetta da un dialogo di conferma (un dialogo si chiude senza leggerlo). Ne segue un requisito: **l'elenco dei bloccati vive nelle impostazioni (§5.5), con sblocco**. Un'azione permanente senza un posto dove vederla e annullarla non è una preferenza, è una trappola.
 
-## 7.11  Il pubblico
+## 7.11  Il pubblico
 
 **Chi entra in un DEN sta nel pubblico**, e sale sul palco se c'è posto. Il pubblico è **un numero**, più al massimo tre bolle da 22 pt come campione stabile — non "ultimi connessi", che sarebbe una classifica e produrrebbe rimescolio in periferia. L'arrivo di qualcuno è un evento transitorio, non uno slot permanente. **Con poche persone il pubblico si legge allo stesso modo**: da una a tre il campione le mostra tutte e il numero coincide con le bolle ("1 in ascolto", una bolla); da quattro in su il campione resta di tre e il numero porta il resto. A quota zero la riga non si disegna, e costa zero. Nessun marcatore di stato a questa scala.
 
-## 7.12  I nomi esistono, non si vedono
+## 7.12  I nomi esistono, non si vedono
 
 Nessun nome accanto alle presenze: il legame voce→persona lo fa l'anello, e si muta una voce solo mentre parla, quindi il flusso si chiude senza etichette. Il nome per esteso vive nella scheda al tocco e nel **livello di accessibilità**, che non è una modalità separata né un TTS proprietario: ogni presenza è un elemento semantico con etichetta completa ("Lucia C., voce mutata da te, sta parlando"), e i cambi di stato del palco sono annunci — sale, scende, entra, esce, voce mutata, bloccata. L'anello è decorativo per lo screen reader; il suo significato vive nell'etichetta. È anche l'unico posto dove lo stato è testo, e quindi va tenuto aggiornato come codice di prodotto, non come metadato.
 
 È anche la ragione per cui **i sottotitoli, quando esisteranno, non porteranno etichette**: l'attribuzione la fanno tinta e anello, non un nome davanti alla battuta. A differenza della televisione, qui un indicatore dal vivo di chi parla esiste già. Nella prima versione non esistono; quello che si tiene aperto è solo la fascia nell'ordine di cessione e l'unicità della tinta sul palco (Fase 2, 5i).
 
-## 7.12 bis  La fascia testo ha due sorgenti, non una
+## 7.12 bis  La fascia testo ha due sorgenti, non una
 
 Quando la fascia esisterà, il testo che ci compare avrà **due origini e un solo componente**: il riconoscimento della voce di chi parla, oppure il **testo digitato da un partecipante che non può o non vuole usare la propria voce**. Attribuzione, permanenza e regole sono identiche nei due casi — un blocco alla volta, tinta e anello di chi lo produce, permanenza ricavata dalla velocità di lettura, nessuna etichetta. Non si costruisce niente ora: serve solo che **l'ingresso testuale non diventi impossibile dopo**, come per i sotto-DEN.
 
@@ -204,17 +210,17 @@ La distinzione che salva il §3, ed è precisa: il divieto riguarda **un canale 
 
 Le condizioni perché resti vero sono tre, e sono le stesse che tengono in piedi i sottotitoli. **Il posto sul palco è la condizione d'accesso**: chi è nel pubblico non scrive, come non parla. **La fascia è unica e sequenziale**: scrivere non consente di sovrapporsi a chi sta parlando, perché due blocchi insieme non esistono. E **non esiste un campo di scrittura permanente a schermo**: si scrive quando è il proprio turno, non si tiene una tastiera aperta accanto alla conversazione — una casella sempre presente *sarebbe* il canale parallelo, come che la chiamiamo.
 
-## 7.13  Il tocco su una presenza
+## 7.13  Il tocco su una presenza
 
 Apre una **scheda breve, non una schermata profilo**: nome per esteso, stato, e tre azioni — *muta questa voce*, *blocca* (con la sua conseguenza scritta accanto), *segnala*. Nessun preferito, nessuna azione utente-utente, nessuna storia. La scheda esiste per dire chi è e per regolare cosa sento, poi si chiude. Fuori perimetro alpha: automoderazione, amministratore del DEN, follow, sottogruppi.
 
-## 7.14  Intestazione della stanza
+## 7.14  Intestazione della stanza
 
 Nome del DEN e, nelle stanze pubbliche, il marcatore <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">entra chiunque</span>: è una previsione sociale — *chi può arrivare* — perché regola cosa dico, non un lucchetto. **Le stanze private non portano alcun marcatore**: l'assenza è l'informazione. La riga di stato del palco separa due livelli: il fatto della stanza ("5 sul palco") sopra, le mie preferenze ("per te: 1 mutata, 1 bloccata") sotto e più deboli. Non si mescolano mai su una riga sola.
 
 I marcatori restano due in elenco — <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">entra chiunque</span> e <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">su invito</span> — più, in beta, <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">rimosso</span> sulla riga spenta. **Nessun marcatore nomina il trattamento della voce**: è una questione tecnica accettata alla registrazione e, come il trattamento dei dati, non si ridichiara a ogni conversazione. Una stanza non decide nessuna impostazione di chi entra.
 
-## 7.15  Movimento: perché è così poco, e dove sta la specifica
+## 7.15  Movimento: perché è così poco, e dove sta la specifica
 
 **La specifica del movimento sta in un punto solo: *BA · Token*, T8.** Cosa si muove, per quanti millisecondi, con quale curva, cosa deve restare fermo, e cosa non può muoversi insieme a cos'altro. Le due tabelle che stavano qui e nel 7.15 bis sono state fuse là e questo paragrafo tiene solo le ragioni: due copie di una durata divergono al primo ritocco, e la copia sbagliata è sempre quella che qualcuno legge.
 
@@ -226,19 +232,19 @@ I marcatori restano due in elenco — <span style="font-family:'IBM Plex Mono',m
 
 Il ripiego senza movimento non è una versione ridotta di questo: è il 7.16, e comunica gli stessi stati.
 
-## 7.16  Fallback statico di prima classe
+## 7.16  Fallback statico di prima classe
 
 Con movimento ridotto, screen reader attivo o degrado termico, gli stessi stati si comunicano senza alcun movimento: l'anello resta fermo sul valore alto (chi parla è l'unica presenza cerchiata), il glifo di una voce mutata resta acceso mentre parla, il re-incastro diventa istantaneo. Nessuno stato dipende dall'animazione per esistere: l'animazione ne è la resa continua, non la definizione.
 
-## 7.17  Sul palco, microfono spento: un disco, non un colore <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 002</span>
+## 7.17  Sul palco, microfono spento: un disco, non un colore <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 002</span>
 
 Si sale sempre a microfono spento (D-007), quindi è lo stato più comune sul palco. Si segna con un disco da 28 dp o più all'angolo in basso a destra della sagoma, con un microfono barrato; le tinte e le iniziali restano al 100%. Si distingue dalla voce mutata (§7.9: desaturata, altoparlante barrato) e dalla bloccata (§7.10: neutra, cerchio barrato) anche in scala di grigi, perché cambiano forma e glifo, non solo colore. La mia sagoma ha il disco chiaro (azione chiara) e le altre scuro: fra più dischi trovo il mio. Per me l'azione «Accendi il microfono» è piena e sta nella metà bassa; a microfono acceso il segno scompare e l'azione diventa «Spegni». Chi è nel pubblico vede «Sali sul palco» come azione piena e, se il palco è pieno, «Mettiti in coda» (beta). Un ascoltatore che vuole salire rivede l'avviso su voce e testo, dà il consenso e sale a microfono spento (D-024); se rifiuta torna com'era, senza messaggi. Il palco vuoto dice «Il palco è libero. Puoi salire quando vuoi.»: nessun conto, nessuna sedia vuota. Suono e vibrazione: <span style="font-family:'IBM Plex Mono',monospace;font-size:10pt">design/handoff/002/suono-e-vibrazione.md</span>.
 
-## 7.18  Chi mi sente adesso, la parola <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 002</span>
+## 7.18  Chi mi sente adesso, la parola <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 002</span>
 
 Nel sotto-DEN una fascia sta sempre fra il palco e le azioni e dice a chi parlo: *a filo* (bordo sottile, nessun riempimento, il palco in una cornice) se parlo al mio gruppo di otto; *piena* (azione chiara) e senza cornice se ho la parola e parlo a tutto il DEN. La fascia non è un avviso che sparisce: se dopo trenta secondi una persona può dimenticarsene, il design non ha funzionato. Chi ha la parola porta una tacca sotto la sagoma; il segnale della parola ricevuta arriva a tutti e otto nello stesso istante, programmato dal server e non sul tempo di arrivo, con la forza del microfono acceso. Con «Parla solo al gruppo» la parola resta (tacca e frase lo dicono) ma fascia e cornice tornano a filo. La cornice sta fuori dalla scatola che il layout passa al palco, nel margine dello schermo (sporge di 8 dp): non riduce la larghezza disponibile. A 360 dp otto presenze a 88 chiedono 316 su 320 e non c'è niente da cedere. La parola revocata è una frase di fatto, senza colore. Sono funzioni, non status: la tacca è l'unico segno e non porta titolo.
 
-## 7.19  Barra e scheda accolgono funzioni nuove <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 002</span>
+## 7.19  Barra e scheda accolgono funzioni nuove <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· task 002</span>
 
 Barra delle azioni: tre posti, un primario e due secondari; dalla quarta azione compare «Altro», che apre un foglio con le rimanenti. «Esci» e «Scendi dal palco» hanno un posto fisso, e il controllo del microfono sta sempre in uno dei tre posti: non finisce mai in un menu. Scheda di una persona: tre fisse (muta questa voce, blocca, segnala) e un gruppo sotto un filetto per le nuove, che cresce verso il basso e scorre. Valgono a 360 e a 744 dp senza cambiare numero di posti. Con testo grande scorre ciò che sta sopra le azioni (T11).
 
@@ -246,7 +252,7 @@ Barra delle azioni: tre posti, un primario e due secondari; dalla quarta azione 
 
 Quello che segue **non si costruisce in alpha**: nei DEN pubblici non ci sono amministratori, quindi nessuno può rimuovere nessuno. Esisterà con i DEN privati, e niente di ciò che si costruisce ora deve impedirlo.
 
-## 7.10 bis  Rimosso da un DEN — la memoria è della stanza, non mia <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· beta · da Fase 2, 5j</span>
+## 7.10 bis  Rimosso da un DEN — la memoria è della stanza, non mia <span style="font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:400;color:#5F5A54">· beta · da Fase 2, 5j</span>
 
 In un DEN privato, chi lo ha aperto potrà rimuovermi. Nel momento in cui succede la stanza si chiude e resta una frase ferma — *“Non sei più in <span style="font-style:normal">Fra due turni</span>. Non puoi rientrare.”* — senza motivo inventato, senza dialogo di conferma, senza appello: **il motivo non lo abbiamo e non lo chiediamo**, e un appello in alpha sarebbe una promessa che nessuno può mantenere. L'uscita è hairline, non azione chiara: qui l'app potrebbe riportarmi in elenco da sola, quindi non le serve un colore per chiedermelo (regola 1).
 
@@ -254,12 +260,12 @@ In elenco la riga **resta, spenta e inerte**, con il marcatore <span style="font
 
 ## Cosa resta aperto — e va deciso su un telefono vero
 
-1.  **Il ritaglio delle sagome su volti reali.** Se taglia mento o fronte: asimmetria a ±5%, nessun raggio sotto 46%.
-2.  **Il glifo della voce mutata che parla a 375 pt e 20% di luminosità.** Se sparisce, si ingrandisce da 28 a 32 pt — non si colora: la tinta è occupata.
-3.  **Il tetto di luminanza sulle immagini** provato su una foto molto chiara e una molto scura. Se una foto scura diventa illeggibile, il velo va calcolato sulla luminanza media dell'immagine: più codice, da sapere prima.
-4.  **Otto persone su un 360 dp reale.** Tre a 88 in fila lasciano 4 dp di margine: se sul telefono l'anello del bordo esterno tocca comunque il vuoto laterale, il fondo scende a 86 — non si stringe la distanza fra i centri, che è ciò che protegge il segnale.
-5.  **Il respiro dell'anello con campioni veri a 500 ms.** Un rilascio di 600 ms è calcolato, non visto: su rete instabile i campioni arrivano in ritardo e il respiro può risultare a scatti. Se accade, il rilascio sale (non scende), o il canale lento si spegne — il veloce resta e dice la stessa cosa.
-6.  **Il DEN vuoto a 208 pt.** Una presenza sola molto grande può leggersi come generosa o come pomposa. È la schermata che vedrà quasi ogni tester.
-7.  **Che lavoro resta al colore** (§8.5) quando le immagini diventano dominanti: sul palco la tinta perde il suo compito e sopravvive solo nel ripiego. Il candidato è la stanza, non la persona.
-8.  **In v1 chi ha bisogno di leggere non ha niente.** Rinviare i sottotitoli è un costo, non un pareggio: va detto agli invitati dell'alpha, non scoperto dai loro silenzi. Da verificare che la fascia riservata (Fase 2, 5i) basti davvero ad accoglierli poi senza rifare la stanza.
-9.  **L'effimero si dice in tre punti, non in stanza.** L'avviso su voce e testo sta nell'onboarding, nel consenso a parlare e in fondo alle impostazioni; la stanza non porta marcatori. Da verificare con i tester che basti averlo letto lì.
+1. **Il ritaglio delle sagome su volti reali.** Se taglia mento o fronte: asimmetria a ±5%, nessun raggio sotto 46%.
+2. **Il glifo della voce mutata che parla a 375 pt e 20% di luminosità.** Se sparisce, si ingrandisce da 28 a 32 pt — non si colora: la tinta è occupata.
+3. **Il tetto di luminanza sulle immagini** provato su una foto molto chiara e una molto scura. Se una foto scura diventa illeggibile, il velo va calcolato sulla luminanza media dell'immagine: più codice, da sapere prima.
+4. **Otto persone su un 360 dp reale.** Tre a 88 in fila lasciano 4 dp di margine: se sul telefono l'anello del bordo esterno tocca comunque il vuoto laterale, il fondo scende a 86 — non si stringe la distanza fra i centri, che è ciò che protegge il segnale.
+5. **Il respiro dell'anello con campioni veri a 500 ms.** Un rilascio di 600 ms è calcolato, non visto: su rete instabile i campioni arrivano in ritardo e il respiro può risultare a scatti. Se accade, il rilascio sale (non scende), o il canale lento si spegne — il veloce resta e dice la stessa cosa.
+6. **Il DEN vuoto a 208 pt.** Una presenza sola molto grande può leggersi come generosa o come pomposa. È la schermata che vedrà quasi ogni tester.
+7. **Che lavoro resta al colore** (§8.5) quando le immagini diventano dominanti: sul palco la tinta perde il suo compito e sopravvive solo nel ripiego. Il candidato è la stanza, non la persona.
+8. **In v1 chi ha bisogno di leggere non ha niente.** Rinviare i sottotitoli è un costo, non un pareggio: va detto agli invitati dell'alpha, non scoperto dai loro silenzi. Da verificare che la fascia riservata (Fase 2, 5i) basti davvero ad accoglierli poi senza rifare la stanza.
+9. **L'effimero si dice in tre punti, non in stanza.** L'avviso su voce e testo sta nell'onboarding, nel consenso a parlare e in fondo alle impostazioni; la stanza non porta marcatori. Da verificare con i tester che basti averlo letto lì.

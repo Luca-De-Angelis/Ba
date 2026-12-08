@@ -9,12 +9,14 @@ import 'package:ba/design_system/conferma_revoca.dart';
 import 'package:ba/design_system/pagina_autorizzazioni.dart';
 import 'package:ba/design_system/interruttore_riga.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/riga_bloccata.dart';
 import 'package:ba/design_system/riga_coda.dart';
 import 'package:ba/design_system/riga_persona.dart';
 import 'package:ba/design_system/riga_impostazione.dart';
 import 'package:ba/design_system/riga_valore.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import 'package:ba/prototipo/testi.dart';
 
 // Misure con il **font vero** (task 032c). I widget test, da soli, disegnano con Ahem, in cui ogni
 // lettera è larga quanto la taglia: «Scendi dal palco» a 14 vale 224 dp invece di 104, e «una riga»
@@ -427,7 +429,7 @@ void main() {
     // Nessun numero per lingua nel codice: la barra resta in riga finché ogni secondaria sta intera su
     // una riga. Qui si misura con il font vero, a 360 dp (riga di 320), e le soglie si stampano.
     const palcoIt = ['Accendi il microfono', 'Scendi dal palco', 'Esci', 'Impostazioni'];
-    const palcoDe = ['Mikrofon einschalten', 'Von der Bühne gehen', 'Verlassen', 'Einstellungen'];
+    const palcoDe = ['Mikrofon einschalten', 'Bühne verlassen', 'Verlassen', 'Einstellungen'];
 
     Widget barraDe(List<String> testi, {bool ascoltatore = false}) => BaBarraAzioni(
           azioni: [
@@ -463,7 +465,7 @@ void main() {
       return null;
     }
 
-    testWidgets('italiano: «Scendi dal palco» su una riga a 1,4 e a 1,5; si ripiega da circa 1,6 e non peggiora a 2,0', (tester) async {
+    testWidgets('italiano: «Scendi dal palco» su una riga a 1,4 e a 1,5; si ripiega da 1,55 (misurato) e non peggiora a 2,0', (tester) async {
       for (final scala in [1.4, 1.5]) {
         await tester.pumpWidget(_app(_barra(palcoIt), testo: scala));
         expect(_righe(tester, 'Scendi dal palco'), 1, reason: 'a $scala una riga');
@@ -476,6 +478,9 @@ void main() {
       expect(soglia, isNotNull);
       expect(soglia, greaterThan(1.5), reason: 'il design: in riga fino a 1,5');
       expect(soglia, lessThanOrEqualTo(1.7), reason: 'il design: ripiegata da 1,6');
+      // Misurato (task 040c): la stima del 040 ('in riga fino a circa 1,3, ripiegata da circa 1,4', 7,35 dp per carattere) è smentita:
+      // «Scendi dal palco» sta in riga fino a 1,50 e la barra si ripiega da 1,55.
+      expect(soglia, closeTo(1.55, 0.001), reason: 'la soglia italiana misurata');
       // A 2,0 non peggiora: in colonna, a tutta larghezza, nessuna parola spezzata, niente che sborda.
       await tester.pumpWidget(_app(_barra(palcoIt), testo: 2.0));
       expect(ripiegata(tester), isTrue);
@@ -488,7 +493,7 @@ void main() {
       expect(ripiegata(tester), isTrue, reason: 'a 1,4 in tedesco la barra è a colonna');
       final scendi = tester.getRect(find.byType(BaPillola).at(1));
       final utile = scendi.width - 2 * BaSpazioTokens.m - 2;
-      for (final parola in 'Von der Bühne gehen'.split(' ')) {
+      for (final parola in 'Bühne verlassen'.split(' ')) {
         expect(_larghezzaTesto(parola, BaTestoTokens.azione, scala: 1.4), lessThanOrEqualTo(utile), reason: parola);
       }
       final barra = tester.getRect(find.byType(BaBarraAzioni));
@@ -502,6 +507,13 @@ void main() {
       expect(de, isNotNull);
       expect(de, lessThan(it!), reason: 'la soglia dipende dalla lingua: nessun numero fisso');
       expect(de, lessThanOrEqualTo(1.3), reason: 'il design: da 1,2 circa');
+      // Misurato (task 040c) con «Bühne verlassen»: ripiegata da 1,2 (in riga fino a 1,15), come stima il 040. A 1,0 sta in
+      // riga (con la vecchia stringa, più lunga, era già ripiegata: A89).
+      expect(de, closeTo(1.2, 0.001), reason: 'la soglia tedesca misurata');
+      await tester.pumpWidget(_app(barraDe(palcoDe), testo: 1.0));
+      expect(ripiegata(tester), isFalse, reason: 'a 1,0 il tedesco sta in riga (A89)');
+      await tester.pumpWidget(_app(barraDe(palcoDe), testo: 1.15));
+      expect(ripiegata(tester), isFalse, reason: 'a 1,15 il tedesco sta ancora in riga');
     });
 
     testWidgets('l\'ascoltatore (una sola secondaria, «Esci», e «Altro») non si ripiega mai, nemmeno a 2,0', (tester) async {
@@ -587,17 +599,21 @@ void main() {
     const casi = <(String, String, String, String)>[
       ('it · coda', 'In coda · entri a microfono spento', 'Esci dalla coda', 'it'),
       ('it · attesa', 'In attesa · ti avvisiamo quando arriva qualcuno', 'Esci dall’attesa', 'it'),
-      ('de · coda', 'In der Warteschlange · du trittst mit ausgeschaltetem Mikrofon ein', 'Warteschlange verlassen', 'de'),
-      ('de · attesa', 'Wartend · wir sagen dir Bescheid, wenn jemand kommt', 'Warten beenden', 'de'),
+      // Tedesco dal 040 (design/handoff/040/testi.md): lo stato corto (la frase sul microfono sta nell'introduzione) e
+      // l'uscita corta della riga (coda.esci.riga «Verlassen»; attesa.esci «Warten beenden»).
+      ('de · coda', 'In der Warteschlange', 'Verlassen', 'de'),
+      ('de · attesa', 'Wartend', 'Warten beenden', 'de'),
     ];
-    // Righe misurate (stato, uscita) per caso e scala; il nome sta sempre su una riga e l'uscita sempre
-    // **a capo, sotto il nome**: a 360 dp lo stato più corto («In coda · entri a microfono spento», 210 dp a
-    // testo 1,0) più l'uscita (151) e lo spazio (12) non entrano in 320.
-    const righe = <String, (int, int)>{
-      'it · coda|1.0': (1, 1), 'it · coda|1.3': (1, 1), 'it · coda|2.0': (2, 1),
-      'it · attesa|1.0': (1, 1), 'it · attesa|1.3': (2, 1), 'it · attesa|2.0': (2, 1),
-      'de · coda|1.0': (2, 1), 'de · coda|1.3': (2, 1), 'de · coda|2.0': (4, 2),
-      'de · attesa|1.0': (2, 1), 'de · attesa|1.3': (2, 1), 'de · attesa|2.0': (3, 1),
+    // Righe misurate (stato, uscita, uscita sotto?) per caso e scala; il nome sta sempre su una riga. In italiano
+    // (stati lunghi) l'uscita va sempre **a capo, sotto**: lo stato più corto («In coda · entri a microfono spento»,
+    // 210 dp a testo 1,0) più l'uscita (151) e lo spazio (12) non entrano in 320. In tedesco, dal 040 (stato e
+    // uscita corti), lo stato e l'uscita stanno su **una riga ciascuno a ogni taglia**, e a 1,0 l'uscita sta ancora
+    // **accanto** (il layout è un Wrap: va a capo solo se non entra); la pillola più alta è 61 dp (a 2,0).
+    const righe = <String, (int, int, bool)>{
+      'it · coda|1.0': (1, 1, true), 'it · coda|1.3': (1, 1, true), 'it · coda|2.0': (2, 1, true),
+      'it · attesa|1.0': (1, 1, true), 'it · attesa|1.3': (2, 1, true), 'it · attesa|2.0': (2, 1, true),
+      'de · coda|1.0': (1, 1, false), 'de · coda|1.3': (1, 1, true), 'de · coda|2.0': (1, 1, true),
+      'de · attesa|1.0': (1, 1, false), 'de · attesa|1.3': (1, 1, true), 'de · attesa|2.0': (1, 1, true),
     };
 
     /// La parola più lunga di [testo] sta nella larghezza che il testo ha davvero (altrimenti è spezzata).
@@ -629,7 +645,8 @@ void main() {
           final u = tester.getRect(find.text(uscita));
           final pillola = tester.getRect(find.widgetWithText(BaPillola, uscita));
           final attesoRighe = righe['$etichetta|$scala']!;
-          expect(pillola.top, greaterThanOrEqualTo(s.bottom - 0.5), reason: "l'uscita va a capo sotto il nome e lo stato");
+          expect(pillola.top >= s.bottom - 0.5, attesoRighe.$3, reason: "l'uscita sotto il nome e lo stato, '$etichetta' a testo $scala");
+          if (!attesoRighe.$3) expect(pillola.left, greaterThanOrEqualTo(s.right + BaSpazioTokens.m - 0.5), reason: "accanto: a destra dello stato, con lo spazio");
           expect(_righe(tester, nome), 1);
           expect(_righe(tester, stato), attesoRighe.$1);
           expect(_righe(tester, uscita), attesoRighe.$2);
@@ -640,6 +657,90 @@ void main() {
           expect(u.right, lessThanOrEqualTo(riga.right + 0.01));
           expect(pillola.right, lessThanOrEqualTo(riga.right + 0.01));
           expect(pillola.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+        });
+      }
+    }
+    // L'introduzione del foglio «Le tue code e attese» (code.intro, 040): la frase sul microfono sta qui, non nella riga.
+    for (final (lingua, intro) in const [
+      ('it', 'Ti avvisiamo quando tocca a te. Entri a microfono spento.'),
+      ('de', 'Wir sagen dir Bescheid, wenn du dran bist. Du trittst mit ausgeschaltetem Mikrofon ein.'),
+    ]) {
+      for (final scala in [1.0, 1.3, 2.0]) {
+        test('l\x27introduzione, $lingua a testo $scala: nessuna parola supera la colonna', () {
+          const colonna = 360 - 2 * BaSpazioTokens.margineSchermo;
+          for (final parola in intro.split(' ')) {
+            expect(_larghezzaTesto(parola, BaTestoTokens.corpo, scala: scala), lessThanOrEqualTo(colonna), reason: parola);
+          }
+        });
+      }
+    }
+  });
+
+  group('BaRigaBloccata a 360 dp con il font vero: i tre stati, it e de, testo 1,0 / 1,3 / 2,0 (task 040c)', () {
+    // I testi sono quelli del 040 (changelog punto 7, GLOSSARY «Sblocco in corso» e «Sblocco fatto»): in italiano «Sblocco in
+    // corso» e «✓ Sblocco fatto», in tedesco «Wird entsperrt» e «✓ Entsperrt». Il layout misurato: da che testo la voce
+    // va sotto il nome e quante righe fa; nessun `if` salta il controllo.
+    const casi = <(String, BaStatoRigaBloccata, String, String, String)>[
+      ('it · bloccata', BaStatoRigaBloccata.bloccata, 'Sblocca', 'Dario V.', 'dal 12 aprile'),
+      ('it · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Sblocco in corso', 'Dario V.', 'dal 12 aprile'),
+      ('it · fatto', BaStatoRigaBloccata.sbloccata, '✓ Sblocco fatto', 'Dario V.', 'dal 12 aprile'),
+      ('de · bloccata', BaStatoRigaBloccata.bloccata, 'Entsperren', 'Dario V.', 'seit 12. April'),
+      ('de · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Wird entsperrt', 'Dario V.', 'seit 12. April'),
+      ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'seit 12. April'),
+    ];
+    // (la voce sta sotto il nome?, righe della voce) per caso e scala: valori misurati.
+    // Misurato: a 1,0 la voce sta già sotto il nome in quasi tutti i casi (la data è in mono, larga: «DAL 12 APRILE»), non accanto
+    // fino a 1,2 come nello schermo del design (data in corpo normale); l'unico accanto è «✓ Entsperrt» in tedesco. Ogni voce
+    // sta su una riga, a ogni taglia: nessuna parola spezzata.
+    const attese = <String, (bool, int)>{
+      'it · bloccata|1.0': (true, 1), 'it · bloccata|1.3': (true, 1), 'it · bloccata|2.0': (true, 1),
+      'it · in corso|1.0': (true, 1), 'it · in corso|1.3': (true, 1), 'it · in corso|2.0': (true, 1),
+      'it · fatto|1.0': (true, 1), 'it · fatto|1.3': (true, 1), 'it · fatto|2.0': (true, 1),
+      'de · bloccata|1.0': (true, 1), 'de · bloccata|1.3': (true, 1), 'de · bloccata|2.0': (true, 1),
+      'de · in corso|1.0': (true, 1), 'de · in corso|1.3': (true, 1), 'de · in corso|2.0': (true, 1),
+      'de · fatto|1.0': (false, 1), 'de · fatto|1.3': (true, 1), 'de · fatto|2.0': (true, 1),
+    };
+
+    Widget app(Widget riga, {required double testo}) => Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(size: const Size(360, 800), textScaler: TextScaler.linear(testo)),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(width: BaLayoutTokens.larghezzaColonna(360), child: SingleChildScrollView(child: riga)),
+            ),
+          ),
+        );
+
+    for (final (etichetta, stato, voce, nome, data) in casi) {
+      for (final scala in [1.0, 1.3, 2.0]) {
+        testWidgets('$etichetta a testo $scala', (tester) async {
+          await tester.pumpWidget(app(
+            BaRigaBloccata(
+              nome: nome,
+              iniziali: 'DV',
+              data: data,
+              stato: stato,
+              sbloccaTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.bloccata).$3,
+              sbloccoInCorsoTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.sbloccoInCorso).$3,
+              sbloccoFattoTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.sbloccata).$3,
+              onSblocca: () {},
+            ),
+            testo: scala,
+          ));
+          expect(tester.takeException(), isNull);
+          final riga = tester.getRect(find.byType(BaRigaBloccata));
+          final n = tester.getRect(find.text(nome));
+          final v = tester.getRect(find.text(voce));
+          final sotto = v.top >= n.bottom - 0.5;
+          expect(v.right, lessThanOrEqualTo(riga.right + 0.01), reason: 'la voce non esce dalla riga');
+          expect(n.right, lessThanOrEqualTo(riga.right + 0.01));
+          final p = tester.renderObject<RenderParagraph>(find.text(voce));
+          final lunga = voce.split(' ').reduce((a, b) => a.length >= b.length ? a : b);
+          expect(tester.getRect(find.text(voce)).width, greaterThanOrEqualTo(_larghezzaTesto(lunga, p.text.style!, scala: p.textScaler.scale(1)) - 0.5), reason: '«$lunga» non va spezzata');
+          final atteso = attese['$etichetta|$scala']!;
+          expect(sotto, atteso.$1, reason: 'sotto il nome, $etichetta a testo $scala');
+          expect(_righe(tester, voce), atteso.$2, reason: 'righe della voce, $etichetta a testo $scala');
         });
       }
     }
@@ -702,7 +803,7 @@ void main() {
       'conferma foglio B it|1.3': ([1, 2, 1, 3, 1, 1], false),
       'pagina con it|2.0': ([2, 3, 3, 3, 1], false),
       'pagina senza it|2.0': ([2, 2, 2], false),
-      'conferma pagina it|2.0': ([3, 4, 6, 4, 2, 1], true),
+      'conferma pagina it|2.0': ([2, 4, 6, 4, 2, 1], true),
       'conferma foglio A it|2.0': ([2, 4, 4, 5, 2, 1], true),
       'conferma foglio B it|2.0': ([2, 4, 2, 5, 2, 1], true),
       'pagina con de|1.0': ([1, 2, 2, 2, 1], false),
@@ -715,20 +816,25 @@ void main() {
       'conferma pagina de|1.3': ([1, 3, 4, 3, 1, 1], false),
       'conferma foglio A de|1.3': ([1, 3, 3, 3, 1, 1], false),
       'conferma foglio B de|1.3': ([1, 3, 1, 3, 1, 1], false),
-      'pagina con de|2.0': ([2, 3, 3, 3, 1], true),
+      'pagina con de|2.0': ([2, 3, 3, 3, 1], false),
       'pagina senza de|2.0': ([2, 3, 2], false),
       'conferma pagina de|2.0': ([2, 4, 7, 5, 2, 1], true),
       'conferma foglio A de|2.0': ([2, 4, 5, 5, 2, 1], true),
       'conferma foglio B de|2.0': ([2, 4, 2, 5, 2, 1], true),
     };
 
-    // I casi in cui il titolo del chiamante (stile di `TitoloPagina`) ha una parola più larga della colonna e va a
-    // capo a metà parola: è del titolo del prototipo, non del componente (il design non lo prevede a testo 2,0).
-    const titoloSpezzato = <String>{'it|2.0'};
+    // I casi in cui il titolo del chiamante (come lo disegna `TitoloPagina`: stile stanza, taglia `BaScalaTokens.titolo`)
+    // ha una parola più larga della colonna e va a capo a metà parola. Con il tetto a 1,6 (task 040c) **nessuno**: prima
+    // del tetto, a 2,0, «l'autorizzazione?» (336,9 dp) in italiano e «Berechtigungen» (331,5 dp) in tedesco, contro 320.
+    const titoloSpezzato = <String>{};
 
-    // Come sopra, per il titolo «Autorizzazioni» / «Berechtigungen» della pagina (con e senza). Misurato: «Autorizzazioni»
-    // sta sempre (289,4 dp a 2,0, colonna 320); «Berechtigungen» a 2,0 no (331,5 dp contro 320).
-    const titoloPaginaSpezzato = <String>{'de|2.0'};
+    // Come sopra, per il titolo «Autorizzazioni» / «Berechtigungen» della pagina (con e senza).
+    const titoloPaginaSpezzato = <String>{};
+
+    /// Il titolo del chiamante, come lo disegna il prototipo: lo stile stanza e la taglia dei titoli, ferma a 1,6.
+    Widget titoloDelChiamante(String testo) => Builder(
+          builder: (c) => Text(testo, textScaler: TextScaler.linear(BaScalaTokens.titolo(c)), style: BaTestoTokens.stanza),
+        );
 
     /// Il titolo va a capo a metà parola: la sua larghezza è minore di quella della parola più lunga.
     bool titoloASpezzato(WidgetTester tester, String titolo) {
@@ -749,7 +855,7 @@ void main() {
 
     Widget app(Widget figlio) => WidgetsApp(
           color: BaColorTokens.fondoApp,
-          pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          pageRouteBuilder: <X>(settings, builder) => PageRouteBuilder<X>(
             settings: settings,
             pageBuilder: (context, _, _) => builder(context),
           ),
@@ -789,7 +895,7 @@ void main() {
         testWidgets('$lingua, testo $scala: la pagina con l\'autorizzazione', (tester) async {
           vista(tester, scala);
           await tester.pumpWidget(app(BaPaginaAutorizzazioni.con(
-            titolo: Text(t.titolo, style: BaTestoTokens.stanza),
+            titolo: titoloDelChiamante(t.titolo),
             marcatore: t.marcatore,
             rigaTitolo: t.rigaTitolo,
             riepilogo: t.riepilogo,
@@ -808,7 +914,7 @@ void main() {
         testWidgets('$lingua, testo $scala: la pagina senza autorizzazione (nessun tasto)', (tester) async {
           vista(tester, scala);
           await tester.pumpWidget(app(BaPaginaAutorizzazioni.senza(
-            titolo: Text(t.titolo, style: BaTestoTokens.stanza),
+            titolo: titoloDelChiamante(t.titolo),
             marcatore: t.marcatore,
             rigaTitolo: t.rigaTitolo,
             riepilogo: t.nonData,
@@ -825,7 +931,7 @@ void main() {
         testWidgets('$lingua, testo $scala: la conferma come pagina', (tester) async {
           vista(tester, scala);
           await tester.pumpWidget(app(BaConfermaRevoca.pagina(
-            titolo: Text(t.titoloRevoca, style: BaTestoTokens.stanza),
+            titolo: titoloDelChiamante(t.titoloRevoca),
             paragrafi: [t.rv1, t.rv2],
             paragrafiMinori: [t.rv3],
             revocaTesto: t.revocaL,
@@ -869,5 +975,110 @@ void main() {
         }
       }
     }
+  });
+  group('tutti i titoli a 360 dp con il font vero, testo 1,0 / 1,3 / 2,0, con il tetto 1,6 (task 040c)', () {
+    // I titoli del prototipo (italiano, `T`) e i tedeschi delle tabelle dei testi (037, 039, 040), misurati negli
+    // stili dei tre titoli (foglio 20, stanza 22, titoloSchermata 28). Ogni parola deve stare nei 320 dp della colonna
+    // alla taglia che il titolo ha davvero: `BaScalaTokens.titolo` = la taglia del testo, ferma a 1,6.
+    const den = 'Radio insonni', chi = 'Marta B.', nome = 'Marta B.';
+    final titoli = <String>[
+      T.emailTitolo,
+      T.codiceTitolo,
+      T.onboardingTitolo,
+      T.terminiTitolo,
+      T.nicknameTitolo,
+      T.elencoTitolo,
+      T.paAvvisoTitolo,
+      T.paAvvisoCreaTitolo,
+      T.paNumeroTitolo,
+      T.paCodiceTitolo,
+      T.paConsensoTitolo,
+      T.impostazioniTitolo,
+      T.autorizzazioniTitolo,
+      T.revocaTitolo,
+      T.vuoiParlareTitolo,
+      T.bloccateTitolo,
+      T.ingressoTitolo,
+      T.aspettaTitolo,
+      T.codeTitolo,
+      T.tettoTitolo,
+      T.codaPienaTitolo,
+      T.creaTipoTitolo,
+      T.creaNomeTitolo,
+      T.creaQuandoTitolo,
+      T.creaDettagliTitolo,
+      T.creaInvitatiTitolo,
+      T.creaRiepilogoTitolo,
+      T.nonCreatoTitolo,
+      T.gestisciTitolo,
+      T.terminaTitolo,
+      T.micFaseTitolo,
+      T.chiusoTitolo,
+      T.sospesoTitolo,
+      T.linkTitolo,
+      T.rubricaTitolo,
+      T.invitoScadutoTitolo,
+      T.invitoAnnullatoTitolo,
+      T.simulazioniTitolo,
+      T.temiTitolo,
+      T.lingueTitolo,
+      T.disponibileTitolo,
+      T.disponibileConfermaTitolo,
+      T.avvisiTitolo,
+      T.avvisiSpentiTitolo,
+      T.posRichiestaTitolo,
+      T.viciniTitolo,
+      T.turnoScadutoTitolo(den),
+      T.passaTitolo(den),
+      T.richiamoTitolo(chi, den),
+      T.rimuoviTitolo(nome),
+      T.avvisareTitolo(nome),
+      T.invitoTitolo(chi, den),
+      T.invitaATitolo(nome, den),
+      T.creaDenPerInvitareTitolo(nome),
+      T.avvisoTitolo(den),
+      'Berechtigungen',
+      'Erlaubnis widerrufen?',
+      'Deine Warteschlangen und Wartelisten',
+      'Du hast viele Warteschlangen offen',
+      'Dein Zug in Radio insonni ist abgelaufen',
+      'In die Warteliste',
+      'Schulter an Schulter (Vorschlag)',
+    ];
+    // Il titolo di una pagina o di un foglio può essere qualunque (stanza 22 e foglio 20); i titoli a 28 sono solo quelli
+    // della copertura dell'account (`BaSchermataCopertura`) e della pagina d'arrivo di un invito (`fuori_app`).
+    final titoliA28 = <String>[T.chiusoTitolo, T.sospesoTitolo, T.revisioneTitolo, T.invitoTitolo(chi, den), T.invitoScadutoTitolo, T.invitoAnnullatoTitolo];
+    final stili = {
+      'foglio': (BaTestoTokens.foglio, titoli),
+      'stanza': (BaTestoTokens.stanza, titoli),
+      'titoloSchermata': (BaTestoTokens.titoloSchermata, titoliA28),
+    };
+    const colonna = 360 - 2 * BaSpazioTokens.margineSchermo;
+    // I titoli con una parola più larga della colonna: valore misurato, nessun `if`.
+    const spezzati = <String>{};
+
+    for (final scala in [1.0, 1.3, 2.0]) {
+      test('a testo $scala nessuna parola di nessun titolo supera la colonna', () {
+        final taglia = BaScalaTokens.maxTitolo < scala ? BaScalaTokens.maxTitolo : scala;
+        final fuori = <String>{};
+        for (final MapEntry(key: nomeStile, value: (stile, elenco)) in stili.entries) {
+          for (final t in elenco) {
+            for (final parola in t.split(' ')) {
+              final w = _larghezzaTesto(parola, stile, scala: taglia);
+              if (w > colonna) fuori.add('$nomeStile|$parola');
+            }
+          }
+        }
+        expect(fuori, spezzati, reason: 'a testo $scala');
+      });
+    }
+
+    test('a 2,0 il titolo si ferma a 1,6: la taglia dei titoli', () {
+      expect(BaScalaTokens.maxTitolo, 1.6);
+      expect(_larghezzaTesto('Berechtigungen', BaTestoTokens.stanza, scala: 1.6), lessThanOrEqualTo(colonna));
+      expect(_larghezzaTesto('Berechtigungen', BaTestoTokens.stanza, scala: 2.0), greaterThan(colonna), reason: 'senza il tetto si spezzerebbe');
+      expect(_larghezzaTesto('l’autorizzazione?', BaTestoTokens.stanza, scala: 1.6), lessThanOrEqualTo(colonna));
+      expect(_larghezzaTesto('l’autorizzazione?', BaTestoTokens.stanza, scala: 2.0), greaterThan(colonna), reason: 'senza il tetto si spezzerebbe');
+    });
   });
 }

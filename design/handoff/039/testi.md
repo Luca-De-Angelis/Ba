@@ -1,4 +1,4 @@
-# Task 039 — Tabella dei testi nuovi
+# Task 039 — Tabella dei testi nuovi (aggiornata dal 040)
 
 `{DEN}` è il nome del DEN. Le righe «(proposta)» sono nomi provvisori di Andrea.
 
@@ -14,10 +14,11 @@
 | `attesa.uscita.frase` | Hai lasciato l’attesa di {DEN}. | Du hast das Warten auf {DEN} beendet. | Stanza dopo l’uscita (A4) |
 | `coda.stato` | In coda | In der Warteschlange | Riga di «Le tue code e attese» (K1) |
 | `coda.esci` | Esci dalla coda | Warteschlange verlassen | Riga (K1), avviso (N1, N3, N5) |
+| `coda.esci.riga` | Esci dalla coda | Verlassen | Riga di «Le tue code e attese» (K1): l’uscita corta, sotto il nome e lo stato |
 | `code.titolo` | Le tue code e attese | Deine Warteschlangen und Wartelisten | Titolo del foglio (K1) |
-| `code.intro` | Ti avvisiamo quando tocca a te. Intanto puoi fare altro. | Wir sagen dir Bescheid, wenn du dran bist. Du kannst derweil etwas anderes tun. | Foglio (K1) |
-| `code.riga.coda` | In coda · entri a microfono spento | In der Warteschlange · du trittst mit ausgeschaltetem Mikrofon ein | Riga (K1) |
-| `code.riga.attesa` | In attesa · ti avvisiamo quando arriva qualcuno | Wartend · wir sagen dir Bescheid, wenn jemand kommt | Riga (K1) |
+| `code.intro` | Ti avvisiamo quando tocca a te. Entri a microfono spento. | Wir sagen dir Bescheid, wenn du dran bist. Du trittst mit ausgeschaltetem Mikrofon ein. | Foglio (K1) |
+| `code.riga.coda` | In coda | In der Warteschlange | Riga (K1) |
+| `code.riga.attesa` | In attesa | Wartend | Riga (K1) |
 | `code.vuota.frase` | Non aspetti nessun DEN. Da un DEN pieno puoi metterti in coda, da uno vuoto in attesa. | Du wartest auf keinen DEN. Bei einem vollen DEN kannst du dich anstellen, bei einem leeren warten. | Foglio senza code (K1 bis) |
 | `tetto.titolo` | Hai molte code aperte | Du hast viele Warteschlangen offen | Foglio al raggiungimento del tetto (K1 ter) |
 | `tetto.frase` | Per aspettare un altro DEN, esci prima da una delle tue code o attese. | Um auf einen weiteren DEN zu warten, verlasse zuerst eine deiner Warteschlangen oder Wartelisten. | Foglio al tetto (K1 ter): non mostra il numero |
