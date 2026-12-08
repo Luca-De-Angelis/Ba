@@ -675,29 +675,29 @@ void main() {
     }
   });
 
-  group('BaRigaBloccata a 360 dp con il font vero: i tre stati, it e de, testo 1,0 / 1,3 / 2,0 (task 040c)', () {
+  group('BaRigaBloccata a 360 dp con il font vero: i tre stati, it e de, testo 1,0 / 1,2 / 1,3 / 2,0 (task 040c, 041)', () {
     // I testi sono quelli del 040 (changelog punto 7, GLOSSARY «Sblocco in corso» e «Sblocco fatto»): in italiano «Sblocco in
     // corso» e «✓ Sblocco fatto», in tedesco «Wird entsperrt» e «✓ Entsperrt». Il layout misurato: da che testo la voce
     // va sotto il nome e quante righe fa; nessun `if` salta il controllo.
     const casi = <(String, BaStatoRigaBloccata, String, String, String)>[
-      ('it · bloccata', BaStatoRigaBloccata.bloccata, 'Sblocca', 'Dario V.', 'dal 12 aprile'),
-      ('it · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Sblocco in corso', 'Dario V.', 'dal 12 aprile'),
-      ('it · fatto', BaStatoRigaBloccata.sbloccata, '✓ Sblocco fatto', 'Dario V.', 'dal 12 aprile'),
-      ('de · bloccata', BaStatoRigaBloccata.bloccata, 'Entsperren', 'Dario V.', 'seit 12. April'),
-      ('de · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Wird entsperrt', 'Dario V.', 'seit 12. April'),
-      ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'seit 12. April'),
+      ('it · bloccata', BaStatoRigaBloccata.bloccata, 'Sblocca', 'Dario V.', 'in aprile'),
+      ('it · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Sblocco in corso', 'Dario V.', 'in aprile'),
+      ('it · fatto', BaStatoRigaBloccata.sbloccata, '✓ Sblocco fatto', 'Dario V.', 'in aprile'),
+      ('de · bloccata', BaStatoRigaBloccata.bloccata, 'Entsperren', 'Dario V.', 'im April'),
+      ('de · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Wird entsperrt', 'Dario V.', 'im April'),
+      ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'im April'),
     ];
-    // (la voce sta sotto il nome?, righe della voce) per caso e scala: valori misurati.
-    // Misurato: a 1,0 la voce sta già sotto il nome in quasi tutti i casi (la data è in mono, larga: «DAL 12 APRILE»), non accanto
-    // fino a 1,2 come nello schermo del design (data in corpo normale); l'unico accanto è «✓ Entsperrt» in tedesco. Ogni voce
-    // sta su una riga, a ogni taglia: nessuna parola spezzata.
+    // (la voce sta sotto il nome e la data?, righe della voce) per caso e scala: valori MISURATI con il font vero (041, A124).
+    // La data è in sans 14 smorzato: **a 1,0 e a 1,2 la voce sta accanto** (a destra) in italiano e in tedesco, con nome, data e
+    // voce su una riga ciascuno (la voce più larga è «Sblocco in corso», 125,5 dp a 1,2, con il nome a 67,7: ci stanno in 320 dp);
+    // **da 1,3 sta sotto**, a ogni taglia. Nessuna parola spezzata. Prima, con la data in mono, la voce stava già sotto a 1,0.
     const attese = <String, (bool, int)>{
-      'it · bloccata|1.0': (true, 1), 'it · bloccata|1.3': (true, 1), 'it · bloccata|2.0': (true, 1),
-      'it · in corso|1.0': (true, 1), 'it · in corso|1.3': (true, 1), 'it · in corso|2.0': (true, 1),
-      'it · fatto|1.0': (true, 1), 'it · fatto|1.3': (true, 1), 'it · fatto|2.0': (true, 1),
-      'de · bloccata|1.0': (true, 1), 'de · bloccata|1.3': (true, 1), 'de · bloccata|2.0': (true, 1),
-      'de · in corso|1.0': (true, 1), 'de · in corso|1.3': (true, 1), 'de · in corso|2.0': (true, 1),
-      'de · fatto|1.0': (false, 1), 'de · fatto|1.3': (true, 1), 'de · fatto|2.0': (true, 1),
+      'it · bloccata|1.0': (false, 1), 'it · bloccata|1.2': (false, 1), 'it · bloccata|1.3': (true, 1), 'it · bloccata|2.0': (true, 1),
+      'it · in corso|1.0': (false, 1), 'it · in corso|1.2': (false, 1), 'it · in corso|1.3': (true, 1), 'it · in corso|2.0': (true, 1),
+      'it · fatto|1.0': (false, 1), 'it · fatto|1.2': (false, 1), 'it · fatto|1.3': (true, 1), 'it · fatto|2.0': (true, 1),
+      'de · bloccata|1.0': (false, 1), 'de · bloccata|1.2': (false, 1), 'de · bloccata|1.3': (true, 1), 'de · bloccata|2.0': (true, 1),
+      'de · in corso|1.0': (false, 1), 'de · in corso|1.2': (false, 1), 'de · in corso|1.3': (true, 1), 'de · in corso|2.0': (true, 1),
+      'de · fatto|1.0': (false, 1), 'de · fatto|1.2': (false, 1), 'de · fatto|1.3': (true, 1), 'de · fatto|2.0': (true, 1),
     };
 
     Widget app(Widget riga, {required double testo}) => Directionality(
@@ -712,7 +712,7 @@ void main() {
         );
 
     for (final (etichetta, stato, voce, nome, data) in casi) {
-      for (final scala in [1.0, 1.3, 2.0]) {
+      for (final scala in [1.0, 1.2, 1.3, 2.0]) {
         testWidgets('$etichetta a testo $scala', (tester) async {
           await tester.pumpWidget(app(
             BaRigaBloccata(
@@ -731,7 +731,8 @@ void main() {
           final riga = tester.getRect(find.byType(BaRigaBloccata));
           final n = tester.getRect(find.text(nome));
           final v = tester.getRect(find.text(voce));
-          final sotto = v.top >= n.bottom - 0.5;
+          final d = tester.getRect(find.text(data));
+          final sotto = v.top >= d.bottom - 0.5;
           expect(v.right, lessThanOrEqualTo(riga.right + 0.01), reason: 'la voce non esce dalla riga');
           expect(n.right, lessThanOrEqualTo(riga.right + 0.01));
           final p = tester.renderObject<RenderParagraph>(find.text(voce));
@@ -740,6 +741,8 @@ void main() {
           final atteso = attese['$etichetta|$scala']!;
           expect(sotto, atteso.$1, reason: 'sotto il nome, $etichetta a testo $scala');
           expect(_righe(tester, voce), atteso.$2, reason: 'righe della voce, $etichetta a testo $scala');
+          expect(_righe(tester, nome), 1, reason: 'il nome su una riga, $etichetta a testo $scala');
+          expect(_righe(tester, data), 1, reason: 'la data su una riga, $etichetta a testo $scala');
         });
       }
     }
