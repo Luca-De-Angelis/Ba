@@ -60,16 +60,28 @@ Finder _riquadro() => find.byWidgetPredicate((w) =>
 
 void main() {
   group('valido', () {
-    testWidgets('il titolo, la frase, «Entra» attiva e «Non ora» spenta', (tester) async {
+    testWidgets('il titolo, la frase, «Entra» e «Non ora» alla pari: attiva e attiva (041, A122, 030 I2)', (tester) async {
       _vista(tester);
       await tester.pumpWidget(_app(_valido()));
       expect(find.text('Invito di Marta a Cena senza fretta'), findsOneWidget);
       expect(find.text('Entri ad ascoltare.'), findsOneWidget);
       expect(_pillola(tester, 'Entra').variante, BaVariantePillola.attiva,
           reason: 'un invito non blocca niente e «Non ora» c\'è sempre (BaRegole 1): attiva, non chiara');
-      expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.spenta);
+      expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.attiva, reason: 'alla pari: è l\'app a offrire la scelta');
       expect(find.byType(BaPillola), findsNWidgets(2));
       expect(tester.widget<BaFoglioInvito>(find.byType(BaFoglioInvito)).stato, BaStatoInvito.valido);
+    });
+
+    testWidgets('«Non ora» si può portare alla spenta con una variante (il chiamante decide)', (tester) async {
+      _vista(tester);
+      await tester.pumpWidget(_app(BaFoglioInvito.valido(
+        titolo: 'Invito',
+        frase: 'Entri ad ascoltare.',
+        entra: _azione('Entra'),
+        nonOra: _azione('Non ora', variante: BaVariantePillola.spenta),
+      )));
+      expect(_pillola(tester, 'Entra').variante, BaVariantePillola.attiva);
+      expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.spenta);
     });
 
     testWidgets('«Entra» si può portare alla chiara con una variante', (tester) async {

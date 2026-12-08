@@ -146,6 +146,7 @@ void main() {
           stato.impostaPermessoRubrica(PermessoRubrica.nonChiesto);
           await tocca(tester, 'Dalla rubrica');
           await sale(tester);
+          allaPari(tester, 'Consenti l\'accesso', 'Non ora'); // 030 R1
           await nelFoglio(tester, 'Consenti l\'accesso');
           await sale(tester);
           expect(

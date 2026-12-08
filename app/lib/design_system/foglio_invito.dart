@@ -10,10 +10,10 @@
 // ipotesi) ma **l'interfaccia non mostra il numero di giorni**: il componente non lo
 // conosce. Tutti i testi arrivano dal chiamante.
 //
-// **Primarie** (task 033): «Entra» è **attiva** (a filetto), come l'invito di
-// `BaFoglio.invito`: un invito non blocca niente e «Non ora» c'è sempre (`BaRegole`
-// 1); il prototipo la mostra piena (chiara): **differenza da correggere nel
-// design**, e si cambia con `BaAzioneFoglio.variante`. «Ho capito» in scaduto e
+// **Alla pari** (task 041, A122, 030 I2): «Entra» e «Non ora» sono **`attiva` e `attiva`**:
+// è l'app a offrire la scelta e rifiutare vale quanto accettare (`BaRegole` 1; GLOSSARY
+// «Alla pari»). Un invito non blocca niente e «Non ora» c'è sempre. Il chiamante può
+// cambiare la variante di ognuna con `BaAzioneFoglio.variante`. «Ho capito» in scaduto e
 // annullato è **chiara**, come nel prototipo e in «La coda è piena adesso» (023a).
 //
 // Si compone con le facce che `BaFoglio` ha già (`invito` e `richiesta`): nessun
@@ -24,8 +24,13 @@
 import 'package:flutter/widgets.dart';
 
 import 'foglio.dart';
+import 'pillola.dart';
 
 enum BaStatoInvito { valido, scaduto, annullato }
+
+/// La stessa azione, a filetto (`attiva`) se il chiamante non ha scelto una variante: «Entra» e «Non ora» sono alla pari.
+BaAzioneFoglio _allaPari(BaAzioneFoglio a) =>
+    BaAzioneFoglio(testo: a.testo, semanticsLabel: a.semanticsLabel, onTap: a.onTap, variante: a.variante ?? BaVariantePillola.attiva);
 
 class BaFoglioInvito extends StatelessWidget {
   const BaFoglioInvito._({super.key, required this.stato, required this.foglio});
@@ -41,7 +46,7 @@ class BaFoglioInvito extends StatelessWidget {
   }) : this._(
           key: key,
           stato: BaStatoInvito.valido,
-          foglio: BaFoglio.invito(titolo: titolo, paragrafi: [frase], azioni: [entra, nonOra]),
+          foglio: BaFoglio.invito(titolo: titolo, paragrafi: [frase], azioni: [_allaPari(entra), _allaPari(nonOra)]),
         );
 
   /// L'invito è scaduto («Questo invito è scaduto», «Chiedi a Marta di invitarti
