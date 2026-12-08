@@ -178,7 +178,7 @@ void main() {
       expect(find.descendant(of: quando, matching: find.byType(Focus)), findsNothing);
       // Il campo del nome è il solo che si scrive.
       expect(find.byType(EditableText), findsOneWidget);
-      await tester.tap(find.text('Adesso'), warnIfMissed: false);
+      expect(find.ancestor(of: find.text('Adesso'), matching: find.byType(BaTouchable)), findsNothing, reason: 'nessuna area toccabile: toccarlo non fa niente');
       await tester.pump();
       expect(find.byType(EditableText), findsOneWidget);
     });

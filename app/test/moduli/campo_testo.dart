@@ -165,7 +165,9 @@ void main() {
       addTearDown(focus.dispose);
       await tester.pumpWidget(_app(_campo(focusNode: focus)));
       expect(focus.hasFocus, isFalse);
-      await tester.tap(find.text('EMAIL'), warnIfMissed: false); // l'etichetta non lo dà
+      await tester.tapAt(tester.getCenter(find.text('EMAIL'))); // l'etichetta non lo dà
+      await tester.pump();
+      expect(focus.hasFocus, isFalse, reason: "l'etichetta non dà il focus");
       await tester.tapAt(tester.getBottomLeft(find.byType(EditableText)) + const Offset(60, 8));
       await tester.pump();
       expect(focus.hasFocus, isTrue);
