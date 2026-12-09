@@ -7,7 +7,7 @@
 // D-027), 1,0 e 2,0 i due testi di sistema da provare (C6).
 //
 // Il design system non sa quale schermata viene dopo e non ha logica: qui, e solo
-// qui, i tocchi fanno da macchina a stati di prova («Sblocca» passa a «Sblocco in corso» e a «✓ Sblocco fatto»,
+// qui, i tocchi fanno da macchina a stati di prova («Sblocca» passa a «Sblocco in corso», a «✓ Sblocco fatto» e a «! Sblocco non riuscito» con «Riprova»,
 // «Richiedi revisione» a «Richiesta inviata»). L'account chiuso copre tutta la
 // schermata finta: si sceglie con il controllo «Account chiuso».
 import 'package:flutter/widgets.dart';
@@ -267,7 +267,11 @@ class _GalleriaStanzaElencoState extends State<GalleriaStanzaElenco> {
             sbloccaTesto: 'Sblocca',
             sbloccoInCorsoTesto: 'Sblocco in corso',
             sbloccoFattoTesto: '✓ Sblocco fatto',
+            sbloccoNonRiuscitoTesto: '! Sblocco non riuscito',
+            riprovaTesto: 'Riprova',
             onSblocca: () => setState(() => _sblocco = BaStatoRigaBloccata.sbloccoInCorso),
+            // Il nuovo tocco dopo l'errore: lo rimette «in corso» il chiamante (042, A127).
+            onRiprova: () => setState(() => _sblocco = BaStatoRigaBloccata.sbloccoInCorso),
           ),
           const BaRigaBloccata(
             nome: 'Giulio R.',

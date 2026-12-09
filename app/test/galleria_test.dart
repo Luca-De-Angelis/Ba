@@ -1073,6 +1073,17 @@ void main() {
       expect(find.text('Dario V.'), findsOneWidget, reason: 'sbloccata: la riga resta finché il chiamante non la toglie');
       expect(find.byType(BaRigaBloccata), findsNWidgets(2));
       expect(find.byType(BaPillola).evaluate().where((e) => (e.widget as BaPillola).testo == 'Sblocca').length, 1);
+      // 042, A127: lo stato di errore al posto della data, con «Riprova»; la persona resta bloccata; un nuovo tocco → «in corso».
+      await _tocca(tester, 'Dario V.: sbloccata');
+      expect(find.text('! Sblocco non riuscito'), findsOneWidget);
+      expect(find.text('in aprile'), findsNothing, reason: 'l’errore sostituisce la data');
+      expect(find.text('Dario V.'), findsOneWidget, reason: 'resta bloccata');
+      await tester.ensureVisible(find.text('Riprova'));
+      await tester.pump();
+      await tester.tap(find.text('Riprova'));
+      await tester.pump();
+      expect(find.text('Sblocco in corso'), findsOneWidget, reason: 'un nuovo tocco rimette «Sblocco in corso»');
+      expect(find.text('! Sblocco non riuscito'), findsNothing);
     });
 
     testWidgets('l\'account chiuso copre tutta la schermata: B1, B1 bis e B2, con una sola azione', (tester) async {

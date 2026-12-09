@@ -13,8 +13,10 @@
 // **Alla pari** (task 041, A122, 030 I2): «Entra» e «Non ora» sono **`attiva` e `attiva`**:
 // è l'app a offrire la scelta e rifiutare vale quanto accettare (`BaRegole` 1; GLOSSARY
 // «Alla pari»). Un invito non blocca niente e «Non ora» c'è sempre. Il chiamante può
-// cambiare la variante di ognuna con `BaAzioneFoglio.variante`. «Ho capito» in scaduto e
-// annullato è **chiara**, come nel prototipo e in «La coda è piena adesso» (023a).
+// cambiare la variante di ognuna con `BaAzioneFoglio.variante`. **«Ho capito»** in scaduto e
+// annullato è **`attiva`** (a filetto, task 042, A126): il foglio si chiude anche toccando fuori, quindi
+// il gesto non è obbligato; la chiara è solo dove la pagina non si supera senza il gesto (`BaRegole` 1).
+// Come in «La coda è piena adesso» (S1).
 //
 // Si compone con le facce che `BaFoglio` ha già (`invito` e `richiesta`): nessun
 // foglio nuovo, nessuna navigazione. La notifica a schermo bloccato (I1) è una
@@ -28,8 +30,9 @@ import 'pillola.dart';
 
 enum BaStatoInvito { valido, scaduto, annullato }
 
-/// La stessa azione, a filetto (`attiva`) se il chiamante non ha scelto una variante: «Entra» e «Non ora» sono alla pari.
-BaAzioneFoglio _allaPari(BaAzioneFoglio a) =>
+/// La stessa azione, a filetto (`attiva`) se il chiamante non ha scelto una variante: «Entra» e «Non ora» sono alla pari,
+/// e «Ho capito» (scaduto, annullato) è a filetto perché il foglio si chiude anche toccando fuori.
+BaAzioneFoglio _aFiletto(BaAzioneFoglio a) =>
     BaAzioneFoglio(testo: a.testo, semanticsLabel: a.semanticsLabel, onTap: a.onTap, variante: a.variante ?? BaVariantePillola.attiva);
 
 class BaFoglioInvito extends StatelessWidget {
@@ -46,7 +49,7 @@ class BaFoglioInvito extends StatelessWidget {
   }) : this._(
           key: key,
           stato: BaStatoInvito.valido,
-          foglio: BaFoglio.invito(titolo: titolo, paragrafi: [frase], azioni: [_allaPari(entra), _allaPari(nonOra)]),
+          foglio: BaFoglio.invito(titolo: titolo, paragrafi: [frase], azioni: [_aFiletto(entra), _aFiletto(nonOra)]),
         );
 
   /// L'invito è scaduto («Questo invito è scaduto», «Chiedi a Marta di invitarti
@@ -59,7 +62,7 @@ class BaFoglioInvito extends StatelessWidget {
   }) : this._(
           key: key,
           stato: BaStatoInvito.scaduto,
-          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [haCapito]),
+          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [_aFiletto(haCapito)]),
         );
 
   /// L'invito è stato annullato («Questo invito non è più valido», «Chi lo ha
@@ -73,7 +76,7 @@ class BaFoglioInvito extends StatelessWidget {
   }) : this._(
           key: key,
           stato: BaStatoInvito.annullato,
-          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [haCapito]),
+          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [_aFiletto(haCapito)]),
         );
 
   final BaStatoInvito stato;

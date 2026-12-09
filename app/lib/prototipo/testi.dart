@@ -175,7 +175,8 @@ abstract final class T {
   static const String bloccateNome = 'Persone bloccate';
   static const String bloccateTitolo = 'Persone bloccate';
   static const String bloccateGruppo = 'bloccate da te';
-  static const String bloccateNota = 'Restano finché non le sblocchi.';
+  // L'introduzione di Fase 2 (042, A127, `bloccate.intro`): una sola, quella; non promette effetti che nessun documento ha deciso.
+  static const String bloccateNota = 'Non le senti in nessun DEN, e le vedi marcate se le incontri. Restano finché non le sblocchi.';
   static const String sblocca = 'Sblocca';
   static const String sbloccoFatto = '✓ Sblocco fatto';
   static const String bloccateVuota = 'Non hai bloccato nessuno.';

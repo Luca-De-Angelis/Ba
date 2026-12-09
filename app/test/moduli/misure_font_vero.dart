@@ -675,7 +675,7 @@ void main() {
     }
   });
 
-  group('BaRigaBloccata a 360 dp con il font vero: i tre stati, it e de, testo 1,0 / 1,2 / 1,3 / 2,0 (task 040c, 041)', () {
+  group('BaRigaBloccata a 360 dp con il font vero: i quattro stati, it e de, testo 1,0 / 1,2 / 1,3 / 2,0 (task 040c, 041, 042)', () {
     // I testi sono quelli del 040 (changelog punto 7, GLOSSARY «Sblocco in corso» e «Sblocco fatto»): in italiano «Sblocco in
     // corso» e «✓ Sblocco fatto», in tedesco «Wird entsperrt» e «✓ Entsperrt». Il layout misurato: da che testo la voce
     // va sotto il nome e quante righe fa; nessun `if` salta il controllo.
@@ -686,6 +686,9 @@ void main() {
       ('de · bloccata', BaStatoRigaBloccata.bloccata, 'Entsperren', 'Dario V.', 'im April'),
       ('de · in corso', BaStatoRigaBloccata.sbloccoInCorso, 'Wird entsperrt', 'Dario V.', 'im April'),
       ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'im April'),
+      // 042, A127: l'errore sta al posto della data; la voce è «Riprova» / «Wiederholen». L'ultimo campo è il testo dell'errore.
+      ('it · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Riprova', 'Dario V.', '! Sblocco non riuscito'),
+      ('de · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Wiederholen', 'Dario V.', '! Entsperren fehlgeschlagen'),
     ];
     // (la voce sta sotto il nome e la data?, righe della voce) per caso e scala: valori MISURATI con il font vero (041, A124).
     // La data è in sans 14 smorzato: **a 1,0 e a 1,2 la voce sta accanto** (a destra) in italiano e in tedesco, con nome, data e
@@ -698,6 +701,19 @@ void main() {
       'de · bloccata|1.0': (false, 1), 'de · bloccata|1.2': (false, 1), 'de · bloccata|1.3': (true, 1), 'de · bloccata|2.0': (true, 1),
       'de · in corso|1.0': (false, 1), 'de · in corso|1.2': (false, 1), 'de · in corso|1.3': (true, 1), 'de · in corso|2.0': (true, 1),
       'de · fatto|1.0': (false, 1), 'de · fatto|1.2': (false, 1), 'de · fatto|1.3': (true, 1), 'de · fatto|2.0': (true, 1),
+      'it · errore|1.0': (false, 1), 'it · errore|1.2': (false, 1), 'it · errore|1.3': (true, 1), 'it · errore|2.0': (true, 1),
+      'de · errore|1.0': (false, 1), 'de · errore|1.2': (false, 1), 'de · errore|1.3': (true, 1), 'de · errore|2.0': (true, 1),
+    };
+
+    // La riga in ERRORE (042, A127), valori MISURATI a 360 dp con il font vero: (righe dell'errore, una parola dell'errore spezzata?).
+    // Italiano: l'errore sta su una riga a 1,0 e a 1,3, su due a 1,2 e a 2,0, **nessuna parola spezzata**. Tedesco: su due righe a 1,0
+    // (voce accanto, colonna 112,9 dp, «fehlgeschlagen» 99,0), **a 1,2 NON sta accanto: la colonna dell'errore è 93,4 dp e
+    // «fehlgeschlagen» ne vuole 118,8, quindi la parola si spezza e l'errore va su 4 righe**; da 1,3 la voce va sotto e l'errore sta su
+    // una riga (234,4 dp), a 2,0 su due righe. **Non si sposta la soglia** (`BaPersoneTokens.azioneSottoDa`, 1,3, è un valore di
+    // `tokens.dart`): il numero va al design (A132). Nessun `if`: ogni caso ha il suo valore.
+    const erroreMisure = <String, (int, bool)>{
+      'it · errore|1.0': (1, false), 'it · errore|1.2': (2, false), 'it · errore|1.3': (1, false), 'it · errore|2.0': (2, false),
+      'de · errore|1.0': (2, false), 'de · errore|1.2': (4, true), 'de · errore|1.3': (1, false), 'de · errore|2.0': (2, false),
     };
 
     Widget app(Widget riga, {required double testo}) => Directionality(
@@ -720,6 +736,8 @@ void main() {
               iniziali: 'DV',
               data: data,
               stato: stato,
+              sbloccoNonRiuscitoTesto: data,
+              riprovaTesto: voce,
               sbloccaTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.bloccata).$3,
               sbloccoInCorsoTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.sbloccoInCorso).$3,
               sbloccoFattoTesto: casi.firstWhere((c) => c.$1.startsWith(etichetta.substring(0, 2)) && c.$2 == BaStatoRigaBloccata.sbloccata).$3,
@@ -742,7 +760,16 @@ void main() {
           expect(sotto, atteso.$1, reason: 'sotto il nome, $etichetta a testo $scala');
           expect(_righe(tester, voce), atteso.$2, reason: 'righe della voce, $etichetta a testo $scala');
           expect(_righe(tester, nome), 1, reason: 'il nome su una riga, $etichetta a testo $scala');
-          expect(_righe(tester, data), 1, reason: 'la data su una riga, $etichetta a testo $scala');
+          if (stato == BaStatoRigaBloccata.sbloccoNonRiuscito) {
+            final misura = erroreMisure['$etichetta|$scala']!;
+            expect(_righe(tester, data), misura.$1, reason: 'righe dell’errore, $etichetta a testo $scala');
+            final pe = tester.renderObject<RenderParagraph>(find.text(data));
+            final spezzata = data.split(' ').any((w) => _larghezzaTesto(w, pe.text.style!, scala: pe.textScaler.scale(1)) > d.width + 0.5);
+            expect(spezzata, misura.$2, reason: 'una parola dell’errore spezzata, $etichetta a testo $scala');
+            expect(find.text('in aprile'), findsNothing, reason: 'l’errore sostituisce la data');
+          } else {
+            expect(_righe(tester, data), 1, reason: 'la data su una riga, $etichetta a testo $scala');
+          }
         });
       }
     }

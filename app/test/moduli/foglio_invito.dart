@@ -115,16 +115,39 @@ void main() {
       ('scaduto', _scaduto(), 'Questo invito è scaduto', 'Chiedi a Marta di invitarti di nuovo.', BaStatoInvito.scaduto),
       ('annullato', _annullato(), 'Questo invito non è più valido', 'Chi lo ha mandato lo ha annullato.', BaStatoInvito.annullato),
     ]) {
-      testWidgets('$nome: il titolo, la frase e una sola azione, «Ho capito», chiara', (tester) async {
+      testWidgets('$nome: il titolo, la frase e una sola azione, «Ho capito», a filetto (042, A126)', (tester) async {
         _vista(tester);
         await tester.pumpWidget(_app(foglio));
         expect(find.text(titolo), findsOneWidget);
         expect(find.text(frase), findsOneWidget);
         expect(find.byType(BaPillola), findsOneWidget);
-        expect(_pillola(tester, 'Ho capito').variante, BaVariantePillola.chiara,
-            reason: 'come nel prototipo e in «La coda è piena adesso» (023a)');
+        expect(_pillola(tester, 'Ho capito').variante, BaVariantePillola.attiva,
+            reason: '042, A126: il foglio si chiude anche toccando fuori, il gesto non è obbligato (come S1)');
         expect(find.text('Entra'), findsNothing);
         expect(tester.widget<BaFoglioInvito>(find.byType(BaFoglioInvito)).stato, stato);
+      });
+    }
+
+    for (final (nome, foglio) in [('scaduto', _scaduto()), ('annullato', _annullato())]) {
+      testWidgets('$nome: si chiude anche toccando fuori, «Ho capito» a filetto non è l’unica uscita (042, A126)', (tester) async {
+        _vista(tester);
+        await tester.pumpWidget(_app(Builder(
+          builder: (context) => GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            key: const ValueKey('apri'),
+            onTap: () => showBaFoglio<void>(context, builder: (_) => foglio, etichettaVelo: 'Chiudi'),
+            child: const SizedBox(width: 100, height: 60),
+          ),
+        )));
+        await tester.tap(find.byKey(const ValueKey('apri')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Ho capito'), findsOneWidget);
+        // tapAt senza un bersaglio: il tocco è sul velo, fuori dal foglio (non c'è un widget da cercare).
+        await tester.tapAt(const Offset(180, 40));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Ho capito'), findsNothing, reason: 'un tocco sul velo chiude il foglio');
       });
     }
 

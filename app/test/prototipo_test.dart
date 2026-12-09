@@ -557,6 +557,12 @@ void main() {
       await _tocca(tester, 'Persone bloccate');
       expect(find.text('Dario V.'), findsOneWidget);
       expect(find.text('in aprile'), findsOneWidget, reason: 'la data approssimata, non un timestamp');
+      expect(
+        find.text('Non le senti in nessun DEN, e le vedi marcate se le incontri. Restano finché non le sblocchi.'),
+        findsOneWidget,
+        reason: 'l introduzione di Fase 2 (042, A127): una sola, con la prima frase',
+      );
+      expect(find.textContaining('non ti trova'), findsNothing, reason: 'la frase del 041 è caduta: prometteva un effetto non deciso');
       expect(find.bySemanticsLabel('Sblocca Dario V.'), findsOneWidget, reason: "l'azione ha il nome della persona");
       // Un solo tocco: prima ce n'erano due, e il primo cadeva quando la pagina ignorava i tocchi (task 040c).
       await _tocca(tester, 'Sblocca');
@@ -590,7 +596,7 @@ void main() {
       expect(find.text('0 persone'), findsOneWidget);
       await _tocca(tester, 'Persone bloccate');
       expect(find.text('Non hai bloccato nessuno.'), findsOneWidget);
-      expect(find.text('Restano finché non le sblocchi.'), findsNothing);
+      expect(find.textContaining('Restano finché non le sblocchi.'), findsNothing);
     });
 
     testWidgets('«Esci da BA» riporta al login', (tester) async {

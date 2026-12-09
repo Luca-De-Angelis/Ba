@@ -215,8 +215,8 @@ void main() {
       expect(find.byType(BaPuntoAggancio), findsNothing);
       final aggiungi = _pillola(tester, 'Aggiungi un co-amministratore');
       expect(aggiungi.onTap, isNull, reason: 'al limite l\'azione è inattiva');
-      // 014 G2 bis (041d): il design la classifica principale chiara, il componente la dà a filetto: diverge, non cambiata (A130).
-      expect(aggiungi.variante, BaVariantePillola.attiva, reason: 'A130: diverge dal design (chiara); il 041d tocca solo la seconda azione');
+      // 014 G2 bis: come il design (042): a filetto, un'azione inattiva non è chiara.
+      expect(aggiungi.variante, BaVariantePillola.attiva, reason: 'come il design (042): a filetto, un’azione inattiva non è chiara');
       expect(_pillola(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '014 G2 bis (041d): «Chiudi» di servizio');
       await tester.tap(find.text('Aggiungi un co-amministratore'));
       await tester.pump();
