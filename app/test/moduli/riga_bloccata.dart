@@ -28,6 +28,8 @@ BaRigaBloccata _riga({BaStatoRigaBloccata stato = BaStatoRigaBloccata.bloccata, 
       sbloccaTesto: 'Sblocca',
       sbloccoInCorsoTesto: 'Sblocco in corso',
       sbloccoFattoTesto: sbloccoFatto ? '✓ Sblocco fatto' : null,
+      sbloccoNonRiuscitoTesto: '! Sblocco non riuscito',
+      riprovaTesto: 'Riprova',
       onSblocca: onSblocca ?? () {},
     );
 
@@ -107,6 +109,71 @@ void main() {
     });
   });
 
+  group('sblocco non riuscito (042, A127)', () {
+    BaRigaBloccata errore({VoidCallback? onRiprova, VoidCallback? onSblocca, String? testo = '! Sblocco non riuscito', String? riprova = 'Riprova'}) =>
+        BaRigaBloccata(
+          nome: 'Dario V.',
+          iniziali: 'DV',
+          tinta: 1,
+          sagoma: 2,
+          data: 'in aprile',
+          stato: BaStatoRigaBloccata.sbloccoNonRiuscito,
+          sbloccaTesto: 'Sblocca',
+          sbloccoNonRiuscitoTesto: testo,
+          riprovaTesto: riprova,
+          onSblocca: onSblocca ?? () {},
+          onRiprova: onRiprova ?? () {},
+        );
+
+    testWidgets('al posto della data: «! Sblocco non riuscito» in erroreTesto, il segno e le parole; la persona resta bloccata', (tester) async {
+      await tester.pumpWidget(_app(errore()));
+      final testo = tester.widget<Text>(find.text('! Sblocco non riuscito')).style!;
+      expect(testo.color, BaColorTokens.erroreTesto, reason: 'il rosso del testo di errore');
+      expect(testo.fontSize, BaTestoTokens.minore.fontSize);
+      expect(find.textContaining('!'), findsOneWidget, reason: 'il segno e le parole: non solo il colore');
+      expect(find.text('in aprile'), findsNothing, reason: 'l’errore sostituisce la data');
+      expect(find.text('Dario V.'), findsOneWidget);
+      expect(tester.widget<BaPresenza>(find.byType(BaPresenza)).bloccata, isTrue, reason: 'resta bloccata');
+      expect(find.text('Sblocca'), findsNothing);
+    });
+
+    testWidgets('la voce è «Riprova», con la variante di «Sblocca» di oggi (spenta) e almeno areaMinima', (tester) async {
+      await tester.pumpWidget(_app(errore()));
+      expect(find.text('Riprova'), findsOneWidget);
+      // A131 (aperta): il design scrive «a filetto, come Sblocca»; nel codice «Sblocca» è spenta. Si fissa il valore di oggi.
+      expect(_azione(tester).variante, BaVariantePillola.spenta, reason: 'A131: come «Sblocca» di oggi, non scelta');
+      expect(tester.getSize(find.byType(BaPillola)).height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+    });
+
+    testWidgets('«Riprova» chiama onRiprova (non onSblocca); il chiamante rimette «Sblocco in corso», senza timer', (tester) async {
+      var sblocca = 0;
+      var riprova = 0;
+      await tester.pumpWidget(_app(_Giro(onSblocca: () => sblocca++, onRiprova: () => riprova++)));
+      expect(find.text('Riprova'), findsOneWidget);
+      await tester.tap(find.text('Riprova'));
+      await tester.pump();
+      expect(riprova, 1);
+      expect(sblocca, 0);
+      expect(find.text('Sblocco in corso'), findsOneWidget, reason: 'un nuovo tocco rimette «Sblocco in corso»');
+      expect(find.byType(BaPillola), findsNothing, reason: 'una parola senza contorno, non toccabile');
+      await tester.pump(const Duration(seconds: 60));
+      expect(find.text('Sblocco in corso'), findsOneWidget, reason: 'nessun timer lo cambia');
+    });
+
+    testWidgets('senza sbloccoNonRiuscitoTesto o riprovaTesto non ripiega su un’altra forma: assert in debug', (tester) async {
+      expect(() => errore(testo: null), throwsAssertionError);
+      expect(() => errore(riprova: null), throwsAssertionError);
+    });
+
+    testWidgets('per lo screen reader: il nome con l’errore, e «Riprova» è il bottone', (tester) async {
+      final semantica = tester.ensureSemantics();
+      await tester.pumpWidget(_app(errore()));
+      expect(find.bySemanticsLabel('Dario V.. ! Sblocco non riuscito'), findsOneWidget);
+      expect(tester.getSemantics(find.bySemanticsLabel('Riprova')).flagsCollection.isButton, isTrue);
+      semantica.dispose();
+    });
+  });
+
   group('per lo screen reader', () {
     testWidgets('due elementi: il nome con la data e il bottone, e la sagoma non si ripete', (tester) async {
       final semantica = tester.ensureSemantics();
@@ -142,6 +209,8 @@ void main() {
               sbloccaTesto: 'Sb',
               sbloccoInCorsoTesto: 'In',
               sbloccoFattoTesto: 'Ok',
+              sbloccoNonRiuscitoTesto: '!E',
+              riprovaTesto: 'Ri',
               onSblocca: () {},
             ),
             testo: scala,
@@ -152,10 +221,11 @@ void main() {
             BaStatoRigaBloccata.bloccata => 'Sb',
             BaStatoRigaBloccata.sbloccoInCorso => 'In',
             BaStatoRigaBloccata.sbloccata => 'Ok',
+            BaStatoRigaBloccata.sbloccoNonRiuscito => 'Ri',
           }));
           final riga = tester.getRect(find.byType(BaRigaBloccata));
           if (sotto) {
-            expect(voce.top, greaterThanOrEqualTo(tester.getRect(find.text('ad')).bottom - 0.5), reason: 'sotto nome e data');
+            expect(voce.top, greaterThanOrEqualTo(tester.getRect(find.text(stato == BaStatoRigaBloccata.sbloccoNonRiuscito ? '!E' : 'ad')).bottom - 0.5), reason: 'sotto nome e data (o errore)');
             expect(voce.left, lessThan(nome.left + 60), reason: 'a sinistra, sotto la colonna dei testi');
           } else {
             expect(voce.left, greaterThan(nome.right), reason: 'a destra del nome');
@@ -180,4 +250,34 @@ void main() {
       });
     }
   });
+}
+
+/// Un chiamante di prova: parte in errore e, a «Riprova», rimette «Sblocco in corso» (lo fa il chiamante, non la riga).
+class _Giro extends StatefulWidget {
+  const _Giro({required this.onSblocca, required this.onRiprova});
+  final VoidCallback onSblocca;
+  final VoidCallback onRiprova;
+
+  @override
+  State<_Giro> createState() => _GiroState();
+}
+
+class _GiroState extends State<_Giro> {
+  BaStatoRigaBloccata _stato = BaStatoRigaBloccata.sbloccoNonRiuscito;
+
+  @override
+  Widget build(BuildContext context) => BaRigaBloccata(
+        nome: 'Dario V.',
+        data: 'in aprile',
+        stato: _stato,
+        sbloccaTesto: 'Sblocca',
+        sbloccoInCorsoTesto: 'Sblocco in corso',
+        sbloccoNonRiuscitoTesto: '! Sblocco non riuscito',
+        riprovaTesto: 'Riprova',
+        onSblocca: widget.onSblocca,
+        onRiprova: () {
+          widget.onRiprova();
+          setState(() => _stato = BaStatoRigaBloccata.sbloccoInCorso);
+        },
+      );
 }
