@@ -14,11 +14,11 @@
 
 *Alla pari:* 015 K6; 031 H4, N8 (Passa · Resta qui); 015 W1; 039 M1 (Entra nel gruppo · Non ora); 030 I2 (Entra · Non ora); 030 R1; 031 N1, Z1 (Consenti l'accesso / gli avvisi / Usa la posizione · Non ora); 037 G1 (Verifica il numero ora · Non ora); 037 R1, D1, D3 (Revoca l'autorizzazione · Non ora; eccezione consenso/revoca; D1 e D3 seguono R1, A38 aperta).
 
-*Principale (chiara) + servizio (spenta):* 013 P1–P4; 014 C1, C1 bis, C2, C2 bis, C2 ter, C3, C4, C5, R1, R2, S2, G5, D1, G2 bis; 030 S1, S2; 037 R3, G2. I consensi in flusso (P4, R2, G2): da validare con il legale.
+*Principale (chiara) + servizio (spenta):* 013 P1–P4; 014 C1, C1 bis, C2, C2 bis, C2 ter, C3, C4, C5, R1, R2, S2, G5, D1; 030 S1, S2; 037 R3, G2. I consensi in flusso (P4, R2, G2): da validare con il legale.
 
-*Principale (a filetto) + servizio (spenta):* 015 K2, K2 bis, K2 ter; 039 A2; 031 D2, L2, L2 bis; 030 C4, V2; 014 G3 bis, G4 (con «Non ora»); 014 G2; 030 P3, P4, P6, S3; 031 N2; 039 K1 ter, T1 (con «Chiudi»).
+*Principale (a filetto) + servizio (spenta):* 015 K2, K2 bis, K2 ter; 039 A2; 031 D2, L2, L2 bis; 030 C4, V2; 014 G2 bis (corretto dal 042: era chiara), G3 bis, G4 (con «Non ora»); 014 G2; 030 P3, P4, P6, S3; 031 N2; 039 K1 ter, T1 (con «Chiudi»).
 
-*Azione sola, a filetto:* «Ho capito» (013, 015, 030 I3 e I3 bis).
+*Azione sola, a filetto:* «Ho capito» (014 S1, 015 S1, 030 I3 e I3 bis); 013 A3 è chiara (corretto dal 042).
 
 ## Verifiche
 
