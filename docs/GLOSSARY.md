@@ -121,6 +121,13 @@ Il tedesco usa già le forme inclusive («Zuhörer:in», «Co-Administrator:in»
 
 | Termine | Significato |
 | --- | --- |
-| Voce di riga | L'azione unica di una riga di lista («Sblocca», «Riprova», «Aggiungi», «Invita», «Scegli», «Spegni», «Cambia», «Apri», «Rimuovi», «Togli»): è **attiva** (filetto, testo pieno), non spenta. Spenta vale per le azioni di servizio («Non ora», «Chiudi», «Esci»). Uno stato («✓ Sblocco fatto») non è una voce |
+| Voce di riga | L'azione unica di una riga di lista («Sblocca», «Riprova», «Aggiungi», «Invita», «Scegli», «Spegni», «Cambia», «Apri», «Rimuovi», «Togli»): è **attiva** (filetto, testo pieno), non spenta, quando l'azione è lo scopo della riga. Spenta vale per le azioni di servizio («Non ora», «Chiudi», «Esci» della barra) **e per l'uscita di una riga di stato**: «Esci dalla coda» e «Esci dall'attesa» di BaRigaCoda sono spenta (045), perché la riga informa e l'uscita è il «torna indietro» di una scelta già fatta. Uno stato («✓ Sblocco fatto») non è una voce |
 | Nicht entsperrt | «! Nicht entsperrt» è l'errore di sblocco in tedesco (044): sta su una riga a 1,0 e su due a 1,2, con il «!» insieme a «Nicht»; «! Entsperren misslungen» andava su tre righe con il «!» solo |
 | Persona bloccata: {nome} | L'etichetta per lo screen reader nella Stanza DEN, a **prefisso in tutte le lingue** (044): de «Blockierte Person: {nome}», en «Blocked person: {name}», es «Persona bloqueada: {nombre}», fr «Personne bloquée : {nom}». Mai «{nome}, bloccata»; senza «da te» |
+
+## Coda e francese (task 045)
+
+| Termine | Significato |
+| --- | --- |
+| Esci dalla coda · Esci dall'attesa (riga) | Spenta, non attiva (045): è il «torna indietro» di una scelta già fatta, in una riga che informa. I due pulsanti dell'avviso di turno non sono voci di riga (A114) |
+| Spazio non separabile (francese) | U+00A0 prima di « : », « ; », « ! » e « ? » e dentro « testo »; mai U+202F; nessuno spazio prima di virgola e punto. Vale per ogni stringa francese, visibile o no (etichette per lo screen reader comprese) |
