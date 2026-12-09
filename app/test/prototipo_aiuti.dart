@@ -128,6 +128,14 @@ void allaPari(WidgetTester tester, String prima, String seconda) {
   expect(pillolaNelFoglio(tester, seconda).variante, BaVariantePillola.attiva, reason: seconda);
 }
 
+/// Un foglio **«principale + servizio»** (041d): la seconda azione è `spenta` («Non ora», «Chiudi»: non è una scelta).
+/// La variante della principale è quella che il design classifica (`chiara` o `attiva`); se oggi diverge, il test
+/// passa il valore di oggi e dice perché (A130): il 041d cambia solo la seconda azione.
+void principaleEServizio(WidgetTester tester, String principale, String servizio, {BaVariantePillola? variante}) {
+  if (variante != null) expect(pillolaNelFoglio(tester, principale).variante, variante, reason: principale);
+  expect(pillolaNelFoglio(tester, servizio).variante, BaVariantePillola.spenta, reason: '$servizio: servizio, spenta');
+}
+
 Finder campoCodice() => find.descendant(
   of: find.byType(BaCampoCodice),
   matching: find.byType(EditableText),

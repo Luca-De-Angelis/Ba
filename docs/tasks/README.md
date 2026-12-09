@@ -66,7 +66,8 @@ Un file per task, `NNN-nome.md`, al massimo una pagina, nel formato di `_templat
 | 040c | `040c-applicare-040.md` — Portare il consolidamento 4 (040) nel codice e nei documenti | Claude Code | Concluso |
 | 040d | `040d-pulizia-warnifmissed.md` — Pulizia: i `warnIfMissed: false` rimasti nei test, con una guardia | Claude Code | Concluso |
 | 041 | `041-consolidamento-5.md` — Consolidamento 5: «alla pari», uscita della coda sempre sotto, «Sblocco fatto», data in sans | Claude Design | Concluso |
-| 041c | `041c-applicare-041.md` — Portare il consolidamento 5 (041) nel codice e nei documenti | Claude Code | In corso |
+| 041c | `041c-applicare-041.md` — Portare il consolidamento 5 (041) nel codice e nei documenti | Claude Code | Concluso |
+| 041d | `041d-coppie-nel-codice.md` — Le 54 coppie di azioni dei fogli: controllo nel codice e allineamento | Claude Code | In corso |
 | 031 | Scoperta: la home, «Disponibile a chiacchierare», gli avvisi sui DEN e la posizione (proposta) | Claude Design | Concluso |
 | 034 | `034-scoperta-codice.md` — Scoperta: applicare il 031 e costruire i componenti (`BaRichiestaPermesso`, il motivo di `BaRigaDen`, «● Disponibile» di `BaRigaPersona`, galleria «Scoperta») | Claude Code | Concluso |
 | 024c | `024c-persone-inviti-prototipo.md` — Persone e inviti nel prototipo, testi allineati ai prototipi, test più leggeri | Claude Code | Concluso |

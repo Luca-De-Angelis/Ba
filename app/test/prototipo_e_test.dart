@@ -63,6 +63,8 @@ void main() {
       await tocca(tester, T.avvisiTitolo);
       await sale(tester);
       expect(inFoglio(T.avvisiSpentiTitolo), findsOneWidget, reason: 'passo: N2 direttamente');
+      principaleEServizio(tester, T.apriImpostazioniTelefono, T.chiudi, variante: BaVariantePillola.attiva); // 031 N2 (041d)
+      expect(pillolaNelFoglio(tester, T.chiudi).variante, BaVariantePillola.spenta, reason: '031 N2 (041d): «Chiudi» di servizio');
       await nelFoglio(tester, T.apriImpostazioniTelefono);
       await sale(tester);
       expect(stato.permessoNotifiche, PermessoSistema.consentito, reason: 'passo: permesso dato');
