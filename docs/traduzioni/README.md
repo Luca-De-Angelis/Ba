@@ -43,7 +43,7 @@ Salva sempre come **CSV (UTF-8, delimitato da punto e virgola)**; altrimenti gli
 4. Usa `nota` per il perché o per un dubbio.
 5. Restituisci il file con lo stesso nome.
 
-**Una nota di contesto.** La chiave `presenzaBloccata` è stata cambiata in italiano da «{nome}, persona bloccata» a **«Persona bloccata: {nome}»**: la persona prima del nome, perché il nome non porti un genere (l'aggettivo dopo il nome si accorda con chi è nominato). Se nella tua lingua c'è lo stesso problema, adegua il testo e scrivilo in `correzione`.
+**Una nota di contesto.** La chiave `presenzaBloccata` è stata cambiata in italiano da «{nome}, persona bloccata» a **«Persona bloccata: {nome}»**: la persona prima del nome, perché il nome non porti un genere (l'aggettivo dopo il nome si accorda con chi è nominato). Dal task 044 (A137) le altre lingue seguono la stessa forma a prefisso: de «Blockierte Person: {nome}», en «Blocked person: {nome}», es «Persona bloqueada: {nome}», fr «Personne bloquée : {nome}» (con uno spazio prima dei due punti): **sono forme proposte dal design, da rivedere**. Se nella tua lingua c'è lo stesso problema, o la forma suona male, adegua il testo e scrivilo in `correzione`.
 
 ## Come si riporta una correzione negli ARB
 
