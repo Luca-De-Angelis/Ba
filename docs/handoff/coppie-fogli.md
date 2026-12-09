@@ -58,7 +58,7 @@ Regola (`BaRegole` 1): **a filetto (`attiva`) se il foglio si chiude anche tocca
 | Dove | Componente e file | Oggi | Atteso | Motivo e esito |
 |---|---|---|---|---|
 | 013 A3 (onboarding) | pagina «Ho capito» (`pagine_accesso.dart`) | chiara | chiara | pagina senza velo: l'unica uscita è il gesto. ok |
-| 014 S1 (limite di DEN attivi) | **non nel codice** | — | a filetto, se foglio | stato futuro del Pro (D-042), non costruito; se un giorno è un foglio che si chiude toccando fuori → `attiva`, se è una pagina → chiara (A134) |
+| 014 S1 (limite di DEN attivi) | **non nel codice** | — | a filetto (è un foglio, 043) | stato futuro del Pro (D-042): non si costruisce, nessuna traccia nel codice né nel prototipo. Per il 043 è un foglio sopra il percorso, si chiude toccando fuori, «Ho capito» a filetto (A134 chiusa) |
 | 015 S1 (coda piena) | `BaFoglioCodaPiena`; `fogli_coda.dart` | attiva | a filetto | si chiude toccando fuori (test, 040c). ok |
 | 030 I3 (invito scaduto) | `BaFoglioInvito.scaduto`; `fogli_invito.dart` | **attiva** (era chiara) | a filetto | si chiude toccando fuori (test, 042c). **cambiata** |
 | 030 I3 bis (invito annullato) | `BaFoglioInvito.annullato`; `fogli_invito.dart` | **attiva** (era chiara) | a filetto | si chiude toccando fuori (test, 042c). **cambiata** |
@@ -70,4 +70,4 @@ Regola (`BaRegole` 1): **a filetto (`attiva`) se il foglio si chiude anche tocca
 - **Id senza una schermata propria nel prototipo.** 030 P3 (persona aggiunta) e S3 (co-amministratore) condividono azioni con altre schermate: la riga dice quale.
 - **«Chiudi» da solo** (K1 «Le tue code», pagine con la sola «Indietro») non è una coppia e non è in tabella.
 - **La principale.** Il design la classifica ma la regola è sulla seconda azione. 014 G2 bis: il 041 la dava chiara, il 042 la corregge (a filetto: vale il codice, A130 chiusa).
-- **014 S1** il design lo mostra come pagina senza velo nel prototipo e lo tratta come foglio sopra il percorso; nel codice non esiste (A134).
+- **014 S1.** Il 043 lo dichiara un **foglio** (il prototipo del design lo mostra sopra l'elenco, con il velo); nel codice non esiste e non si costruisce (D-042): la riga resta «non nel codice» (A134 chiusa).
