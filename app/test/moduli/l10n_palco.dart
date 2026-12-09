@@ -1,9 +1,16 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/l10n/app_localizations.dart';
 
 const _lingue = ['it', 'en', 'fr', 'es', 'de'];
+
+// 045 (A140): in francese lo spazio prima di : ; ! ? e dentro « » è non separabile (U+00A0, mai U+202F).
+// Uno spazio normale lì (o uno stretto) è un errore, visibile o no (etichette per lo screen reader).
+final _spazioNormaleErrato = RegExp(r' [:;!?]|« | »');
 
 Future<AppLocalizations> _carica(String lingua) => AppLocalizations.delegate.load(Locale(lingua));
 
@@ -86,7 +93,7 @@ void main() {
       () async {
     final attese = {
       'it': 'Persona bloccata: Marta B.', // task 032: la persona prima del nome, mai l'aggettivo dopo
-      'fr': 'Personne bloquée : Marta B.', // 044: spazio prima dei due punti (da rivedere: spazio insecabile?)
+      'fr': 'Personne bloquée\u00a0: Marta B.', // 045 (A140): spazio non separabile U+00A0 prima dei due punti
       'es': 'Persona bloqueada: Marta B.',
       'en': 'Blocked person: Marta B.',
       'de': 'Blockierte Person: Marta B.',
@@ -109,5 +116,24 @@ void main() {
       expect(t, matches(RegExp('^[A-Z]')), reason: '$lingua: comincia dal tipo, non dal nome');
       expect(t.toLowerCase(), isNot(contains(' da te')), reason: lingua);
     }
+  });
+
+  test('francese: nessuno spazio normale prima di : ; ! ? né dentro « », e mai U+202F (045, A140)', () {
+    // Il file si legge dalla cartella dell'app (si lancia `flutter test` da app/, come fa la CI).
+    final arb = jsonDecode(File('lib/l10n/app_fr.arb').readAsStringSync()) as Map<String, dynamic>;
+    final chiavi = arb.keys.where((k) => !k.startsWith('@')).toList();
+    expect(chiavi, isNotEmpty);
+    for (final k in chiavi) {
+      final v = arb[k] as String;
+      expect(_spazioNormaleErrato.hasMatch(v), isFalse, reason: 'fr/$k: spazio normale prima di : ; ! ? o dentro « »: usa \u00a0 («$v»)');
+      expect(v.contains('\u202f'), isFalse, reason: 'fr/$k: spazio stretto U+202F, non ammesso: usa \u00a0');
+    }
+    // Il controllo sa fallire: riconosce lo spazio normale e non quello non separabile.
+    expect(_spazioNormaleErrato.hasMatch('Personne bloquée : x'), isTrue);
+    expect(_spazioNormaleErrato.hasMatch('« texte »'), isTrue);
+    expect(_spazioNormaleErrato.hasMatch('Personne bloquée\u00a0: x'), isFalse);
+    expect(_spazioNormaleErrato.hasMatch('«\u00a0texte\u00a0»'), isFalse);
+    // La stringa di oggi ha proprio U+00A0 prima dei due punti.
+    expect(arb['presenzaBloccata'], contains('\u00a0:'));
   });
 }
