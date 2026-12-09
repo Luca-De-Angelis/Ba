@@ -13,6 +13,14 @@
 // controllo. Differenze dal prototipo, segnalate nel report del task 022: il testo
 // dell'uscita è 16 (non 14) e il padding è quello della pillola.
 //
+// **Perché `spenta` e non `attiva` (045, A139):** l'uscita di una riga di stato è
+// un'azione di servizio. La riga informa («In coda», «In attesa»); l'uscita è il
+// «torna indietro» di una scelta già fatta («Mettiti in coda»), come «Esci» nella
+// barra. Una `attiva` invita a fare, e qui non vogliamo invitare a lasciare la coda
+// (né a restarci). Diverso da «Sblocca», «Apri», «Rimuovi», «Togli», dove l'azione è
+// lo scopo della riga. Si rivede se «Le tue code» diventa il posto dove si gestiscono
+// le code. I pulsanti dell'avviso di turno (A114) non sono voci di riga e non cambiano.
+//
 // I testi arrivano dal chiamante. Per lo screen reader la riga ha due elementi:
 // il nome con lo stato, e il bottone di uscita.
 //
