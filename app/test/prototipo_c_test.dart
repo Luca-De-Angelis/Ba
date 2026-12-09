@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ba/design_system/pillola.dart';
 
 import 'package:ba/prototipo/stato.dart';
 
@@ -70,6 +71,8 @@ void main() {
             findsOneWidget,
             reason: 'passo: nessun risultato',
           );
+          expect(pillolaDi(tester, 'Invita con un link').variante, BaVariantePillola.attiva, reason: '030 P4 (041d): principale a filetto');
+          expect(pillolaDi(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '030 P4 (041d): «Chiudi» di servizio');
           await tocca(tester, 'Invita con un link');
           await sale(tester);
           expect(
@@ -101,6 +104,8 @@ void main() {
             findsOneWidget,
             reason: 'passo: errore di rete',
           );
+          expect(pillolaDi(tester, 'Riprova').variante, BaVariantePillola.attiva, reason: '030 P6 (041d): principale a filetto');
+          expect(pillolaDi(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '030 P6 (041d): «Chiudi» di servizio');
           await tocca(tester, 'Riprova');
           expect(
             find.text('2 RISULTATI'),
@@ -182,6 +187,8 @@ void main() {
           );
           await tocca(tester, 'Chi può trovarmi');
           await tocca(tester, 'Nessuno');
+          expect(pillolaDi(tester, 'Salva').variante, BaVariantePillola.attiva, reason: '030 V2 (041d): principale a filetto');
+          expect(pillolaDi(tester, 'Non ora').variante, BaVariantePillola.spenta, reason: '030 V2 (041d): «Non ora» di servizio');
           await tocca(tester, 'Salva');
           expect(
             stato.visibilita,
@@ -221,6 +228,8 @@ void main() {
             findsOneWidget,
             reason: 'passo: conferma',
           );
+          principaleEServizio(tester, 'Avvisa Marta', 'Non ora', variante: BaVariantePillola.attiva); // 030 C4 (041d)
+          expect(pillolaNelFoglio(tester, 'Non ora').variante, BaVariantePillola.spenta, reason: '030 C4 (041d): «Non ora» di servizio');
           await nelFoglio(tester, 'Avvisa Marta');
           await sale(tester);
           expect(stato.avvisoA, [

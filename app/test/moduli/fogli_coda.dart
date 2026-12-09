@@ -163,6 +163,7 @@ void main() {
       expect(find.byType(BaInterruttoreRiga), findsNWidgets(2));
       expect(find.text('Aspetta con altri'), findsOneWidget);
       expect(find.text('Salirai a microfono spento.'), findsOneWidget);
+      expect(_variante(tester, 'Non ora'), BaVariantePillola.spenta, reason: '015 K2 bis, K2 ter (041d): «Non ora» di servizio');
     });
 
     testWidgets('senza la capacità la riga non lascia traccia: né etichetta, né spazio vuoto', (tester) async {
@@ -278,6 +279,8 @@ void main() {
       expect(find.text('Nessuno è sul palco adesso. Se arriva qualcuno, te lo diciamo.'), findsOneWidget);
       expect(find.text('Puoi fare altro nel frattempo, anche in un altro DEN. Entri a microfono spento.'), findsOneWidget);
       expect(find.byType(BaInterruttoreRiga), findsNothing, reason: "nessun ingresso automatico per l'attesa");
+      expect(_variante(tester, 'Mettiti in attesa'), BaVariantePillola.attiva, reason: '039 A2 (041d): principale a filetto');
+      expect(_variante(tester, 'Non ora'), BaVariantePillola.spenta, reason: '039 A2 (041d): «Non ora» di servizio');
       await tester.tap(find.widgetWithText(BaPillola, 'Mettiti in attesa'));
       await tester.tap(find.widgetWithText(BaPillola, 'Non ora'));
       expect(messo, isTrue);
@@ -293,6 +296,7 @@ void main() {
         expect(RegExp(r'\d').hasMatch(t), isFalse, reason: 'il tetto non si mostra: «$t»');
       }
       expect(_pillolaConTesto(tester, 'Le tue code e attese').variante, BaVariantePillola.attiva);
+      expect(_pillolaConTesto(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '039 K1 ter: principale a filetto + «Chiudi» di servizio (041d)');
     });
 
     testWidgets('il turno scaduto: un fatto fermo, senza colpa e senza conto alla rovescia', (tester) async {
@@ -302,6 +306,7 @@ void main() {
       expect(find.textContaining('Sei fuori dalla coda'), findsOneWidget);
       expect(find.textContaining(RegExp(r'\d')), findsNothing, reason: 'nessun numero, nessun conto alla rovescia');
       expect(_pillolaConTesto(tester, 'Mettiti in coda di nuovo').variante, BaVariantePillola.attiva, reason: 'a filetto, non la chiara');
+      expect(_pillolaConTesto(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '039 T1: «Chiudi» di servizio (041d)');
     });
   });
 
