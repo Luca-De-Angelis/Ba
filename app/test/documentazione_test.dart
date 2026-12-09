@@ -27,6 +27,7 @@ const List<String> _attesi = [
   'schermate.md',
   'regole.md',
   'aperte.md',
+  'coppie-fogli.md',
   'produzione.md',
 ];
 
@@ -87,7 +88,7 @@ bool _relativo(String link) =>
     !link.startsWith('#');
 
 void main() {
-  test('la cartella docs/handoff/ c\'è, con i nove file, e nessuno è vuoto', () {
+  test('la cartella docs/handoff/ c\'è, con i dieci file, e nessuno è vuoto', () {
     expect(
       _handoff.existsSync(),
       isTrue,

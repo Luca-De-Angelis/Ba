@@ -55,6 +55,7 @@ Il team di sviluppo ha il suo server e il suo audio: **non stanno in questa repo
 | [componenti.md](componenti.md) | La tabella dei componenti, ricavata dal codice: stati, token, test, fonte di design, note per la produzione; e quelli non ancora costruiti |
 | [schermate.md](schermate.md) | Dalle schermate dei prototipi ai componenti: quali esistono e quali no |
 | [regole.md](regole.md) | Le regole di prodotto che toccano il codice, in forma operativa, con la decisione di ciascuna |
+| [coppie-fogli.md](coppie-fogli.md) | Le 54 coppie di azioni dei fogli (041): per ognuna dove vive nel codice, le varianti oggi e quelle attese, e l'esito (ok, cambiata, diverge) |
 | [aperte.md](aperte.md) | **Una sola lista** di ipotesi e voci aperte: la domanda agli stakeholder, dove sta, che cosa cambia se la risposta è diversa e lo stato (risposta ricevuta, aperta, per il legale, senza domanda); il debito dei test |
 | [produzione.md](produzione.md) | Dal prototipo alla produzione: che cosa è finto, i punti d'innesto con server e audio, suono e vibrazione, accessibilità, traduzioni, CI |
 
