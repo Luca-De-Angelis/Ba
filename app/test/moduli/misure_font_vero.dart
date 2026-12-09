@@ -675,6 +675,76 @@ void main() {
     }
   });
 
+  group('«Rimuovi» e «Togli» (voci attive) a 360 dp con il font vero: it e de, testo 1,0 / 1,3 / 2,0 (task 044, A136)', () {
+    // Le parole sono quelle di 014 (G3 «Persone nel DEN», G2 bis «Co-amministratori»): it «Rimuovi» e «Togli»; de, nel prototipo
+    // 014, `t("Rimuovi", "Entfernen")` e `t("Togli", "Entfernen")`, quindi la stessa parola. Stati: «sul palco» / «auf der Bühne»,
+    // «co-amministratore» / «Co-Administrator:in»; più un nome lungo. Il layout misurato: da che testo l'azione va sotto il nome, e
+    // che nessuna parola (azione, nome, stato) si spezzi; nessun `if` salta il controllo.
+    const casi = <(String, String, String, String)>[
+      ('it · Rimuovi', 'Rimuovi', 'Marta', 'sul palco'),
+      ('it · Togli', 'Togli', 'Davide', 'co-amministratore'),
+      ('it · Rimuovi, nome lungo', 'Rimuovi', 'Maria Antonietta Bianchi-Rossi', 'nel pubblico'),
+      ('de · Entfernen (Rimuovi)', 'Entfernen', 'Marta', 'auf der Bühne'),
+      ('de · Entfernen (Togli)', 'Entfernen', 'Davide', 'Co-Administrator:in'),
+      ('de · Entfernen, nome lungo', 'Entfernen', 'Maria Antonietta Bianchi-Rossi', 'im Publikum'),
+    ];
+    // (l'azione sta sotto il nome?) per caso e scala: valori MISURATI con il font vero. Da 1,3 (`azioneSottoDa`) sotto, in ogni riga; a 1,0 accanto, tranne con il nome lungo, dove va a capo sotto (come «Aggiungi»: è la regola delle voci, non nuova).
+    const sotto = <String, bool>{
+      'it · Rimuovi|1.0': false, 'it · Rimuovi|1.3': true, 'it · Rimuovi|2.0': true,
+      'it · Togli|1.0': false, 'it · Togli|1.3': true, 'it · Togli|2.0': true,
+      'it · Rimuovi, nome lungo|1.0': true, 'it · Rimuovi, nome lungo|1.3': true, 'it · Rimuovi, nome lungo|2.0': true,
+      'de · Entfernen (Rimuovi)|1.0': false, 'de · Entfernen (Rimuovi)|1.3': true, 'de · Entfernen (Rimuovi)|2.0': true,
+      'de · Entfernen (Togli)|1.0': false, 'de · Entfernen (Togli)|1.3': true, 'de · Entfernen (Togli)|2.0': true,
+      'de · Entfernen, nome lungo|1.0': true, 'de · Entfernen, nome lungo|1.3': true, 'de · Entfernen, nome lungo|2.0': true,
+    };
+
+    Widget app(Widget riga, {required double testo}) => Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(size: const Size(360, 800), textScaler: TextScaler.linear(testo)),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(width: BaLayoutTokens.larghezzaColonna(360), child: SingleChildScrollView(child: riga)),
+            ),
+          ),
+        );
+
+    bool spezzata(WidgetTester tester, String testo) {
+      final r = tester.getRect(find.text(testo));
+      final p = tester.renderObject<RenderParagraph>(find.text(testo));
+      return testo
+          .split(RegExp('[ -]'))
+          .any((w) => _larghezzaTesto(w, p.text.style!, scala: p.textScaler.scale(1)) > r.width + 0.5);
+    }
+
+    for (final (etichetta, azione, nome, stato) in casi) {
+      for (final scala in [1.0, 1.3, 2.0]) {
+        testWidgets('$etichetta a testo $scala', (tester) async {
+          await tester.pumpWidget(app(BaRigaPersona(nome: nome, stato: stato, azione: azione, onAzione: () {}), testo: scala));
+          expect(tester.takeException(), isNull);
+          final riga = tester.getRect(find.byType(BaRigaPersona));
+          final a = tester.getRect(find.text(azione));
+          final n = tester.getRect(find.text(nome));
+          final st = tester.getRect(find.text(stato));
+          expect(a.right, lessThanOrEqualTo(riga.right + 0.01), reason: 'l’azione non esce dalla riga');
+          expect(n.right, lessThanOrEqualTo(riga.right + 0.01));
+          expect(_righe(tester, azione), 1, reason: 'l’azione su una riga, $etichetta a testo $scala');
+          expect(spezzata(tester, azione), isFalse, reason: 'nessuna parola dell’azione spezzata');
+          expect(spezzata(tester, nome), isFalse, reason: 'nessuna parola del nome spezzata');
+          expect(spezzata(tester, stato), isFalse, reason: 'nessuna parola dello stato spezzata');
+          expect(a.left, greaterThanOrEqualTo(riga.left), reason: 'l’azione non esce a sinistra');
+          final t = tester.getSize(find.descendant(of: find.byType(BaRigaPersona), matching: find.byType(BaTouchable)));
+          expect(t.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+          expect(t.width, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+          final staSotto = a.top >= st.bottom - 0.5;
+          // ignore: avoid_print
+          print('MISURA $etichetta a testo $scala: azione ${a.width.toStringAsFixed(1)} × ${a.height.toStringAsFixed(1)} dp, sotto $staSotto');
+          expect(staSotto, sotto['$etichetta|$scala'], reason: 'sotto il nome, $etichetta a testo $scala');
+        });
+      }
+    }
+  });
+
   group('BaRigaBloccata a 360 dp con il font vero: i quattro stati, it e de, testo 1,0 / 1,2 / 1,3 / 2,0 (task 040c, 041, 042)', () {
     // I testi sono quelli del 040 (changelog punto 7, GLOSSARY «Sblocco in corso» e «Sblocco fatto»): in italiano «Sblocco in
     // corso» e «✓ Sblocco fatto», in tedesco «Wird entsperrt» e «✓ Entsperrt». Il layout misurato: da che testo la voce
@@ -688,7 +758,7 @@ void main() {
       ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'im April'),
       // 042, A127: l'errore sta al posto della data; la voce è «Riprova» / «Wiederholen». L'ultimo campo è il testo dell'errore.
       ('it · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Riprova', 'Dario V.', '! Sblocco non riuscito'),
-      ('de · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Wiederholen', 'Dario V.', '! Entsperren misslungen'),
+      ('de · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Wiederholen', 'Dario V.', '! Nicht entsperrt'),
     ];
     // (la voce sta sotto il nome e la data?, righe della voce) per caso e scala: valori MISURATI con il font vero (041, A124).
     // La data è in sans 14 smorzato: **a 1,0 e a 1,2 la voce sta accanto** (a destra) in italiano e in tedesco, con nome, data e
@@ -705,17 +775,17 @@ void main() {
       'de · errore|1.0': (false, 1), 'de · errore|1.2': (false, 1), 'de · errore|1.3': (true, 1), 'de · errore|2.0': (true, 1),
     };
 
-    // La riga in ERRORE (042, A127; testo tedesco 043, A132), valori MISURATI a 360 dp con il font vero: (righe dell'errore, una
+    // La riga in ERRORE (042, A127; testo tedesco 044, A138), valori MISURATI a 360 dp con il font vero: (righe dell'errore, una
     // parola dell'errore spezzata?). Italiano «! Sblocco non riuscito»: una riga a 1,0 e a 1,3, due a 1,2 e a 2,0, nessuna parola
-    // spezzata. Tedesco «! Entsperren misslungen» (043: sostituisce «fehlgeschlagen», che a 1,2 non stava): a 1,0 due righe
-    // (colonna 112,9 dp, «misslungen» 74,4); **a 1,2 la parola STA: la colonna dell'errore è 93,4 dp e «misslungen» ne vuole 89,3
-    // (scarto 4,1 dp), nessuna parola spezzata; l'errore però va su TRE righe, con il «!» da solo sulla prima** (il design,
-    // nel suo prototipo, contava due righe: la misura col font del codice è questa); da 1,3 la voce va sotto e l'errore sta su una
-    // riga (202,5 dp), a 2,0 su due righe. **La soglia non si sposta** (`BaPersoneTokens.azioneSottoDa`, 1,3, è un valore di
-    // `tokens.dart`). Nessun `if`: ogni caso ha il suo valore.
+    // spezzata. Tedesco «! Nicht entsperrt» (044: sostituisce «! Entsperren misslungen», che a 1,2 andava su tre righe con il «!»
+    // da solo): una riga a 1,0 (104,3 dp: la colonna è 112,9); **a 1,2 due righe**: la colonna dell'errore è 93,4 dp, il testo ne
+    // vuole 125,1, «Nicht entsperrt» da solo 117,2 (non ci sta), quindi il «!» resta con «Nicht» («! Nicht» 49,4 dp / «entsperrt»
+    // 72,3: con tre righe il «!» sarebbe solo); da 1,3 la voce va sotto e l'errore sta su una riga (135,6 dp), a 2,0 pure (208,5 dp).
+    // Nessuna parola spezzata. **La soglia non si sposta** (`BaPersoneTokens.azioneSottoDa`, 1,3, è un valore di `tokens.dart`).
+    // Nessun `if`: ogni caso ha il suo valore.
     const erroreMisure = <String, (int, bool)>{
       'it · errore|1.0': (1, false), 'it · errore|1.2': (2, false), 'it · errore|1.3': (1, false), 'it · errore|2.0': (2, false),
-      'de · errore|1.0': (2, false), 'de · errore|1.2': (3, false), 'de · errore|1.3': (1, false), 'de · errore|2.0': (2, false),
+      'de · errore|1.0': (1, false), 'de · errore|1.2': (2, false), 'de · errore|1.3': (1, false), 'de · errore|2.0': (1, false),
     };
 
     Widget app(Widget riga, {required double testo}) => Directionality(

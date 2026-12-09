@@ -77,6 +77,46 @@ void main() {
     });
   });
 
+  group('«Rimuovi» e «Togli» sono voci attive (044, A136)', () {
+    Widget riga(String azione, {VoidCallback? onAzione}) =>
+        BaRigaPersona(nome: 'Marta', stato: 'sul palco', azione: azione, onAzione: onAzione);
+
+    for (final azione in ['Rimuovi', 'Togli']) {
+      testWidgets('«$azione» ha il contorno, il testo pieno e un tocco di almeno 44', (tester) async {
+        await tester.pumpWidget(_app(riga(azione, onAzione: () {})));
+        final deco = tester
+            .widgetList<Container>(find.descendant(of: find.byType(BaRigaPersona), matching: find.byType(Container)))
+            .map((c) => c.decoration)
+            .whereType<BoxDecoration>()
+            .firstWhere((d) => d.border is Border && (d.border! as Border).top.color == BaColorTokens.filettoMarcato);
+        expect(deco.borderRadius, BorderRadius.circular(BaPersoneTokens.azioneRaggio));
+        expect(tester.widget<Text>(find.text(azione)).style!.color, BaColorTokens.testoPrimo);
+        final t = tester.getSize(find.descendant(of: find.byType(BaRigaPersona), matching: find.byType(BaTouchable)));
+        expect(t.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+        expect(t.width, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+      });
+
+      testWidgets('«$azione» sta accanto al nome fino a 1,2 e sotto da 1,3, a sinistra', (tester) async {
+        await tester.pumpWidget(_app(riga(azione, onAzione: () {}), testo: 1.2));
+        final nome1 = tester.getRect(find.text('Marta'));
+        final az1 = tester.getRect(find.text(azione));
+        expect(az1.left, greaterThan(nome1.right), reason: 'a 1,2 accanto');
+        await tester.pumpWidget(_app(riga(azione, onAzione: () {}), testo: BaPersoneTokens.azioneSottoDa));
+        final nome2 = tester.getRect(find.text('Marta'));
+        final az2 = tester.getRect(find.text(azione));
+        expect(az2.top, greaterThanOrEqualTo(tester.getRect(find.text('sul palco')).bottom), reason: 'da 1,3 sotto');
+        expect(az2.left, lessThan(nome2.right), reason: 'a sinistra, non a destra');
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('senza onAzione il contorno c\'è e il testo è inattivo', (tester) async {
+      await tester.pumpWidget(_app(riga('Rimuovi')));
+      expect(tester.widget<Text>(find.text('Rimuovi')).style!.color, BaColorTokens.testoInattivo);
+      expect(tester.widget<BaTouchable>(find.byType(BaTouchable)).onTap, isNull);
+    });
+  });
+
   group('per lo screen reader', () {
     testWidgets('due elementi: il nome con lo stato e il bottone con la sua etichetta', (tester) async {
       final semantica = tester.ensureSemantics();
