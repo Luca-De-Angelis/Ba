@@ -91,7 +91,7 @@ void main() {
       expect(find.text('Notifiche'), findsOneWidget);
       expect(find.text(_negata), findsOneWidget, reason: 'lo stato non è il solo colore');
       final pillola = tester.widget<BaPillola>(find.byType(BaPillola));
-      expect(pillola.variante, BaVariantePillola.spenta);
+      expect(pillola.variante, BaVariantePillola.attiva, reason: 'la voce unica di una riga è attiva (044, A136)');
       expect(pillola.altezzaMinima, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
       await tester.tap(find.text('Apri'));
       expect(apri, 1);
