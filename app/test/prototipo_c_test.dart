@@ -353,6 +353,7 @@ void main() {
             findsOneWidget,
             reason: 'passo: scaduto',
           );
+          expect(pillolaNelFoglio(tester, 'Ho capito').variante, BaVariantePillola.attiva, reason: '030 I3 (042, A126): a filetto, il foglio si chiude anche toccando fuori');
           await nelFoglio(tester, 'Ho capito');
           await sale(tester);
           // passo: annullato
@@ -364,6 +365,7 @@ void main() {
             findsOneWidget,
             reason: 'passo: annullato',
           );
+          expect(pillolaNelFoglio(tester, 'Ho capito').variante, BaVariantePillola.attiva, reason: '030 I3 bis (042, A126): a filetto, il foglio si chiude anche toccando fuori');
           await nelFoglio(tester, 'Ho capito');
           await sale(tester);
 
