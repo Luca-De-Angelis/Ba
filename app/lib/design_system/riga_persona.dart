@@ -6,7 +6,9 @@
 // **Come è esteso senza rompere niente (task 033).** Ogni parametro nuovo è
 // facoltativo e, se manca, il componente fa esattamente ciò che faceva: senza
 // [voce] e senza [acceso] la riga è quella di «Gestisci» (nome, ruolo, azione
-// testuale «Rimuovi» o «Togli»), e il suo codice non è cambiato. [stato] è ora
+// «Rimuovi» o «Togli»). **Dal 044 (A136) quella azione è `attiva`**: ha il contorno e il tocco
+// delle voci («Aggiungi», «Invita», «Scegli»), non più il solo testo, e da `azioneSottoDa` (1,3) sta
+// sotto il nome. [stato] è ora
 // facoltativo (le chiamate che lo danno funzionano come prima); [alias] aggiunge
 // solo una riga di testo.
 //
@@ -134,7 +136,8 @@ class BaRigaPersona extends StatelessWidget {
   /// Chiamata col valore nuovo. Nulla, con un interruttore = inattivo.
   final ValueChanged<bool>? onCambia;
 
-  bool get _nuova => voce != null || acceso != null;
+  // Con un'azione senza voce («Rimuovi», «Togli», 044 A136) la riga ha il contorno e la disposizione delle voci.
+  bool get _nuova => voce != null || acceso != null || azione != null;
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +178,7 @@ class BaRigaPersona extends StatelessWidget {
         border: Border(top: BorderSide(color: BaColorTokens.filettoDivisorio)),
       );
 
-  // ------------------------------------------------- la riga di «Gestisci»
+  // ------------------------------------------------- la riga di «Gestisci», senza azione (solo i testi)
 
   Widget _costruisciClassica() {
     return Container(
@@ -191,30 +194,6 @@ class BaRigaPersona extends StatelessWidget {
           _sagoma(),
           const SizedBox(width: BaPersoneTokens.rigaGap),
           Expanded(child: _testi()),
-          if (azione != null) ...[
-            const SizedBox(width: BaSpazioTokens.m),
-            // container: un nodo suo per lo screen reader, anche se inattiva.
-            Semantics(
-              container: true,
-              child: BaTouchable(
-                semanticsLabel: azioneSemanticsLabel ?? azione!,
-                onTap: onAzione,
-                raggio: 0,
-                builder: (context, _) => ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: BaControlloTokens.areaMinima),
-                  child: Center(
-                    widthFactor: 1,
-                    child: Text(
-                      azione!,
-                      style: BaTestoTokens.minore.copyWith(
-                        color: onAzione == null ? BaColorTokens.testoInattivo : BaColorTokens.testoPrimo,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -292,7 +271,7 @@ class BaRigaPersona extends StatelessWidget {
   /// La parte destra di una voce: l'azione con il contorno, o la spunta e la parola.
   Widget _destra() {
     final etichetta = azioneSemanticsLabel ?? azione!;
-    final conContorno = voce == BaVoceRigaPersona.daAggiungere || voce == BaVoceRigaPersona.scegli;
+    final conContorno = voce == null || voce == BaVoceRigaPersona.daAggiungere || voce == BaVoceRigaPersona.scegli;
     final contenuto = conContorno
         ? _AzioneContorno(testo: azione!, inattiva: onAzione == null)
         : _SpuntaParola(testo: azione!, toccabile: onAzione != null);
