@@ -6,7 +6,7 @@
   "palcoEtichetta": "{n, plural, =0{Bühne, niemand} =1{Bühne, 1 Person} other{Bühne, {n} Personen}}",
   "presenzaParla": "{nome}, spricht",
   "presenzaMutata": "{nome}, Stimme von dir stummgeschaltet",
-  "presenzaBloccata": "{nome}, blockiert",
+  "presenzaBloccata": "Blockierte Person: {nome}",
   "presenzaMicSpento": "{nome}, Mikrofon aus",
   "presenzaHaLaParola": "{nome}, hat das Wort"
 }

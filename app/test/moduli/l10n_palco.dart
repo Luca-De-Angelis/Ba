@@ -60,8 +60,10 @@ void main() {
         l.presenzaHaLaParola('Marta B.'),
       ];
       for (final t in testi) {
-        // In italiano «Persona bloccata: Marta B.» (task 032): il nome dopo, non l'aggettivo dopo il nome.
-        expect(t, lingua == 'it' ? contains('Marta B.') : startsWith('Marta B.'), reason: '$lingua: $t');
+        // «bloccata» è a prefisso in tutte le lingue (it task 032, de/en/es/fr 044, A137): il tipo prima del nome.
+        // Gli altri tre stati hanno ancora il nome davanti, e non cambiano.
+        final aPrefisso = t.endsWith('Marta B.');
+        expect(t, aPrefisso ? isNot(startsWith('Marta B.')) : startsWith('Marta B.'), reason: '$lingua: $t');
       }
       expect(testi.toSet(), hasLength(4), reason: '$lingua: quattro frasi diverse');
     }
@@ -80,24 +82,32 @@ void main() {
     expect(de.presenzaHaLaParola('Marta B.'), 'Marta B., hat das Wort');
   });
 
-  test('«bloccata» senza genere: un sostantivo davanti all\'aggettivo, in italiano, francese e spagnolo (021b)',
+  test('«bloccata» a prefisso in tutte le lingue: il tipo prima del nome, mai l\'aggettivo dopo (021b, 032, 044 A137)',
       () async {
     final attese = {
       'it': 'Persona bloccata: Marta B.', // task 032: la persona prima del nome, mai l'aggettivo dopo
-      'fr': 'Marta B., personne bloquée',
-      'es': 'Marta B., persona bloqueada',
-      // Già neutre: non cambiano.
-      'en': 'Marta B., blocked',
-      'de': 'Marta B., blockiert',
+      'fr': 'Personne bloquée : Marta B.', // 044: spazio prima dei due punti (da rivedere: spazio insecabile?)
+      'es': 'Persona bloqueada: Marta B.',
+      'en': 'Blocked person: Marta B.',
+      'de': 'Blockierte Person: Marta B.',
     };
     for (final MapEntry(key: lingua, value: testo) in attese.entries) {
       final l = await _carica(lingua);
       expect(l.presenzaBloccata('Marta B.'), testo, reason: lingua);
     }
-    // Il solo aggettivo femminile dopo il nome non c'è più.
-    for (final (lingua, solo) in [('it', 'bloccata'), ('fr', 'bloquée'), ('es', 'bloqueada')]) {
+    // Il solo aggettivo dopo il nome non c'è più, in nessuna lingua; nessun «da te» (044: chi ha bloccato non si dice).
+    for (final (lingua, solo) in [
+      ('it', 'bloccata'),
+      ('fr', 'personne bloquée'),
+      ('es', 'persona bloqueada'),
+      ('en', 'blocked'),
+      ('de', 'blockiert'),
+    ]) {
       final l = await _carica(lingua);
-      expect(l.presenzaBloccata('Marta B.'), isNot('Marta B., $solo'), reason: lingua);
+      final t = l.presenzaBloccata('Marta B.');
+      expect(t, isNot('Marta B., $solo'), reason: lingua);
+      expect(t, matches(RegExp('^[A-Z]')), reason: '$lingua: comincia dal tipo, non dal nome');
+      expect(t.toLowerCase(), isNot(contains(' da te')), reason: lingua);
     }
   });
 }
