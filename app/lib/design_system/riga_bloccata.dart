@@ -18,9 +18,11 @@
 //
 // **Lo sblocco non riuscito (042, A127).** Se la richiesta non va a buon fine, al posto della
 // **data** compare «! Sblocco non riuscito» (il testo lo dà il chiamante, anche in tedesco: «!
-// Entsperren fehlgeschlagen») in `BaColorTokens.erroreTesto`: **il segno «!» e le parole**, mai il
-// solo colore. La voce diventa «Riprova» (de «Wiederholen»), una pillola `spenta` **come «Sblocca»
-// di oggi**: il design la scrive «a filetto, come Sblocca» ma «Sblocca» è `spenta` (A131, aperta).
+// Entsperren misslungen», 043, A132) in `BaColorTokens.erroreTesto`: **il segno «!» e le parole**, mai il
+// solo colore. La voce diventa «Riprova» (de «Wiederholen»): **la stessa variante di «Sblocca», `attiva`** (a filetto,
+// testo pieno; 043, A131). Durante l'errore «Sblocca» non c'è: la riga mostra solo «Riprova», una voce sola.
+// **Regola (043):** la voce unica di una riga di lista è `attiva`, non `spenta`: è l'unica azione della riga e
+// non ha una principale sopra, quindi non è «di servizio». `spenta` vale per «Non ora», «Chiudi», «Esci».
 // **La persona resta bloccata** (sagoma bloccata, nome). Un nuovo tocco su «Riprova» chiama
 // [onRiprova]: **il chiamante** rimette [BaStatoRigaBloccata.sbloccoInCorso]. Nessuna colpa:
 // «non riuscito» si riferisce allo sblocco, non alla persona. Nessuno spinner, nessun conto, nessun
@@ -178,7 +180,7 @@ class BaRigaBloccata extends StatelessWidget {
               child: BaPillola(
                 testo: errore ? riprovaTesto! : sbloccaTesto,
                 semanticsLabel: errore ? (riprovaSemanticsLabel ?? riprovaTesto!) : (sbloccaSemanticsLabel ?? sbloccaTesto),
-                variante: BaVariantePillola.spenta,
+                variante: BaVariantePillola.attiva,
                 onTap: errore ? onRiprova : onSblocca,
                 allarga: false,
                 altezzaMinima: BaControlloTokens.areaMinima,

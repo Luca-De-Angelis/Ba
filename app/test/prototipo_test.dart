@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/foglio.dart';
+import 'package:ba/design_system/marcatore.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/presenza.dart';
 import 'package:ba/design_system/riga_den.dart';
@@ -563,6 +564,14 @@ void main() {
         reason: 'l introduzione di Fase 2 (042, A127): una sola, con la prima frase',
       );
       expect(find.textContaining('non ti trova'), findsNothing, reason: 'la frase del 041 è caduta: prometteva un effetto non deciso');
+      // 043, A133: l'introduzione sta sotto il titolo e sopra il marcatore e le righe (come in Fase 2 5d), non in fondo.
+      final titolo = tester.getRect(find.text('Persone bloccate'));
+      final intro = tester.getRect(find.text('Non le senti in nessun DEN, e le vedi marcate se le incontri. Restano finché non le sblocchi.'));
+      final marcatore = tester.getRect(find.byType(BaMarcatore));
+      final prima = tester.getRect(find.text('Dario V.'));
+      expect(intro.top, greaterThanOrEqualTo(titolo.bottom), reason: 'sotto il titolo');
+      expect(marcatore.top, greaterThanOrEqualTo(intro.bottom), reason: 'sopra il marcatore «bloccate da te»');
+      expect(prima.top, greaterThanOrEqualTo(intro.bottom), reason: 'sopra la prima riga');
       expect(find.bySemanticsLabel('Sblocca Dario V.'), findsOneWidget, reason: "l'azione ha il nome della persona");
       // Un solo tocco: prima ce n'erano due, e il primo cadeva quando la pagina ignorava i tocchi (task 040c).
       await _tocca(tester, 'Sblocca');
@@ -597,6 +606,25 @@ void main() {
       await _tocca(tester, 'Persone bloccate');
       expect(find.text('Non hai bloccato nessuno.'), findsOneWidget);
       expect(find.textContaining('Restano finché non le sblocchi.'), findsNothing);
+      expect(find.textContaining('Non le senti in nessun DEN'), findsNothing, reason: '043, A133: a lista vuota l’introduzione non c’è');
+      expect(find.byType(BaMarcatore), findsNothing, reason: 'resta solo la frase della lista vuota');
+    });
+
+    testWidgets('«Persone bloccate» a testo 2,0: titolo e introduzione scorrono con la lista, non sono ancorati (043, A133)', (tester) async {
+      await alleImpostazioni(tester);
+      await _tocca(tester, 'Persone bloccate');
+      await _tocca(tester, 'Testo 1,0');
+      const frase = 'Non le senti in nessun DEN, e le vedi marcate se le incontri. Restano finché non le sblocchi.';
+      expect(find.text(frase), findsOneWidget);
+      // Titolo e introduzione stanno dentro lo scorrimento della pagina (lo stesso delle righe), le azioni in basso no: una vista
+      // di scorrimento in più sopra il titolo e l'introduzione che sopra «Indietro» (l'altra, comune, è quella della cornice).
+      int scorrimenti(Finder f) => find.ancestor(of: f, matching: find.byType(SingleChildScrollView)).evaluate().length;
+      expect(scorrimenti(find.text(frase)), scorrimenti(find.text('Indietro')) + 1, reason: 'l’introduzione scorre con la lista');
+      expect(scorrimenti(find.text('Persone bloccate')), scorrimenti(find.text('Indietro')) + 1, reason: 'il titolo scorre con la lista');
+      final prima = tester.getRect(find.text(frase)).top;
+      await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -150));
+      await tester.pump();
+      expect(tester.getRect(find.text(frase)).top, lessThan(prima), reason: 'scorre con la lista: a 2,0 non è sticky');
     });
 
     testWidgets('«Esci da BA» riporta al login', (tester) async {

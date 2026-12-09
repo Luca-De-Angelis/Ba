@@ -688,7 +688,7 @@ void main() {
       ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'im April'),
       // 042, A127: l'errore sta al posto della data; la voce è «Riprova» / «Wiederholen». L'ultimo campo è il testo dell'errore.
       ('it · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Riprova', 'Dario V.', '! Sblocco non riuscito'),
-      ('de · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Wiederholen', 'Dario V.', '! Entsperren fehlgeschlagen'),
+      ('de · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Wiederholen', 'Dario V.', '! Entsperren misslungen'),
     ];
     // (la voce sta sotto il nome e la data?, righe della voce) per caso e scala: valori MISURATI con il font vero (041, A124).
     // La data è in sans 14 smorzato: **a 1,0 e a 1,2 la voce sta accanto** (a destra) in italiano e in tedesco, con nome, data e
@@ -705,15 +705,17 @@ void main() {
       'de · errore|1.0': (false, 1), 'de · errore|1.2': (false, 1), 'de · errore|1.3': (true, 1), 'de · errore|2.0': (true, 1),
     };
 
-    // La riga in ERRORE (042, A127), valori MISURATI a 360 dp con il font vero: (righe dell'errore, una parola dell'errore spezzata?).
-    // Italiano: l'errore sta su una riga a 1,0 e a 1,3, su due a 1,2 e a 2,0, **nessuna parola spezzata**. Tedesco: su due righe a 1,0
-    // (voce accanto, colonna 112,9 dp, «fehlgeschlagen» 99,0), **a 1,2 NON sta accanto: la colonna dell'errore è 93,4 dp e
-    // «fehlgeschlagen» ne vuole 118,8, quindi la parola si spezza e l'errore va su 4 righe**; da 1,3 la voce va sotto e l'errore sta su
-    // una riga (234,4 dp), a 2,0 su due righe. **Non si sposta la soglia** (`BaPersoneTokens.azioneSottoDa`, 1,3, è un valore di
-    // `tokens.dart`): il numero va al design (A132). Nessun `if`: ogni caso ha il suo valore.
+    // La riga in ERRORE (042, A127; testo tedesco 043, A132), valori MISURATI a 360 dp con il font vero: (righe dell'errore, una
+    // parola dell'errore spezzata?). Italiano «! Sblocco non riuscito»: una riga a 1,0 e a 1,3, due a 1,2 e a 2,0, nessuna parola
+    // spezzata. Tedesco «! Entsperren misslungen» (043: sostituisce «fehlgeschlagen», che a 1,2 non stava): a 1,0 due righe
+    // (colonna 112,9 dp, «misslungen» 74,4); **a 1,2 la parola STA: la colonna dell'errore è 93,4 dp e «misslungen» ne vuole 89,3
+    // (scarto 4,1 dp), nessuna parola spezzata; l'errore però va su TRE righe, con il «!» da solo sulla prima** (il design,
+    // nel suo prototipo, contava due righe: la misura col font del codice è questa); da 1,3 la voce va sotto e l'errore sta su una
+    // riga (202,5 dp), a 2,0 su due righe. **La soglia non si sposta** (`BaPersoneTokens.azioneSottoDa`, 1,3, è un valore di
+    // `tokens.dart`). Nessun `if`: ogni caso ha il suo valore.
     const erroreMisure = <String, (int, bool)>{
       'it · errore|1.0': (1, false), 'it · errore|1.2': (2, false), 'it · errore|1.3': (1, false), 'it · errore|2.0': (2, false),
-      'de · errore|1.0': (2, false), 'de · errore|1.2': (4, true), 'de · errore|1.3': (1, false), 'de · errore|2.0': (2, false),
+      'de · errore|1.0': (2, false), 'de · errore|1.2': (3, false), 'de · errore|1.3': (1, false), 'de · errore|2.0': (2, false),
     };
 
     Widget app(Widget riga, {required double testo}) => Directionality(
