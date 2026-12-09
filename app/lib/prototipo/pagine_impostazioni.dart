@@ -186,6 +186,9 @@ class PaginaBloccate extends StatelessWidget {
         if (righe.isEmpty)
           const Frase(T.bloccateVuota)
         else ...[
+          // L'introduzione sta sotto il titolo (043, A133, come in Fase 2 5d): chi apre la pagina legge prima che cosa
+          // succede, poi la lista. Scorre con la lista (non è ancorata) e a lista vuota non c'è: descrive persone già in elenco.
+          const Frase(T.bloccateNota, piccola: true),
           const BaMarcatore(testo: T.bloccateGruppo),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -207,7 +210,6 @@ class PaginaBloccate extends StatelessWidget {
                 ),
             ],
           ),
-          const Frase(T.bloccateNota, piccola: true),
         ],
       ],
       azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
