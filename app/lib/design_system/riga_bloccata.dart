@@ -18,7 +18,7 @@
 //
 // **Lo sblocco non riuscito (042, A127).** Se la richiesta non va a buon fine, al posto della
 // **data** compare «! Sblocco non riuscito» (il testo lo dà il chiamante, anche in tedesco: «!
-// Entsperren misslungen», 043, A132) in `BaColorTokens.erroreTesto`: **il segno «!» e le parole**, mai il
+// Nicht entsperrt», 044, A138; era «Entsperren misslungen», che a 1,2 lasciava il «!» solo) in `BaColorTokens.erroreTesto`: **il segno «!» e le parole**, mai il
 // solo colore. La voce diventa «Riprova» (de «Wiederholen»): **la stessa variante di «Sblocca», `attiva`** (a filetto,
 // testo pieno; 043, A131). Durante l'errore «Sblocca» non c'è: la riga mostra solo «Riprova», una voce sola.
 // **Regola (043):** la voce unica di una riga di lista è `attiva`, non `spenta`: è l'unica azione della riga e

@@ -688,7 +688,7 @@ void main() {
       ('de · fatto', BaStatoRigaBloccata.sbloccata, '✓ Entsperrt', 'Dario V.', 'im April'),
       // 042, A127: l'errore sta al posto della data; la voce è «Riprova» / «Wiederholen». L'ultimo campo è il testo dell'errore.
       ('it · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Riprova', 'Dario V.', '! Sblocco non riuscito'),
-      ('de · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Wiederholen', 'Dario V.', '! Entsperren misslungen'),
+      ('de · errore', BaStatoRigaBloccata.sbloccoNonRiuscito, 'Wiederholen', 'Dario V.', '! Nicht entsperrt'),
     ];
     // (la voce sta sotto il nome e la data?, righe della voce) per caso e scala: valori MISURATI con il font vero (041, A124).
     // La data è in sans 14 smorzato: **a 1,0 e a 1,2 la voce sta accanto** (a destra) in italiano e in tedesco, con nome, data e
@@ -705,17 +705,17 @@ void main() {
       'de · errore|1.0': (false, 1), 'de · errore|1.2': (false, 1), 'de · errore|1.3': (true, 1), 'de · errore|2.0': (true, 1),
     };
 
-    // La riga in ERRORE (042, A127; testo tedesco 043, A132), valori MISURATI a 360 dp con il font vero: (righe dell'errore, una
+    // La riga in ERRORE (042, A127; testo tedesco 044, A138), valori MISURATI a 360 dp con il font vero: (righe dell'errore, una
     // parola dell'errore spezzata?). Italiano «! Sblocco non riuscito»: una riga a 1,0 e a 1,3, due a 1,2 e a 2,0, nessuna parola
-    // spezzata. Tedesco «! Entsperren misslungen» (043: sostituisce «fehlgeschlagen», che a 1,2 non stava): a 1,0 due righe
-    // (colonna 112,9 dp, «misslungen» 74,4); **a 1,2 la parola STA: la colonna dell'errore è 93,4 dp e «misslungen» ne vuole 89,3
-    // (scarto 4,1 dp), nessuna parola spezzata; l'errore però va su TRE righe, con il «!» da solo sulla prima** (il design,
-    // nel suo prototipo, contava due righe: la misura col font del codice è questa); da 1,3 la voce va sotto e l'errore sta su una
-    // riga (202,5 dp), a 2,0 su due righe. **La soglia non si sposta** (`BaPersoneTokens.azioneSottoDa`, 1,3, è un valore di
-    // `tokens.dart`). Nessun `if`: ogni caso ha il suo valore.
+    // spezzata. Tedesco «! Nicht entsperrt» (044: sostituisce «! Entsperren misslungen», che a 1,2 andava su tre righe con il «!»
+    // da solo): una riga a 1,0 (104,3 dp: la colonna è 112,9); **a 1,2 due righe**: la colonna dell'errore è 93,4 dp, il testo ne
+    // vuole 125,1, «Nicht entsperrt» da solo 117,2 (non ci sta), quindi il «!» resta con «Nicht» («! Nicht» 49,4 dp / «entsperrt»
+    // 72,3: con tre righe il «!» sarebbe solo); da 1,3 la voce va sotto e l'errore sta su una riga (135,6 dp), a 2,0 pure (208,5 dp).
+    // Nessuna parola spezzata. **La soglia non si sposta** (`BaPersoneTokens.azioneSottoDa`, 1,3, è un valore di `tokens.dart`).
+    // Nessun `if`: ogni caso ha il suo valore.
     const erroreMisure = <String, (int, bool)>{
       'it · errore|1.0': (1, false), 'it · errore|1.2': (2, false), 'it · errore|1.3': (1, false), 'it · errore|2.0': (2, false),
-      'de · errore|1.0': (2, false), 'de · errore|1.2': (3, false), 'de · errore|1.3': (1, false), 'de · errore|2.0': (2, false),
+      'de · errore|1.0': (1, false), 'de · errore|1.2': (2, false), 'de · errore|1.3': (1, false), 'de · errore|2.0': (1, false),
     };
 
     Widget app(Widget riga, {required double testo}) => Directionality(
