@@ -21,7 +21,8 @@
 //
 // Il negato sta nelle parole («Negate — senza queste non posso avvisarti»), non nel
 // colore: nel prototipo 004 la riga non ha un colore d'errore. La via d'uscita è
-// una `BaPillola` spenta alta almeno `areaMinima`, come l'uscita di `BaRigaCoda`.
+// una `BaPillola` spenta alta almeno `areaMinima`, come l'uscita di `BaRigaCoda`. **La voce di `.stato`
+// («Spegni») è invece `attiva`** (043, A131: la voce unica di una riga di lista è a filetto, testo pieno).
 // Il testo di ogni forma arriva dal chiamante; nessuna logica: dove va «Apri» o
 // «Revoca» è del chiamante (task 037c, 039e).
 //
@@ -250,7 +251,8 @@ class _Stato extends StatelessWidget {
         child: BaPillola(
           testo: azione,
           semanticsLabel: azioneSemanticsLabel ?? azione,
-          variante: BaVariantePillola.spenta,
+          // 043, A131: la voce unica di una riga di lista è `attiva` (filetto, testo pieno), non `spenta`.
+          variante: BaVariantePillola.attiva,
           onTap: onAzione,
           allarga: false,
           altezzaMinima: BaControlloTokens.areaMinima,

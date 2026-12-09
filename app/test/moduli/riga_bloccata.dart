@@ -48,7 +48,8 @@ void main() {
       expect(data.fontSize, BaTestoTokens.minore.fontSize);
       expect(data.color, BaColorTokens.testoSecondo, reason: 'smorzato, come l\'alias delle altre righe di persona');
       expect(find.text('Sblocca'), findsOneWidget);
-      expect(_azione(tester).variante, BaVariantePillola.spenta);
+      expect(_azione(tester).variante, BaVariantePillola.attiva, reason: '043, A131: la voce unica di una riga di lista è attiva');
+      expect(find.text('Sblocca'), findsOneWidget);
     });
 
     testWidgets('la sagoma ha il diametro BaPresenzaTokens.minimo (32), non 44', (tester) async {
@@ -137,11 +138,13 @@ void main() {
       expect(find.text('Sblocca'), findsNothing);
     });
 
-    testWidgets('la voce è «Riprova», con la variante di «Sblocca» di oggi (spenta) e almeno areaMinima', (tester) async {
+    testWidgets('la voce è «Riprova», con la stessa variante di «Sblocca» (attiva, 043) e almeno areaMinima', (tester) async {
       await tester.pumpWidget(_app(errore()));
       expect(find.text('Riprova'), findsOneWidget);
-      // A131 (aperta): il design scrive «a filetto, come Sblocca»; nel codice «Sblocca» è spenta. Si fissa il valore di oggi.
-      expect(_azione(tester).variante, BaVariantePillola.spenta, reason: 'A131: come «Sblocca» di oggi, non scelta');
+      // 043, A131: «Riprova» e «Sblocca» hanno la stessa variante, attiva; nell'errore «Sblocca» non c'è, la voce è una sola.
+      expect(_azione(tester).variante, BaVariantePillola.attiva, reason: '043, A131: come «Sblocca»');
+      expect(find.byType(BaPillola), findsOneWidget, reason: 'una voce sola');
+      expect(find.text('Sblocca'), findsNothing, reason: 'durante l’errore la riga mostra solo «Riprova»');
       expect(tester.getSize(find.byType(BaPillola)).height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
     });
 

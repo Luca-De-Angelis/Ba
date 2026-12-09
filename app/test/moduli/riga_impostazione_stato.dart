@@ -66,7 +66,8 @@ void main() {
     expect(azione.right, lessThanOrEqualTo(360 - BaLayoutTokens.margine(360) + 0.01), reason: 'al bordo destro della colonna');
     expect(frase.top, greaterThanOrEqualTo(titolo.bottom));
     expect(azione.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
-    expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Spegni')).variante, BaVariantePillola.spenta);
+    expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Spegni')).variante, BaVariantePillola.attiva,
+        reason: '043, A131: la voce unica di una riga di lista è attiva, non spenta');
   });
 
   for (final testo in [1.3, 1.4, BaScalaTokens.maxTesto]) {
