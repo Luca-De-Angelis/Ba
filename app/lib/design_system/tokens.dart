@@ -504,7 +504,7 @@ class BaScalaTokens {
 
   static const double maxTesto = 2.0; // frasi, titoli, controlli
   static const double maxMarcatore = 1.6; // mono: etichette accanto a numeri
-  static const double maxTitolo = 1.6; // titoli: a 2,0 una parola lunga non starebbe in 320 dp (task 040)
+  static const double maxTitolo = 1.6; // titoli: a 2,0 una parola lunga non starebbe in 320 dp (task 040). Il titolo del foglio (20) e il corpo (16) a 2,0 fanno entrambi 32: la gerarchia è il peso (600 contro 400) e il colore (pieno contro smorzato), task 041
   static const double iniziali = 1.0; // non scalano mai: sono un ritratto
 
   static double testo(BuildContext c) =>

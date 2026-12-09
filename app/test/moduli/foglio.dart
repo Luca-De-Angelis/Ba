@@ -377,6 +377,22 @@ void main() {
     });
   });
 
+  testWidgets('a testo 2,0 titolo e corpo fanno entrambi 32, ma si distinguono per peso e colore (041, A125)', (tester) async {
+    _vista(tester, testo: 2.0);
+    await tester.pumpWidget(_app((_) => _richiesta()));
+    await _apriFoglio(tester);
+    await tester.pump(const Duration(milliseconds: 400));
+    final titolo = tester.widget<Text>(find.text(_titolo));
+    final corpo = tester.widget<Text>(find.text('Accendi il microfono per parlare.'));
+    // La taglia che si vede: dimensione × scala. Il titolo si ferma a maxTitolo (1,6), il corpo cresce con il testo (2,0).
+    expect(titolo.style!.fontSize! * BaScalaTokens.maxTitolo, 32);
+    expect(corpo.style!.fontSize! * 2.0, 32);
+    expect(titolo.style!.fontWeight, FontWeight.w600, reason: 'il titolo è a 600');
+    expect(corpo.style!.fontWeight, isNull, reason: 'il corpo è a 400 (il peso normale)');
+    expect(titolo.style!.color, BaColorTokens.testoPrimo, reason: 'il titolo è a piena luce');
+    expect(corpo.style!.color, BaColorTokens.testoSecondo, reason: 'il corpo è smorzato');
+  });
+
   for (final (testo, atteso) in [(1.0, 1.0), (1.3, 1.3), (2.0, BaScalaTokens.maxTitolo)]) {
     testWidgets('il titolo a testo $testo ha la taglia $atteso: cresce, ma si ferma a maxTitolo (task 040)', (tester) async {
       _vista(tester, testo: testo);

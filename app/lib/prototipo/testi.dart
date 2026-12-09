@@ -177,6 +177,8 @@ abstract final class T {
   static const String bloccateGruppo = 'bloccate da te';
   static const String bloccateNota = 'Restano finché non le sblocchi.';
   static const String sblocca = 'Sblocca';
+  static const String sbloccoFatto = '✓ Sblocco fatto';
+  static const String bloccateVuota = 'Non hai bloccato nessuno.';
 
   // ------------------------------------------------------------- la coda (015)
   static const String mettitiInCoda = 'Mettiti in coda';

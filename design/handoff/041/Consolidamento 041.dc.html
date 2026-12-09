@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0B0A09;color:#F2EEE9;font-family:'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif}a{color:#D9CFA8}a:hover{color:#F2EEE9}</style>
+</helmet>
+<div style="padding:40px 56px 24px;display:flex;flex-direction:column;gap:12px;max-width:980px">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8A837B">BA · task 041 · consolidamento 5 · 360 dp</div>
+  <div style="font-size:32px;font-weight:600;letter-spacing:-0.02em;line-height:1.15">Sblocco, coppie, uscita, titolo e corpo</div>
+  <div style="font-size:16px;line-height:1.55;color:#A09890;text-wrap:pretty">Le decisioni sono nel changelog. Qui sono mostrati i punti 3 e 5 a testo 1,0, 1,4 e 2,0, in italiano e in tedesco, senza parole spezzate; «Persone bloccate» (punti 1 e 4); e la classificazione di ogni coppia di azioni (punto 2). I frame non scorrono: il contenuto sta sopra, le azioni restano in basso.</div>
+</div>
+<sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+  <section style="padding:24px 56px 40px;border-top:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;flex-direction:column;gap:6px;max-width:900px"><div style="font-size:22px;font-weight:600">{{ sec.title }}</div><div style="font-size:16px;line-height:1.5;color:#A09890;text-wrap:pretty">{{ sec.note }}</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+      <sc-for list="{{ sec.frames }}" as="f" hint-placeholder-count="3">
+        <div id="{{ f.id }}" style="flex:none;display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#8A837B;max-width:360px">{{ f.label }}</div>
+          <div style="--ts:{{ f.ts }};width:360px;height:{{ f.h }}px;box-sizing:border-box;position:relative;background:#100F0E;border:1px solid rgba(242,238,233,0.12);border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+            <sc-if value="{{ f.dim }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(8,7,6,0.62)"></div></sc-if>
+            <div style="flex:1;min-height:0;position:relative;overflow:hidden;padding:{{ f.pad }};display:flex;flex-direction:column;gap:0;{{ f.sheetStyle }}">
+              <sc-for list="{{ f.rows }}" as="b" hint-placeholder-count="4">
+                <div style="flex:none">
+                  <sc-if value="{{ b.isTitle }}" hint-placeholder-val="{{ false }}"><div style="padding:{{ b.padT }}px 0 8px;font-size:calc({{ b.size }}px * min(var(--ts, 1), {{ b.cap }}));font-weight:600;letter-spacing:-0.01em;line-height:1.2;overflow-wrap:normal;word-break:keep-all;hyphens:none">{{ b.t }}</div></sc-if>
+                  <sc-if value="{{ b.isMark }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 0 4px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#8A837B">{{ b.t }}</div></sc-if>
+                  <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ false }}"><div style="padding:6px 0;font-size:calc(16px * var(--ts, 1));line-height:1.45;color:{{ b.c }};overflow-wrap:normal;word-break:keep-all;hyphens:none">{{ b.t }}</div></sc-if>
+                  <sc-if value="{{ b.isStage }}" hint-placeholder-val="{{ false }}"><div style="height:{{ b.h }}px;margin-top:12px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#6B655E;background:repeating-linear-gradient(135deg,rgba(242,238,233,0.03) 0 8px,transparent 8px 16px);border-radius:12px">palco · non scorre</div></sc-if>
+                  <sc-if value="{{ b.isCoda }}" hint-placeholder-val="{{ false }}"><div style="box-sizing:border-box;padding:10px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;flex-direction:column;align-items:flex-start;gap:8px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890">{{ b.sub }}</div></div><div style="min-height:44px;box-sizing:border-box;padding:8px 16px;border-radius:24px;border:1px solid rgba(242,238,233,0.14);display:flex;align-items:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#F2EEE9;word-break:keep-all;overflow-wrap:normal;white-space:nowrap">{{ b.v }}</div></div></sc-if>
+                  <sc-if value="{{ b.isPW }}" hint-placeholder-val="{{ false }}"><div style="min-height:56px;box-sizing:border-box;padding:8px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;align-items:center;gap:12px"><div style="flex:none;width:32px;height:32px;border-radius:{{ b.br }};background:{{ b.bg }}"></div><div style="flex:1 1 7em;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890">{{ b.sub }}</div></div><div style="flex:0 0 auto;min-height:{{ b.vh }}px;box-sizing:border-box;padding:0 {{ b.vp }}px;border-radius:24px;border:1px solid {{ b.vbd }};display:flex;align-items:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:{{ b.vc }};word-break:keep-all;overflow-wrap:normal;white-space:nowrap">{{ b.voice }}</div></div></sc-if>
+                  <sc-if value="{{ b.isPS }}" hint-placeholder-val="{{ false }}"><div style="min-height:56px;box-sizing:border-box;padding:8px 0;border-top:1px solid rgba(242,238,233,0.12);display:flex;flex-direction:column;align-items:flex-start;gap:8px"><div style="display:flex;align-items:center;gap:12px;min-width:0;width:100%"><div style="flex:none;width:32px;height:32px;border-radius:{{ b.br }};background:{{ b.bg }}"></div><div style="flex:1 1 7em;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:calc(16px * var(--ts, 1));line-height:1.3">{{ b.t }}</div><div style="font-size:calc(14px * var(--ts, 1));line-height:1.43;color:#A09890">{{ b.sub }}</div></div></div><div style="min-height:{{ b.vh }}px;box-sizing:border-box;padding:0 {{ b.vp }}px;border-radius:24px;border:1px solid {{ b.vbd }};display:flex;align-items:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:{{ b.vc }};word-break:keep-all;overflow-wrap:normal;white-space:nowrap">{{ b.voice }}</div></div></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ f.hasBar }}" hint-placeholder-val="{{ false }}"><div style="flex:none;padding:12px 20px 20px;display:flex;flex-direction:column;gap:10px;position:relative">
+              <div style="min-height:56px;box-sizing:border-box;padding:8px 20px;border-radius:999px;background:linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(16px * var(--ts, 1));line-height:1.2;font-weight:500;color:#100F0E;word-break:keep-all;overflow-wrap:normal">{{ f.prim }}</div>
+              <sc-if value="{{ f.barRow }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:stretch;gap:10px"><sc-for list="{{ f.secs }}" as="s" hint-placeholder-count="2"><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#A09890;word-break:keep-all;overflow-wrap:normal;white-space:nowrap">{{ s.t }}</div></sc-for><div style="flex:none;align-self:center;width:48px;height:48px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.32);display:flex;align-items:center;justify-content:center;gap:3px"><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div></div></div></sc-if>
+              <sc-if value="{{ f.barStack }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{ f.secsInit }}" as="s" hint-placeholder-count="1"><div style="min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#A09890;word-break:keep-all;overflow-wrap:normal">{{ s.t }}</div></sc-for><div style="display:flex;align-items:stretch;gap:10px"><div style="flex:1 1 auto;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,238,233,0.10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(14px * var(--ts, 1));line-height:1.2;color:#A09890;word-break:keep-all;overflow-wrap:normal">{{ f.secLast }}</div><div style="flex:none;align-self:center;width:48px;height:48px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(242,238,233,0.32);display:flex;align-items:center;justify-content:center;gap:3px"><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div><div style="width:4px;height:4px;border-radius:999px;background:#F2EEE9"></div></div></div></div></sc-if>
+            </div></sc-if>
+            <sc-if value="{{ f.hasPair }}" hint-placeholder-val="{{ false }}"><div style="flex:none;padding:12px 20px 20px;display:flex;flex-direction:column;gap:10px;position:relative;background:{{ f.pairBg }};border-left:{{ f.pairB }};border-right:{{ f.pairB }}">
+              <div style="min-height:56px;box-sizing:border-box;padding:8px 20px;border-radius:999px;border:1px solid {{ f.aBd }};background:{{ f.aBg }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(16px * var(--ts, 1));line-height:1.2;font-weight:500;color:{{ f.aC }};word-break:keep-all;overflow-wrap:normal">{{ f.a1 }}</div>
+              <sc-if value="{{ f.a2on }}" hint-placeholder-val="{{ false }}"><div style="min-height:{{ f.a2H }}px;box-sizing:border-box;padding:{{ f.a2P }};border-radius:999px;border:1px solid {{ f.a2Bd }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc({{ f.a2Fs }}px * var(--ts, 1));line-height:1.2;font-weight:{{ f.a2W }};color:{{ f.a2C }};word-break:keep-all;overflow-wrap:normal">{{ f.a2 }}</div></sc-if>
+            </div></sc-if>
+          </div>
+          <div style="max-width:360px;font-size:13px;line-height:1.45;color:#8A837B">{{ f.cap }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-for>
+<section style="padding:40px 56px 64px;border-top:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:14px;max-width:1100px">
+  <div style="font-size:22px;font-weight:600">Punto 2 · ogni coppia di azioni di un foglio</div>
+  <div style="font-size:16px;line-height:1.5;color:#A09890;text-wrap:pretty"><strong style="font-weight:600;color:#F2EEE9">Alla pari</strong> quando è l'app a offrire la scelta e rifiutare è una via normale quanto accettare: nessuna delle due è «quella giusta» (entrambe attiva). <strong style="font-weight:600;color:#F2EEE9">Principale + servizio</strong> quando l'utente ha già scelto (ha toccato l'azione che apre il foglio) e il foglio la conferma, la completa o si chiude: la seconda è un «torna indietro» (spenta). Prova: se la seconda si chiamasse «Annulla», il foglio funzionerebbe uguale? Allora è di servizio. Eccezione dichiarata: consenso e revoca restano alla pari anche quando l'utente ha già scelto. «Chiudi» non è mai una scelta.</div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid rgba(242,238,233,0.12)">
+    <sc-for list="{{ pariRows }}" as="r" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.8fr);gap:20px;padding:12px 0;border-bottom:1px solid rgba(242,238,233,0.12);font-size:14px;line-height:1.43"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8">{{ r.k }}</div><div style="color:#F2EEE9">{{ r.a }}</div><div style="color:#C9C2BA">{{ r.b }}</div><div style="color:#8A837B">{{ r.w }}</div></div></sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>class Component extends DCLogic {
+  renderVals() {
+    const BP = [['57% 43% 48% 52% / 46% 54% 50% 50%', '#A83E2E', '#6E251C'], ['45% 55% 56% 44% / 53% 47% 52% 48%', '#23735A', '#14473A'], ['52% 48% 43% 57% / 49% 51% 46% 54%', '#2A6894', '#1B4463']];
+    const K = 7.35, COL = 320;
+    const L = { it: { de: false }, de: { de: true } };
+    const mk = (lang) => { const de = lang === 'de'; return (a, b) => (de ? b : a); };
+    const frame = (id, label, ts, o) => {
+      const pair = o.pair, par = pair && pair.pari;
+      let bar = {};
+      if (o.bar) {
+        const w = o.bar.secs.reduce((a, x) => a + x.length * K * ts + 24, 0) + 48 + 10 * o.bar.secs.length;
+        const stack = w > COL, e = (x) => ({ t: x });
+        bar = { hasBar: true, prim: o.bar.prim, barRow: !stack, barStack: stack, secs: o.bar.secs.map(e), secsInit: o.bar.secs.slice(0, -1).map(e), secLast: o.bar.secs[o.bar.secs.length - 1] };
+      }
+      const rows = (o.rows || []).map((r, i) => {
+        const b = { padT: 28, size: 22, cap: 1.6, c: r.k === 'p' ? '#A09890' : '#F2EEE9', br: '', bg: '', vh: 0, vp: 0, vbd: 'transparent', vc: '#A09890', ...r };
+        if (r.k === 'title') b.isTitle = true; if (r.k === 'mark') b.isMark = true; if (r.k === 'p') b.isP = true; if (r.k === 'stage') b.isStage = true; if (r.k === 'coda') b.isCoda = true;
+        if (r.k === 'person') { const s = ts >= 1.3; b.br = BP[i % 3][0]; b.bg = 'linear-gradient(155deg,' + BP[i % 3][1] + ' 0%,' + BP[i % 3][2] + ' 100%)'; if (r.act) { b.vh = 44; b.vp = 16; b.vbd = 'rgba(242,238,233,0.14)'; b.vc = '#F2EEE9'; } b.isPW = !s; b.isPS = s; }
+        return b;
+      });
+      const p = pair ? { hasPair: true, a1: pair.a1, a2: pair.a2 || '', a2on: !!pair.a2, aBd: 'rgba(242,238,233,0.14)', aBg: 'transparent', aC: '#F2EEE9', a2H: par ? 56 : 48, a2P: par ? '8px 20px' : '6px 14px', a2Bd: par ? 'rgba(242,238,233,0.14)' : 'rgba(242,238,233,0.10)', a2Fs: par ? 16 : 14, a2W: par ? 500 : 400, a2C: par ? '#F2EEE9' : '#A09890' } : { hasPair: false, a1: '', a2: '', a2on: false, aBd: '', aBg: '', aC: '', a2H: 0, a2P: '', a2Bd: '', a2Fs: 14, a2W: 400, a2C: '' };
+      return { id, label, ts: String(ts), h: o.h || 560, dim: !!o.sheet, pad: o.sheet ? '20px 20px 0' : '0 20px', sheetStyle: o.sheet ? 'margin-top:70px;background:#161412;border:1px solid rgba(242,238,233,0.12);border-bottom:none;border-radius:24px 24px 0 0;box-sizing:border-box' : '', pairBg: o.sheet ? '#161412' : 'transparent', rows, pairB: o.sheet ? '1px solid rgba(242,238,233,0.12)' : '0', cap: o.cap || '', hasBar: false, prim: '', barRow: false, barStack: false, secs: [], secsInit: [], secLast: '', ...bar, ...p };
+    };
+    const TS = [1, 1.4, 2], tsl = (t) => String(t).replace('.', ',');
+    const langs = ['it', 'de'];
+    const set = (key, label, build) => { const out = []; for (const lg of langs) for (const t of TS) out.push(frame(key + '-' + lg + '-' + String(t).replace('.', '') , label + ' · ' + (lg === 'it' ? 'italiano' : 'tedesco') + ' · ' + tsl(t), t, build(mk(lg), t, lg))); return out; };
+
+    const P = (t, sub, voice, act) => ({ k: 'person', t, sub, voice, act });
+    const coda = set('coda', 'Le tue code e attese', (t, ts) => ({ h: 1000, sheet: true, rows: [
+      { k: 'title', t: t('Le tue code e attese', 'Deine Warteschlangen und Wartelisten'), size: 20, padT: 0 },
+      { k: 'p', t: t('Ti avvisiamo quando tocca a te. Entri a microfono spento.', 'Wir sagen dir Bescheid, wenn du dran bist. Du trittst mit ausgeschaltetem Mikrofon ein.') },
+      { k: 'coda', t: 'Cucina di notte', sub: t('In coda', 'In der Warteschlange'), v: t('Esci dalla coda', 'Verlassen') },
+      { k: 'coda', t: 'Radio insonni', sub: t('In attesa', 'Wartend'), v: t('Esci dall’attesa', 'Warten beenden') }],
+      pair: { a1: t('Chiudi', 'Schließen') },
+      cap: t('Due righe, una sola disposizione: l’uscita sta sotto il nome e lo stato, a ogni taglia.', 'Auch auf Deutsch: «Verlassen» und «Warten beenden» stehen unter dem Zustand, in jeder Größe.') }));
+    const bloccate = set('bloccate', 'Persone bloccate', (t, ts) => ({ h: 880, rows: [{ k: 'title', t: t('Persone bloccate', 'Blockierte Personen'), padT: 28 },
+      { k: 'p', t: t('Chi blocchi non ti trova e non ti invita. Puoi sbloccare quando vuoi.', 'Wen du blockierst, findet dich nicht und lädt dich nicht ein. Du kannst jederzeit entsperren.') },
+      P('Dario V.', t('in aprile', 'im April'), t('Sblocca', 'Entsperren'), true),
+      P('Giulia R.', t('stasera', 'heute Abend'), t('Sblocco in corso', 'Wird entsperrt'), false),
+      P('Marco T.', t('a marzo', 'im März'), t('✓ Sblocco fatto', '✓ Entsperrt'), false)],
+      cap: t('Data approssimativa («in aprile», «stasera»), mai un timestamp, in sans 14 come l’alias delle altre righe; la voce sta a destra fino a 1,2 e sotto da 1,3.', 'Datum in Sans 14; die Aussage steht bis 1,2 rechts und ab 1,3 unter dem Namen.') }));
+    const vuota = [['it', 1], ['de', 1]].map(([lg, ts]) => { const t = mk(lg); return frame('bloccate-vuota-' + lg, 'Dopo aver lasciato la pagina e riaperta · ' + (lg === 'it' ? 'italiano' : 'tedesco'), ts, { h: 360, rows: [{ k: 'title', t: t('Persone bloccate', 'Blockierte Personen'), padT: 28 }, { k: 'p', t: t('Non hai bloccato nessuno.', 'Du hast niemanden blockiert.') }], cap: t('La riga «Sblocco fatto» non c’è più: resta finché si lascia la pagina. Se era l’ultima, la pagina dice questo.', 'Die Zeile «Entsperrt» ist weg: sie bleibt, bis man die Seite verlässt. War es die letzte, steht hier dieser Satz.') }); });
+    const foglio = set('foglio', 'Foglio · titolo e corpo', (t, ts) => ({ h: 900, sheet: true, rows: [
+      { k: 'title', t: t('Revocare l’autorizzazione?', 'Erlaubnis widerrufen?'), size: 20, padT: 0 },
+      { k: 'p', t: t('Non potrai più parlare finché non dai di nuovo l’autorizzazione.', 'Du kannst nicht mehr sprechen, bis du die Erlaubnis erneut erteilst.') },
+      { k: 'p', t: t('Quello che hai già detto resta fino a quando è stato elaborato.', 'Was du bereits gesagt hast, bleibt, bis es verarbeitet wurde.') }],
+      pair: { a1: t('Revoca l’autorizzazione', 'Erlaubnis widerrufen'), a2: t('Non ora', 'Nicht jetzt'), pari: true },
+      cap: t('Titolo 32/600 a piena luce; corpo 32/400 smorzato. Stessa dimensione, due segni: peso e colore.', 'Titel 32/600 hell; Fließtext 32/400 gedämpft. Gleiche Größe, zwei Zeichen: Gewicht und Farbe.') }));
+    const confronto = [['it', 'Alternativa · tetto del titolo a 1,8 (36)'], ['de', 'Alternativa · tetto del titolo a 1,8 (36) · tedesco']].map(([lg, lab]) => { const t = mk(lg); return frame('foglio-alt-' + lg, lab, 2, { h: 900, sheet: true, rows: [
+      { k: 'title', t: t('Revocare l’autorizzazione?', 'Erlaubnis widerrufen?'), size: 20, padT: 0, cap: 1.8 },
+      { k: 'p', t: t('Non potrai più parlare finché non dai di nuovo l’autorizzazione.', 'Du kannst nicht mehr sprechen, bis du die Erlaubnis erneut erteilst.') },
+      { k: 'p', t: t('Quello che hai già detto resta fino a quando è stato elaborato.', 'Was du bereits gesagt hast, bleibt, bis es verarbeitet wurde.') }],
+      pair: { a1: t('Revoca l’autorizzazione', 'Erlaubnis widerrufen'), a2: t('Non ora', 'Nicht jetzt'), pari: true },
+      cap: 'Scartata: 36 contro 32 non cambia la lettura, e un tetto più alto va rimisurato per ogni titolo e lingua.' }); });
+    const sections = [
+      { title: 'Punti 1 e 4 · «Persone bloccate»', note: 'Punto 1: «✓ Sblocco fatto» resta finché si lascia la pagina (nessun timer); alla riapertura la riga non c’è più e, se era l’ultima, la pagina dice «Non hai bloccato nessuno.». Punto 4: la data è in sans, come l’alias delle altre righe di persona (mono la mandava sotto già a 1,0); la voce sta a destra fino a 1,2 e sotto da 1,3, come ogni riga di una lista (T11 bis).', frames: [...bloccate, ...vuota] },
+      { title: 'Punto 3 · l’uscita di «Le tue code e attese»', note: 'Sempre sotto il nome e lo stato, a ogni taglia e in ogni lingua: una lista non cambia forma da una riga all’altra (T11 bis), e con testi di lunghezza diversa («Verlassen» contro «Warten beenden») un layout che va accanto finché sta farebbe righe diverse alla stessa scala. Il codice passa da un Wrap a una colonna.', frames: coda },
+      { title: 'Punto 5 · titolo e corpo a 2,0', note: 'Resta così: il titolo del foglio (20, fermo a 1,6) e il corpo (16, fino a 2,0) fanno entrambi 32, ma il titolo è 600 a piena luce e il corpo 400 smorzato (la frase che porta la conseguenza è a piena luce, 400). Un tetto più alto per il titolo (1,8 → 36) cambia poco e va rimisurato.', frames: [...foglio, ...confronto] }
+    ];
+    const pariRows = [{"k":"Coppia","a":"Azioni","b":"Classe","w":"Motivo"},{"k":"015 K6 · 031 H4 · 031 N8","a":"Passa · Resta qui","b":"alla pari","w":"l’app offre due strade; si può restare"},{"k":"015 W1 · 039 M1","a":"Entra nel gruppo · Non ora","b":"alla pari","w":"offerta dell’app; rifiutare è normale"},{"k":"030 I2","a":"Entra · Non ora","b":"alla pari","w":"un invito è un’offerta"},{"k":"030 R1 · 031 N1 · 031 Z1","a":"Consenti l’accesso / gli avvisi / Usa la posizione · Non ora","b":"alla pari","w":"consenso: rifiutare vale quanto dare (BaRegole 1)"},{"k":"037 G1","a":"Verifica il numero ora · Non ora","b":"alla pari","w":"passo facoltativo, offerto"},{"k":"037 R1 · D1 · D3","a":"Revoca l’autorizzazione · Non ora","b":"alla pari (eccezione)","w":"revoca di un diritto: la conferma non diminuisce «Non ora» (ipotesi, legale); D1 e D3 seguono R1, A38 aperta"},{"k":"013 P1–P4 · 014 C1–C5, D1, R1, R2, G5, S2, G2 bis · 030 S1, S2 · 037 R3, G2","a":"azione del passo (chiara) · Non ora","b":"principale + servizio","w":"passo di un flusso che l’app non completa senza il gesto; consensi in flusso: da validare col legale"},{"k":"015 K2, K2 bis, K2 ter · 039 A2","a":"Mettiti in coda / in attesa · Non ora","b":"principale + servizio","w":"l’utente ha già scelto; il foglio conferma"},{"k":"031 D2, L2, L2 bis · 030 C4, V2","a":"Accendi / Invita / Crea un DEN / Avvisa Marta / Salva · Non ora","b":"principale + servizio","w":"l’utente ha già scelto; il foglio conferma"},{"k":"014 G3 bis, G4","a":"Rimuovi / Termina il DEN · Non ora","b":"principale + servizio","w":"conferma di un gesto distruttivo già scelto"},{"k":"014 G2, G2 bis · 030 P3, P4, P6, S3 · 031 N2 · 039 K1 ter, T1","a":"azione · Chiudi","b":"principale + servizio","w":"«Chiudi» non è una scelta"},{"k":"Ho capito (S1) · 013 · 015","a":"azione sola","b":"a filetto","w":"un’azione sola non ha coppia; il foglio si chiude toccando fuori"}];
+    return { sections, pariRows };
+  }
+}
+</script>
+</body>
+</html>

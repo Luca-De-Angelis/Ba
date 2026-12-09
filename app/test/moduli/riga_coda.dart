@@ -76,16 +76,15 @@ void main() {
   });
 
   group('disposizione', () {
-    testWidgets('a 1,0 nome e uscita stanno sulla stessa riga, l\'uscita a destra (stato breve)', (tester) async {
-      // Con lo stato lungo del prototipo («In coda · entri a microfono spento») nome,
-      // stato e uscita non stanno insieme in 320 dp: l'uscita va a capo, come nel
-      // flex-wrap del prototipo. Qui, uno stato breve.
+    testWidgets('a 1,0, anche con lo stato breve, l\'uscita sta sotto il nome e a sinistra (041, A123: sempre sotto)', (tester) async {
+      // Una lista non cambia forma da una riga all'altra: l'uscita non va accanto nemmeno quando ci sta.
       await tester.pumpWidget(_app(const BaRigaCoda(nome: 'Cucina', stato: 'In coda', uscitaTesto: 'Esci')));
       final nome = tester.getRect(find.text('Cucina'));
+      final stato = tester.getRect(find.text('In coda'));
       final uscita = tester.getRect(find.byType(BaPillola));
-      expect(uscita.left, greaterThan(nome.right));
-      expect(uscita.center.dy, closeTo(tester.getRect(find.byType(BaRigaCoda)).center.dy, 20));
-      expect(uscita.right, closeTo(tester.getRect(find.byType(BaRigaCoda)).right, 0.01), reason: 'spinta a destra');
+      expect(uscita.top, greaterThanOrEqualTo(stato.bottom), reason: 'sotto nome e stato');
+      expect(uscita.left, nome.left, reason: 'a sinistra, allineata al nome');
+      expect(uscita.right, lessThan(tester.getRect(find.byType(BaRigaCoda)).right - 100), reason: 'larga quanto il suo testo, non tutta la riga');
     });
 
     testWidgets('con testo grande l\'uscita va a capo sotto il nome', (tester) async {

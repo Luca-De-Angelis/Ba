@@ -35,12 +35,16 @@ BaPillola _azione(WidgetTester tester) => tester.widget<BaPillola>(find.byType(B
 
 void main() {
   group('bloccata', () {
-    testWidgets('la sagoma neutra, il nome, la data in mono e «Sblocca»', (tester) async {
+    testWidgets('la sagoma neutra, il nome, la data in sans 14 smorzato e «Sblocca» (041, A124)', (tester) async {
       await tester.pumpWidget(_app(_riga()));
       final presenza = tester.widget<BaPresenza>(find.byType(BaPresenza));
       expect(presenza.bloccata, isTrue);
       expect(find.text('Dario V.'), findsOneWidget);
-      expect(find.text('IN APRILE'), findsOneWidget);
+      expect(find.text('in aprile'), findsOneWidget, reason: 'la data com\'è, non in maiuscolo');
+      final data = tester.widget<Text>(find.text('in aprile')).style!;
+      expect(data.fontFamily, BaTestoTokens.minore.fontFamily, reason: 'sans, non mono');
+      expect(data.fontSize, BaTestoTokens.minore.fontSize);
+      expect(data.color, BaColorTokens.testoSecondo, reason: 'smorzato, come l\'alias delle altre righe di persona');
       expect(find.text('Sblocca'), findsOneWidget);
       expect(_azione(tester).variante, BaVariantePillola.spenta);
     });
@@ -122,6 +126,44 @@ void main() {
       }
       semantica.dispose();
     });
+  });
+
+  group('disposizione della voce (041, A124): a destra fino a 1,2, sotto da 1,3', () {
+    // Testi corti: con il carattere di prova (Ahem, ogni lettera larga quanto la taglia) la riga ha posto per la voce accanto
+    // fino a 1,2. Il dato con il font vero (it e de) è in `misure_font_vero.dart`.
+    for (final stato in BaStatoRigaBloccata.values) {
+      for (final (scala, sotto) in const [(1.0, false), (1.2, false), (1.3, true), (2.0, true)]) {
+        testWidgets('$stato a testo $scala: la voce sta ${sotto ? 'sotto' : 'a destra'}', (tester) async {
+          await tester.pumpWidget(_app(
+            BaRigaBloccata(
+              nome: 'Dario',
+              data: 'ad',
+              stato: stato,
+              sbloccaTesto: 'Sb',
+              sbloccoInCorsoTesto: 'In',
+              sbloccoFattoTesto: 'Ok',
+              onSblocca: () {},
+            ),
+            testo: scala,
+          ));
+          expect(tester.takeException(), isNull);
+          final nome = tester.getRect(find.text('Dario'));
+          final voce = tester.getRect(find.text(switch (stato) {
+            BaStatoRigaBloccata.bloccata => 'Sb',
+            BaStatoRigaBloccata.sbloccoInCorso => 'In',
+            BaStatoRigaBloccata.sbloccata => 'Ok',
+          }));
+          final riga = tester.getRect(find.byType(BaRigaBloccata));
+          if (sotto) {
+            expect(voce.top, greaterThanOrEqualTo(tester.getRect(find.text('ad')).bottom - 0.5), reason: 'sotto nome e data');
+            expect(voce.left, lessThan(nome.left + 60), reason: 'a sinistra, sotto la colonna dei testi');
+          } else {
+            expect(voce.left, greaterThan(nome.right), reason: 'a destra del nome');
+            expect(voce.right, lessThanOrEqualTo(riga.right + 0.01));
+          }
+        });
+      }
+    }
   });
 
   group('testo grande e larghezze', () {

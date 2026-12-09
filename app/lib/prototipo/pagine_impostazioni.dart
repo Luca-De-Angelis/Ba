@@ -177,27 +177,38 @@ class PaginaBloccate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
+    final righe = stato.righeBloccate;
     return PaginaProto(
       nome: T.bloccateNome,
       titolo: T.bloccateTitolo,
       corpo: [
-        const BaMarcatore(testo: T.bloccateGruppo),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final p in stato.bloccate)
-              BaRigaBloccata(
-                nome: p.nome,
-                iniziali: p.iniziali,
-                tinta: p.tinta,
-                sagoma: p.sagoma,
-                sbloccaTesto: T.sblocca,
-                sbloccaSemanticsLabel: '${T.sblocca} ${p.nome}',
-                onSblocca: () => stato.sblocca(p),
-              ),
-          ],
-        ),
-        const Frase(T.bloccateNota, piccola: true),
+        // Nessuno da mostrare (alla riapertura, se l'ultima persona è stata sbloccata): la pagina lo dice (041, A121).
+        if (righe.isEmpty)
+          const Frase(T.bloccateVuota)
+        else ...[
+          const BaMarcatore(testo: T.bloccateGruppo),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final r in righe)
+                BaRigaBloccata(
+                  key: ValueKey(r.persona.id),
+                  nome: r.persona.nome,
+                  iniziali: r.persona.iniziali,
+                  tinta: r.persona.tinta,
+                  sagoma: r.persona.sagoma,
+                  data: stato.quandoBloccata(r.persona),
+                  // «✓ Sblocco fatto» resta finché si lascia la pagina (041): la riga la toglie il prototipo, non un timer.
+                  stato: r.fatto ? BaStatoRigaBloccata.sbloccata : BaStatoRigaBloccata.bloccata,
+                  sbloccaTesto: T.sblocca,
+                  sbloccoFattoTesto: T.sbloccoFatto,
+                  sbloccaSemanticsLabel: '${T.sblocca} ${r.persona.nome}',
+                  onSblocca: () => stato.sblocca(r.persona),
+                ),
+            ],
+          ),
+          const Frase(T.bloccateNota, piccola: true),
+        ],
       ],
       azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
     );

@@ -117,6 +117,17 @@ Future<void> altro(WidgetTester tester) async {
 BaPillola pillolaDi(WidgetTester tester, String testo) =>
     tester.widget<BaPillola>(find.widgetWithText(BaPillola, testo).first);
 
+/// La pillola con quel testo **dentro il foglio aperto** (la pagina sotto può averne una con lo stesso testo).
+BaPillola pillolaNelFoglio(WidgetTester tester, String testo) => tester.widget<BaPillola>(
+  find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, testo)).first,
+);
+
+/// Le due azioni di un foglio sono **alla pari** (041, A122): tutte e due `attiva`.
+void allaPari(WidgetTester tester, String prima, String seconda) {
+  expect(pillolaNelFoglio(tester, prima).variante, BaVariantePillola.attiva, reason: prima);
+  expect(pillolaNelFoglio(tester, seconda).variante, BaVariantePillola.attiva, reason: seconda);
+}
+
 Finder campoCodice() => find.descendant(
   of: find.byType(BaCampoCodice),
   matching: find.byType(EditableText),

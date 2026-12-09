@@ -95,6 +95,7 @@ void main() {
         await _nelFoglio(tester, 'Mettiti in coda');
         await _sale(tester);
         expect(_inFoglio('Entra nel gruppo'), findsOneWidget);
+        allaPari(tester, 'Entra nel gruppo', 'Non ora'); // 039 M1, come W1
         await _nelFoglio(tester, 'Entra nel gruppo');
         await _sale(tester);
         expect(stato.inGruppo, isTrue);
