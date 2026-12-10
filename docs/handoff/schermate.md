@@ -103,10 +103,10 @@ Si aspetta un DEN **pieno** («In coda») o **vuoto** («In attesa»), su più D
 | Schermata | Che cosa mostra | Esistono | Mancano |
 | --- | --- | --- | --- |
 | A1–A4 · attesa su un DEN vuoto | La barra con «Sali sul palco» e, secondaria, «Mettiti in attesa»; il foglio (nessun ingresso automatico); la fascia «In attesa» con la frase e «Esci dall'attesa»; la frase dopo l'uscita | `BaFoglioMettitiInAttesa`, `BaFasciaCoda`, `BaBarraAzioni` | collegata nel prototipo (**039c**, «Radio insonni») |
-| K1 bis, K1 ter · le code senza e al tetto | Il foglio vuoto; «Hai molte code aperte» (senza numero) con «Le tue code e attese» a filetto | `BaFoglioLeTueCode`, `BaFoglioTettoCode` | collegata (**039c**); il tetto di partenza è 15, ipotesi |
-| N1–N5 · l'avviso | Icona, titolo (il DEN), frase, due pulsanti a filetto («Entra» e l'uscita); isola iOS, notifica Android, attività iOS bloccata | `BaAvvisoTurno` | **superfici di sistema: il prototipo non le crea.** Struttura in galleria («Code e attese»); nel prototipo il banner ha i due pulsanti |
+| K1 bis, K1 ter · le code senza e al tetto | Il foglio vuoto; «Hai molte code aperte» (senza numero) con «Le tue code e attese» chiara (047) | `BaFoglioLeTueCode`, `BaFoglioTettoCode` | collegata (**039c**); il tetto di partenza è 15, ipotesi |
+| N1–N5 · l'avviso | Icona, titolo (il DEN), frase, due pulsanti («Entra» chiara, 046, e l'uscita spenta); isola iOS, notifica Android, attività iOS bloccata | `BaAvvisoTurno` | **superfici di sistema: il prototipo non le crea.** Struttura in galleria («Code e attese»); nel prototipo il banner ha i due pulsanti |
 | N6, N7 · dopo «Entra» | Un tap, nessun foglio: si lascia l'altro DEN, si sale sul palco a microfono spento, una frase lo dice | `BaBandaPosto` | collegata (**039c**) |
-| T1 · chi non risponde | Dopo 30 secondi o con l'avviso chiuso si esce dalla coda; il foglio «Il tuo turno in {DEN} è scaduto» con «Mettiti in coda di nuovo» a filetto | `BaFoglioTurnoScaduto` | collegata, **senza `Timer`** (lo scatta il pannello); il foglio compare subito, non «alla riapertura» |
+| T1 · chi non risponde | Dopo 30 secondi o con l'avviso chiuso si esce dalla coda; il foglio «Il tuo turno in {DEN} è scaduto» con «Mettiti in coda di nuovo» chiara (047) | `BaFoglioTurnoScaduto` | collegata, **senza `Timer`** (lo scatta il pannello); il foglio compare subito, non «alla riapertura» |
 | M1, M2 · i nomi di Andrea | «Spalla a spalla» (proposta) per il sotto-DEN; «Dovevi esserci!» (proposta) solo nella pagina web d'arrivo | — | **non nel prototipo**: provvisori (A115) |
 
 ## 4 bis. Account chiuso e controlli a schermo bloccato: [Account e controlli 027](../../design/handoff/027/Account%20e%20controlli%20027.dc.html)
@@ -130,12 +130,12 @@ Aggiungere persone, la rubrica, «Chi può trovarmi», il selettore degli invita
 | R1–R3 · rubrica | Il foglio del permesso (due azioni alla pari, il rifiuto senza colpa), lo stato dopo il rifiuto, «Dalla rubrica» | `BaFoglioPassi`/`BaFoglio` (richiesta), `BaRigaPersona` | il collegamento alla rubrica (task 024c) |
 | V1, V2 · chi può trovarmi | Una riga nelle impostazioni con la sua conseguenza e la scelta fra nessuno, chi conosco, tutti | `BaRigaImpostazione`, `BaSceltaDen` (la scelta esclusiva), `BaFoglio` | — |
 | S1–S3 · selettore | Gli invitati (nessuno scelto, due scelti) e il co-amministratore: lo **stesso** selettore | `BaSelettorePersone` (nel posto di `BaPassiCreazione.invitati` e di `BaFoglioGestisci.coAmministratori`), `BaRicercaPersone`, `BaRigaPersona` | — |
-| I1, I2 · hai un invito (chi ha BA) | La notifica a schermo bloccato («Invito di Marta», senza azioni) e il foglio «Invito di Marta a Cena senza fretta», con «Entra» (a filetto) e «Non ora» | `BaFoglioInvito` (`.valido`) | la **notifica** (superficie di sistema, non un widget) |
+| I1, I2 · hai un invito (chi ha BA) | La notifica a schermo bloccato («Invito di Marta», senza azioni) e il foglio «Invito di Marta a Cena senza fretta», con «Entra» (chiara, 047) e «Non ora» (attiva) | `BaFoglioInvito` (`.valido`) | la **notifica** (superficie di sistema, non un widget) |
 | I3, I3 bis · scaduto e annullato | «Questo invito è scaduto», «non è più valido»; «Ho capito» | `BaFoglioInvito` (`.scaduto`, `.annullato`) | — |
 | I4–I6 · chi non ha BA | La mail, la pagina d'arrivo web (fuori dall'app, ipotesi), l'accesso del 013 e l'ingresso diretto come ascoltatore | l'accesso del 013 (vedi §2) | la mail e la pagina web **non sono componenti dell'app** (D-030) |
 | C1–C5 · richiamo | Spento di partenza, un consenso per persona, la conferma prima di accendere, «Chi può avvisarti» | `BaRigaImpostazione.interruttore`, `BaRigaConsenso`, `BaFoglio` (la conferma, composta dal chiamante) | la notifica del richiamo (015 K7: superficie di sistema) |
 
-**Dal 032 il design e il codice coincidono** su «Entra» (attiva, a filetto) e sul raggio dell'azione di una riga di persona (24). I testi sono neutri rispetto al genere: «Invito di Marta», «Hai un invito», «Sei dentro, su invito di Marta», «✓ In lista». Un invito ricevuto mentre si è già in un DEN usa «Vuoi passare di qua?» del 015 (D-042): non è disegnato.
+**Dal 032 il design e il codice coincidono** su «Entra» (dal 047 chiara; attiva dal 041 al 047) e sul raggio dell'azione di una riga di persona (24). I testi sono neutri rispetto al genere: «Invito di Marta», «Hai un invito», «Sei dentro, su invito di Marta», «✓ In lista». Un invito ricevuto mentre si è già in un DEN usa «Vuoi passare di qua?» del 015 (D-042): non è disegnato.
 
 ## 4 quater. Scoperta: [Scoperta 031](../../design/handoff/031/Scoperta%20031.dc.html)
 
@@ -156,7 +156,7 @@ Chi ascolta **può diventare parlante al volo** (D-056, che supera D-040): non c
 | Schermata | Che cosa mostra | Esistono | Mancano |
 | --- | --- | --- | --- |
 | V1–V3 · pagina «Autorizzazioni» | Dove si trova (riga «Privacy e autorizzazioni»); con autorizzazione (riepilogo: cosa, quando, numero in parte nascosto; «Revoca» a filetto in fondo); senza (una frase, nessun tasto) | `BaRigaImpostazione` | collegata nel prototipo (**037c**); componente `BaPaginaAutorizzazioni` (039e) |
-| R1–R3 · revoca | Un solo passo di conferma («Revoca l'autorizzazione» a filetto, «Non ora» alla pari); lo stato dopo; il rientro con il flusso completo | `BaConfermaRevoca`, `BaPillola` | collegata nel prototipo (**037c**); componente `BaConfermaRevoca` (039e) |
+| R1–R3 · revoca | Un solo passo di conferma («Non ora» chiara e «Revoca l'autorizzazione» spenta, 047: gerarchia invertita); lo stato dopo; il rientro con il flusso completo | `BaConfermaRevoca`, `BaPillola` | collegata nel prototipo (**037c**); componente `BaConfermaRevoca` (039e) |
 | D1–D4 · revoca da dentro un DEN | **A** resta in ascolto (principale) · **B** esce | `BaFoglio.richiesta` | collegata nel prototipo con A e B (**037c**); decide Andrea con lo sviluppo |
 | G1–G3 · fine registrazione | «Vuoi poter parlare?» con «Verifica il numero ora» e «Non ora» alla pari; il consenso con «Acconsento e continuo»; «Non ora» all'elenco in ascolto (D-057) | `BaFoglioPassi`, `BaPillola` | collegata nel prototipo (**037c**) |
 | N1–N4 · nomi | Il marcatore dell'elenco («PUOI PARLARE» / «IN ASCOLTO»); la riga «Parlare» delle impostazioni (due frasi ferme) | `BaIntestazione`, `BaRigaImpostazione` | collegata nel prototipo (**037c**) |
