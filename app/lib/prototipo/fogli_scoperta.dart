@@ -1,7 +1,7 @@
 // I fogli della scoperta (task 024d, prototipo 031): la conferma prima di «Disponibile a chiacchierare»
 // (D2, tre frasi) e l'invito di una persona disponibile (L2), che da chi **non ha una stanza aperta** propone di
 // crearne uno con la persona già scelta (proposta di Luca, D-055: il foglio del 031 presuppone un DEN).
-// Principale a filetto + «Non ora» spenta (041d, A128): «Non ora» è un servizio, non una scelta; la principale resta a filetto.
+// Principale chiara + «Non ora» spenta (041d, A128; 047): «Non ora» è un servizio, non una scelta; la principale è chiara.
 import 'package:flutter/widgets.dart';
 
 import '../design_system/foglio.dart';
@@ -13,7 +13,7 @@ import 'testi.dart';
 import 'util.dart';
 
 /// Accendere «Disponibile a chiacchierare» passa da una conferma con **tre frasi**: la terza, più piccola,
-/// dice che si spegne con un tocco e da sola quando si entra in una stanza. «Accendi» a filetto, «Non ora» spenta.
+/// dice che si spegne con un tocco e da sola quando si entra in una stanza. «Accendi» chiara, «Non ora» spenta.
 Future<void> apriConfermaDisponibile(BuildContext context) async {
   final stato = ProtoScope.leggi(context);
   final accendi = await showBaFoglio<bool>(
