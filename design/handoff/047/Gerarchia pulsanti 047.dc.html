@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0B0A09;color:#F2EEE9;font-family:'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif}a{color:#D9CFA8}a:hover{color:#F2EEE9}</style>
+</helmet>
+<div style="background:#0B0A09;padding:40px 56px 24px;display:flex;flex-direction:column;gap:12px">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8A837B">BA · prova · gerarchia dei pulsanti · nessun prototipo toccato</div>
+  <div style="font-size:32px;font-weight:600;letter-spacing:-0.02em;line-height:1.15">Tre varianti a confronto, su quattro fogli</div>
+  <div style="font-size:16px;line-height:1.55;color:#A09890;text-wrap:pretty">Ogni riga è un foglio; le colonne sono lo stato di oggi e le tre strade. <strong style="font-weight:600;color:#F2EEE9">A</strong> tre livelli: la principale è sempre chiara, «attiva» è il livello di mezzo, «spenta» il terzo (sostituisce BaRegole 1). <strong style="font-weight:600;color:#F2EEE9">B</strong> si tiene BaRegole 1 e «attiva» diventa più forte (contorno pieno, sfondo tinto, peso 600). <strong style="font-weight:600;color:#F2EEE9">C</strong> (la tua scelta) un'eccezione sola: nei fogli con due azioni la principale è chiara; le voci di riga e le azioni sole restano come oggi. In C la revoca (037 R1) ha la gerarchia invertita: «Non ora» è chiara e «Revoca l'autorizzazione» è spenta, perché D-056 dice che la revoca non si agevola.</div>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+  <section style="background:#0B0A09;padding:24px 56px 36px;border-top:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:4px;max-width:900px"><div style="font-size:20px;font-weight:600">{{ r.title }}</div><div style="font-size:14px;line-height:1.5;color:#A09890;text-wrap:pretty">{{ r.note }}</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4">
+        <div style="flex:none;display:flex;flex-direction:column;gap:8px;width:360px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#D9CFA8">{{ c.label }}</div>
+          <div style="position:relative;height:300px;box-sizing:border-box;background:#100F0E;border:1px solid rgba(242,238,233,0.12);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end">
+            <div style="position:absolute;inset:0;background:rgba(8,7,6,0.62)"></div>
+            <div style="position:relative;background:#161412;border:1px solid rgba(242,238,233,0.12);border-bottom:none;border-radius:24px 24px 0 0;padding:20px 20px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:20px;font-weight:600;line-height:1.2">{{ r.sheetTitle }}</div>
+              <div style="font-size:16px;line-height:1.45;color:#A09890">{{ r.sheetText }}</div>
+              <div style="height:8px"></div>
+              <div style="min-height:{{ c.b1.h }}px;box-sizing:border-box;padding:8px 20px;border-radius:999px;border:{{ c.b1.bd }};background:{{ c.b1.bg }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:{{ c.b1.fs }}px;line-height:1.2;font-weight:{{ c.b1.w }};color:{{ c.b1.c }}">{{ c.t1 }}</div>
+              <div style="min-height:{{ c.b2.h }}px;box-sizing:border-box;padding:8px 20px;border-radius:999px;border:{{ c.b2.bd }};background:{{ c.b2.bg }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:{{ c.b2.fs }}px;line-height:1.2;font-weight:{{ c.b2.w }};color:{{ c.b2.c }}">{{ c.t2 }}</div>
+            </div>
+          </div>
+          <div style="font-size:13px;line-height:1.45;color:#8A837B;text-wrap:pretty">{{ c.cap }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-for>
+<section style="background:#0B0A09;padding:40px 56px 64px;border-top:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:12px;max-width:1000px">
+  <div style="font-size:20px;font-weight:600">Come leggere la prova</div>
+  <div style="font-size:15px;line-height:1.55;color:#A09890;text-wrap:pretty">Con C la prima azione si distingue subito dalla seconda in tutti i fogli di «principale + servizio» (A2, G4). Nelle coppie «alla pari» (K6) la principale è chiara e l'altra è a contorno con testo pieno: la scelta resta, ma una delle due guida. R1 fa eccezione di proposito (gerarchia invertita). Se la strada piace, il passo dopo è applicarla ai prototipi e riscrivere BaRegole 1 («in un foglio con due azioni la principale è chiara; nella revoca la gerarchia è invertita; i gesti distruttivi no»); nessun valore di <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#F2EEE9">tokens.dart</span> cambia, perché «chiara» esiste già.</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>class Component extends DCLogic {
+  renderVals() {
+    const chiara = { h: 56, fs: 16, w: 500, c: '#100F0E', bd: '1px solid transparent', bg: 'linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%)' };
+    const attiva = { h: 56, fs: 16, w: 500, c: '#F2EEE9', bd: '1px solid rgba(242,238,233,0.14)', bg: 'transparent' };
+    const attivaA = { ...attiva, bd: '1px solid rgba(242,238,233,0.34)' };
+    const forte = { h: 56, fs: 16, w: 600, c: '#F2EEE9', bd: '1.5px solid rgba(217,207,168,0.6)', bg: 'rgba(217,207,168,0.10)' };
+    const spenta = { h: 48, fs: 14, w: 400, c: '#A09890', bd: '1px solid rgba(242,238,233,0.10)', bg: 'transparent' };
+    const mk = (kind) => {
+      const o = { oggi: [attiva, kind === 'pari' ? attiva : spenta], A: [chiara, kind === 'pari' ? attivaA : spenta], B: [forte, kind === 'pari' ? forte : spenta], C: [chiara, kind === 'pari' ? attivaA : spenta] };
+      return o;
+    };
+    const lab = { oggi: 'Oggi', A: 'A · tre livelli', B: 'B · attiva più forte', C: 'C · principale chiara (tua scelta)' };
+    const caps = {
+      servizio: { oggi: 'Le due sono a contorno quasi uguali: la principale non si distingue dalla seconda.', A: 'La principale è piena; «Non ora» resta il terzo livello.', B: 'La principale è a contorno pieno e tinta; «Non ora» smorzata.', C: 'Come A: la principale è piena, la seconda smorzata.' },
+      pari: { oggi: 'Due scelte uguali, nessuna guida.', A: 'La prima è piena; la seconda è a contorno con testo pieno: due strade, una guida.', B: 'Entrambe forti e uguali: la scelta resta, ma nessuna delle due guida.', C: 'Come A: la prima guida, la seconda resta una scelta vera.' },
+      eccezione: { oggi: 'Revoca e «Non ora» alla pari (eccezione del consenso).', A: 'Revocare diventerebbe l\'azione luminosa: contro D-056.', B: 'Entrambe forti e uguali: va bene.', C: 'Gerarchia invertita: «Non ora» è la principale chiara, «Revoca l\'autorizzazione» è spenta. La revoca non si agevola (D-056).' }
+    };
+    const row = (kind, title, note, sheetTitle, sheetText, a1, a2) => { const m = mk(kind); return { title, note, sheetTitle, sheetText, a1, a2, cells: ['oggi', 'A', 'B', 'C'].map(k => { const sw = kind === 'eccezione' && k === 'C'; return { label: lab[k], b1: m[k][0], b2: m[k][1], t1: sw ? a2 : a1, t2: sw ? a1 : a2, cap: caps[kind][k] }; }) }; };
+    const rows = [
+      row('servizio', '039 A2 · «Mettiti in attesa» + «Non ora»', 'Principale + servizio: l\'utente ha già scelto, il foglio conferma.', 'Mettiti in attesa', 'Nessuno è sul palco adesso. Se arriva qualcuno, te lo diciamo.', 'Mettiti in attesa', 'Non ora'),
+      row('servizio', '014 G4 · «Termina il DEN» + «Non ora»', 'Gesto distruttivo già scelto. Nota: una chiara per un gesto che termina qualcosa è la scelta più discutibile di C; si può escludere i distruttivi come nella revoca.', 'Terminare il DEN?', 'Chi è dentro esce e il DEN si chiude.', 'Termina il DEN', 'Non ora'),
+      row('pari', '015 K6 · «Passa» + «Resta qui»', 'Alla pari: l\'app offre due strade, si può restare.', 'Vuoi passare in Cucina di notte?', 'Sei già in Fra due turni. Si partecipa a un solo DEN alla volta.', 'Passa', 'Resta qui'),
+      row('eccezione', '037 R1 · «Revoca l\'autorizzazione» + «Non ora»', 'Eccezione dichiarata: gerarchia invertita, «Non ora» chiara e «Revoca l\'autorizzazione» spenta (D-056: la revoca non si agevola).', 'Revocare l\'autorizzazione?', 'Non potrai più parlare finché non dai di nuovo l\'autorizzazione.', 'Revoca l\'autorizzazione', 'Non ora')
+    ];
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>
