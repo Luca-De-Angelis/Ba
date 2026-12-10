@@ -65,8 +65,8 @@ class _GalleriaAutorizzazioniState extends State<GalleriaAutorizzazioni> {
                 const SizedBox(height: BaSpazioTokens.s),
                 Text(
                   'La pagina «Autorizzazioni» (V2, V3) e la conferma della revoca (R1, D1, D3), su schermate finte. Senza '
-                  'autorizzazione: una frase e nessun tasto. La conferma ha un solo passo, con «Revoca l\'autorizzazione» e '
-                  '«Non ora» alla pari. La frase da dentro un DEN la passa chi usa il componente: A o B è una decisione '
+                  'autorizzazione: una frase e nessun tasto. La conferma ha un solo passo, con «Non ora» chiara e '
+                  '«Revoca l\'autorizzazione» spenta (gerarchia invertita). La frase da dentro un DEN la passa chi usa il componente: A o B è una decisione '
                   'aperta (A38), qui ce n\'è una di prova ciascuna. Strumento di sviluppo: non fa parte dell\'app.',
                   style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo),
                 ),

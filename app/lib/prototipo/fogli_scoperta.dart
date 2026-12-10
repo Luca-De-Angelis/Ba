@@ -24,7 +24,7 @@ Future<void> apriConfermaDisponibile(BuildContext context) async {
       paragrafi: const [T.disponibileP1, T.disponibileP2],
       paragrafiMinori: const [T.disponibileP3],
       azioni: [
-        azioneFoglio(T.accendi, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.attiva),
+        azioneFoglio(T.accendi, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.chiara),
         azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
       ],
     ),
@@ -45,7 +45,7 @@ Future<void> apriInvitaDisponibile(BuildContext context, Contatto c) async {
         titolo: T.invitaATitolo(c.nome, d.nome),
         paragrafi: const [T.invitaFrase],
         azioni: [
-          azioneFoglio(T.invita, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.attiva),
+          azioneFoglio(T.invita, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.chiara),
           azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
         ],
       ),
@@ -60,7 +60,7 @@ Future<void> apriInvitaDisponibile(BuildContext context, Contatto c) async {
       titolo: T.creaDenPerInvitareTitolo(c.nome),
       paragrafi: [T.creaDenPerInvitareFrase(c.nome)],
       azioni: [
-        azioneFoglio(T.creaUnDen, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.attiva),
+        azioneFoglio(T.creaUnDen, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.chiara),
         azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
       ],
     ),

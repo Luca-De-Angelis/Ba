@@ -147,7 +147,7 @@ class PaginaVuoiParlare extends StatelessWidget {
               stato.finisciAccesso(stato.nickname);
             },
           ),
-          variante: BaVariantePillola.attiva,
+          variante: BaVariantePillola.chiara,
         ),
         pillola(T.nonOra, () => stato.finisciAccesso(stato.nickname), variante: BaVariantePillola.attiva),
       ],

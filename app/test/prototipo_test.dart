@@ -74,11 +74,8 @@ void main() {
       await _accedi(tester, passoParlare: false);
       // Dopo il nickname il passo facoltativo (037 G1, D-057): «Non ora» porta all'elenco, in ascolto.
       expect(find.text('Vuoi poter parlare?'), findsOneWidget, reason: 'il passo facoltativo');
-      expect(
-        _pillola(tester, 'Verifica il numero ora').variante,
-        _pillola(tester, 'Non ora').variante,
-        reason: 'alla pari',
-      );
+      expect(_pillola(tester, 'Verifica il numero ora').variante, BaVariantePillola.chiara, reason: 'alla pari (047): la principale è chiara');
+      expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.attiva, reason: 'alla pari: «Non ora» è attiva');
       await _tocca(tester, 'Non ora');
       expect(find.text('Cucina di notte'), findsOneWidget);
       expect(find.text('IN ASCOLTO'), findsOneWidget);
@@ -519,11 +516,8 @@ void main() {
         );
         await _tocca(tester, 'Revoca');
         expect(find.text('Revocare l\'autorizzazione?'), findsOneWidget, reason: 'R1: l\'unico passo');
-        expect(
-          _pillola(tester, 'Revoca l\'autorizzazione').variante,
-          _pillola(tester, 'Non ora').variante,
-          reason: '«Non ora» ha lo stesso peso',
-        );
+        expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.chiara, reason: 'R1 (047): «Non ora» è la chiara');
+        expect(_pillola(tester, 'Revoca l\'autorizzazione').variante, BaVariantePillola.spenta, reason: 'R1 (047): la revoca è spenta');
         await _tocca(tester, 'Non ora');
         expect(statoDi(tester).haAutorizzazione, isTrue, reason: '«Non ora» non cambia niente');
         expect(

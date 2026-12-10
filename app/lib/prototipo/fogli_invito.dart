@@ -53,7 +53,7 @@ Future<void> apriInvito(BuildContext contesto, StatoProto stato, BannerProto b) 
           titolo: T.invitoTitolo(chi, d.nome),
           frase: T.invitoFrase,
           // «Entra» è attiva (a filetto), non piena come nel prototipo 030 (segnalato dal 033).
-          entra: azioneFoglio(T.entra, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.attiva),
+          entra: azioneFoglio(T.entra, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.chiara),
           nonOra: azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
         ),
       );
