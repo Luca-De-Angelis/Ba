@@ -12,7 +12,7 @@ Forma: **prefisso** in tutte le lingue, nome dopo i due punti. Il chiamante comp
 | de | Blockierte Person: {nome} | era «{nome}, blockiert»; con «, auf der Bühne»: «Blockierte Person: Dario V., auf der Bühne» |
 | en | forma a prefisso: «Blocked person: {name}» | da rivedere (era «{name}, blocked») |
 | es | forma a prefisso: «Persona bloqueada: {nombre}» | da rivedere (già a prefisso senza i due punti) |
-| fr | forma a prefisso: «Personne bloquée : {nom}» | da rivedere (spazio prima dei due punti; era «{nom}, personne bloquée») |
+| fr | forma a prefisso: «Personne bloquée : {nom}» | da rivedere (spazio non separabile U+00A0 prima dei due punti, 045; era «{nom}, personne bloquée») |
 
 Motivo: una sola forma in tutte le lingue; il tipo («persona bloccata») prima del nome, come l'italiano e come una voce di lista letta da uno screen reader. Nessun «da te», nessun testo che dica chi ha bloccato.
 

@@ -154,7 +154,7 @@ le quattro nuove chiudono il caso palco pieno
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-#1C6E75<br>L 0,129 · nuova
+#1C6E75<br>L 0,129 · nuova
 
 </div>
 
@@ -164,7 +164,7 @@ le quattro nuove chiudono il caso palco pieno
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-#9B4A6E<br>L 0,130 · nuova
+#9B4A6E<br>L 0,130 · nuova
 
 </div>
 
@@ -174,7 +174,7 @@ le quattro nuove chiudono il caso palco pieno
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-#8A4A2A<br>L 0,106 · nuova
+#8A4A2A<br>L 0,106 · nuova
 
 </div>
 
@@ -184,7 +184,7 @@ le quattro nuove chiudono il caso palco pieno
 
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9CFA8;text-align:center;line-height:1.5">
 
-#3F7A34<br>L 0,153 · nuova
+#3F7A34<br>L 0,153 · nuova
 
 </div>
 
@@ -208,7 +208,7 @@ le quattro nuove chiudono il caso palco pieno
 
 <div style="font-size:14px;line-height:1.55;color:#D9CFA8;max-width:820px;text-wrap:pretty;border:1px dashed rgba(217,207,168,0.42);border-radius:12px;padding:10px 14px">
 
-Consolidamento 8 (task 044): design/handoff/044/. Consolidamento 7 (task 043): design/handoff/043/. Consolidamento 6 (task 042): design/handoff/042/. Consolidamento 5 (task 041): design/handoff/041/. Consolidamento 4 (task 040): design/handoff/040/. Code e attesa (task 039, D-060): design/handoff/039/Code e attesa 039.dc.html — «In attesa» per il DEN vuoto, più code insieme, l'avviso (isola e notifica), chi non risponde; sostituisce 015 K4 bis. Consolidamento 3 (task 038): design/handoff/038/ — nomi di chi parla, riga di stato, aggancio 56, temi e zona subito, «Lingue dei DEN», testi confermati. Autorizzazione a parlare (task 037, D-056): «Torna all’ascolto» è sostituita dalla revoca in Privacy → Autorizzazioni; il consenso non cambia il tipo di account: design/handoff/037/Autorizzazioni 037.dc.html. Scoperta (task 031, proposta): design/handoff/031/Scoperta 031.dc.html. Persone, inviti e richiamo (task 030, proposta): design/handoff/030/Persone e inviti 030.dc.html. Aggiornamento dei prototipi 013–015 e due schermate nuove (task 027): account chiuso, controlli a schermo bloccato, in design/handoff/027/. Creare e gestire i DEN (task 014): le schermate sono in design/handoff/014/Creare DEN 014.dc.html. Qui non esiste una schermata equivalente: la home non c'è ancora e 5b resta l'elenco dell'ascoltatore.
+Consolidamento 9 (task 045): design/handoff/045/. Consolidamento 8 (task 044): design/handoff/044/. Consolidamento 7 (task 043): design/handoff/043/. Consolidamento 6 (task 042): design/handoff/042/. Consolidamento 5 (task 041): design/handoff/041/. Consolidamento 4 (task 040): design/handoff/040/. Code e attesa (task 039, D-060): design/handoff/039/Code e attesa 039.dc.html — «In attesa» per il DEN vuoto, più code insieme, l'avviso (isola e notifica), chi non risponde; sostituisce 015 K4 bis. Consolidamento 3 (task 038): design/handoff/038/ — nomi di chi parla, riga di stato, aggancio 56, temi e zona subito, «Lingue dei DEN», testi confermati. Autorizzazione a parlare (task 037, D-056): «Torna all’ascolto» è sostituita dalla revoca in Privacy → Autorizzazioni; il consenso non cambia il tipo di account: design/handoff/037/Autorizzazioni 037.dc.html. Scoperta (task 031, proposta): design/handoff/031/Scoperta 031.dc.html. Persone, inviti e richiamo (task 030, proposta): design/handoff/030/Persone e inviti 030.dc.html. Aggiornamento dei prototipi 013–015 e due schermate nuove (task 027): account chiuso, controlli a schermo bloccato, in design/handoff/027/. Creare e gestire i DEN (task 014): le schermate sono in design/handoff/014/Creare DEN 014.dc.html. Qui non esiste una schermata equivalente: la home non c'è ancora e 5b resta l'elenco dell'ascoltatore.
 
 </div>
 
