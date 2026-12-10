@@ -1,13 +1,14 @@
 // BaAvvisoTurno (task 039, Inventario N1–N5): la struttura dell'avviso «tocca a te» (coda) o
 // «c'è qualcuno» (attesa): icona di BA con l'etichetta, titolo (il nome del DEN), frase, e
-// **due pulsanti a filetto**: «Entra» (testo più forte) e l'uscita. Mai un nome di persona, una
+// **due pulsanti**: «Entra», `chiara` (046, A114: il gesto che il brief di Andrea mette in primo piano; dal 047 un caso di T9 ter,
+// la principale di un'azione a due), e l'uscita, `spenta` (di servizio). Mai un nome di persona, una
 // posizione o un conteggio; mai un'azione sul microfono (si entra a microfono spento).
 //
 // **Solo struttura.** L'isola dinamica iOS, la notifica espansa Android e l'attività iOS a schermo
 // bloccato sono superfici **del sistema**: l'app Flutter non le crea (non ci sono notifiche vere
 // nel prototipo) e i loro raggi sono dell'OS. Questo componente è ciò che il banner del prototipo e
-// la galleria mostrano al loro posto. I pulsanti a filetto invece della pillola piena sono una
-// scelta del design **da validare** (BaRegole 1: in un avviso si può ignorare).
+// la galleria mostrano al loro posto. Dove l'OS disegna i pulsanti (Android, azioni standard) non c'è
+// codice da cambiare: la chiara si disegna solo dove l'interfaccia è nostra.
 //
 // Con testo grande i pulsanti vanno uno sotto l'altro (Wrap), senza spezzare una parola. Il tempo
 // («Hai pochi secondi per entrare.») è una frase ferma, mai un conto alla rovescia.
@@ -114,7 +115,7 @@ class BaAvvisoTurno extends StatelessWidget {
                   BaPillola(
                     testo: entraTesto,
                     semanticsLabel: entraSemanticsLabel ?? entraTesto,
-                    variante: BaVariantePillola.attiva,
+                    variante: BaVariantePillola.chiara,
                     onTap: onEntra,
                     allarga: false,
                     altezzaMinima: BaCodaTokens.uscitaAltezza,

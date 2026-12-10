@@ -6,7 +6,7 @@
 //
 // **L'avviso (N1–N5) è una superficie di sistema.** L'isola dinamica iOS, la notifica espansa Android e
 // l'attività iOS a schermo bloccato non le crea l'app Flutter, e il prototipo non manda notifiche vere:
-// qui si vede soltanto la struttura (`BaAvvisoTurno`: icona, titolo, frase, due pulsanti a filetto), nei
+// qui si vede soltanto la struttura (`BaAvvisoTurno`: icona, titolo, frase, «Entra» chiara e l'uscita spenta), nei
 // due casi, coda e attesa. I raggi delle superfici sono dell'OS. I pulsanti a filetto invece della pillola
 // piena sono una scelta da validare (BaRegole 1: in un avviso si può ignorare).
 //
