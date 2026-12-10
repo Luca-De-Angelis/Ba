@@ -7,12 +7,12 @@
 // del posto offerto è la frase ferma «pochi secondi»). Tutti i testi arrivano dal
 // chiamante.
 //
-// La chiara è solo dove l'app non può proseguire senza quel gesto (`BaRegole` 1): qui
-// non c'è. Dal 040 le scelte sono **alla pari** (stessa variante, stesso aspetto):
-// «Passa» e «Resta qui» (K6), «Entra nel gruppo» e «Non ora» (W1) sono attive e
-// attive; «Ho capito» (S1), azione sola, è a filetto (il foglio si chiude anche
-// toccando fuori). «Mettiti in coda» (K2) è attiva, «Non ora» è spenta: un
-// servizio sotto la principale. La variante di ogni azione si cambia con
+// **La principale di un foglio con due azioni è chiara** (047, T9 ter). Le scelte sono
+// **alla pari**: la principale chiara e la seconda attiva: «Passa» e «Resta qui» (K6),
+// «Entra nel gruppo» e «Non ora» (W1). Negli altri fogli la seconda è un servizio, spenta:
+// «Mettiti in coda» (K2), «Mettiti in attesa» (A2), «Le tue code» e «Chiudi» (K1 ter),
+// «Mettiti in coda di nuovo» e «Chiudi» (T1). «Ho capito» (S1), azione sola, è a filetto (il
+// foglio si chiude anche toccando fuori). La variante di ogni azione si cambia con
 // `BaAzioneFoglio.variante`.
 //
 // Importa solo widgets.dart: nessuna eccezione.
@@ -100,7 +100,7 @@ class BaFoglioMettitiInCoda extends StatelessWidget {
           ?aspettaConAltri,
           _frase(BaParagrafoPasso(rigaSale, evidenza: true)),
         ]),
-        azioni: [_pillola(mettitiInCoda, BaVariantePillola.attiva), _pillola(nonOra, BaVariantePillola.spenta)],
+        azioni: [_pillola(mettitiInCoda, BaVariantePillola.chiara), _pillola(nonOra, BaVariantePillola.spenta)],
       );
 }
 
@@ -124,7 +124,7 @@ class BaFoglioAspettaConAltri extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [for (final p in paragrafi) _frase(p)]),
-        azioni: [_pillola(entra, BaVariantePillola.attiva), _pillola(nonOra, BaVariantePillola.attiva)],
+        azioni: [_pillola(entra, BaVariantePillola.chiara), _pillola(nonOra, BaVariantePillola.attiva)],
       );
 }
 
@@ -181,8 +181,8 @@ class BaFoglioCodaPiena extends StatelessWidget {
 
 /// «Vuoi passare di qua?» (K6): si partecipa a un solo DEN alla volta (D-042), e
 /// se un posto si libera mentre si è già in un altro DEN non si entra da soli.
-/// Dice dov'è il posto e chiede; «Passa» è attiva, perché si può restare, e «Resta
-/// qui» chiude senza effetti. Il tempo è una frase ferma («Hai pochi secondi per
+/// Dice dov'è il posto e chiede; «Passa» è chiara (la principale) e «Resta
+/// qui» è attiva, perché si può restare: alla pari (047). Il tempo è una frase ferma («Hai pochi secondi per
 /// decidere»): **nessun conto alla rovescia**, nessun timer, nessun segnale alla
 /// scadenza.
 class BaFoglioPassaDiQua extends StatelessWidget {
@@ -203,14 +203,14 @@ class BaFoglioPassaDiQua extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [for (final p in paragrafi) _frase(p)]),
-        azioni: [_pillola(passa, BaVariantePillola.attiva), _pillola(restaQui, BaVariantePillola.attiva)],
+        azioni: [_pillola(passa, BaVariantePillola.chiara), _pillola(restaQui, BaVariantePillola.attiva)],
       );
 }
 
 /// «Mettiti in attesa» (039 A2): si aspetta un DEN **vuoto**, che arrivi qualcuno. La frase dice
 /// che cosa succede, [nelFrattempo] che si può fare altro (e si entra a microfono spento).
 /// Nessun «Fammi entrare automaticamente»: non c'è un posto da prendere (ipotesi, D-060).
-/// «Mettiti in attesa» è a filetto (`attiva`: si può non farlo), «Non ora» è `spenta`.
+/// «Mettiti in attesa» è `chiara` (la principale, 047), «Non ora» è `spenta`.
 class BaFoglioMettitiInAttesa extends StatelessWidget {
   const BaFoglioMettitiInAttesa({
     super.key,
@@ -231,7 +231,7 @@ class BaFoglioMettitiInAttesa extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [_frase(BaParagrafoPasso(frase)), _frase(BaParagrafoPasso(nelFrattempo, evidenza: true))]),
-        azioni: [_pillola(mettitiInAttesa, BaVariantePillola.attiva), _pillola(nonOra, BaVariantePillola.spenta)],
+        azioni: [_pillola(mettitiInAttesa, BaVariantePillola.chiara), _pillola(nonOra, BaVariantePillola.spenta)],
       );
 }
 
@@ -255,12 +255,12 @@ class BaFoglioTettoCode extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [_frase(BaParagrafoPasso(frase))]),
-        azioni: [_pillola(leTueCode, BaVariantePillola.attiva), _pillola(chiudi, BaVariantePillola.spenta)],
+        azioni: [_pillola(leTueCode, BaVariantePillola.chiara), _pillola(chiudi, BaVariantePillola.spenta)],
       );
 }
 
 /// «Il tuo turno in {DEN} è scaduto» (039 T1): alla riapertura, un fatto fermo, senza colpa e
-/// senza conto alla rovescia. Si è fuori dalla coda; «Mettiti in coda di nuovo» è a filetto.
+/// senza conto alla rovescia. Si è fuori dalla coda; «Mettiti in coda di nuovo» è chiara (047).
 class BaFoglioTurnoScaduto extends StatelessWidget {
   const BaFoglioTurnoScaduto({
     super.key,
@@ -279,6 +279,6 @@ class BaFoglioTurnoScaduto extends StatelessWidget {
   Widget build(BuildContext context) => BaFoglio(
         semanticsLabel: titolo,
         corpo: _corpo(titolo, [_frase(BaParagrafoPasso(frase))]),
-        azioni: [_pillola(mettitiDiNuovo, BaVariantePillola.attiva), _pillola(chiudi, BaVariantePillola.spenta)],
+        azioni: [_pillola(mettitiDiNuovo, BaVariantePillola.chiara), _pillola(chiudi, BaVariantePillola.spenta)],
       );
 }

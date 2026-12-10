@@ -10,7 +10,7 @@
 // ipotesi) ma **l'interfaccia non mostra il numero di giorni**: il componente non lo
 // conosce. Tutti i testi arrivano dal chiamante.
 //
-// **Alla pari** (task 041, A122, 030 I2): «Entra» e «Non ora» sono **`attiva` e `attiva`**:
+// **Alla pari** (task 041, A122, 030 I2; 047): «Entra» è **`chiara`** (la principale) e «Non ora» è **`attiva`**:
 // è l'app a offrire la scelta e rifiutare vale quanto accettare (`BaRegole` 1; GLOSSARY
 // «Alla pari»). Un invito non blocca niente e «Non ora» c'è sempre. Il chiamante può
 // cambiare la variante di ognuna con `BaAzioneFoglio.variante`. **«Ho capito»** in scaduto e
@@ -30,10 +30,10 @@ import 'pillola.dart';
 
 enum BaStatoInvito { valido, scaduto, annullato }
 
-/// La stessa azione, a filetto (`attiva`) se il chiamante non ha scelto una variante: «Entra» e «Non ora» sono alla pari,
-/// e «Ho capito» (scaduto, annullato) è a filetto perché il foglio si chiude anche toccando fuori.
-BaAzioneFoglio _aFiletto(BaAzioneFoglio a) =>
-    BaAzioneFoglio(testo: a.testo, semanticsLabel: a.semanticsLabel, onTap: a.onTap, variante: a.variante ?? BaVariantePillola.attiva);
+/// La stessa azione con la variante [predefinita], se il chiamante non ne ha scelta una: «Entra» è chiara e «Non ora» è a filetto
+/// (alla pari, 047), e «Ho capito» (scaduto, annullato) è a filetto perché il foglio si chiude anche toccando fuori.
+BaAzioneFoglio _conVariante(BaAzioneFoglio a, BaVariantePillola predefinita) =>
+    BaAzioneFoglio(testo: a.testo, semanticsLabel: a.semanticsLabel, onTap: a.onTap, variante: a.variante ?? predefinita);
 
 class BaFoglioInvito extends StatelessWidget {
   const BaFoglioInvito._({super.key, required this.stato, required this.foglio});
@@ -49,7 +49,7 @@ class BaFoglioInvito extends StatelessWidget {
   }) : this._(
           key: key,
           stato: BaStatoInvito.valido,
-          foglio: BaFoglio.invito(titolo: titolo, paragrafi: [frase], azioni: [_aFiletto(entra), _aFiletto(nonOra)]),
+          foglio: BaFoglio.invito(titolo: titolo, paragrafi: [frase], azioni: [_conVariante(entra, BaVariantePillola.chiara), _conVariante(nonOra, BaVariantePillola.attiva)]),
         );
 
   /// L'invito è scaduto («Questo invito è scaduto», «Chiedi a Marta di invitarti
@@ -62,7 +62,7 @@ class BaFoglioInvito extends StatelessWidget {
   }) : this._(
           key: key,
           stato: BaStatoInvito.scaduto,
-          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [_aFiletto(haCapito)]),
+          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [_conVariante(haCapito, BaVariantePillola.attiva)]),
         );
 
   /// L'invito è stato annullato («Questo invito non è più valido», «Chi lo ha
@@ -76,7 +76,7 @@ class BaFoglioInvito extends StatelessWidget {
   }) : this._(
           key: key,
           stato: BaStatoInvito.annullato,
-          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [_aFiletto(haCapito)]),
+          foglio: BaFoglio.richiesta(titolo: titolo, paragrafi: [frase], azioni: [_conVariante(haCapito, BaVariantePillola.attiva)]),
         );
 
   final BaStatoInvito stato;

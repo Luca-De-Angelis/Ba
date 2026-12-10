@@ -8,7 +8,7 @@ import 'package:ba/design_system/segno_errore.dart';
 import 'package:ba/design_system/tokens.dart';
 
 // Il foglio che chiede un permesso (task 034): N1 (avvisi) e Z1 (posizione) del prototipo 031, con
-// due azioni alla pari, e lo stato dopo il rifiuto, senza colpa.
+// due azioni alla pari (chiara e attiva, 047), e lo stato dopo il rifiuto, senza colpa.
 
 void _vista(WidgetTester tester, {double larghezza = 360, double altezza = 800, double testo = 1.0}) {
   tester.view.physicalSize = Size(larghezza, altezza);
@@ -79,20 +79,18 @@ void main() {
       expect(tester.widget<BaRichiestaPermesso>(find.byType(BaRichiestaPermesso)).stato, BaStatoRichiestaPermesso.richiesta);
     });
 
-    testWidgets('nessuna delle due è «chiara»: tutte e due attive, a filetto, con lo stesso peso', (tester) async {
+    testWidgets('«Consenti» è la chiara, «Non ora» è attiva, a filetto (alla pari, 047): una sola chiara', (tester) async {
       _vista(tester);
       await tester.pumpWidget(_app(_richiesta()));
-      expect(_pillola(tester, 'Consenti').variante, BaVariantePillola.attiva);
+      expect(_pillola(tester, 'Consenti').variante, BaVariantePillola.chiara);
       expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.attiva);
-      for (final p in tester.widgetList<BaPillola>(find.byType(BaPillola))) {
-        expect(p.variante, isNot(BaVariantePillola.chiara), reason: 'BaRegole 1: la chiara solo dove il gesto è obbligato');
-      }
+      expect(tester.widgetList<BaPillola>(find.byType(BaPillola)).where((p) => p.variante == BaVariantePillola.chiara), hasLength(1), reason: 'T9 ter: una sola chiara per foglio');
     });
 
-    testWidgets('le varianti sono imposte: anche se il chiamante dà una «chiara», restano alla pari', (tester) async {
+    testWidgets('le varianti sono imposte: anche se il chiamante dà altro, restano chiara e attiva (alla pari, 047)', (tester) async {
       _vista(tester);
       await tester.pumpWidget(_app(_richiesta(varianteConsenti: BaVariantePillola.chiara, varianteNonOra: BaVariantePillola.spenta)));
-      expect(_pillola(tester, 'Consenti').variante, BaVariantePillola.attiva);
+      expect(_pillola(tester, 'Consenti').variante, BaVariantePillola.chiara);
       expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.attiva);
     });
 
@@ -136,7 +134,7 @@ void main() {
       expect(seconda.style?.fontSize, BaTestoTokens.minore.fontSize);
       expect(seconda.style!.fontSize!, lessThan(prima.style!.fontSize!));
       expect(seconda.style?.color, prima.style?.color);
-      expect(_pillola(tester, 'Consenti gli avvisi').variante, BaVariantePillola.attiva);
+      expect(_pillola(tester, 'Consenti gli avvisi').variante, BaVariantePillola.chiara);
       expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.attiva);
 
       await tester.pumpWidget(_app(_richiesta()));
@@ -157,11 +155,9 @@ void main() {
       expect(find.text(_fraseDopo), findsOneWidget);
       expect(find.text(_seCambiIdea), findsOneWidget);
       expect(find.text('Consenti'), findsNothing);
-      expect(_pillola(tester, 'Apri le impostazioni del telefono').variante, BaVariantePillola.attiva);
+      expect(_pillola(tester, 'Apri le impostazioni del telefono').variante, BaVariantePillola.chiara, reason: '031 N2 (047): la principale è chiara');
       expect(_pillola(tester, 'Chiudi').variante, BaVariantePillola.spenta);
-      for (final p in tester.widgetList<BaPillola>(find.byType(BaPillola))) {
-        expect(p.variante, isNot(BaVariantePillola.chiara));
-      }
+      expect(tester.widgetList<BaPillola>(find.byType(BaPillola)).where((p) => p.variante == BaVariantePillola.chiara), hasLength(1));
     });
 
     testWidgets('la seconda frase è facoltativa: senza, resta una frase sola', (tester) async {

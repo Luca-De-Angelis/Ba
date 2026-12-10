@@ -181,10 +181,10 @@ void main() {
       expect(distanza, closeTo(gap, 0.01), reason: 'la nota sta a distanza di una voce normale, senza buco');
     });
 
-    testWidgets('«Mettiti in coda» è attiva (a filo), «Non ora» spenta', (tester) async {
+    testWidgets('«Mettiti in coda» è chiara (047), «Non ora» spenta', (tester) async {
       _vista(tester);
       await _mostra(tester, _mettiti(conAspetta: true));
-      expect(_variante(tester, 'Mettiti in coda'), BaVariantePillola.attiva);
+      expect(_variante(tester, 'Mettiti in coda'), BaVariantePillola.chiara, reason: '015 K2 (047): la principale di un foglio a due azioni è chiara');
       expect(_variante(tester, 'Non ora'), BaVariantePillola.spenta);
     });
 
@@ -202,11 +202,11 @@ void main() {
   });
 
   group('«Aspetta con altri» (W1)', () {
-    testWidgets('due paragrafi, «Entra nel gruppo» e «Non ora» alla pari: attiva e attiva (040)', (tester) async {
+    testWidgets('due paragrafi, «Entra nel gruppo» e «Non ora» alla pari: chiara e attiva (040, 047)', (tester) async {
       _vista(tester);
       await _mostra(tester, _attesa());
       expect(find.textContaining('Sentite il DEN'), findsOneWidget);
-      expect(_variante(tester, 'Entra nel gruppo'), BaVariantePillola.attiva);
+      expect(_variante(tester, 'Entra nel gruppo'), BaVariantePillola.chiara);
       expect(_variante(tester, 'Non ora'), BaVariantePillola.attiva);
     });
   });
@@ -258,11 +258,11 @@ void main() {
   });
 
   group('«Vuoi passare di qua?» (K6)', () {
-    testWidgets('«Passa» e «Resta qui» alla pari: attiva e attiva, e una frase ferma, senza conto alla rovescia (040)', (tester) async {
+    testWidgets('«Passa» e «Resta qui» alla pari: chiara e attiva, e una frase ferma, senza conto alla rovescia (040)', (tester) async {
       _vista(tester);
       await _mostra(tester, _passa());
       expect(find.text('Hai pochi secondi per decidere.'), findsOneWidget);
-      expect(_variante(tester, 'Passa'), BaVariantePillola.attiva);
+      expect(_variante(tester, 'Passa'), BaVariantePillola.chiara);
       expect(_variante(tester, 'Resta qui'), BaVariantePillola.attiva);
       expect(tester.binding.transientCallbackCount, 0);
       await tester.pump(const Duration(seconds: 40));
@@ -279,7 +279,7 @@ void main() {
       expect(find.text('Nessuno è sul palco adesso. Se arriva qualcuno, te lo diciamo.'), findsOneWidget);
       expect(find.text('Puoi fare altro nel frattempo, anche in un altro DEN. Entri a microfono spento.'), findsOneWidget);
       expect(find.byType(BaInterruttoreRiga), findsNothing, reason: "nessun ingresso automatico per l'attesa");
-      expect(_variante(tester, 'Mettiti in attesa'), BaVariantePillola.attiva, reason: '039 A2 (041d): principale a filetto');
+      expect(_variante(tester, 'Mettiti in attesa'), BaVariantePillola.chiara, reason: '039 A2 (047): la principale è chiara');
       expect(_variante(tester, 'Non ora'), BaVariantePillola.spenta, reason: '039 A2 (041d): «Non ora» di servizio');
       await tester.tap(find.widgetWithText(BaPillola, 'Mettiti in attesa'));
       await tester.tap(find.widgetWithText(BaPillola, 'Non ora'));
@@ -295,8 +295,8 @@ void main() {
       for (final t in testi) {
         expect(RegExp(r'\d').hasMatch(t), isFalse, reason: 'il tetto non si mostra: «$t»');
       }
-      expect(_pillolaConTesto(tester, 'Le tue code e attese').variante, BaVariantePillola.attiva);
-      expect(_pillolaConTesto(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '039 K1 ter: principale a filetto + «Chiudi» di servizio (041d)');
+      expect(_pillolaConTesto(tester, 'Le tue code e attese').variante, BaVariantePillola.chiara);
+      expect(_pillolaConTesto(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '039 K1 ter: principale chiara + «Chiudi» di servizio (041d, 047)');
     });
 
     testWidgets('il turno scaduto: un fatto fermo, senza colpa e senza conto alla rovescia', (tester) async {
@@ -305,7 +305,7 @@ void main() {
       expect(find.text('Il tuo turno in Cucina di notte è scaduto'), findsOneWidget);
       expect(find.textContaining('Sei fuori dalla coda'), findsOneWidget);
       expect(find.textContaining(RegExp(r'\d')), findsNothing, reason: 'nessun numero, nessun conto alla rovescia');
-      expect(_pillolaConTesto(tester, 'Mettiti in coda di nuovo').variante, BaVariantePillola.attiva, reason: 'a filetto, non la chiara');
+      expect(_pillolaConTesto(tester, 'Mettiti in coda di nuovo').variante, BaVariantePillola.chiara, reason: '039 T1 (047): la principale è chiara');
       expect(_pillolaConTesto(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '039 T1: «Chiudi» di servizio (041d)');
     });
   });
