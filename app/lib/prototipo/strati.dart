@@ -73,7 +73,7 @@ class BannerNotifica extends StatelessWidget {
           raggio: BaRaggioTokens.foglio,
           child: figlio,
         );
-    // 039 N1–N5: l'avviso del turno ha due pulsanti a filetto, «Entra» (un tap, a microfono spento) e l'uscita. Nessun
+    // 039 N1–N5: l'avviso del turno ha due pulsanti, «Entra» (`chiara`, 046; un tap, a microfono spento) e l'uscita (`spenta`). Nessun
     // nome, nessuna posizione, nessun conteggio. È il segnaposto della notifica di sistema, che il prototipo non
     // crea: il componente è `BaAvvisoTurno`, in galleria. Un tocco non sta dentro un altro (BaTouchable inoltra ogni
     // tocco al proprio centro): il corpo è un tocco, i due pulsanti sono accanto, non sopra.
@@ -95,7 +95,7 @@ class BannerNotifica extends StatelessWidget {
                       BaPillola(
                         testo: T.entra,
                         semanticsLabel: T.entra,
-                        variante: BaVariantePillola.attiva,
+                        variante: BaVariantePillola.chiara,
                         onTap: stato.entraDaAvviso,
                         allarga: false,
                         altezzaMinima: BaCodaTokens.uscitaAltezza,

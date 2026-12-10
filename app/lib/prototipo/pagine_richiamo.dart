@@ -50,7 +50,7 @@ class _PaginaChiPuoTrovarmiState extends State<PaginaChiPuoTrovarmi> {
         pillola(T.salva, () {
           stato.impostaVisibilita(scelta);
           stato.indietro();
-        }, variante: BaVariantePillola.attiva),
+        }, variante: BaVariantePillola.chiara),
         pillola(T.nonOra, stato.indietro, variante: BaVariantePillola.spenta),
       ],
     );
@@ -75,7 +75,7 @@ class PaginaChiPuoiAvvisare extends StatelessWidget {
         titolo: T.avvisareTitolo(c.nome),
         paragrafi: [T.avvisareConferma(c.nome)],
         azioni: [
-          azioneFoglio(T.avvisaNome(c.nome), () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.attiva),
+          azioneFoglio(T.avvisaNome(c.nome), () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.chiara),
           azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
         ],
       ),

@@ -289,8 +289,8 @@ class _GalleriaScopertaState extends State<GalleriaScoperta> {
 
   // ------------------------------------------------ la disponibilità (D2)
 
-  /// Accendere passa da una conferma, composta qui: il componente non la conosce. «Accendi» ha il
-  /// filetto (`BaRegole` 1: si può non farlo).
+  /// Accendere passa da una conferma, composta qui: il componente non la conosce. «Accendi» è la
+  /// principale, chiara (047, T9 ter: un foglio a due azioni).
   Future<void> _confermaDisponibile(BuildContext contesto) async {
     final accendi = await showBaFoglio<bool>(
       contesto,
@@ -303,7 +303,7 @@ class _GalleriaScopertaState extends State<GalleriaScoperta> {
         ],
         paragrafiMinori: const ['Si spegne con un tocco, e da solo quando entri in un DEN.'],
         azioni: [
-          BaAzioneFoglio(testo: 'Accendi', semanticsLabel: 'Accendi', variante: BaVariantePillola.attiva, onTap: () => Navigator.of(foglio).pop(true)),
+          BaAzioneFoglio(testo: 'Accendi', semanticsLabel: 'Accendi', variante: BaVariantePillola.chiara, onTap: () => Navigator.of(foglio).pop(true)),
           BaAzioneFoglio(testo: 'Non ora', semanticsLabel: 'Non ora', onTap: () => Navigator.of(foglio).pop(false)),
         ],
       ),

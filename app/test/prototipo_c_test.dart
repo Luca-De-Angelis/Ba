@@ -71,7 +71,7 @@ void main() {
             findsOneWidget,
             reason: 'passo: nessun risultato',
           );
-          expect(pillolaDi(tester, 'Invita con un link').variante, BaVariantePillola.attiva, reason: '030 P4 (041d): principale a filetto');
+          expect(pillolaDi(tester, 'Invita con un link').variante, BaVariantePillola.chiara, reason: '030 P4 (047): principale chiara (pagina con un piede)');
           expect(pillolaDi(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '030 P4 (041d): «Chiudi» di servizio');
           await tocca(tester, 'Invita con un link');
           await sale(tester);
@@ -104,7 +104,7 @@ void main() {
             findsOneWidget,
             reason: 'passo: errore di rete',
           );
-          expect(pillolaDi(tester, 'Riprova').variante, BaVariantePillola.attiva, reason: '030 P6 (041d): principale a filetto');
+          expect(pillolaDi(tester, 'Riprova').variante, BaVariantePillola.chiara, reason: '030 P6 (047): principale chiara (pagina con un piede)');
           expect(pillolaDi(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '030 P6 (041d): «Chiudi» di servizio');
           await tocca(tester, 'Riprova');
           expect(
@@ -187,7 +187,7 @@ void main() {
           );
           await tocca(tester, 'Chi può trovarmi');
           await tocca(tester, 'Nessuno');
-          expect(pillolaDi(tester, 'Salva').variante, BaVariantePillola.attiva, reason: '030 V2 (041d): principale a filetto');
+          expect(pillolaDi(tester, 'Salva').variante, BaVariantePillola.chiara, reason: '030 V2 (047): principale chiara (pagina con un piede)');
           expect(pillolaDi(tester, 'Non ora').variante, BaVariantePillola.spenta, reason: '030 V2 (041d): «Non ora» di servizio');
           await tocca(tester, 'Salva');
           expect(
@@ -228,7 +228,7 @@ void main() {
             findsOneWidget,
             reason: 'passo: conferma',
           );
-          principaleEServizio(tester, 'Avvisa Marta', 'Non ora', variante: BaVariantePillola.attiva); // 030 C4 (041d)
+          principaleEServizio(tester, 'Avvisa Marta', 'Non ora', variante: BaVariantePillola.chiara); // 030 C4 (041d, 047)
           expect(pillolaNelFoglio(tester, 'Non ora').variante, BaVariantePillola.spenta, reason: '030 C4 (041d): «Non ora» di servizio');
           await nelFoglio(tester, 'Avvisa Marta');
           await sale(tester);

@@ -7,7 +7,7 @@
 // si dà quando si vuole parlare, dalla stanza (013 P1–P4).
 //
 // La revoca ha **un solo passo** di conferma (`revocaPassiDiConferma`, ipotesi da validare con il legale: GDPR art. 7
-// comma 3): «Revoca l'autorizzazione» e «Non ora» alla pari. Fuori da un DEN la conferma è una pagina (R1, titolo 22);
+// comma 3): «Non ora» è la chiara e «Revoca l'autorizzazione» è spenta (047: gerarchia invertita, la revoca non si agevola). Fuori da un DEN la conferma è una pagina (R1, titolo 22);
 // da dentro, dove si arriva da «Altro → Impostazioni → Privacy e autorizzazioni», un foglio (D1) con la frase in più
 // della variante: **A** si resta in ascolto, **B** si esce dal DEN. Nessun testo promette la cancellazione dei dati.
 import 'package:flutter/widgets.dart';
@@ -75,7 +75,7 @@ class PaginaAutorizzazioni extends StatelessWidget {
 }
 
 /// R1: l'unico passo di conferma, fuori da un DEN. Compone `BaConfermaRevoca.pagina` (task 039e): titolo 22 (è un
-/// flusso), «Revoca l'autorizzazione» e «Non ora» alla pari; la terza frase, più piccola, dice come riaverla.
+/// flusso), «Non ora» chiara e «Revoca l'autorizzazione» spenta (047); la terza frase, più piccola, dice come riaverla.
 class PaginaRevoca extends StatelessWidget {
   const PaginaRevoca({super.key});
 
@@ -147,7 +147,7 @@ class PaginaVuoiParlare extends StatelessWidget {
               stato.finisciAccesso(stato.nickname);
             },
           ),
-          variante: BaVariantePillola.attiva,
+          variante: BaVariantePillola.chiara,
         ),
         pillola(T.nonOra, () => stato.finisciAccesso(stato.nickname), variante: BaVariantePillola.attiva),
       ],

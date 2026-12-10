@@ -115,7 +115,7 @@ void main() {
       }
       expect(find.textContaining('chi puoi essere trovato'), findsNothing, reason: 'passo: la frase corretta');
       expect(tester.widget<Text>(inFoglio(T.disponibileP3)).style?.fontSize, BaTestoTokens.minore.fontSize, reason: 'passo: la terza è più piccola');
-      principaleEServizio(tester, T.accendi, T.nonOra, variante: BaVariantePillola.attiva); // 031 D2 (041d, A128)
+      principaleEServizio(tester, T.accendi, T.nonOra, variante: BaVariantePillola.chiara); // 031 D2 (041d, A128, 047)
       expect(pillolaNelFoglio(tester, T.nonOra).variante, BaVariantePillola.spenta, reason: 'passo: «Non ora» è un servizio');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
@@ -212,8 +212,8 @@ void main() {
       expect(inFoglio(T.creaDenPerInvitareFrase('Davide')), findsOneWidget, reason: 'passo: la proposta');
       expect(inFoglio("Per invitare Davide serve un DEN. Creane uno e Davide sarà nell'invito."), findsOneWidget, reason: 'passo: 038 punto 6, parola per parola');
       expect(find.descendant(of: find.byType(BaFoglio), matching: find.text('Invita Davide')), findsWidgets, reason: 'passo: titolo del foglio');
-      expect(tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.creaUnDen)).first).variante, BaVariantePillola.attiva, reason: 'passo: 038 punto 6, «Crea un DEN» a filetto (si può non farlo)');
-      principaleEServizio(tester, T.creaUnDen, T.nonOra); // 031 L2 bis (041d, A128): «Non ora» spenta
+      expect(tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.creaUnDen)).first).variante, BaVariantePillola.chiara, reason: 'passo: 038 punto 6, 047: «Crea un DEN» è la principale, chiara');
+      principaleEServizio(tester, T.creaUnDen, T.nonOra, variante: BaVariantePillola.chiara); // 031 L2 bis (041d, A128, 047): «Non ora» spenta
       expect(pillolaNelFoglio(tester, T.nonOra).variante, BaVariantePillola.spenta, reason: 'passo: «Non ora» è un servizio');
       expect(find.textContaining('Cena senza fretta'), findsNothing, reason: 'passo: nessun DEN che non c\'è');
       await nelFoglio(tester, T.nonOra);
@@ -250,7 +250,7 @@ void main() {
       await sale(tester);
       expect(inFoglio('Invita Marta a Cucina di notte'), findsOneWidget, reason: 'passo: il foglio');
       expect(inFoglio(T.invitaFrase), findsOneWidget, reason: 'passo: la frase');
-      principaleEServizio(tester, T.invita, T.nonOra, variante: BaVariantePillola.attiva); // 031 L2 (041d, A128)
+      principaleEServizio(tester, T.invita, T.nonOra, variante: BaVariantePillola.chiara); // 031 L2 (041d, A128, 047)
       expect(pillolaNelFoglio(tester, T.nonOra).variante, BaVariantePillola.spenta, reason: 'passo: «Non ora» è un servizio');
       await nelFoglio(tester, T.invita);
       await sale(tester);

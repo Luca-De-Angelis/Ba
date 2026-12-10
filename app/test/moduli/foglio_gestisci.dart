@@ -178,13 +178,13 @@ void main() {
   });
 
   group('co-amministratori (G2)', () {
-    testWidgets('con un posto libero: la frase, il posto e «Aggiungi» attiva e toccabile', (tester) async {
+    testWidgets('con un posto libero: la frase, il posto e «Aggiungi» chiara e toccabile (047)', (tester) async {
       _vista(tester);
       var aggiunte = 0;
       await _mostra(tester, _coAmmLibero(onAggiungi: () => aggiunte++));
       expect(find.text('Un co-amministratore gestisce il DEN con te. Puoi averne uno.'), findsOneWidget);
       expect(find.byType(BaPuntoAggancio), findsOneWidget);
-      expect(_pillola(tester, 'Aggiungi un co-amministratore').variante, BaVariantePillola.attiva);
+      expect(_pillola(tester, 'Aggiungi un co-amministratore').variante, BaVariantePillola.chiara, reason: '014 G2 (047): la principale è chiara');
       expect(_pillola(tester, 'Chiudi').variante, BaVariantePillola.spenta, reason: '014 G2 (041d): «Chiudi» di servizio');
       await tester.tap(find.text('Aggiungi un co-amministratore'));
       expect(aggiunte, 1);

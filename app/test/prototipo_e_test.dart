@@ -44,7 +44,8 @@ void main() {
       await sale(tester);
       expect(inFoglio(T.avvisiRichiestaP1), findsOneWidget, reason: 'passo: la frase sul perché');
       expect(tester.widget<Text>(inFoglio(T.avvisiRichiestaP2)).style?.fontSize, BaTestoTokens.minore.fontSize, reason: 'passo: la seconda è più piccola');
-      expect(pillolaDi(tester, T.consentiAvvisi).variante, pillolaDi(tester, T.nonOra).variante, reason: 'passo: alla pari');
+      expect(pillolaDi(tester, T.consentiAvvisi).variante, BaVariantePillola.chiara, reason: 'passo: 031 N1, alla pari (047): la principale è chiara');
+      expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.attiva, reason: 'passo: alla pari: «Non ora» è attiva');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
       await sale(tester);
@@ -63,7 +64,7 @@ void main() {
       await tocca(tester, T.avvisiTitolo);
       await sale(tester);
       expect(inFoglio(T.avvisiSpentiTitolo), findsOneWidget, reason: 'passo: N2 direttamente');
-      principaleEServizio(tester, T.apriImpostazioniTelefono, T.chiudi, variante: BaVariantePillola.attiva); // 031 N2 (041d)
+      principaleEServizio(tester, T.apriImpostazioniTelefono, T.chiudi, variante: BaVariantePillola.chiara); // 031 N2 (041d, 047)
       expect(pillolaNelFoglio(tester, T.chiudi).variante, BaVariantePillola.spenta, reason: '031 N2 (041d): «Chiudi» di servizio');
       await nelFoglio(tester, T.apriImpostazioniTelefono);
       await sale(tester);
@@ -153,8 +154,8 @@ void main() {
       expect(inFoglio(T.richiamoP1), findsOneWidget, reason: 'passo: la frase');
       final passaDi = tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.passa)).first);
       final restaDi = tester.widget<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, T.restaQui)).first);
-      expect(passaDi.variante, BaVariantePillola.attiva, reason: 'passo: K6, «Passa» a filetto (come il 015: 038 punto 7)');
-      expect(restaDi.variante, BaVariantePillola.attiva, reason: 'passo: K6, «Resta qui» alla pari di «Passa» (040: attiva e attiva)');
+      expect(passaDi.variante, BaVariantePillola.chiara, reason: 'passo: K6, «Passa» è la principale, chiara (047)');
+      expect(restaDi.variante, BaVariantePillola.attiva, reason: 'passo: K6, «Resta qui» alla pari di «Passa» (047: chiara e attiva)');
       expect(passaDi.onTap, isNotNull, reason: 'passo: K6, «Passa» attiva');
       expect(restaDi.onTap, isNotNull, reason: 'passo: K6, «Resta qui» attiva');
       expect(find.textContaining('pochi secondi'), findsNothing, reason: 'passo: nessuna finestra di secondi');
@@ -188,7 +189,8 @@ void main() {
       expect(inFoglio(T.posRichiestaTitolo), findsOneWidget, reason: 'passo: Z1 sopra l\'elenco');
       expect(inFoglio(T.posRichiestaP1), findsOneWidget, reason: 'passo: come si usa');
       expect(inFoglio(T.posRichiestaP2), findsOneWidget, reason: 'passo: nessuna distanza da persone');
-      expect(pillolaDi(tester, T.usaLaPosizione).variante, pillolaDi(tester, T.nonOra).variante, reason: 'passo: alla pari');
+      expect(pillolaDi(tester, T.usaLaPosizione).variante, BaVariantePillola.chiara, reason: 'passo: 031 Z1, alla pari (047): la principale è chiara');
+      expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.attiva, reason: 'passo: alla pari: «Non ora» è attiva');
       await nelFoglio(tester, T.usaLaPosizione);
       await sale(tester);
       expect(stato.permessoPosizione, PermessoSistema.consentito, reason: 'passo: consentita');

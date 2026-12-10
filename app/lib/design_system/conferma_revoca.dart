@@ -1,8 +1,10 @@
 // BaConfermaRevoca (task 039e, Inventario 037 C4, R1, D1 e D3; D-056, D-058): la conferma della revoca
 // dell'autorizzazione a parlare. **Un solo passo** (`BaAutorizzazioniTokens.revocaPassiDiConferma`, ipotesi da
 // validare con il legale: GDPR, art. 7, comma 3): revocare deve essere facile quanto dare il consenso. La frase
-// dice che cosa succede; «Revoca l'autorizzazione» e «Non ora» stanno alla pari, tutte e due a filetto
-// (`BaPillola` attiva, mai la chiara: la revoca non si agevola). Nessun testo promette la cancellazione dei dati
+// dice che cosa succede; **la gerarchia è invertita** (047, T9 ter, D-056): «Non ora» è la principale,
+// `chiara` e sopra; «Revoca l'autorizzazione» è `spenta` e sotto (la revoca non si agevola, mai la chiara).
+// Il rischio è dichiarato: una revoca spenta è meno evidente di un consenso (GDPR, art. 7, comma 3: da
+// validare con il legale, A42). Nessun testo promette la cancellazione dei dati
 // (testo da validare con il legale): i paragrafi sono del chiamante.
 //
 // Due costruttori, un solo contenuto:
@@ -87,7 +89,7 @@ class BaConfermaRevoca extends StatelessWidget {
     );
     assert(
       BaAutorizzazioniTokens.revocaConFiletto,
-      'la revoca ha sempre il filetto: questa conferma non disegna la pillola chiara',
+      'la revoca non è mai la pillola chiara: in questa conferma è spenta (047), «Non ora» è la chiara',
     );
     return _comeFoglio ? _foglio() : _pagina(context);
   }
@@ -97,8 +99,8 @@ class BaConfermaRevoca extends StatelessWidget {
         paragrafi: [...paragrafi, ?fraseDaDentro],
         paragrafiMinori: paragrafiMinori,
         azioni: [
-          BaAzioneFoglio(testo: revocaTesto, semanticsLabel: revocaTesto, onTap: onRevoca, variante: BaVariantePillola.attiva),
-          BaAzioneFoglio(testo: nonOraTesto, semanticsLabel: nonOraTesto, onTap: onNonOra, variante: BaVariantePillola.attiva),
+          BaAzioneFoglio(testo: nonOraTesto, semanticsLabel: nonOraTesto, onTap: onNonOra, variante: BaVariantePillola.chiara),
+          BaAzioneFoglio(testo: revocaTesto, semanticsLabel: revocaTesto, onTap: onRevoca, variante: BaVariantePillola.spenta),
         ],
       );
 
@@ -138,9 +140,9 @@ class BaConfermaRevoca extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  BaPillola(testo: revocaTesto, semanticsLabel: revocaTesto, variante: BaVariantePillola.attiva, onTap: onRevoca),
+                  BaPillola(testo: nonOraTesto, semanticsLabel: nonOraTesto, variante: BaVariantePillola.chiara, onTap: onNonOra),
                   const SizedBox(height: BaControlloTokens.gapCoppia),
-                  BaPillola(testo: nonOraTesto, semanticsLabel: nonOraTesto, variante: BaVariantePillola.attiva, onTap: onNonOra),
+                  BaPillola(testo: revocaTesto, semanticsLabel: revocaTesto, variante: BaVariantePillola.spenta, onTap: onRevoca),
                 ],
               ),
             ),

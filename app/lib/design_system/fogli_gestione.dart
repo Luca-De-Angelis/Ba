@@ -17,11 +17,10 @@
 // Che cosa fa «Chiudi» in una sotto-vista (chiude il foglio o torna al menu) non è
 // scritto nei documenti: lo decide il chiamante.
 //
-// Le primarie: chiare come nel prototipo («Salva»), **attive («a filetto») per le
-// azioni distruttive «Rimuovi» e «Termina il DEN»** (decisione del task 023b:
-// `BaRegole` 1, la chiara solo dove l'app non può proseguire senza il gesto; qui
-// c'è sempre «Non ora». È una differenza dal prototipo 014, da correggere nel
-// design). «Aggiungi un co-amministratore» è attiva; al limite, inattiva.
+// Le primarie sono chiare (047, T9 ter): «Salva» e «Aggiungi un co-amministratore»;
+// **attive («a filetto») per le azioni distruttive «Rimuovi» e «Termina il DEN»** (gesti
+// distruttivi: una pillola luminosa darebbe luce a un gesto che toglie), e per l'azione
+// inattiva al limite dei co-amministratori (G2 bis: una chiara invita a fare).
 //
 // Il sotto-DEN (D1) è un foglio a parte: si apre dalla stanza, non da «Gestisci».
 // L'Inventario lo nomina sotto `BaFoglioGestisci`: proposta del task 023b.
@@ -119,7 +118,7 @@ class BaFoglioGestisci extends StatelessWidget {
   /// I co-amministratori con un posto libero (G2): la [frase], chi lo è già
   /// ([persone], anche nessuno), il [posto] fra cui scegliere (come per gli
   /// invitati: un widget che il chiamante riempie, oggi un `BaPuntoAggancio`) e
-  /// «Aggiungi un co-amministratore» ([aggiungi]), attiva (a filetto).
+  /// «Aggiungi un co-amministratore» ([aggiungi]), chiara (047).
   BaFoglioGestisci.coAmministratori({
     Key? key,
     required String nome,
@@ -141,7 +140,7 @@ class BaFoglioGestisci extends StatelessWidget {
               if (persone.isNotEmpty) _righe(persone),
               ?posto,
             ],
-            azione: _conVariante(aggiungi, BaVariantePillola.attiva),
+            azione: _conVariante(aggiungi, BaVariantePillola.chiara),
           ),
         );
 

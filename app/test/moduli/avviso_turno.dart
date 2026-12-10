@@ -36,7 +36,7 @@ void main() {
     expect(find.text('Si è liberato un posto in Cucina di notte'), findsOneWidget);
     expect(find.text('Hai pochi secondi per entrare.'), findsOneWidget);
     expect(find.byType(BaPillola), findsNWidgets(2));
-    expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Entra')).variante, BaVariantePillola.attiva);
+    expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Entra')).variante, BaVariantePillola.chiara);
     expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Esci dalla coda')).variante, BaVariantePillola.spenta);
   });
 

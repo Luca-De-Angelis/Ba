@@ -122,14 +122,14 @@ BaPillola pillolaNelFoglio(WidgetTester tester, String testo) => tester.widget<B
   find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(BaPillola, testo)).first,
 );
 
-/// Le due azioni di un foglio sono **alla pari** (041, A122): tutte e due `attiva`.
+/// Le due azioni di un foglio sono **alla pari** (041, A122; 047): la prima `chiara`, la seconda `attiva`.
 void allaPari(WidgetTester tester, String prima, String seconda) {
-  expect(pillolaNelFoglio(tester, prima).variante, BaVariantePillola.attiva, reason: prima);
+  expect(pillolaNelFoglio(tester, prima).variante, BaVariantePillola.chiara, reason: prima);
   expect(pillolaNelFoglio(tester, seconda).variante, BaVariantePillola.attiva, reason: seconda);
 }
 
 /// Un foglio **«principale + servizio»** (041d): la seconda azione è `spenta` («Non ora», «Chiudi»: non è una scelta).
-/// La variante della principale è quella che il design classifica (`chiara` o `attiva`); se oggi diverge, il test
+/// La variante della principale è quella che il design classifica (dal 047 `chiara`, `attiva` solo nei distruttivi e nell'azione inattiva); se oggi diverge, il test
 /// passa il valore di oggi con il perché (il 041d cambia solo la seconda azione; 014 G2 bis, che il 042 ha riportato a filetto, non è più una divergenza).
 void principaleEServizio(WidgetTester tester, String principale, String servizio, {BaVariantePillola? variante}) {
   if (variante != null) expect(pillolaNelFoglio(tester, principale).variante, variante, reason: principale);

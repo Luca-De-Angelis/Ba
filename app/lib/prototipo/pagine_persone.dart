@@ -93,7 +93,7 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
           titolo: T.rubricaTitolo,
           paragrafi: const [T.rubricaP1, T.rubricaP2],
           azioni: [
-            azioneFoglio(T.consentiAccesso, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.attiva),
+            azioneFoglio(T.consentiAccesso, () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.chiara),
             azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false), variante: BaVariantePillola.attiva),
           ],
         ),
@@ -129,7 +129,7 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // L'errore sta nel campo (linea, «!» e frase); «Riprova» fa riuscire la ricerca.
-          pillola(T.riprova, stato.cambiaRicercaFallisce, variante: BaVariantePillola.attiva),
+          pillola(T.riprova, stato.cambiaRicercaFallisce, variante: BaVariantePillola.chiara),
         ],
       );
     } else if (filtra) {
@@ -141,7 +141,7 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
                 const SizedBox(height: BaSpazioTokens.m),
                 const Frase(T.senzaBa, evidenza: true),
                 const SizedBox(height: BaSpazioTokens.m),
-                pillola(T.invitaConUnLink, () => apriInvitaConUnLink(context), variante: BaVariantePillola.attiva),
+                pillola(T.invitaConUnLink, () => apriInvitaConUnLink(context), variante: BaVariantePillola.chiara),
               ],
             )
           : Column(

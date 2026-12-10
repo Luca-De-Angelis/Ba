@@ -122,7 +122,7 @@ void main() {
         expect(tester.widget<BaFoglio>(find.byType(BaFoglio)).semanticsLabel, titolo, reason: apertura);
         expect(find.descendant(of: find.byType(BaFoglio), matching: find.text(titolo)), findsWidgets, reason: apertura);
         final varianti = tester.widgetList<BaPillola>(find.descendant(of: find.byType(BaFoglio), matching: find.byType(BaPillola))).map((p) => p.variante);
-        expect(varianti, isNot(contains(BaVariantePillola.chiara)), reason: '$apertura: nessuna chiara');
+        expect(varianti.where((v) => v == BaVariantePillola.chiara), hasLength(1), reason: '$apertura: una sola chiara, la principale (047)');
         await _tocca(tester, chiusura);
         await _sale(tester);
         expect(find.byType(BaFoglio), findsNothing, reason: 'dopo «$chiusura»');
@@ -136,7 +136,8 @@ void main() {
       expect(find.text('Puoi spegnerli quando vuoi.'), findsOneWidget);
       expect(find.text('Consenti'), findsNothing, reason: 'l\'etichetta è quella del prototipo');
       expect(find.text('Consenti gli avvisi'), findsOneWidget);
-      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Consenti gli avvisi')).variante, tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Non ora')).variante);
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Consenti gli avvisi')).variante, BaVariantePillola.chiara);
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Non ora')).variante, BaVariantePillola.attiva);
       await _tocca(tester, 'Non ora');
       await _sale(tester);
       await _tocca(tester, 'Avvisi: dopo il rifiuto');

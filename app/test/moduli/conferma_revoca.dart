@@ -8,8 +8,8 @@ import 'package:ba/design_system/tokens.dart';
 
 import '../aiuti_tocco.dart';
 
-// BaConfermaRevoca (task 039e, 037 R1, D1 e D3): un solo passo di conferma, «Revoca l'autorizzazione» e «Non ora»
-// alla pari, come pagina e come foglio; la frase da dentro un DEN la passa il chiamante (A o B).
+// BaConfermaRevoca (task 039e, 037 R1, D1 e D3): un solo passo di conferma, «Non ora» chiara e «Revoca l'autorizzazione»
+// spenta (gerarchia invertita, 047), come pagina e come foglio; la frase da dentro un DEN la passa il chiamante (A o B).
 
 const _titolo = Text('Revocare l’autorizzazione?', key: ValueKey('titolo'));
 const _p1 = 'Non potrai più parlare finché non dai di nuovo l’autorizzazione.';
@@ -61,7 +61,7 @@ BaConfermaRevoca _foglio({String? dentro, VoidCallback? onRevoca, VoidCallback? 
 BaPillola _p(WidgetTester tester, String testo) => tester.widget<BaPillola>(find.widgetWithText(BaPillola, testo));
 
 void main() {
-  group('un solo passo, due pulsanti alla pari', () {
+  group('un solo passo, due pulsanti a gerarchia invertita (047)', () {
     testWidgets('la revoca ha un solo passo di conferma (D-058): il token lo dice e il contenuto non ne ha un secondo', (tester) async {
       _vista(tester);
       expect(BaAutorizzazioniTokens.revocaPassiDiConferma, 1);
@@ -72,34 +72,36 @@ void main() {
       expect(find.byType(BaPillola), findsNWidgets(2));
     });
 
-    testWidgets('«Revoca l’autorizzazione» e «Non ora» hanno la stessa variante, a filetto, mai la chiara', (tester) async {
+    testWidgets('«Non ora» è la chiara e «Revoca l’autorizzazione» è spenta: la revoca non è mai la chiara (047, D-056)', (tester) async {
       _vista(tester);
       for (final contenuto in [_pagina(), _foglio()]) {
         await tester.pumpWidget(_app(contenuto));
         await tester.pump();
-        expect(_p(tester, 'Revoca l’autorizzazione').variante, _p(tester, 'Non ora').variante);
-        expect(_p(tester, 'Revoca l’autorizzazione').variante, BaVariantePillola.attiva);
+        expect(_p(tester, 'Non ora').variante, BaVariantePillola.chiara);
+        expect(_p(tester, 'Revoca l’autorizzazione').variante, BaVariantePillola.spenta);
         expect(_p(tester, 'Revoca l’autorizzazione').variante, isNot(BaVariantePillola.chiara));
+        expect(_p(tester, 'Revoca l’autorizzazione').variante, isNot(_p(tester, 'Non ora').variante));
       }
     });
   });
 
-  group('alla pari (040): stesso aspetto, testo a piena luminosità', () {
-    testWidgets('«Revoca l’autorizzazione» e «Non ora» hanno lo stesso colore del testo: quello pieno, mai il grigio', (tester) async {
+  group('gerarchia invertita (047): due aspetti, due tocchi da almeno 44', () {
+    testWidgets('«Non ora» e «Revoca l’autorizzazione» hanno un aspetto diverso, e tutte e due un tocco da almeno 44 (la revoca resta leggibile)', (tester) async {
       _vista(tester);
       for (final contenuto in [_pagina(onRevoca: () {}, onNonOra: () {}), _foglio(onRevoca: () {}, onNonOra: () {})]) {
         await tester.pumpWidget(_app(contenuto));
         await tester.pump();
         Color? colore(String testo) => tester.widget<Text>(find.descendant(of: find.widgetWithText(BaPillola, testo), matching: find.text(testo))).style?.color;
-        expect(colore('Non ora'), BaColorTokens.testoPrimo);
-        expect(colore('Non ora'), colore('Revoca l’autorizzazione'));
-        expect(tester.getRect(find.widgetWithText(BaPillola, 'Non ora')).height, tester.getRect(find.widgetWithText(BaPillola, 'Revoca l’autorizzazione')).height);
+        expect(colore('Non ora'), isNotNull);
+        expect(colore('Non ora'), isNot(colore('Revoca l’autorizzazione')));
+        expect(tester.getRect(find.widgetWithText(BaPillola, 'Non ora')).height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
+        expect(tester.getRect(find.widgetWithText(BaPillola, 'Revoca l’autorizzazione')).height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
       }
     });
   });
 
   group('come pagina (R1, fuori da un DEN)', () {
-    testWidgets('titolo, due paragrafi, uno minore; le due azioni ancorate in basso, «Revoca» sopra «Non ora»', (tester) async {
+    testWidgets('titolo, due paragrafi, uno minore; le due azioni ancorate in basso, «Non ora» sopra «Revoca» (047)', (tester) async {
       _vista(tester);
       await tester.pumpWidget(_app(_pagina()));
       expect(find.byKey(const ValueKey('titolo')), findsOneWidget);
@@ -108,9 +110,9 @@ void main() {
       }
       final revoca = tester.getRect(find.widgetWithText(BaPillola, 'Revoca l’autorizzazione'));
       final nonOra = tester.getRect(find.widgetWithText(BaPillola, 'Non ora'));
-      expect(revoca.top, greaterThan(tester.getBottomLeft(find.text(_p3)).dy));
-      expect(nonOra.top, greaterThan(revoca.bottom));
-      expect(nonOra.top - revoca.bottom, closeTo(BaControlloTokens.gapCoppia, 0.01));
+      expect(nonOra.top, greaterThan(tester.getBottomLeft(find.text(_p3)).dy));
+      expect(revoca.top, greaterThan(nonOra.bottom));
+      expect(revoca.top - nonOra.bottom, closeTo(BaControlloTokens.gapCoppia, 0.01));
       expect(revoca.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
       expect(nonOra.height, greaterThanOrEqualTo(BaControlloTokens.areaMinima));
     });

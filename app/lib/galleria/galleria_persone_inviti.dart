@@ -197,7 +197,7 @@ class _GalleriaPersoneInvitiState extends State<GalleriaPersoneInviti> {
           const SizedBox(height: BaSpazioTokens.s),
           _frase('Se non ha BA, puoi invitarla con un link: entrerà ad ascoltare.', secondaria: true),
           const SizedBox(height: BaSpazioTokens.m),
-          _pillola('Invita con un link', BaVariantePillola.attiva),
+          _pillola('Invita con un link', BaVariantePillola.chiara),
           const SizedBox(height: gap),
           _etichetta('errore di rete'),
           BaRicercaPersone(
@@ -348,7 +348,7 @@ class _GalleriaPersoneInvitiState extends State<GalleriaPersoneInviti> {
           BaAzioneFoglio(
             testo: 'Avvisa $nome',
             semanticsLabel: 'Avvisa $nome',
-            variante: BaVariantePillola.attiva,
+            variante: BaVariantePillola.chiara,
             onTap: () => Navigator.of(foglio).pop(true),
           ),
           BaAzioneFoglio(testo: 'Non ora', semanticsLabel: 'Non ora', onTap: () => Navigator.of(foglio).pop(false)),

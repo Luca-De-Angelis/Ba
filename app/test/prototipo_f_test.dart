@@ -78,7 +78,8 @@ void main() {
       expect(inFoglio(T.revocaDentroA), findsOneWidget, reason: 'passo: la frase della A');
       expect(inFoglio(T.revocaDentroB), findsNothing, reason: 'passo: non quella della B');
       expect(inFoglio(T.revocaP2), findsOneWidget, reason: 'passo: nessuna promessa di cancellazione, solo «poi si cancella» dopo l\'elaborazione');
-      expect(pillolaDi(tester, T.revocaAzione).variante, pillolaDi(tester, T.nonOra).variante, reason: 'passo: alla pari');
+      expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.chiara, reason: 'passo: D1, gerarchia invertita (047): «Non ora» è la chiara');
+      expect(pillolaDi(tester, T.revocaAzione).variante, BaVariantePillola.spenta, reason: 'passo: D1, la revoca è spenta, mai la chiara (047, D-056)');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
       expect(stato.haAutorizzazione, isTrue, reason: 'passo: «Non ora» non cambia niente');
@@ -144,7 +145,8 @@ void main() {
       expect(_taglia(tester, T.vuoiParlareTitolo), stanza, reason: 'passo: titolo di flusso');
       expect(find.text(T.vuoiParlareFrase), findsOneWidget, reason: 'passo: la frase');
       expect(find.text(T.soloAscolto), findsOneWidget, reason: 'passo: chi ascolta soltanto non è registrato');
-      expect(pillolaDi(tester, T.verificaOra).variante, pillolaDi(tester, T.nonOra).variante, reason: 'passo: alla pari');
+      expect(pillolaDi(tester, T.verificaOra).variante, BaVariantePillola.chiara, reason: 'passo: 037 G1, alla pari (047): la principale è chiara');
+      expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.attiva, reason: 'passo: alla pari: «Non ora» è attiva');
     });
 
     // passo: «Verifica il numero ora» riusa numero, codice e consenso (senza l'avviso e senza «Salirai a microfono spento») e porta all'elenco con «PUOI PARLARE»
