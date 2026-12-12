@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/palco.dart';
 import 'package:ba/prototipo/schermo_bloccato.dart';
@@ -265,6 +266,7 @@ void main() {
             findsOneWidget,
             reason: 'il posto è offerto: «Sali sul palco» è chiara',
           );
+          expect(pillolaDi(tester, 'Sali sul palco').variante, BaVariantePillola.chiara, reason: '049 (D-063): sempre chiara');
         });
       },
     );

@@ -60,9 +60,8 @@ class BaAzioneBarra {
   final bool fissa;
 
   /// Se manca: la primaria è `attiva`, le secondarie `spenta`. La `chiara` la
-  /// sceglie chi chiama, e solo dove l'app non può proseguire senza quel gesto
-  /// («Sali sul palco», «Accendi il microfono»; `BaRegole` 1). «Spegni il
-  /// microfono» è `attiva`.
+  /// sceglie chi chiama: «Sali sul palco» è sempre `chiara` (049, D-063), come «Accendi il
+  /// microfono» (`BaRegole` 1). «Spegni il microfono» è `attiva`.
   final BaVariantePillola? variante;
 
   /// Va in «Altro» **qualunque sia la sua posizione** (task 024a, 015 e 027: un

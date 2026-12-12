@@ -2946,7 +2946,7 @@ Non ti sentono e non li senti. Riprovo io fra 8 secondi.
 
 </div>
 
-<div style="height:56px;border-radius:999px;background:linear-gradient(180deg,#302A25 0%,#1F1A15 100%);border:1px solid rgba(217,207,168,0.42);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:#F2EEE9">
+<div style="height:56px;border-radius:999px;background:#D9CFA8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#100F0E">
 
 Riprova adesso
 
@@ -3222,7 +3222,7 @@ Esci
 
 <div style="font-size:14px;line-height:1.6;color:#A09890;text-wrap:pretty">
 
-**Il permesso negato usa il colore d'azione chiaro** perché soddisfa la condizione del §5a: senza quel gesto — fatto fuori dall'app, dove BA non arriva — la cosa non va avanti in nessun modo. La linea persa invece no: lì BA riprova da sola, "Riprova adesso" è solo un'accelerazione, e resta hairline attivo. La colpa non è dell'utente e la frase non la assegna: dice dov'è il permesso e cosa si può fare comunque. "Resto ad ascoltare" è un'uscita vera, non un rifiuto.
+**Il permesso negato usa il colore d'azione chiaro** perché soddisfa la condizione del §5a: senza quel gesto — fatto fuori dall'app, dove BA non arriva — la cosa non va avanti in nessun modo. Nella linea persa il gesto non è necessario: BA riprova da sola e "Riprova adesso" è solo un'accelerazione, ma dal 049 è chiara lo stesso, come «Apri le impostazioni», per scelta di Luca. La colpa non è dell'utente e la frase non la assegna: dice dov'è il permesso e cosa si può fare comunque. "Resto ad ascoltare" è un'uscita vera, non un rifiuto. I due blocchi non sono fogli e T9 ter non vale per loro; hanno la stessa coppia: la principale chiara e la seconda spenta («Apri le impostazioni» + «Resto ad ascoltare»; «Riprova adesso» + «Esci dalla stanza»). Una sola chiara per schermata.
 
 </div>
 

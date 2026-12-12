@@ -413,6 +413,8 @@ void main() {
         // Ascoltatore, in ascolto: «Sali sul palco», «Esci» e «Altro» (015 e 027).
         expect(nellaBarra('Sali sul palco'), findsOneWidget);
         expect(nellaBarra('Esci'), findsOneWidget);
+        expect(pillolaDi(tester, 'Sali sul palco').variante, BaVariantePillola.chiara, reason: '049 (D-063): «Sali sul palco» nella barra è sempre chiara');
+        expect(pillolaDi(tester, 'Esci').variante, BaVariantePillola.spenta, reason: '049: la secondaria della barra è spenta');
         expect(
           find
               .byType(BaPillola)

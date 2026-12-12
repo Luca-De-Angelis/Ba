@@ -1363,8 +1363,10 @@ class StatoProto extends ChangeNotifier {
   }
 }
 
-/// Il banner delle notifiche (015 K3, K7): una riga in cima alla cornice, senza azioni (D-025),
-/// che al tocco porta dove deve. Non scompare da solo: niente timer.
+/// Il banner delle notifiche (015 K3, K7): una riga in cima alla cornice che al tocco porta
+/// dove deve. Non scompare da solo: niente timer. L'avviso ha due forme (049, D-063): quella
+/// espansa (N1) ha «Entra» chiara e l'uscita, e il banner del prototipo la rappresenta; la
+/// compatta da schermata bloccata (K3) non ha pulsanti e nel prototipo non è disegnata a parte.
 @immutable
 class BannerProto {
   const BannerProto(this.tipo, this.den, {this.chi, this.invito});
