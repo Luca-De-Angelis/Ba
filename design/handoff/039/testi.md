@@ -33,8 +33,8 @@
 | `passaggio.frase` | Hai lasciato {DEN}. Sei sul palco, il microfono è spento. | Du hast {DEN} verlassen. Du bist auf der Bühne, das Mikrofon ist aus. | Stanza dopo «Entra» (N6, N7) |
 | `turno.scaduto.titolo` | Il tuo turno in {DEN} è scaduto | Dein Zug in {DEN} ist abgelaufen | Foglio alla riapertura (T1) |
 | `turno.scaduto.frase` | Non è arrivata una risposta in tempo, così il posto è andato al prossimo. Sei fuori dalla coda. | Es kam keine Antwort rechtzeitig, deshalb ging der Platz an die nächste Person. Du bist nicht mehr in der Warteschlange. | Foglio alla riapertura (T1) |
-| `turno.scaduto.azione` | Mettiti in coda di nuovo | Wieder anstellen | Azione del foglio (T1), a filetto |
+| `turno.scaduto.azione` | Mettiti in coda di nuovo | Wieder anstellen | Azione del foglio (T1), chiara |
 | `spalla.titolo` | Spalla a spalla (proposta) | Schulter an Schulter (Vorschlag) | Nome proposto per il sotto-DEN d’attesa (M1) |
 | `spalla.frase` | Un gruppo di chi aspetta come te, fino a 8. Sentite il DEN e parlate fra voi. Dal palco nessuno vi sente. | Eine Gruppe von Wartenden wie du, bis zu 8. Ihr hört den DEN und sprecht untereinander. Von der Bühne aus hört euch niemand. | Foglio (M1), invariato rispetto al 015 W1 |
-| `spalla.azione` | Entra nel gruppo | Der Gruppe beitreten | Azione (M1), ora a filetto |
+| `spalla.azione` | Entra nel gruppo | Der Gruppe beitreten | Azione (M1), chiara |
 | `claim` | Dovevi esserci! (proposta) | Du hättest dabei sein sollen! (Vorschlag) | Pagina web d’arrivo di un invito (M2); mai negli avvisi |
