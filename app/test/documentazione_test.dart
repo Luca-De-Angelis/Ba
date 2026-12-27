@@ -37,6 +37,7 @@ const Map<String, String> _esenti = {
   'tokens.dart': 'i valori di design (e BaOra, BaPayloadStanza, BaRegole): non è un widget',
   'forma.dart': 'una funzione di geometria (ingrandisci): non è un widget',
   'palco/disposizione.dart': 'la funzione pura disponiPalco: diametro e centri, senza widget',
+  'movimento_sipario.dart': 'BaMovimentoSipario: durate e curve della tabella di movimento del 050 (provvisorie, fuori da tokens.dart): non è un widget',
   'passi_creazione.dart': 'BaPassiCreazione: funzioni statiche che compongono i passi di «Crea un DEN» (valori BaPassoFoglio per BaFoglioPassi): nessun widget pubblico',
 };
 
