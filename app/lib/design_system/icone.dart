@@ -1,5 +1,5 @@
 // BaIcona: i segni a tratto della direzione Sipario (050): le cinque voci della barra in basso (casa, lente,
-// più, persone, io) e i segni delle informazioni sulle schede (lucchetto aperto, segnaposto, persone, cuffie).
+// più, persone, io) e i segni delle informazioni sulle schede (lucchetto aperto e chiuso, segnaposto, persone, cuffie).
 //
 // **Asset grafici, non token** (come BaLogo): la geometria è disegnata su una griglia di 24 × 24 e scala con il
 // lato. Il colore lo dà chi chiama (di norma il testo); il segno **non porta mai da solo uno stato**: sulle
@@ -7,7 +7,7 @@
 // reader (050, §14). Solo widgets.dart.
 import 'package:flutter/widgets.dart';
 
-enum BaTipoIcona { casa, lente, piu, persone, io, lucchettoAperto, segnaposto, cuffie }
+enum BaTipoIcona { casa, lente, piu, persone, io, lucchettoAperto, lucchettoChiuso, segnaposto, cuffie }
 
 class BaIcona extends StatelessWidget {
   const BaIcona({super.key, required this.tipo, required this.lato, required this.colore});
@@ -81,6 +81,14 @@ class _IconaPainter extends CustomPainter {
           ..lineTo(8, 7.5)
           ..quadraticBezierTo(8, 4, 11.5, 4)
           ..quadraticBezierTo(15, 4, 15.5, 6.5);
+      case BaTipoIcona.lucchettoChiuso:
+        p
+          ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 11, 14, 10), const Radius.circular(2)))
+          ..moveTo(8, 11)
+          ..lineTo(8, 7.5)
+          ..quadraticBezierTo(8, 4, 12, 4)
+          ..quadraticBezierTo(16, 4, 16, 7.5)
+          ..lineTo(16, 11);
       case BaTipoIcona.segnaposto:
         p
           ..moveTo(12, 21)

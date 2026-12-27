@@ -18,6 +18,7 @@ import '../design_system/riga_impostazione.dart';
 import '../design_system/tokens.dart';
 import 'fogli_avvisi.dart';
 import 'fogli_scoperta.dart';
+import 'barra_nav.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
 import 'testi.dart';
@@ -165,6 +166,7 @@ class PaginaImpostazioni extends StatelessWidget {
         ),
       ],
       azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
+      piede: const BarraProto(),
     );
   }
 }

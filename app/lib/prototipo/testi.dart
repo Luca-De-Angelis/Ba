@@ -69,6 +69,32 @@ abstract final class T {
   static const String seiAscoltatore = 'in ascolto';
   static const String puoiParlare = 'puoi parlare';
   static const String creaUnDen = 'Crea un DEN';
+
+  // La home di Sipario (050, 031 H1): testi del prototipo.
+  static const String logoNome = 'BA';
+  static const String navNome = 'Principale';
+  static const String navHome = 'Home';
+  static const String navCerca = 'Cerca, non ancora disponibile';
+  static const String navPersone = 'Persone';
+  static const String navIo = 'Io';
+  static const String filtroTutti = 'Tutti';
+  static const String filtroVicino = 'Vicino a te';
+  static const String filtroItaliano = 'In italiano';
+  static const String filtriNome = 'Filtri';
+  static const String primoPiano = 'In primo piano';
+  static const String rigaTemi = 'Temi';
+  static const String rigaVicino = 'Vicino a te';
+  static const String rigaSegui = 'Di chi segui';
+  static const String inCorso = 'in corso';
+  static const String infoAperto = 'Aperto';
+  static const String infoVicino = 'Vicino';
+  static const String infoSuInvito = 'Su invito';
+  static String infoSulPalco(int n) => '$n sul palco';
+  static const String vicinoVuoto = 'Nessun DEN qui vicino, per ora. Intanto guarda i temi.';
+  static const String seguiVuoto = 'Nessuno di chi segui è sul palco adesso. Quando sale qualcuno, lo trovi qui.';
+  static const String seguiSulPalco = 'sul palco adesso';
+  static const String nessunDenFiltro = 'Nessun DEN con questo filtro, per ora.';
+  static String schedaEtichetta(String nome, String chi, int n) => '$nome. $chi. ${infoSulPalco(n)}.';
   static const String impostazioniRiga = 'Impostazioni';
 
   // ------------------------------------------------------------- stanza (002)

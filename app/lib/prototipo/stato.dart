@@ -1122,6 +1122,28 @@ class StatoProto extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Il filtro a pillole della home (050, 031 H1): «Tutti», «Vicino a te», «In italiano» o un tema scelto. Vale
+  /// per tutte le righe della home; non cambia nessun flusso.
+  String filtroHome = 'Tutti';
+  void scegliFiltroHome(String f) {
+    if (f == filtroHome) return;
+    filtroHome = f;
+    notifyListeners();
+  }
+
+  /// Passa a una voce della barra in basso (050): la home riparte da zero e, per «Persone» e «Io», la pagina si
+  /// apre sopra la home, come prima si aprivano dalle righe in fondo all'elenco (stessi flussi, stesse pagine).
+  void vaiAllaVoce(Pagina? p) {
+    if (p == null || p == Pagina.elenco) {
+      if (corrente.pagina != Pagina.elenco || _pila.length > 1) azzera(const Rotta(Pagina.elenco));
+      return;
+    }
+    if (corrente.pagina == p) return;
+    _lasciaPagina();
+    _pila = [const Rotta(Pagina.elenco), Rotta(p)];
+    notifyListeners();
+  }
+
   bool get haTemiOLingue => temi.isNotEmpty || lingue.isNotEmpty;
 
   /// Un DEN è proposto se ha un tema o una lingua scelti (mai per le persone: nessuna classifica).
