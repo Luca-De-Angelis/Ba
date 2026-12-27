@@ -66,7 +66,7 @@ class BaPaletteTokens {
   static const int nero = 0x000000;
   static const int bianco = 0xFFFFFF;
 
-  // giallo — l'azione chiara e il logo (050): un solo giallo, amber-300 di Tailwind. L'ambra #FFC247 non esiste più.
+  // giallo — l'azione chiara e il logo (050): un solo giallo, amber-300 di Tailwind. L'ambra del 049 non esiste più.
   static const int giallo300 = 0xFCD34D;
   // avorio — l'anello di focus (050): #F4EFE8, a 2 unità da pietra100 (testoPrimo). Eccezione documentata.
   static const int avorio = 0xF4EFE8;
