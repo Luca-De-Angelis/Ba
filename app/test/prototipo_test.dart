@@ -7,6 +7,7 @@ import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/marcatore.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
 import 'package:ba/design_system/presenza.dart';
 
@@ -199,6 +200,8 @@ void main() {
         await _tocca(tester, 'Cucina di notte');
         expect(find.text('Sali sul palco'), findsOneWidget);
         expect(find.text('5 SUL PALCO'), findsOneWidget);
+        expect(find.text('IN CORSO'), findsOneWidget, reason: '050: il marcatore «in corso», parola e punto');
+        expect(tester.widget<Text>(find.text('Cucina di notte')).style!.fontSize, BaTestoTokens.titoloStanza.fontSize, reason: '050: il titolo della stanza a 36');
         expect(find.text('SEI IN ASCOLTO'), findsOneWidget);
         expect(find.text('Salirai a microfono spento.'), findsOneWidget);
         expect(find.text('Esci'), findsOneWidget);

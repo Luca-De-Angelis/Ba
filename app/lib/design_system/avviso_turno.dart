@@ -17,6 +17,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'pillola.dart';
+import 'movimento_sipario.dart';
 import 'tokens.dart';
 
 class BaAvvisoTurno extends StatelessWidget {
@@ -57,14 +58,16 @@ class BaAvvisoTurno extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
+    return BaArrivoAvviso(
+      child: Semantics(
       container: true,
       liveRegion: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: BaColorTokens.fondoApp,
           borderRadius: BorderRadius.circular(BaRaggioTokens.foglio),
-          border: Border.all(color: BaColorTokens.filettoMarcato),
+          // Sipario (050): il giallo dell'azione sul bordo e sul punto: l'avviso si vede ma non grida.
+          border: Border.all(color: BaColorTokens.azioneChiara),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: BaSpazioTokens.md, vertical: BaSpazioTokens.m),
@@ -79,7 +82,7 @@ class BaAvvisoTurno extends StatelessWidget {
                       width: BaSpazioTokens.m,
                       height: BaSpazioTokens.m,
                       child: DecoratedBox(
-                        decoration: BoxDecoration(color: BaColorTokens.testoSecondo, shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: BaColorTokens.azioneChiara, shape: BoxShape.circle),
                       ),
                     ),
                     const SizedBox(width: BaSpazioTokens.s),
@@ -97,7 +100,7 @@ class BaAvvisoTurno extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const SizedBox(height: BaSpazioTokens.s),
-                    Text(titolo, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo)),
+                    Text(titolo, style: BaTestoTokens.titoloSchedaPiccola.copyWith(color: BaColorTokens.testoPrimo)),
                     const SizedBox(height: BaSpazioTokens.xxs),
                     Text(frase, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
                     if (tempo != null) ...[
@@ -134,6 +137,7 @@ class BaAvvisoTurno extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

@@ -82,4 +82,17 @@ void main() {
       expect(tester.widget<Text>(find.text('Serata sul balcone')).textScaler, TextScaler.linear(atteso), reason: 'testo $testo');
     }
   });
+
+  testWidgets('Sipario (050): il titolo della stanza è Bricolage a 36 con «in corso»; a testo molto grande torna compatto', (tester) async {
+    const intestazione = BaIntestazione(nome: 'Serata sul balcone', marcatore: 'entra chiunque', grande: true, inCorso: 'in corso');
+    await tester.pumpWidget(_app(intestazione));
+    final stile = tester.widget<Text>(find.text('Serata sul balcone')).style!;
+    expect(stile.fontSize, 36);
+    expect(stile.fontFamily, BaTestoTokens.famigliaTitoli);
+    expect(find.text('IN CORSO'), findsOneWidget, reason: 'la parola, non solo il punto');
+    await tester.pumpWidget(_app(intestazione, testo: 2.0));
+    expect(tester.widget<Text>(find.text('Serata sul balcone')).style!.fontSize, 22, reason: 'a 2,0 compatta: il palco ha lo spazio');
+    expect(find.text('IN CORSO'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

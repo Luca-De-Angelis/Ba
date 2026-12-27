@@ -12,8 +12,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'icone.dart';
-import 'marcatore.dart';
-import 'movimento_sipario.dart';
+import 'punto_in_corso.dart';
 import 'sagoma.dart';
 import 'tokens.dart';
 import 'touchable.dart';
@@ -98,7 +97,7 @@ class BaSchedaDen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (inCorso != null) ...[
-                _InCorso(testo: inCorso!),
+                BaPuntoInCorso(testo: inCorso!),
                 const SizedBox(height: BaSpazioTokens.s),
               ],
               Text(
@@ -152,54 +151,6 @@ class _Info extends StatelessWidget {
         BaIcona(tipo: info.icona, lato: BaSpazioTokens.xl, colore: BaColorTokens.testoSecondo),
         const SizedBox(width: BaSpazioTokens.xs),
         Flexible(child: Text(info.parola, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo))),
-      ],
-    );
-  }
-}
-
-/// «in corso»: la parola e il punto che pulsa piano (1,8 s). Con «riduci animazioni» il punto sta fermo.
-class _InCorso extends StatefulWidget {
-  const _InCorso({required this.testo});
-  final String testo;
-
-  @override
-  State<_InCorso> createState() => _InCorsoState();
-}
-
-class _InCorsoState extends State<_InCorso> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: BaMovimentoSipario.puntoInCorso);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (BaMovimentoTokens.statico(context)) {
-      _c.stop();
-      _c.value = 1;
-    } else if (!_c.isAnimating) {
-      _c.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FadeTransition(
-          opacity: Tween<double>(begin: BaPresenzaTokens.scheletroOpacitaMin, end: 1).animate(_c),
-          child: const DecoratedBox(
-            decoration: BoxDecoration(shape: BoxShape.circle, color: BaColorTokens.azioneChiara),
-            child: SizedBox(width: BaSpazioTokens.s, height: BaSpazioTokens.s),
-          ),
-        ),
-        const SizedBox(width: BaSpazioTokens.s),
-        BaMarcatore(testo: widget.testo, colore: BaColorTokens.azioneChiara),
       ],
     );
   }

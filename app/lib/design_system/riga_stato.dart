@@ -15,11 +15,16 @@
 // Importa solo widgets.dart: nessuna eccezione.
 import 'package:flutter/widgets.dart';
 
+import 'icone.dart';
 import 'marcatore.dart';
 import 'tokens.dart';
 
 class BaRigaStato extends StatelessWidget {
-  const BaRigaStato({super.key, this.fatti, this.mie});
+  const BaRigaStato({super.key, this.fatti, this.mie, this.iconaFatti, this.iconaMie});
+
+  /// Un segno davanti a ciascuna riga (050: «informazioni con icona e parola»). Nullo = come prima, senza segno.
+  final BaTipoIcona? iconaFatti;
+  final BaTipoIcona? iconaMie;
 
   /// I fatti della stanza. Nullo o vuoto = la riga non c'è.
   final String? fatti;
@@ -32,13 +37,23 @@ class BaRigaStato extends StatelessWidget {
     final haFatti = fatti != null && fatti!.isNotEmpty;
     final haMie = mie != null && mie!.isNotEmpty;
     if (!haFatti && !haMie) return const SizedBox.shrink();
+    Widget riga(BaTipoIcona? icona, Widget marcatore, Color colore) => icona == null
+        ? marcatore
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BaIcona(tipo: icona, lato: BaSpazioTokens.xl, colore: colore),
+              const SizedBox(width: BaSpazioTokens.s),
+              Flexible(child: marcatore),
+            ],
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (haFatti) BaMarcatore(testo: fatti!, colore: BaColorTokens.testoSecondo),
+        if (haFatti) riga(iconaFatti, BaMarcatore(testo: fatti!, colore: BaColorTokens.testoSecondo), BaColorTokens.testoSecondo),
         if (haFatti && haMie) const SizedBox(height: BaSpazioTokens.sm),
-        if (haMie) BaMarcatore(testo: mie!),
+        if (haMie) riga(iconaMie, BaMarcatore(testo: mie!), BaColorTokens.testoTerzo),
       ],
     );
   }

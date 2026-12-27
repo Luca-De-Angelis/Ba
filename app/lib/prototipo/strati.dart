@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../design_system/foglio_passi.dart';
+import '../design_system/movimento_sipario.dart';
 import '../design_system/pillola.dart';
 import '../design_system/schermata_copertura.dart';
 import '../design_system/tokens.dart';
@@ -57,13 +58,15 @@ class BannerNotifica extends StatelessWidget {
               Text(frase, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
             ],
           );
+    final turno = banner.tipo == TipoBanner.postoLibero || banner.tipo == TipoBanner.attesaVuoto;
+    // Sipario (050): l'avviso del turno ha il giallo dell'azione sul bordo; gli altri banner restano com'erano.
     Widget riquadro(Widget figlio) => Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: BaSpazioTokens.md, vertical: BaSpazioTokens.m),
           decoration: BoxDecoration(
             color: BaColorTokens.fondoApp,
             borderRadius: BorderRadius.circular(BaRaggioTokens.foglio),
-            border: Border.all(color: BaColorTokens.filettoMarcato),
+            border: Border.all(color: turno ? BaColorTokens.azioneChiara : BaColorTokens.filettoMarcato),
           ),
           child: figlio,
         );
@@ -77,9 +80,9 @@ class BannerNotifica extends StatelessWidget {
     // nome, nessuna posizione, nessun conteggio. È il segnaposto della notifica di sistema, che il prototipo non
     // crea: il componente è `BaAvvisoTurno`, in galleria. Un tocco non sta dentro un altro (BaTouchable inoltra ogni
     // tocco al proprio centro): il corpo è un tocco, i due pulsanti sono accanto, non sopra.
-    final turno = banner.tipo == TipoBanner.postoLibero || banner.tipo == TipoBanner.attesaVuoto;
     final uscita = banner.tipo == TipoBanner.postoLibero ? T.esciDallaCoda : T.esciDallAttesa;
-    return Padding(
+    return BaArrivoAvviso(
+      child: Padding(
       padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.m, margine, 0),
       child: Semantics(
         liveRegion: true,
@@ -116,6 +119,7 @@ class BannerNotifica extends StatelessWidget {
               )
             : tocco(riquadro(testi)),
       ),
+    ),
     );
   }
 }

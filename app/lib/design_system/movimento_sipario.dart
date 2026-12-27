@@ -33,3 +33,31 @@ class BaMovimentoSipario {
   static Duration durata(BuildContext c, Duration d, {Duration ridotta = Duration.zero}) =>
       BaMovimentoTokens.statico(c) ? ridotta : d;
 }
+
+/// BaArrivoAvviso: l'arrivo di un avviso (050, §9): 320 ms · curva dell'avviso; sale di poco e prende corpo.
+/// Con «riduci animazioni» solo una dissolvenza di 120 ms, senza spostamento. Non usa `Timer`.
+class BaArrivoAvviso extends StatelessWidget {
+  const BaArrivoAvviso({super.key, required this.child});
+
+  final Widget child;
+
+  /// Di quanto sale l'avviso arrivando: un passo `xl` (20 dp).
+  static const double _scarto = BaSpazioTokens.xl;
+
+  @override
+  Widget build(BuildContext context) {
+    final ridotto = BaMovimentoTokens.statico(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: ridotto ? BaMovimentoSipario.dissolvenzaRidotta : BaMovimentoSipario.arrivoAvviso,
+      curve: ridotto ? Curves.linear : BaMovimentoSipario.curvaAvviso,
+      builder: (context, t, figlio) => Opacity(
+        // Lo screen reader lo trova subito, anche a opacità zero: è un avviso (regione viva).
+        alwaysIncludeSemantics: true,
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(offset: ridotto ? Offset.zero : Offset(0, -_scarto * (1 - t)), child: figlio),
+      ),
+      child: child,
+    );
+  }
+}
