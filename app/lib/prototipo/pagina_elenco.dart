@@ -76,7 +76,7 @@ class PaginaElenco extends StatelessWidget {
             ] else ...[
               if (primo != null) ...[
                 _Titolo(T.primoPiano),
-                _scheda(stato, primo, grande: true),
+                _scheda(stato, primo, grande: true, motivo: stato.motivoDi(primo)),
                 const SizedBox(height: BaSpazioTokens.xl),
               ],
               _Titolo(T.rigaTemi),
@@ -167,7 +167,7 @@ class PaginaElenco extends StatelessWidget {
       inCorso: n > 0 ? T.inCorso : null,
       informazioni: [
         BaInfoScheda(icona: d.suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, parola: d.suInvito ? T.infoSuInvito : T.infoAperto),
-        if (posizione != null) const BaInfoScheda(icona: BaTipoIcona.segnaposto, parola: T.infoVicino),
+        if (posizione != null) BaInfoScheda(icona: BaTipoIcona.segnaposto, parola: posizione == 'vicino a te' ? T.infoVicino : T.infoZona),
         if (n > 0) BaInfoScheda(icona: BaTipoIcona.persone, parola: T.infoSulPalco(n)),
       ],
       frase: n == 0 ? d.frase : null,
@@ -247,10 +247,18 @@ class _Intestazione extends StatelessWidget {
       child: Row(
         children: [
           BaLogo(lato: lato, semanticsLabel: T.logoNome),
-          const Spacer(),
-          const BaIcona(tipo: BaTipoIcona.cuffie, lato: BaSpazioTokens.xxl, colore: BaColorTokens.testoSecondo),
-          const SizedBox(width: BaSpazioTokens.s),
-          BaMarcatore(testo: marcatore),
+          const SizedBox(width: BaSpazioTokens.m),
+          // A testo grande il marcatore va a capo invece di sbordare.
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                const BaIcona(tipo: BaTipoIcona.cuffie, lato: BaSpazioTokens.xxl, colore: BaColorTokens.testoSecondo),
+                const SizedBox(width: BaSpazioTokens.s),
+                Flexible(child: BaMarcatore(testo: marcatore)),
+              ],
+            ),
+          ),
         ],
       ),
     );

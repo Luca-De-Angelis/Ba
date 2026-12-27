@@ -5,8 +5,9 @@ import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/marcatore.dart';
 import 'package:ba/design_system/messaggio.dart';
+import 'package:ba/design_system/barra_navigazione.dart';
+import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/punto_aggancio.dart';
-import 'package:ba/design_system/riga_den.dart';
 import 'package:ba/design_system/riga_persona.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/prototipo/stato.dart';
@@ -28,13 +29,33 @@ void main() {
 
     // passo: di partenza nessuna proposta, e «Aperti ora» ha le righe di sempre
     await passo('di partenza nessuna proposta, e «Aperti ora» ha le righe di sempre', () async {
-      expect(find.text('PROPOSTI PER TE'), findsOneWidget, reason: 'passo: di partenza');
-      expect(find.text('APERTI ORA'), findsOneWidget, reason: 'passo: di partenza');
+      expect(find.text('Temi'), findsOneWidget, reason: 'passo: di partenza');
+      expect(find.text('Aperti ora'), findsOneWidget, reason: 'passo: di partenza');
       expect(find.text(T.nessunaProposta), findsOneWidget, reason: 'passo: di partenza');
       expect(find.textContaining('Niente di nuovo'), findsNothing, reason: 'passo: la frase corretta');
       expect(find.text('Cucina di notte'), findsOneWidget, reason: 'passo: di partenza');
-      expect(find.byType(BaRigaDen), findsNWidgets(stato.denVisibili.length), reason: 'passo: di partenza');
+      expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.length), reason: 'passo: di partenza');
       expect(find.byType(BaPuntoAggancio), findsNothing, reason: 'passo: nessun aggancio di partenza');
+    });
+
+    // passo: la home di Sipario (050): logo senza il titolo «DEN», filtri, righe, barra in basso di sole icone con Cerca non disponibile
+    await passo('la home di Sipario: logo, filtri, righe di lato, «Di chi segui» con dati finti, barra in basso', () async {
+      expect(find.byType(BaLogo), findsOneWidget, reason: 'passo: il logo');
+      expect(find.text('DEN'), findsNothing, reason: 'passo: niente titolo «DEN» (050)');
+      expect(find.text('In primo piano'), findsOneWidget, reason: 'passo: la scheda grande');
+      expect(find.text('Vicino a te'), findsNWidgets(2), reason: 'passo: la pillola e il titolo della riga');
+      expect(find.text('Di chi segui'), findsOneWidget, reason: 'passo: la riga con dati finti (ipotesi di Luca)');
+      expect(find.text('Aperto'), findsWidgets, reason: 'passo: l\'icona del lucchetto ha la sua parola');
+      expect(find.byType(BaBarraNavigazione), findsOneWidget, reason: 'passo: la barra');
+      final voci = tester.widget<BaBarraNavigazione>(find.byType(BaBarraNavigazione)).voci;
+      expect(voci.map((v) => v.nome), [T.navHome, T.navCerca, T.creaUnDen, T.navPersone, T.navIo], reason: 'passo: cinque voci, i nomi sono per lo screen reader');
+      expect(voci.where((v) => v.onTap == null).map((v) => v.nome), [T.navCerca], reason: 'passo: solo Cerca non è disponibile');
+      expect(find.text('Aggiungi persone'), findsNothing, reason: 'passo: le righe in fondo non ci sono più, c\'è l\'icona Persone');
+      expect(find.text('Impostazioni'), findsNothing, reason: 'passo: idem, c\'è l\'icona Io');
+      await tocca(tester, T.filtroItaliano);
+      expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.where((d) => d.lingua == 'italiano').length), reason: 'passo: il filtro «In italiano»');
+      await tocca(tester, T.filtroTutti);
+      expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.length), reason: 'passo: di nuovo tutti');
     });
 
     // passo: temi e lingua di esempio dal pannello: i DEN passano in «Proposti per te» con il motivo, e non stanno in due liste
@@ -43,7 +64,7 @@ void main() {
       expect(find.text(T.nessunaProposta), findsNothing, reason: 'passo: le proposte compaiono');
       expect(find.text('Perché: tema Cucina'), findsNWidgets(2), reason: 'passo: il motivo è il tema (Cucina di notte e, per un partecipante, Cena senza fretta)');
       expect(find.text('Perché: in italiano'), findsWidgets, reason: 'passo: il motivo è la lingua');
-      final righe = tester.widgetList<BaRigaDen>(find.byType(BaRigaDen)).toList();
+      final righe = schedeDen(tester);
       expect(righe.where((r) => r.motivo != null), hasLength(stato.denProposti.length), reason: 'passo: una riga con motivo per proposta');
       expect(righe, hasLength(stato.denVisibili.length), reason: 'passo: nessun DEN in due liste');
       expect(stato.denAperti.map((d) => d.id), containsAll(['radio', 'serra']), reason: 'passo: in un\'altra lingua restano in «Aperti ora»');
@@ -68,7 +89,7 @@ void main() {
 
     // passo: «Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta
     await passo('«Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta', () async {
-      await tocca(tester, 'Impostazioni');
+      await tocca(tester, 'Io');
       expect(find.text('Lingue'), findsNothing, reason: 'passo: la riga non si chiama «Lingue»: c\'è già «Lingua»');
       expect(find.text('Lingue dei DEN'), findsOneWidget, reason: 'passo: 038 punto 5, la riga delle impostazioni si chiama «Lingue dei DEN»');
       await tocca(tester, T.temiRiga);
@@ -106,7 +127,7 @@ void main() {
     await passo('la voce parte spenta; il foglio ha le tre frasi corrette; «Non ora» non accende', () async {
       expect(stato.disponibile, isFalse, reason: 'passo: parte spento');
       expect(find.text(T.statoDisponibileTitolo), findsNothing, reason: 'passo: nessuna riga di stato');
-      await tocca(tester, 'Impostazioni');
+      await tocca(tester, 'Io');
       await tocca(tester, T.disponibileTitolo);
       await sale(tester);
       expect(find.byType(BaFoglio), findsOneWidget, reason: 'passo: il foglio');
@@ -186,7 +207,7 @@ void main() {
 
     // passo: la sezione parte vuota con la sua frase; il pannello le rende disponibili, in ordine alfabetico, senza conteggio
     await passo('la sezione parte vuota con la sua frase; il pannello le rende disponibili, in ordine alfabetico, senza conteggio', () async {
-      await tocca(tester, 'Aggiungi persone');
+      await tocca(tester, 'Persone');
       expect(find.text('DISPONIBILI A CHIACCHIERARE'), findsOneWidget, reason: 'passo: la sezione');
       expect(find.text(T.disponibiliVuoto), findsOneWidget, reason: 'passo: vuota');
       expect(find.text('CHI HAI FREQUENTATO DI PIÙ'), findsOneWidget, reason: 'passo: i suggeriti restano');
@@ -385,7 +406,7 @@ void main() {
     expect(nomi, isNotEmpty);
 
     void nessunNome(String quando) {
-      final righe = find.byType(BaRigaDen);
+      final righe = schedeDenFinder();
       expect(righe, findsNWidgets(stato.denVisibili.length), reason: quando);
       for (final nome in nomi) {
         expect(find.descendant(of: righe, matching: find.textContaining(nome)), findsNothing, reason: '$quando: il testo di una riga nomina $nome');

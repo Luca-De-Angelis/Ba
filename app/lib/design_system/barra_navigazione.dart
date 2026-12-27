@@ -34,8 +34,7 @@ class BaVoceNavigazione {
 }
 
 class BaBarraNavigazione extends StatelessWidget {
-  const BaBarraNavigazione({super.key, required this.voci, required this.attiva, this.nomeBarra = 'Principale'})
-      : assert(attiva >= 0);
+  const BaBarraNavigazione({super.key, required this.voci, required this.attiva, this.nomeBarra = 'Principale'});
 
   final List<BaVoceNavigazione> voci;
 

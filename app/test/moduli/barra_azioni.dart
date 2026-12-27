@@ -6,6 +6,7 @@ import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/barra_navigazione.dart';
 import 'package:ba/design_system/icone.dart';
 import 'package:ba/design_system/logo.dart';
+import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
@@ -500,6 +501,33 @@ void main() {
       expect(tester.getSize(find.byType(BaLogo)), const Size(48, 48));
       expect(find.bySemanticsLabel('BA'), findsOneWidget);
       semantica.dispose();
+    });
+
+    testWidgets('«in corso»: il punto pulsa; con «riduci animazioni» sta fermo e pieno (050)', (tester) async {
+      Widget scheda({required bool ridotta}) => Directionality(
+            textDirection: TextDirection.ltr,
+            child: MediaQuery(
+              data: MediaQueryData(size: const Size(360, 800), disableAnimations: ridotta),
+              child: const BaSchedaDen(
+                nome: 'Cucina di notte',
+                semanticsLabel: 'Cucina di notte',
+                tinta: 0,
+                tinte: [0],
+                sagome: [0],
+                inCorso: 'in corso',
+                informazioni: [BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, parola: 'Aperto')],
+              ),
+            ),
+          );
+      await tester.pumpWidget(scheda(ridotta: true));
+      await tester.pumpAndSettle();
+      final fermo = tester.widget<FadeTransition>(find.byType(FadeTransition).first);
+      expect(fermo.opacity.value, 1.0, reason: 'fermo e pieno');
+      expect(find.text('Aperto'), findsOneWidget, reason: 'l\'icona ha la sua parola');
+      await tester.pumpWidget(scheda(ridotta: false));
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(tester.widget<FadeTransition>(find.byType(FadeTransition).first).opacity.value, lessThan(1.0), reason: 'a metà del respiro il punto è più tenue');
+      await tester.pumpWidget(const SizedBox());
     });
   });
 }

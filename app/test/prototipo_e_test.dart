@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/chip_scelta.dart';
-import 'package:ba/design_system/riga_den.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/prototipo/persone.dart';
 import 'package:ba/prototipo/stato.dart';
@@ -19,8 +18,8 @@ import 'prototipo_aiuti.dart';
 
 Finder _testo(String t) => find.textContaining(t);
 
-// Il marcatore di una riga è in maiuscolo: si cerca senza badare alle maiuscole.
-Finder _marcatore(String t) => find.byWidgetPredicate((w) => w is Text && (w.data ?? '').toLowerCase().contains(t.toLowerCase()));
+// La posizione di un DEN sulla home (050): non è più nel marcatore ma nell'informazione con l'icona del segnaposto.
+Finder _posizione(String parola) => find.text(parola);
 
 void main() {
   testWidgets('gli avvisi sui DEN: la richiesta, il rifiuto, le notifiche spente dal telefono, il pannello, il banner e la stanza a microfono spento', (tester) async {
@@ -29,7 +28,7 @@ void main() {
 
     // passo: «Avvisi sui DEN» sta sopra «Temi» e «Lingue dei DEN», parte spento e dice «Mai per le persone»
     await passo('«Avvisi sui DEN» sta sopra «Temi» e «Lingue dei DEN», parte spento e dice «Mai per le persone»', () async {
-      await tocca(tester, 'Impostazioni');
+      await tocca(tester, 'Io');
       expect(stato.avvisiAccesi, isFalse, reason: 'passo: parte spento');
       final avvisi = tester.getTopLeft(find.text(T.avvisiTitolo)).dy;
       expect(avvisi, lessThan(tester.getTopLeft(find.text(T.temiRiga).first).dy), reason: 'passo: sopra «Temi»');
@@ -180,9 +179,9 @@ void main() {
     // passo: di partenza la home non cambia: nessun «vicino a te», nessuna zona abituale, e la richiesta dal pannello
     await passo('di partenza la home non cambia: nessun «vicino a te», nessuna zona abituale, e la richiesta dal pannello', () async {
       expect(stato.permessoPosizione, PermessoSistema.nonChiesto, reason: 'passo: non chiesta');
-      expect(_marcatore('vicino a te ·'), findsNothing, reason: 'passo: nessun marcatore');
-      expect(_marcatore('zona abituale ·'), findsNothing, reason: 'passo: nessun marcatore');
-      expect(find.text(T.viciniTitolo), findsNothing, reason: 'passo: nessun blocco');
+      expect(_posizione('Vicino'), findsNothing, reason: 'passo: nessun marcatore');
+      expect(_posizione('Zona abituale'), findsNothing, reason: 'passo: nessun marcatore');
+      expect(find.text(T.viciniTitolo), findsNWidgets(2), reason: 'passo: nessun blocco (restano solo la pillola del filtro e il titolo della riga, 050)');
       expect(pillolaDi(tester, T.simHomeChiede).onTap, isNotNull, reason: 'passo: la richiesta si può aprire');
       await tocca(tester, T.simHomeChiede);
       await sale(tester);
@@ -200,8 +199,8 @@ void main() {
     await passo('con la posizione il marcatore dei DEN vicini dice «vicino a te»; mai una distanza; il tasto ora è inattivo con la ragione', () async {
       final vicini = stato.denVisibili.where((d) => d.vicino).length;
       expect(vicini, greaterThan(0), reason: 'passo: ci sono DEN vicini');
-      expect(_marcatore('vicino a te · '), findsNWidgets(vicini), reason: 'passo: il marcatore');
-      expect(_marcatore('vicino a te · Entra chiunque · 5 sul palco'), findsOneWidget, reason: 'passo: il marcatore intero');
+      expect(_posizione('Vicino'), findsNWidgets(vicini), reason: 'passo: il marcatore');
+      expect(find.bySemanticsLabel('Cucina di notte. Aperto: entra chiunque. 5 sul palco.'), findsOneWidget, reason: 'passo: la scheda intera');
       expect(find.textContaining(RegExp(r'\d\s?(km|m)\b')), findsNothing, reason: 'passo: mai una distanza');
       expect(pillolaDi(tester, T.simHomeChiede).onTap, isNull, reason: 'passo: già data');
       expect(_testo('posizione ancora non chiesta'), findsOneWidget, reason: 'passo: la ragione');
@@ -210,12 +209,12 @@ void main() {
     // passo: GPS rifiutato (Z2): la zona abituale con «Cambia», senza colpa; i DEN della zona dicono «zona abituale»
     await passo('GPS rifiutato (Z2): la zona abituale con «Cambia», senza colpa; i DEN della zona dicono «zona abituale»', () async {
       await tocca(tester, T.simPosizioneNo);
-      expect(find.text(T.viciniTitolo), findsOneWidget, reason: 'passo: il blocco');
+      expect(find.text(T.viciniTitolo), findsNWidgets(3), reason: 'passo: il blocco, oltre alla pillola e al titolo della riga (050)');
       expect(find.text(T.zonaAbitualeMessaggio('Milano nord')), findsOneWidget, reason: 'passo: la frase');
-      expect(_marcatore('vicino a te · '), findsNothing, reason: 'passo: niente «vicino a te» senza posizione');
+      expect(_posizione('Vicino'), findsNothing, reason: 'passo: niente «vicino a te» senza posizione');
       final nord = stato.denVisibili.where((d) => d.zona == 'Milano nord').length;
-      expect(_marcatore('zona abituale · '), findsNWidgets(nord), reason: 'passo: i DEN di Milano nord');
-      expect(find.byType(BaRigaDen), findsNWidgets(stato.denVisibili.length), reason: 'passo: nessuna riga in meno');
+      expect(_posizione('Zona abituale'), findsNWidgets(nord), reason: 'passo: i DEN di Milano nord');
+      expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.length), reason: 'passo: nessuna riga in meno');
     });
 
     // passo: «Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Chiudi» c'è
@@ -240,12 +239,12 @@ void main() {
       await tocca(tester, T.chiudi);
       expect(find.text(T.zonaAbitualeMessaggio('Milano sud')), findsOneWidget, reason: 'passo: la home dice la nuova zona');
       final sud = stato.denVisibili.where((d) => d.zona == 'Milano sud').length;
-      expect(_marcatore('zona abituale · '), findsNWidgets(sud), reason: 'passo: i DEN di Milano sud');
+      expect(_posizione('Zona abituale'), findsNWidgets(sud), reason: 'passo: i DEN di Milano sud');
     });
 
     // passo: nelle impostazioni «Posizione attuale» e «Zona abituale»; non chiesta, la riga apre la richiesta e «Non ora» è un rifiuto
     await passo('nelle impostazioni «Posizione attuale» e «Zona abituale»; non chiesta, la riga apre la richiesta e «Non ora» è un rifiuto', () async {
-      await tocca(tester, 'Impostazioni');
+      await tocca(tester, 'Io');
       expect(find.text(T.posizioneAttuale), findsOneWidget, reason: 'passo: la riga');
       expect(find.text(T.posNonAutorizzata), findsOneWidget, reason: 'passo: negata');
       expect(find.text('Milano sud'), findsOneWidget, reason: 'passo: la zona');

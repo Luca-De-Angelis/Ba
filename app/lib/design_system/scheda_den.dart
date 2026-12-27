@@ -108,13 +108,11 @@ class BaSchedaDen extends StatelessWidget {
               ),
               if (sagome.isNotEmpty) ...[
                 const SizedBox(height: BaSpazioTokens.m),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+                Wrap(
+                  spacing: BaSpazioTokens.xxs,
+                  runSpacing: BaSpazioTokens.xxs,
                   children: [
-                    for (var i = 0; i < sagome.length; i++) ...[
-                      if (i > 0) const SizedBox(width: BaSpazioTokens.xxs),
-                      BaSagoma(tinta: tinte[i % tinte.length], sagoma: sagome[i], lato: BaPresenzaTokens.pubblico),
-                    ],
+                    for (var i = 0; i < sagome.length; i++) BaSagoma(tinta: tinte[i % tinte.length], sagoma: sagome[i], lato: BaPresenzaTokens.pubblico),
                   ],
                 ),
               ],

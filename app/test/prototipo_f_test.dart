@@ -48,7 +48,7 @@ void main() {
 
     // passo: la pagina «Autorizzazioni» ha il titolo a 22 e il riepilogo; «Revoca» sta in fondo, a filetto
     await passo('la pagina «Autorizzazioni» ha il titolo a 22 e il riepilogo; «Revoca» sta in fondo, a filetto', () async {
-      await tocca(tester, 'Impostazioni');
+      await tocca(tester, 'Io');
       await tocca(tester, T.privacyRiga);
       expect(_taglia(tester, T.autorizzazioniTitolo), stanza, reason: 'passo: titolo di flusso');
       expect(find.text(T.autorizzazioneRiga), findsOneWidget, reason: 'passo: cosa');
@@ -182,7 +182,7 @@ void main() {
       expect(stato.corrente.pagina, Pagina.elenco, reason: 'passo: l\'elenco');
       expect(find.text('IN ASCOLTO'), findsOneWidget, reason: 'passo: in ascolto');
       expect(find.text(T.vuoiParlareTitolo), findsNothing, reason: 'passo: la domanda non si ripresenta');
-      await tocca(tester, 'Impostazioni');
+      await tocca(tester, 'Io');
       expect(find.text(T.parlareSenza), findsOneWidget, reason: 'passo: N3, senza «ascoltatore» né «partecipante»');
     });
   });

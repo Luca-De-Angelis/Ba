@@ -655,7 +655,7 @@ void main() {
         await passo('il permesso del microfono: negato mostra «Apri»; senza permesso «Accendi il microfono» apre Fase 2', () async {
           final stato = await _dentro(tester);
           await _tocca(tester, 'microfono negato');
-          await _tocca(tester, 'Impostazioni');
+          await _tocca(tester, 'Io');
           expect(
             find.text('Negato — senza il microfono non puoi parlare'),
             findsOneWidget,

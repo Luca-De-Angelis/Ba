@@ -88,6 +88,7 @@ abstract final class T {
   static const String inCorso = 'in corso';
   static const String infoAperto = 'Aperto';
   static const String infoVicino = 'Vicino';
+  static const String infoZona = 'Zona abituale';
   static const String infoSuInvito = 'Su invito';
   static String infoSulPalco(int n) => '$n sul palco';
   static const String vicinoVuoto = 'Nessun DEN qui vicino, per ora. Intanto guarda i temi.';
