@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -497,8 +499,35 @@ void main() {
       expect(BaCreazioneTokens.tratteggioColore, BaColorTokens.ascoltoGruppoBordo);
       // sabbia300 a16: il fondo dell'interruttore acceso, un colore piatto.
       expect(BaCodaTokens.interruttoreFondoAcceso.a, closeTo(0x29 / 255, 0.001));
-      expect(BaCodaTokens.interruttoreFondoAcceso.toARGB32() & 0x00FFFFFF, BaColorTokens.azioneChiara.toARGB32() & 0x00FFFFFF);
+      expect(BaCodaTokens.interruttoreFondoAcceso.toARGB32() & 0x00FFFFFF, 0xD9CFA8); // 050: resta sabbia300; l'azione chiara è ora il giallo, e l'interruttore non è nella proposta
       expect(BaCodaTokens.interruttorePallinoSpentoOpacita, 0.5);
+    });
+
+    test('Sipario (050): un solo giallo, il focus avorio, il lavaggio del DEN e i titoli di Bricolage', () {
+      int rgb(Color c) => c.toARGB32() & 0x00FFFFFF;
+      expect(rgb(BaColorTokens.azioneChiara), 0xFCD34D);
+      expect(BaColorTokens.azioneChiara.a, 1.0);
+      expect(BaColorTokens.azioneChiaraPiena.map(rgb), [0xFCD34D, 0xFCD34D]);
+      expect(rgb(BaColorTokens.azioneChiaraOmbra), 0xFCD34D);
+      expect(BaColorTokens.azioneChiaraOmbra.a, closeTo(0.28, 0.01));
+      expect(rgb(BaColorTokens.focusAnello), 0xF4EFE8);
+      expect(BaColorTokens.focusAnello.a, 1.0);
+      expect(BaLavaggioTokens.opacitaMin, 0.06);
+      expect(BaLavaggioTokens.opacitaMax, 0.34);
+      final tinta = BaTintaTokens.mazzo.first;
+      expect(BaLavaggioTokens.colore(tinta, 0).a, closeTo(0.06, 0.005));
+      expect(BaLavaggioTokens.colore(tinta, 1).a, closeTo(0.34, 0.005));
+      expect(BaTestoTokens.famigliaTitoli, 'Bricolage Grotesque');
+      expect(
+        [BaTestoTokens.titoloHome, BaTestoTokens.titoloStanza, BaTestoTokens.titoloHero, BaTestoTokens.titoloScheda, BaTestoTokens.titoloSchedaPiccola].map((t) => t.fontSize),
+        [40, 36, 34, 24, 22],
+      );
+      expect(BaTestoTokens.titoloHome.fontWeight, FontWeight.w700);
+      // Gli altri titoli restano Instrument Sans.
+      expect(BaTestoTokens.stanza.fontFamily, BaTestoTokens.famiglia);
+      expect(BaTestoTokens.titoloSchermata.fontFamily, BaTestoTokens.famiglia);
+      // L'ambra #FFC247 non esiste più.
+      expect(File('lib/design_system/tokens.dart').readAsStringSync().toUpperCase().contains('FFC247'), isFalse);
     });
 
     test('azioneSottoDa vale 1,3: da lì le righe di una lista hanno tutte la stessa disposizione (task 036)', () {

@@ -66,7 +66,12 @@ class BaPaletteTokens {
   static const int nero = 0x000000;
   static const int bianco = 0xFFFFFF;
 
-  // sabbia — l'azione chiara e i suoi fondi
+  // giallo — l'azione chiara e il logo (050): un solo giallo, amber-300 di Tailwind. L'ambra #FFC247 non esiste più.
+  static const int giallo300 = 0xFCD34D;
+  // avorio — l'anello di focus (050): #F4EFE8, a 2 unità da pietra100 (testoPrimo). Eccezione documentata.
+  static const int avorio = 0xF4EFE8;
+
+  // sabbia — i fondi dell'azione attiva e l'alone (dal 050 non più l'azione chiara)
   static const int sabbia100 = 0xEDE7DC;
   static const int sabbia200 = 0xE6DCBE;
   static const int sabbia300 = 0xD9CFA8;
@@ -99,6 +104,7 @@ class BaPaletteTokens {
   static const int a34 = 0x57000000, a42 = 0x6B000000, a55 = 0x8C000000;
   static const int a62 = 0x9E000000, a66 = 0xA8000000, a86 = 0xDB000000;
   static const int a92 = 0xEB000000;
+  static const int a28 = 0x47000000; // la luce sotto la chiara piena (050)
   static const int a16 = 0x29000000; // il fondo dell'interruttore acceso (task 032)
 }
 
@@ -119,6 +125,8 @@ class BaPrimitiveTokens {
   static const double textXs = 12, textSm = 14, textBase = 16;
   static const double textLg = 18, textXl = 20;
   static const double text22 = 22; // fuori scala, fra xl (20) e 2xl (24)
+  // I titoli di Sipario (050, T5): Bricolage Grotesque 700. 24 e 36 sono text-2xl e text-4xl; 34 e 40 fuori scala.
+  static const double text2xl = 24, text34 = 34, text4xl = 36, text40 = 40;
   static const double text28 = 28; // fuori scala, fra 2xl (24) e 3xl (30): il titolo di una schermata intera (task 032)
 
   // interlinea e spaziatura
@@ -176,8 +184,11 @@ class BaColorTokens {
   static const Color filettoMarcato = Color(_P.a14 | _P.pietra100);
 
   // azione — vedi BaRegole.azioneChiara
-  static const Color azioneChiara = Color(_P.opaco | _P.sabbia300);
-  static const List<Color> azioneChiaraPiena = [Color(_P.opaco | _P.sabbia100), Color(_P.opaco | _P.sabbia400)];
+  static const Color azioneChiara = Color(_P.opaco | _P.giallo300); // 050: #FCD34D, come il logo
+  static const List<Color> azioneChiaraPiena = [Color(_P.opaco | _P.giallo300), Color(_P.opaco | _P.giallo300)]; // 050: pieno, non più un gradiente
+  /// La luce leggera sotto una chiara piena (050): 0 6 20 · giallo al 28%. Solo sulle chiare piene.
+  static const Color azioneChiaraOmbra = Color(_P.a28 | _P.giallo300);
+  static const double azioneChiaraOmbraSfocatura = 20, azioneChiaraOmbraSpostamento = 6;
   static const Color azioneAttivaBordo = Color(_P.a42 | _P.sabbia300);
   static const List<Color> azioneAttivaFondo = [Color(_P.opaco | _P.sabbia900), Color(_P.opaco | _P.sabbia950)];
 
@@ -202,7 +213,7 @@ class BaColorTokens {
 
   static const Color premutoVelo = Color(_P.a6 | _P.pietra100);
   static const Color premutoKeyline = Color(_P.opaco | _P.pietra975);
-  static const Color focusAnello = azioneChiara;
+  static const Color focusAnello = Color(_P.opaco | _P.avorio); // 050: #F4EFE8, come specifica Design; con il giallo unico non può più essere azioneChiara
   static const Color focusAnelloSuChiara = Color(_P.opaco | _P.pietra940);
 
   // Task 002 · microfono spento sul palco, chi mi sente, tacca della parola.
@@ -253,6 +264,17 @@ class BaTintaTokens {
         end: const Alignment(0.72, 1.0),
         colors: [chiaro, scuro],
       );
+}
+
+/// Il lavaggio del DEN (050, `den/lavaggio`): la tinta di una presenza stesa sullo sfondo di una scheda o
+/// della stanza, con un'opacità fra .06 e .34. Una tinta e un'opacità: il colore non porta da solo nessuna
+/// informazione.
+class BaLavaggioTokens {
+  BaLavaggioTokens._();
+  static const double opacitaMin = 0.06, opacitaMax = 0.34;
+  /// [t] va da 0 (il più lieve) a 1 (il più forte).
+  static Color colore(BaTintaTokens tinta, double t) =>
+      tinta.chiaro.withValues(alpha: opacitaMin + (opacitaMax - opacitaMin) * t.clamp(0.0, 1.0));
 }
 
 // ------------------------------------------------------------------ forma
@@ -442,6 +464,27 @@ class BaTestoTokens {
 
   static const String famiglia = 'Instrument Sans';
   static const String famigliaMono = 'IBM Plex Mono';
+  /// Solo per i titoli di Sipario (050): home, stanza, hero, schede. Gli altri titoli restano Instrument Sans.
+  static const String famigliaTitoli = 'Bricolage Grotesque';
+
+  // I titoli di Sipario (050, T5): 700, tracking -0,03em e interlinea 1,05 (eccezione, come il tracking degli altri titoli).
+  static const double _titoliTracking = -0.03, _titoliInterlinea = 1.05;
+  static const TextStyle titoloHome = TextStyle(
+      fontFamily: famigliaTitoli, fontSize: _S.text40, fontWeight: FontWeight.w700,
+      letterSpacing: _S.text40 * _titoliTracking, height: _titoliInterlinea);
+  /// Il titolo della stanza, 36 (050). Non è `stanza`, che resta il titolo di pagina a 22.
+  static const TextStyle titoloStanza = TextStyle(
+      fontFamily: famigliaTitoli, fontSize: _S.text4xl, fontWeight: FontWeight.w700,
+      letterSpacing: _S.text4xl * _titoliTracking, height: _titoliInterlinea);
+  static const TextStyle titoloHero = TextStyle(
+      fontFamily: famigliaTitoli, fontSize: _S.text34, fontWeight: FontWeight.w700,
+      letterSpacing: _S.text34 * _titoliTracking, height: _titoliInterlinea);
+  static const TextStyle titoloScheda = TextStyle(
+      fontFamily: famigliaTitoli, fontSize: _S.text2xl, fontWeight: FontWeight.w700,
+      letterSpacing: _S.text2xl * _titoliTracking, height: _titoliInterlinea);
+  static const TextStyle titoloSchedaPiccola = TextStyle(
+      fontFamily: famigliaTitoli, fontSize: _S.text22, fontWeight: FontWeight.w700,
+      letterSpacing: _S.text22 * _titoliTracking, height: _titoliInterlinea);
 
   // Il tracking dei titoli (-0,26 · -0,30 · -0,18) è ottico, per taglia:
   // eccezione, nessun passo di tracking-* gli somiglia (tight = -0,025em).
