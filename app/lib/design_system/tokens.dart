@@ -469,21 +469,22 @@ class BaTestoTokens {
 
   // I titoli di Sipario (050, T5): 700, tracking -0,03em e interlinea 1,05 (eccezione, come il tracking degli altri titoli).
   static const double _titoliTracking = -0.03, _titoliInterlinea = 1.05;
+  static const List<FontVariation> _pesoTitoli = [FontVariation('wght', 700)]; // il font è variabile
   static const TextStyle titoloHome = TextStyle(
-      fontFamily: famigliaTitoli, fontSize: _S.text40, fontWeight: FontWeight.w700,
+      fontFamily: famigliaTitoli, fontSize: _S.text40, fontWeight: FontWeight.w700, fontVariations: _pesoTitoli,
       letterSpacing: _S.text40 * _titoliTracking, height: _titoliInterlinea);
   /// Il titolo della stanza, 36 (050). Non è `stanza`, che resta il titolo di pagina a 22.
   static const TextStyle titoloStanza = TextStyle(
-      fontFamily: famigliaTitoli, fontSize: _S.text4xl, fontWeight: FontWeight.w700,
+      fontFamily: famigliaTitoli, fontSize: _S.text4xl, fontWeight: FontWeight.w700, fontVariations: _pesoTitoli,
       letterSpacing: _S.text4xl * _titoliTracking, height: _titoliInterlinea);
   static const TextStyle titoloHero = TextStyle(
-      fontFamily: famigliaTitoli, fontSize: _S.text34, fontWeight: FontWeight.w700,
+      fontFamily: famigliaTitoli, fontSize: _S.text34, fontWeight: FontWeight.w700, fontVariations: _pesoTitoli,
       letterSpacing: _S.text34 * _titoliTracking, height: _titoliInterlinea);
   static const TextStyle titoloScheda = TextStyle(
-      fontFamily: famigliaTitoli, fontSize: _S.text2xl, fontWeight: FontWeight.w700,
+      fontFamily: famigliaTitoli, fontSize: _S.text2xl, fontWeight: FontWeight.w700, fontVariations: _pesoTitoli,
       letterSpacing: _S.text2xl * _titoliTracking, height: _titoliInterlinea);
   static const TextStyle titoloSchedaPiccola = TextStyle(
-      fontFamily: famigliaTitoli, fontSize: _S.text22, fontWeight: FontWeight.w700,
+      fontFamily: famigliaTitoli, fontSize: _S.text22, fontWeight: FontWeight.w700, fontVariations: _pesoTitoli,
       letterSpacing: _S.text22 * _titoliTracking, height: _titoliInterlinea);
 
   // Il tracking dei titoli (-0,26 · -0,30 · -0,18) è ottico, per taglia:
