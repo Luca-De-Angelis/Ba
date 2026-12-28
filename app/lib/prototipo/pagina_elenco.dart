@@ -73,7 +73,12 @@ class PaginaElenco extends StatelessWidget {
               const BaMessaggio(testo: T.reteHomeErrore, variante: BaVarianteMessaggio.errore),
               const SizedBox(height: BaSpazioTokens.m),
               pillola(T.riprova, stato.cambiaReteHome),
-            ] else ...[
+            ] else
+              // Scegliendo un filtro le righe si ricompongono in 200 ms (`ricompattamento`, 051c); la spunta della pillola è subito.
+              _Ricompatta(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
               if (primo != null) ...[
                 _Titolo(T.primoPiano),
                 _scheda(stato, primo, grande: true, motivo: stato.motivoDi(primo)),
@@ -109,7 +114,9 @@ class PaginaElenco extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [for (final d in aperti) Padding(padding: const EdgeInsets.only(bottom: BaSpazioTokens.l), child: _scheda(stato, d))],
                 ),
-            ],
+                  ],
+                ),
+              ),
             if (stato.agganciVisibili) ...const [
               SizedBox(height: BaSpazioTokens.m),
               BaPuntoAggancio(titolo: T.aggancioEvidenza, sottotitolo: 'G14'),
@@ -302,6 +309,25 @@ class _Filtri extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Le righe sotto i filtri: quando cambiano altezza (un filtro tolto o messo) si ricompongono con
+/// `BaMovimentoTokens.ricompattamento` (200 ms), dall'alto; con «riduci movimento» subito (D-066). Animazione
+/// implicita, niente `Timer`.
+class _Ricompatta extends StatelessWidget {
+  const _Ricompatta({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSize(
+      alignment: Alignment.topCenter,
+      duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.ricompattamento),
+      curve: BaMovimentoTokens.curvaAssestamento,
+      child: child,
     );
   }
 }

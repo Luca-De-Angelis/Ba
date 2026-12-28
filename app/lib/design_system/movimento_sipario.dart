@@ -1,9 +1,10 @@
 // BaMovimentoSipario: le durate e le curve della tabella di movimento del 050 (Sipario, §9).
 //
-// **PROVVISORIE, fuori da tokens.dart.** L'eccezione di Luca sui token (task 050c) copre solo la proposta
-// del 050, che non include il movimento; qui i valori stanno in un posto solo, con il loro nome, e
-// vanno portati in `BaMovimentoTokens` quando Design li conferma: le durate **non sono provate su
-// dispositivo** (aperta in `docs/handoff/aperte.md`).
+// **Le durate e le curve qui sotto sono PROVVISORIE, fuori da tokens.dart** (pillola della barra, arrivo
+// dell'avviso, punto «in corso»); le durate **non sono provate su dispositivo** (`docs/handoff/aperte.md`).
+// Per le altre il 051 (Design) usa solo token che esistono già, in `BaMovimentoTokens`: salire sul palco =
+// `assestamento` (320 ms) e barra delle azioni = `scheda` (180); microfono = `glifo` (140); filtro =
+// `ricompattamento` (200); lo scorrimento non ha una durata nostra.
 //
 // Con «riduci movimento» (`BaMovimentoTokens.statico`) **tutte le durate sono zero** (051c, D-066): nessuna
 // dissolvenza di ripiego; restano la spunta, la parola e l'anello. Solo widgets.dart.
@@ -14,11 +15,7 @@ import 'tokens.dart';
 class BaMovimentoSipario {
   BaMovimentoSipario._();
 
-  static const Duration salireSulPalco = Duration(milliseconds: 420);
   static const Duration arrivoAvviso = Duration(milliseconds: 320);
-  static const Duration cambioMicrofono = Duration(milliseconds: 260);
-  static const Duration scorrimentoRiga = Duration(milliseconds: 280);
-  static const Duration cambioFiltro = Duration(milliseconds: 200);
   static const Duration pillolaBarra = Duration(milliseconds: 240);
   /// Il punto «in corso» pulsa piano (1,8 s) e si ferma con «riduci animazioni».
   static const Duration puntoInCorso = Duration(milliseconds: 1800);

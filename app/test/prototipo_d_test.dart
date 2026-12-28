@@ -56,6 +56,7 @@ void main() {
       expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.where((d) => d.lingua == 'italiano').length), reason: 'passo: il filtro «In italiano»');
       await tocca(tester, T.filtroTutti);
       expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.length), reason: 'passo: di nuovo tutti');
+      expect(tester.widget<AnimatedSize>(find.byType(AnimatedSize).first).duration, BaMovimentoTokens.ricompattamento, reason: 'passo: il filtro ricompatta le righe in 200 ms (051c)');
     });
 
     // passo: temi e lingua di esempio dal pannello: i DEN passano in «Proposti per te» con il motivo, e non stanno in due liste

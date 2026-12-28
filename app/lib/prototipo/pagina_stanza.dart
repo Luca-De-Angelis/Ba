@@ -485,15 +485,42 @@ class _PaginaStanzaState extends State<PaginaStanza> {
             ),
           Padding(
             padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, BaSpazioTokens.l),
-            child: BaBarraAzioni(
-              azioni: azioni,
-              onAltro: () => _apriAltro(context, BaBarraAzioni.eccedenti(azioni)),
-              semanticsLabelAltro: T.altro,
+            // La barra cambia con la salita o la discesa: dissolvenza `scheda` (180 ms), senza spostamenti (051c).
+            child: _DissolvenzaBarra(
+              chiave: stato.ruolo,
+              child: BaBarraAzioni(
+                azioni: azioni,
+                onAltro: () => _apriAltro(context, BaBarraAzioni.eccedenti(azioni)),
+                semanticsLabelAltro: T.altro,
+              ),
             ),
           ),
         ],
       ),
       ),
+    );
+  }
+}
+
+/// La barra delle azioni che cambia con il ruolo (sali, scendi, coda): la nuova compare in dissolvenza di
+/// `BaMovimentoTokens.scheda` (180 ms, 051c). Solo la nuova sfuma, la vecchia non resta sotto: un solo
+/// albero di azioni alla volta. Con «riduci movimento» la durata è 0 (D-066). Il tocco e lo screen reader
+/// vedono la barra subito, anche a opacità bassa. Niente `Timer`.
+class _DissolvenzaBarra extends StatelessWidget {
+  const _DissolvenzaBarra({required this.chiave, required this.child});
+
+  final Object chiave;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(chiave),
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.scheda),
+      curve: BaMovimentoTokens.curvaFoglio,
+      builder: (context, t, figlio) => Opacity(opacity: t.clamp(0.0, 1.0), alwaysIncludeSemantics: true, child: figlio),
+      child: child,
     );
   }
 }
