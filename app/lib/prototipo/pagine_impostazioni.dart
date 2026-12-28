@@ -35,6 +35,7 @@ class PaginaImpostazioni extends StatelessWidget {
     return PaginaProto(
       nome: T.impostazioniNome,
       titolo: T.impostazioniTitolo,
+      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -183,6 +184,7 @@ class PaginaBloccate extends StatelessWidget {
     return PaginaProto(
       nome: T.bloccateNome,
       titolo: T.bloccateTitolo,
+      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
         // Nessuno da mostrare (alla riapertura, se l'ultima persona è stata sbloccata): la pagina lo dice (041, A121).
         if (righe.isEmpty)

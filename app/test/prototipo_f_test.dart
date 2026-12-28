@@ -43,14 +43,13 @@ double _taglia(WidgetTester tester, String testo) => tester.widget<Text>(find.te
 
 void main() {
   testWidgets('la revoca da dentro un DEN: la A resta in ascolto, la B esce; il rientro rifà il flusso completo', (tester) async {
-    final stanza = BaTestoTokens.stanza.fontSize!;
     var stato = await dentro(tester);
 
-    // passo: la pagina «Autorizzazioni» ha il titolo a 22 e il riepilogo; «Revoca» sta in fondo, a filetto
-    await passo('la pagina «Autorizzazioni» ha il titolo a 22 e il riepilogo; «Revoca» sta in fondo, a filetto', () async {
+    // passo: la pagina «Autorizzazioni» ha il titolo a 24 e il riepilogo; «Revoca» sta in fondo, a filetto
+    await passo('la pagina «Autorizzazioni» ha il titolo a 24 e il riepilogo; «Revoca» sta in fondo, a filetto', () async {
       await tocca(tester, 'Io');
       await tocca(tester, T.privacyRiga);
-      expect(_taglia(tester, T.autorizzazioniTitolo), stanza, reason: 'passo: titolo di flusso');
+      expect(_taglia(tester, T.autorizzazioniTitolo), BaTestoTokens.titoloScheda.fontSize, reason: 'passo: titolo di una pagina delle impostazioni (051c, D-065)');
       expect(find.text(T.autorizzazioneRiga), findsOneWidget, reason: 'passo: cosa');
       expect(find.text(T.autorizzazioneRiepilogo), findsOneWidget, reason: 'passo: quando e con quale numero');
       expect(find.text('Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.'), findsOneWidget, reason: 'passo: 038 punto 8, parola per parola');

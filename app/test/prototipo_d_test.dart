@@ -87,13 +87,13 @@ void main() {
       expect(stato.reteHomeFallisce, isFalse, reason: 'passo: «Riprova»');
     });
 
-    // passo: «Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta
-    await passo('«Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta', () async {
+    // passo: «Temi» e «Lingue dei DEN»: titolo a 24, la scelta cambia le proposte, «Indietro» riporta
+    await passo('«Temi» e «Lingue dei DEN»: titolo a 24, la scelta cambia le proposte, «Indietro» riporta', () async {
       await tocca(tester, 'Io');
       expect(find.text('Lingue'), findsNothing, reason: 'passo: la riga non si chiama «Lingue»: c\'è già «Lingua»');
       expect(find.text('Lingue dei DEN'), findsOneWidget, reason: 'passo: 038 punto 5, la riga delle impostazioni si chiama «Lingue dei DEN»');
       await tocca(tester, T.temiRiga);
-      expect(_taglia(tester, T.temiTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
+      expect(_taglia(tester, T.temiTitolo), BaTestoTokens.titoloScheda.fontSize, reason: 'passo: titolo di una pagina delle impostazioni (051c, D-065)');
       await tocca(tester, 'Musica');
       expect(stato.temi, {'Cucina', 'Musica'}, reason: 'passo: Musica scelto');
       await tocca(tester, 'Musica');
@@ -108,7 +108,7 @@ void main() {
       await tocca(tester, T.lingueRiga);
       expect(find.text('Lingue dei DEN'), findsWidgets, reason: 'passo: 038 punto 5, anche il titolo della pagina');
       expect(find.text('Lingue'), findsNothing, reason: 'passo: 038 punto 5, mai «Lingue» da sole');
-      expect(_taglia(tester, T.lingueTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
+      expect(_taglia(tester, T.lingueTitolo), BaTestoTokens.titoloScheda.fontSize, reason: 'passo: titolo di una pagina delle impostazioni (051c, D-065)');
       await tocca(tester, 'Italiano');
       expect(stato.lingue, isEmpty, reason: 'passo: «Italiano» tolto');
       await tocca(tester, 'Tedesco');

@@ -62,10 +62,14 @@ class _PaginaGuscioState extends State<PaginaGuscio> {
 /// Il titolo di una pagina: prende il focus quando la pagina compare. Un'intestazione
 /// per lo screen reader.
 class TitoloPagina extends StatelessWidget {
-  const TitoloPagina({super.key, required this.focus, required this.testo});
+  const TitoloPagina({super.key, required this.focus, required this.testo, this.stile = BaTestoTokens.stanza});
 
   final FocusNode focus;
   final String testo;
+
+  /// Lo stile del titolo: `stanza` (22) per i flussi; `titoloScheda` (24, Bricolage) per le Impostazioni e le pagine a cui
+  /// si arriva da lì (051c, D-065).
+  final TextStyle stile;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +82,7 @@ class TitoloPagina extends StatelessWidget {
         child: Text(
           testo,
           textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
-          style: BaTestoTokens.stanza.copyWith(color: BaColorTokens.testoPrimo),
+          style: stile.copyWith(color: BaColorTokens.testoPrimo),
         ),
       ),
     );
@@ -95,6 +99,7 @@ class PaginaProto extends StatelessWidget {
     this.corpo = const [],
     this.azioni = const [],
     this.piede,
+    this.stileTitolo = BaTestoTokens.stanza,
   }) : assert(titolo != null || intestazione != null, 'la pagina ha un titolo o un titolo composto');
 
   /// Il nome della pagina per lo screen reader.
@@ -115,6 +120,9 @@ class PaginaProto extends StatelessWidget {
 
   /// Ciò che sta in fondo a tutta larghezza, sotto le azioni: la barra in basso della home (050).
   final Widget? piede;
+
+  /// Lo stile del titolo di testo (default `stanza`); vedi [TitoloPagina.stile].
+  final TextStyle stileTitolo;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +147,7 @@ class PaginaProto extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         child: intestazione != null
                             ? Focus(focusNode: titoloFocus, child: intestazione!)
-                            : TitoloPagina(focus: titoloFocus, testo: titolo!),
+                            : TitoloPagina(focus: titoloFocus, testo: titolo!, stile: stileTitolo),
                       ),
                       for (final w in corpo) ...[
                         const SizedBox(height: BaSpazioTokens.l),

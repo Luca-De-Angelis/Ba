@@ -162,7 +162,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: BaSpazioTokens.m),
-                  child: Text(T.altro, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
+                  child: Text(T.altro, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.titoloSchedaPiccola.copyWith(color: BaColorTokens.testoPrimo)),
                 ),
                 for (final a in eccedenti)
                   BaRigaAzione(

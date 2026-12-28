@@ -1149,11 +1149,13 @@ void main() {
       'In die Warteliste',
       'Schulter an Schulter (Vorschlag)',
     ];
-    // Il titolo di una pagina o di un foglio può essere qualunque (stanza 22 e foglio 20); i titoli a 28 sono solo quelli
+    // Il titolo di una pagina o di un foglio può essere qualunque (stanza 22, titoloSchedaPiccola 22, titoloScheda 24); i titoli a 28 sono solo quelli
     // della copertura dell'account (`BaSchermataCopertura`) e della pagina d'arrivo di un invito (`fuori_app`).
     final titoliA28 = <String>[T.chiusoTitolo, T.sospesoTitolo, T.revisioneTitolo, T.invitoTitolo(chi, den), T.invitoScadutoTitolo, T.invitoAnnullatoTitolo];
     final stili = {
-      'foglio': (BaTestoTokens.foglio, titoli),
+      // 051c (D-065): i titoli dei fogli sono `titoloSchedaPiccola` (Bricolage 22) e quelli delle impostazioni `titoloScheda` (24).
+      'titoloSchedaPiccola': (BaTestoTokens.titoloSchedaPiccola, titoli),
+      'titoloScheda': (BaTestoTokens.titoloScheda, titoli),
       'stanza': (BaTestoTokens.stanza, titoli),
       'titoloSchermata': (BaTestoTokens.titoloSchermata, titoliA28),
     };
