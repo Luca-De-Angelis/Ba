@@ -24,7 +24,7 @@ Uguale all'hash del 048 e del 049. Le modifiche ai token qui sotto sono una **pr
 
 | Cosa | Prima | Dopo |
 | --- | --- | --- |
-| Linea caduta | «Riprovo io fra 8 secondi.» | «Riprovo io.» (015 P1 bis: il tempo non promette più del reale). **Attenzione:** la schermata già decisa Fase 2 5f contiene ancora «fra 8 secondi»; non è stata toccata, va allineata se Luca conferma. |
+| Linea caduta | «Riprovo io fra 8 secondi.» | «Riprovo io fra 8 secondi.» **Aggiornato nel task 051:** la frase torna com’era, come in Fase 2 5f (nel 050b era stata tolta). |
 | Turno scaduto | «Il turno è passato alla persona dopo di te. Puoi rimetterti in coda.» | Testo già deciso in 039 T1: «Il tuo turno è scaduto» · «Non è arrivata una risposta in tempo, così il posto è andato al prossimo. Sei fuori dalla coda.» · «Mettiti in coda di nuovo». Quel testo cita «il prossimo»: è quello deciso, non lo cambio. |
 | Icone senza parola sulle schede della home | lucchetto, segnaposto, persone senza parola | Parola breve accanto: lucchetto «Aperto», segnaposto «Vicino», persone «N sul palco». Il nome per screen reader contiene la parola visibile («Aperto: entra chiunque»). Se non entra, la riga va a capo. |
 | Icone sotto il titolo nella stanza e sul palco | — | Non cambiano: l'icona con il numero non porta uno stato (lo stato è «in corso», con parola e punto). Il nome per screen reader deve dire «N sul palco». |

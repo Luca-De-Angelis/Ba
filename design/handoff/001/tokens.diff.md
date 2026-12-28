@@ -1,5 +1,3 @@
-> Superato dal giro 001b: non contiene scheletroOpacitaMin e Max. Fa fede il diff di tokens.dart.
-
 # tokens.diff.md — task 001
 
 Solo le righe cambiate di `design/system/tokens.dart`. `-` tolta, `+` aggiunta. Il file importa sempre e solo `package:flutter/widgets.dart`.
