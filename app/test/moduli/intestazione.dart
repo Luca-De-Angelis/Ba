@@ -83,16 +83,26 @@ void main() {
     }
   });
 
-  testWidgets('Sipario (050): il titolo della stanza è Bricolage a 36 con «in corso»; a testo molto grande torna compatto', (tester) async {
+  testWidgets('Sipario (050): il titolo della stanza è Bricolage a 36 con «in corso»; da 1,6 passa allo stile scheda e «in corso» resta (054c)', (tester) async {
     const intestazione = BaIntestazione(nome: 'Serata sul balcone', marcatore: 'entra chiunque', grande: true, inCorso: 'in corso');
     await tester.pumpWidget(_app(intestazione));
     final stile = tester.widget<Text>(find.text('Serata sul balcone')).style!;
     expect(stile.fontSize, 36);
     expect(stile.fontFamily, BaTestoTokens.famigliaTitoli);
     expect(find.text('IN CORSO'), findsOneWidget, reason: 'la parola, non solo il punto');
-    await tester.pumpWidget(_app(intestazione, testo: 2.0));
-    expect(tester.widget<Text>(find.text('Serata sul balcone')).style!.fontSize, 22, reason: 'a 2,0 compatta: il palco ha lo spazio');
-    expect(find.text('IN CORSO'), findsNothing);
+    await tester.pumpWidget(_app(intestazione, testo: 1.59));
+    expect(tester.widget<Text>(find.text('Serata sul balcone')).style!.fontSize, 36, reason: 'fino a 1,6 il titolo cresce con il testo (36 × scala)');
+    for (final testo in [1.6, 2.0]) {
+      await tester.pumpWidget(_app(intestazione, testo: testo));
+      final t = tester.widget<Text>(find.text('Serata sul balcone'));
+      expect(t.style!.fontSize, BaTestoTokens.titoloScheda.fontSize, reason: 'da 1,6 stile scheda (24): 38,4, non più 22');
+      expect(t.textScaler, TextScaler.linear(BaScalaTokens.maxTitolo), reason: 'il titolo smette di crescere');
+      expect(find.text('IN CORSO'), findsOneWidget, reason: '«in corso» resta a testo $testo (054c)');
+    }
+    // La stanza compatta non mostra il marcatore, ma lo screen reader lo legge nel nome.
+    await tester.pumpWidget(_app(const BaIntestazione(nome: 'Serata sul balcone', marcatore: 'entra chiunque', grande: true, marcatoreVisibile: false), testo: 2.0));
+    expect(find.text('ENTRA CHIUNQUE'), findsNothing);
+    expect(find.bySemanticsLabel('Serata sul balcone. entra chiunque'), findsOneWidget, reason: 'il nome resta intero');
     await tester.pumpWidget(const SizedBox());
   });
 }
