@@ -6,13 +6,43 @@
 // **PROVVISORIO.** Il segno è ricostruito dal PDF: per la produzione serve il file originale
 // (aperta in `docs/handoff/aperte.md`). Il colore è `azioneChiara`, lo stesso giallo dell'azione.
 //
+// **Animazione facoltativa (052c):** con [BaAnimazioneLogo] il logo disegna l'onda dei raggi (uno alla volta, dall'alto
+// in senso orario), la pulsazione e la comparsa del segno «ba», pilotate da un solo orologio. **Senza il parametro il
+// logo è identico a prima** (un test lo prova). I tempi non stanno qui: li dà la splash (`splash.dart`).
+//
 // Per lo screen reader è «BA» (etichetta), mai decorazione muta. Solo widgets.dart.
 import 'package:flutter/widgets.dart';
 
 import 'tokens.dart';
 
+/// L'animazione del logo (052c): l'[orologio] e tre funzioni che ne ricavano lo stato a ogni istante. Il logo non sa
+/// quanto dura né come: disegna soltanto.
+@immutable
+class BaAnimazioneLogo {
+  const BaAnimazioneLogo({required this.orologio, required this.raggio, required this.scala, required this.lettere});
+
+  /// L'orologio (di norma da 0 a 1, un solo `AnimationController`).
+  final Animation<double> orologio;
+
+  /// Quanto è «acceso» il raggio [k] all'istante [t] (0 = spento, 1 = acceso). [k] conta **dall'alto in senso orario**:
+  /// 0 è il raggio in alto, 27 l'ultimo prima di tornare in alto.
+  final double Function(double t, int k) raggio;
+
+  /// La scala del logo all'istante [t] (1 = a riposo).
+  final double Function(double t) scala;
+
+  /// L'opacità del segno «ba» all'istante [t].
+  final double Function(double t) lettere;
+}
+
 class BaLogo extends StatelessWidget {
-  const BaLogo({super.key, required this.lato, required this.semanticsLabel, this.colore = BaColorTokens.azioneChiara});
+  const BaLogo({super.key, required this.lato, required this.semanticsLabel, this.colore = BaColorTokens.azioneChiara, this.animazione});
+
+  /// I raggi del logo.
+  static const int numeroRaggi = 28;
+
+  /// Senza animazione il logo è fermo, tutto acceso.
+  final BaAnimazioneLogo? animazione;
 
   /// Il lato del quadrato in cui sta il logo: 48 a 375, 60 a 744 (050).
   final double lato;
@@ -25,15 +55,23 @@ class BaLogo extends StatelessWidget {
       label: semanticsLabel,
       image: true,
       excludeSemantics: true,
-      child: SizedBox(width: lato, height: lato, child: CustomPaint(painter: _LogoPainter(colore))),
+      child: SizedBox(width: lato, height: lato, child: CustomPaint(painter: _LogoPainter(colore, animazione))),
     );
   }
 }
 
 class _LogoPainter extends CustomPainter {
-  _LogoPainter(this.colore);
+  _LogoPainter(this.colore, this.animazione) : super(repaint: animazione?.orologio);
   final Color colore;
+  final BaAnimazioneLogo? animazione;
 
+  /// Il raggio in alto (il suo centro è sopra, x ≈ 84,8) e l'indice nella lista.
+  static const int _raggioInAlto = 21;
+  static const double _centro = _vista / 2;
+
+  /// Quanto un raggio acceso si sposta in fuori al massimo, nel viewBox (052).
+  static const double _spostamento = 5;
+  static const double _opacitaSpento = 0.3;
   static const double _vista = 170; // il lato del viewBox del file
   static const double _tratto = 4.252; // lo spessore dei raggi, nel viewBox
   // x1, y1, x2, y2 per ogni raggio.
@@ -162,12 +200,35 @@ class _LogoPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = _tratto
       ..strokeCap = StrokeCap.round;
-    for (var i = 0; i < _raggi.length; i += 4) {
-      canvas.drawLine(Offset(_raggi[i], _raggi[i + 1]), Offset(_raggi[i + 2], _raggi[i + 3]), raggio);
+    final a = animazione;
+    if (a == null) {
+      for (var i = 0; i < _raggi.length; i += 4) {
+        canvas.drawLine(Offset(_raggi[i], _raggi[i + 1]), Offset(_raggi[i + 2], _raggi[i + 3]), raggio);
+      }
+      canvas.drawPath(_lettere(), Paint()..color = colore);
+      return;
     }
-    canvas.drawPath(_lettere(), Paint()..color = colore);
+    final t = a.orologio.value;
+    // La pulsazione scala il logo intorno al centro.
+    final scala = a.scala(t);
+    canvas.translate(_centro, _centro);
+    canvas.scale(scala, scala);
+    canvas.translate(-_centro, -_centro);
+    for (var i = 0; i < BaLogo.numeroRaggi; i++) {
+      final k = (i - _raggioInAlto + BaLogo.numeroRaggi) % BaLogo.numeroRaggi;
+      final acceso = a.raggio(t, k).clamp(0.0, 1.0);
+      final b = i * 4;
+      final x1 = _raggi[b], y1 = _raggi[b + 1], x2 = _raggi[b + 2], y2 = _raggi[b + 3];
+      // In fuori dal centro e di nuovo dentro: massimo a metà (4·p·(1−p) vale 1 a p = ½, 0 agli estremi).
+      final dx = (x1 + x2) / 2 - _centro, dy = (y1 + y2) / 2 - _centro;
+      final d = Offset(dx, dy).distance;
+      final sposta = _spostamento * 4 * acceso * (1 - acceso) / (d == 0 ? 1 : d);
+      raggio.color = colore.withValues(alpha: colore.a * (_opacitaSpento + (1 - _opacitaSpento) * acceso));
+      canvas.drawLine(Offset(x1 + dx * sposta, y1 + dy * sposta), Offset(x2 + dx * sposta, y2 + dy * sposta), raggio);
+    }
+    canvas.drawPath(_lettere(), Paint()..color = colore.withValues(alpha: colore.a * a.lettere(t).clamp(0.0, 1.0)));
   }
 
   @override
-  bool shouldRepaint(_LogoPainter vecchio) => vecchio.colore != colore;
+  bool shouldRepaint(_LogoPainter vecchio) => vecchio.colore != colore || vecchio.animazione != animazione;
 }
