@@ -1,5 +1,7 @@
 // BaIcona: i segni a tratto della direzione Sipario (050): le cinque voci della barra in basso (casa, lente,
-// più, persone, io) e i segni delle informazioni sulle schede (lucchetto aperto e chiuso, segnaposto, persone, cuffie, microfono e microfono barrato).
+// più, persone, io), i segni delle informazioni sulle schede (lucchetto aperto e chiuso, segnaposto, persone, cuffie, microfono e microfono barrato)
+// e, dal 053c, le **otto icone dei temi** (Chiacchiere, Musica, Libri, Cucina, Notte, Sport, Lavoro, Imparare), tradotte dagli SVG di
+// `design/handoff/053/icone/` (nel disegno il tratto è 2,25; nel codice vince `_tratto` = 2).
 //
 // **Asset grafici, non token** (come BaLogo): la geometria è disegnata su una griglia di 24 × 24 e scala con il
 // lato. Il colore lo dà chi chiama (di norma il testo); il segno **non porta mai da solo uno stato**: sulle
@@ -7,7 +9,11 @@
 // reader (050, §14). Solo widgets.dart.
 import 'package:flutter/widgets.dart';
 
-enum BaTipoIcona { casa, lente, piu, persone, io, lucchettoAperto, lucchettoChiuso, segnaposto, cuffie, microfono, microfonoBarrato }
+enum BaTipoIcona {
+  casa, lente, piu, persone, io, lucchettoAperto, lucchettoChiuso, segnaposto, cuffie, microfono, microfonoBarrato,
+  // Le otto icone dei temi (053c), nell'ordine di «Creare un DEN» (014). Il nome accessibile è il nome del tema.
+  chiacchiere, musica, libri, cucina, notte, sport, lavoro, imparare,
+}
 
 class BaIcona extends StatelessWidget {
   const BaIcona({super.key, required this.tipo, required this.lato, required this.colore});
@@ -119,6 +125,93 @@ class _IconaPainter extends CustomPainter {
           ..lineTo(20, 15)
           ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(3, 14, 4, 6), const Radius.circular(1.5)))
           ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(17, 14, 4, 6), const Radius.circular(1.5)));
+      case BaTipoIcona.chiacchiere:
+        p
+          ..moveTo(4, 6.5)
+          ..arcToPoint(const Offset(6.5, 4), radius: const Radius.circular(2.5), clockwise: true)
+          ..lineTo(17.5, 4)
+          ..arcToPoint(const Offset(20, 6.5), radius: const Radius.circular(2.5), clockwise: true)
+          ..lineTo(20, 13.5)
+          ..arcToPoint(const Offset(17.5, 16), radius: const Radius.circular(2.5), clockwise: true)
+          ..lineTo(11, 16)
+          ..lineTo(6.5, 20)
+          ..lineTo(6.5, 16)
+          ..arcToPoint(const Offset(4, 13.5), radius: const Radius.circular(2.5), clockwise: true)
+          ..close();
+      case BaTipoIcona.musica:
+        p
+          ..moveTo(9, 18)
+          ..lineTo(9, 5)
+          ..lineTo(20, 3)
+          ..lineTo(20, 16)
+          ..addOval(Rect.fromCircle(center: const Offset(6, 18), radius: 3))
+          ..addOval(Rect.fromCircle(center: const Offset(17, 16), radius: 3));
+      case BaTipoIcona.libri:
+        p
+          ..moveTo(3, 5)
+          ..lineTo(9, 5)
+          ..arcToPoint(const Offset(12, 8), radius: const Radius.circular(3), clockwise: true)
+          ..lineTo(12, 20)
+          ..arcToPoint(const Offset(10, 18), radius: const Radius.circular(2), clockwise: false)
+          ..lineTo(3, 18)
+          ..close()
+          ..moveTo(21, 5)
+          ..lineTo(15, 5)
+          ..arcToPoint(const Offset(12, 8), radius: const Radius.circular(3), clockwise: false)
+          ..lineTo(12, 20)
+          ..arcToPoint(const Offset(14, 18), radius: const Radius.circular(2), clockwise: true)
+          ..lineTo(21, 18)
+          ..close();
+      case BaTipoIcona.cucina:
+        p
+          ..moveTo(5, 3)
+          ..lineTo(5, 8)
+          ..arcToPoint(const Offset(9, 8), radius: const Radius.circular(2), clockwise: false)
+          ..lineTo(9, 3)
+          ..moveTo(7, 3)
+          ..lineTo(7, 21)
+          ..moveTo(18, 21)
+          ..lineTo(18, 3)
+          ..cubicTo(16, 4, 14.5, 7, 14.5, 11)
+          ..lineTo(18, 11);
+      case BaTipoIcona.notte:
+        p
+          ..moveTo(20, 14.5)
+          ..arcToPoint(const Offset(9.5, 4), radius: const Radius.circular(8.5), largeArc: true, clockwise: true)
+          ..arcToPoint(const Offset(20, 14.5), radius: const Radius.circular(6.5), clockwise: false)
+          ..close();
+      case BaTipoIcona.sport:
+        p
+          ..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 9))
+          ..moveTo(5.6, 5.6)
+          ..cubicTo(9.1, 9.1, 9.1, 14.9, 5.6, 18.4)
+          ..moveTo(18.4, 5.6)
+          ..cubicTo(14.9, 9.1, 14.9, 14.9, 18.4, 18.4);
+      case BaTipoIcona.lavoro:
+        p
+          ..moveTo(5, 6)
+          ..arcToPoint(const Offset(6, 5), radius: const Radius.circular(1), clockwise: true)
+          ..lineTo(18, 5)
+          ..arcToPoint(const Offset(19, 6), radius: const Radius.circular(1), clockwise: true)
+          ..lineTo(19, 15)
+          ..lineTo(5, 15)
+          ..close()
+          ..moveTo(3, 19)
+          ..lineTo(21, 19);
+      case BaTipoIcona.imparare:
+        p
+          ..moveTo(12, 5)
+          ..lineTo(2.5, 10)
+          ..lineTo(12, 15)
+          ..lineTo(21.5, 10)
+          ..close()
+          ..moveTo(6, 12.5)
+          ..lineTo(6, 17)
+          ..cubicTo(6, 18.5, 8.7, 20, 12, 20)
+          ..cubicTo(15.3, 20, 18, 18.5, 18, 17)
+          ..lineTo(18, 12.5)
+          ..moveTo(21.5, 10)
+          ..lineTo(21.5, 15);
     }
     canvas.drawPath(p, penna);
   }
