@@ -1278,12 +1278,17 @@ void main() {
       await _tocca(tester, 'Sipario');
     }
 
-    testWidgets('mostra la barra, le undici icone, il logo, le due schede, il punto e l\'avviso', (tester) async {
+    testWidgets('mostra la barra, le icone (con i lucchetti A e gli otto temi), il logo, le schede, il punto e l\'avviso', (tester) async {
       await apri(tester);
       expect(find.byType(BaBarraNavigazione), findsOneWidget);
       expect(find.byType(BaIcona), findsWidgets);
       expect(find.byType(BaLogo), findsNWidgets(2));
-      expect(find.byType(BaSchedaDen), findsNWidgets(4), reason: 'due schede e una riga di lato con due');
+      expect(find.byType(BaSchedaDen), findsNWidgets(7), reason: 'due schede, una riga di lato con due e la scheda a 1,0 · 1,5 · 2,0');
+      for (final t in [BaTipoIcona.lucchettoAperto, BaTipoIcona.lucchettoChiuso, BaTipoIcona.chiacchiere, BaTipoIcona.musica, BaTipoIcona.libri, BaTipoIcona.cucina, BaTipoIcona.notte, BaTipoIcona.sport, BaTipoIcona.lavoro, BaTipoIcona.imparare]) {
+        expect(find.byWidgetPredicate((w) => w is BaIcona && w.tipo == t), findsWidgets, reason: 'l\'icona $t in galleria');
+      }
+      final lati = {for (final i in [4, 5, 6]) tester.getSize(find.descendant(of: find.byType(BaSchedaDen).at(i), matching: find.byType(BaIcona)).first).width};
+      expect(lati, {20.0, 24.0, 28.0}, reason: 'la scheda a 1,0 · 1,5 · 2,0: icone a gradini (A160)');
       expect(tester.getSize(find.byType(BaSchedaDen).at(2)).height, tester.getSize(find.byType(BaSchedaDen).at(3)).height, reason: 'la riga di lato: stessa altezza (D-067)');
       expect(find.byType(BaPuntoInCorso), findsNWidgets(2), reason: "uno nella scheda, uno da solo");
       expect(find.byType(BaArrivoAvviso), findsOneWidget);
