@@ -25,6 +25,12 @@ import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/messaggio.dart';
 import 'package:ba/design_system/scheda_persona.dart';
 import 'package:ba/design_system/barra_azioni.dart';
+import 'package:ba/design_system/barra_navigazione.dart';
+import 'package:ba/design_system/icone.dart';
+import 'package:ba/design_system/logo.dart';
+import 'package:ba/design_system/movimento_sipario.dart';
+import 'package:ba/design_system/punto_in_corso.dart';
+import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/glifo.dart';
 import 'package:ba/design_system/palco.dart';
 import 'package:ba/design_system/pillola.dart';
@@ -1259,6 +1265,46 @@ void main() {
         await _tocca(tester, chiusura);
         await tester.pump();
         expect(find.byType(BaFoglio), findsNothing, reason: 'dopo «$chiusura»');
+      }
+    });
+  });
+
+  group('Sipario (051c): la pagina dei sei componenti del 050c', () {
+    Future<void> apri(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(900, 3200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const GalleriaApp());
+      await _tocca(tester, 'Sipario');
+    }
+
+    testWidgets('mostra la barra, le undici icone, il logo, le due schede, il punto e l\'avviso', (tester) async {
+      await apri(tester);
+      expect(find.byType(BaBarraNavigazione), findsOneWidget);
+      expect(find.byType(BaIcona), findsWidgets);
+      expect(find.byType(BaLogo), findsNWidgets(2));
+      expect(find.byType(BaSchedaDen), findsNWidgets(2));
+      expect(find.byType(BaPuntoInCorso), findsNWidgets(2), reason: "uno nella scheda, uno da solo");
+      expect(find.byType(BaArrivoAvviso), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('la voce non disponibile della barra non si tocca; le altre portano la voce attiva', (tester) async {
+      await apri(tester);
+      final barra = tester.widget<BaBarraNavigazione>(find.byType(BaBarraNavigazione));
+      expect(barra.voci[1].onTap, isNull, reason: 'Cerca non è disponibile');
+      expect(barra.attiva, 0);
+      await tester.tap(find.bySemanticsLabel('Io'));
+      await tester.pump();
+      expect(tester.widget<BaBarraNavigazione>(find.byType(BaBarraNavigazione)).attiva, 4);
+    });
+
+    testWidgets('regge 744, il testo 2,0 e «riduci movimento» senza eccezioni', (tester) async {
+      await apri(tester);
+      for (final c in ['744 dp', 'Testo 2,0', 'Riduci movimento', 'Fai arrivare l\'avviso', '360 dp', 'Testo 1,0']) {
+        await _tocca(tester, c);
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(tester.takeException(), isNull, reason: c);
       }
     });
   });
