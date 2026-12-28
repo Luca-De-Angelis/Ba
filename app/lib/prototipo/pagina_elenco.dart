@@ -152,9 +152,13 @@ class PaginaElenco extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: BaSpazioTokens.xl),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [for (var i = 0; i < schede.length; i++) ...[if (i > 0) const SizedBox(width: BaSpazioTokens.m), schede[i]]],
+        // Le schede di una riga hanno la stessa altezza, quella della più alta (051c, D-067): nessuna altezza fissa,
+        // a testo grande la più alta cresce e le altre la seguono.
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (var i = 0; i < schede.length; i++) ...[if (i > 0) const SizedBox(width: BaSpazioTokens.m), schede[i]]],
+          ),
         ),
       ),
     );
@@ -173,9 +177,10 @@ class PaginaElenco extends StatelessWidget {
       intensita: n / _palcoMassimo,
       inCorso: n > 0 ? T.inCorso : null,
       informazioni: [
-        BaInfoScheda(icona: d.suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, parola: d.suInvito ? T.infoSuInvito : T.infoAperto),
-        if (posizione != null) BaInfoScheda(icona: BaTipoIcona.segnaposto, parola: posizione == 'vicino a te' ? T.infoVicino : T.infoZona),
-        if (n > 0) BaInfoScheda(icona: BaTipoIcona.persone, parola: T.infoSulPalco(n)),
+        // Lucchetto e persone: solo il segno (e il numero), il nome accessibile dice il resto (051c, D-067).
+        BaInfoScheda(icona: d.suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: chi),
+        if (posizione != null) BaInfoScheda(icona: BaTipoIcona.segnaposto, nome: posizione == 'vicino a te' ? T.infoVicino : T.infoZona, parola: posizione == 'vicino a te' ? T.infoVicino : T.infoZona),
+        if (n > 0) BaInfoScheda(icona: BaTipoIcona.persone, nome: T.infoSulPalco(n), parola: '$n'),
       ],
       frase: n == 0 ? d.frase : null,
       motivo: motivo,
@@ -193,7 +198,7 @@ class PaginaElenco extends StatelessWidget {
         sagome: [p.sagoma],
         intensita: 0.5,
         inCorso: T.inCorso,
-        informazioni: const [BaInfoScheda(icona: BaTipoIcona.persone, parola: T.seguiSulPalco)],
+        informazioni: const [BaInfoScheda(icona: BaTipoIcona.persone, nome: T.seguiSulPalco, parola: T.seguiSulPalco)],
         larghezza: larghezza,
         onTap: () => stato.entraInDen(d),
       );

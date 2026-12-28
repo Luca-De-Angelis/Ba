@@ -9,6 +9,7 @@ import 'package:ba/design_system/barra_navigazione.dart';
 import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/punto_aggancio.dart';
 import 'package:ba/design_system/riga_persona.dart';
+import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
@@ -45,7 +46,18 @@ void main() {
       expect(find.text('In primo piano'), findsOneWidget, reason: 'passo: la scheda grande');
       expect(find.text('Vicino a te'), findsNWidgets(2), reason: 'passo: la pillola e il titolo della riga');
       expect(find.text('Di chi segui'), findsOneWidget, reason: 'passo: la riga con dati finti (ipotesi di Luca)');
-      expect(find.text('Aperto'), findsWidgets, reason: 'passo: l\'icona del lucchetto ha la sua parola');
+      expect(find.text('Aperto'), findsNothing, reason: 'passo: il lucchetto non ha la parola, solo il segno (051c, D-067)');
+      expect(find.textContaining(RegExp(r'\d sul palco')), findsNothing, reason: 'passo: le persone hanno icona e numero, senza «sul palco» (D-067)');
+      // passo: tutte le righe che scorrono di lato hanno schede della stessa altezza (D-067)
+      var righe = 0;
+      for (final scroll in find.byWidgetPredicate((w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal).evaluate()) {
+        final schede = find.descendant(of: find.byWidget(scroll.widget), matching: find.byType(BaSchedaDen));
+        if (schede.evaluate().length < 2) continue;
+        righe++;
+        final altezze = {for (var i = 0; i < schede.evaluate().length; i++) tester.getSize(schede.at(i)).height};
+        expect(altezze.length, 1, reason: 'passo: schede della stessa riga di altezza uguale: $altezze');
+      }
+      expect(righe, greaterThan(0), reason: 'passo: almeno una riga di lato con più schede');
       expect(find.byType(BaBarraNavigazione), findsOneWidget, reason: 'passo: la barra');
       final voci = tester.widget<BaBarraNavigazione>(find.byType(BaBarraNavigazione)).voci;
       expect(voci.map((v) => v.nome), [T.navHome, T.navCerca, T.creaUnDen, T.navPersone, T.navIo], reason: 'passo: cinque voci, i nomi sono per lo screen reader');

@@ -1283,7 +1283,8 @@ void main() {
       expect(find.byType(BaBarraNavigazione), findsOneWidget);
       expect(find.byType(BaIcona), findsWidgets);
       expect(find.byType(BaLogo), findsNWidgets(2));
-      expect(find.byType(BaSchedaDen), findsNWidgets(2));
+      expect(find.byType(BaSchedaDen), findsNWidgets(4), reason: 'due schede e una riga di lato con due');
+      expect(tester.getSize(find.byType(BaSchedaDen).at(2)).height, tester.getSize(find.byType(BaSchedaDen).at(3)).height, reason: 'la riga di lato: stessa altezza (D-067)');
       expect(find.byType(BaPuntoInCorso), findsNWidgets(2), reason: "uno nella scheda, uno da solo");
       expect(find.byType(BaArrivoAvviso), findsOneWidget);
       expect(tester.takeException(), isNull);
