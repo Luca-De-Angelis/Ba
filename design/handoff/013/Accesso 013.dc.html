@@ -22,7 +22,7 @@
 <div style="--ts: {{ ts }};background:#0A0A09;color:#F2EEE9;display:flex;flex-direction:column">
 
 <div style="padding:40px 56px 32px;border-bottom:1px solid rgba(242,238,233,0.10);display:flex;flex-direction:column;gap:12px">
-  <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8A837B">BA · task 013 · aggiornato dal task 027 · 360 dp e 744 dp</div>
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8A837B">BA · task 013 · aggiornato dal task 027 e dal 052 (nuovo passo A0) · 360 dp e 744 dp</div>
   <div style="font-size:34px;font-weight:600;letter-spacing:-0.02em;line-height:1.15">Si entra per ascoltare; per parlare si dà l'autorizzazione</div>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:900px;font-size:16px;line-height:1.5;color:#A09890;text-wrap:pretty">
     <div>L'account di base è da ascoltatore: email, codice via email, nickname obbligatorio, termini con la dichiarazione di avere almeno 18 anni (D-031, D-052). Numero di telefono e consenso a parlare si chiedono quando l'ascoltatore tocca «Sali sul palco» (D-024). Il consenso dà l'autorizzazione a parlare (D-056, che sostituisce D-040): non cambia il tipo di account e non richiede un nuovo accesso. La revoca non è più «Torna all’ascolto» (due conferme): sta in Impostazioni → Privacy → Autorizzazioni, con un solo passo (task 037). Chi ascolta entra anche in un DEN privato, ma solo su invito (D-041): l'elenco resta di soli DEN pubblici. Il passo SMS è tratteggiato: può sparire con la verifica tramite operatore.</div>
@@ -43,6 +43,7 @@
       <div style="display:flex;flex-direction:column;gap:10px">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#A09890">{{ f.label }}</div>
         <div id="f-{{ f.id }}" style="position:relative;width:{{ f.w }}px;height:{{ f.h }}px;background:#0A0A09;border-radius:28px;border:{{ f.frameBorder }};overflow:hidden;display:flex;flex-direction:column">
+ <sc-if value="{{ f.ifr }}" hint-placeholder-val="{{ false }}"><iframe src="{{ f.ifr }}" title="Splash all'avvio" style="position:absolute;left:0;top:0;width:{{ f.ifrW }}px;height:{{ f.ifrH }}px;border:0;z-index:5;background:#0D0C0B"></iframe></sc-if>
           <div style="height:{{ f.statusH }}px;flex:none;display:flex;align-items:flex-end;padding:0 {{ f.m }}px 8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A837B">21:40</div>
           <sc-if value="{{ f.backdrop }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute;left:0;right:0;top:{{ f.statusH }}px;bottom:0;background:linear-gradient(180deg,#171413 0%,#100F0E 52%,#0B0A09 100%);display:flex;flex-direction:column">
@@ -161,6 +162,7 @@ class Component extends DCLogic {
     const S = [];
     const add = (g, id, num, name, note, o) => S.push({ g, id, num, name, note, ...o });
 
+    add('acc', 'splash', 'A0', t('Splash all\'avvio', 'Startbildschirm'), "Task 052. Compare solo quando l'app si apre dall'icona, mai da un avviso o da un invito (l'avviso «Entra» ha una finestra di 30 secondi). Contiene solo il logo C22 con un'animazione dei raggi e una barra di avanzamento, su fondo #0D0C0B, senza testo. Dura circa 1,5 s e mai oltre 3 s: se il caricamento finisce prima esce prima, con un minimo di 600 ms; se non finisce entro 3 s passa comunque. Poi compare ciò che l'app mostra oggi all'avvio, A1, che non cambia. L'uscita dura al massimo 400 ms. Con «riduci movimento» il logo è fermo, la barra avanza a scatti e l'uscita è immediata. Per lo screen reader: nome «BA», stato «Sto aprendo BA», «A metà», «Quasi pronto». L'animazione è «Onda con pulsazione» (scelta di Luca): un'onda sui raggi e una pulsazione del logo, lunghe quanto la barra. Le specifiche sono in design/handoff/052.", { ifr: '../052/a0-onda-' });
     add('acc', 'email', 'A1', t('Email', 'E-Mail'), 'Un campo e un\'azione. Sotto l\'azione c\'è il punto di aggancio per A02 («Continua con…», dopo l\'alpha): un posto con la stessa larghezza dell\'azione secondaria. Quando arriverà, l\'email e il resto non si spostano.',
       { blocks: [H(t('La tua email', 'Deine E-Mail')), FLD(t('Email', 'E-Mail'), mail), P(t('Ti mandiamo un codice. Niente password.', 'Wir schicken dir einen Code. Kein Passwort.'))], a1: t('Ricevi il codice', 'Code erhalten'), slot: t('Qui, dopo l\'alpha: «Continua con…»', 'Hier, nach der Alpha: «Weiter mit …»'), center: true });
     add('acc', 'codice', 'A2', t('Codice via email', 'Code per E-Mail'), 'Sei caselle (BaCampoCodice). Il codice scritto a metà. «Mandalo di nuovo» è un\'azione testuale, a 44 dp.',
@@ -195,7 +197,7 @@ class Component extends DCLogic {
       { id: 'acc', label: 'Accesso', titolo: 'Accesso dell\'ascoltatore', nota: 'Email, codice, onboarding, termini con i 18 anni, nickname, elenco. Una sola azione chiara per schermata, nessun numero, nessun SMS e nessun consenso a parlare.' },
       { id: 'par', label: 'Poter parlare', titolo: 'Poter parlare, dalla stanza', nota: 'Il foglio «Vuoi salire sul palco?» del task 002, esteso: avviso, numero, codice SMS, consenso, si sale a microfono spento. Il consenso dà l\'autorizzazione a parlare; non cambia il tipo di account.' }
     ];
-    const make = (d, w) => {
+    const make0 = (d, w) => {
       const tablet = w >= 600;
       const h = tablet ? 1133 : 740, m = tablet ? 32 : 20, col = tablet ? 512 : 320;
       const sheetH = Math.round(h * (tablet ? 0.62 : 0.8));
@@ -215,6 +217,12 @@ class Component extends DCLogic {
         act1: act1, act1T: d.a1 || '', pBg: inatt || d.a1Line ? 'transparent' : 'linear-gradient(180deg,#EDE7DC 0%,#D2C9B6 100%)', pBd: inatt ? 'rgba(242,238,233,0.10)' : d.a1Line ? 'rgba(242,238,233,0.14)' : 'transparent', pC: inatt ? '#8A837B' : d.a1Line ? '#F2EEE9' : '#100F0E',
         act2: !!d.a2, act2T: d.a2 || '', a2H: !inatt && d.pari ? 56 : 48, a2P: !inatt && d.pari ? '8px 20px' : '6px 14px', a2Bd: !inatt && d.pari ? 'rgba(242,238,233,0.14)' : 'rgba(242,238,233,0.10)', a2Fs: !inatt && d.pari ? 16 : 14, a2W: !inatt && d.pari ? 500 : 400, a2C: !inatt && d.pari ? '#F2EEE9' : '#A09890', slot: !!d.slot, slotT: d.slot || ''
       };
+    };
+    const make = (d, w) => {
+      const b = make0(d, w);
+      if (!d.ifr) return { ...b, ifr: '', ifrW: 0, ifrH: 0 };
+      const tab = w >= 600;
+      return { ...b, w: tab ? 746 : 377, h: tab ? 1135 : 742, label: tab ? '744 dp · tablet, verticale' : '375 dp · telefono', ifr: d.ifr + (tab ? '744' : '375') + '.html', ifrW: tab ? 744 : 375, ifrH: tab ? 1133 : 740 };
     };
     const groups = GR.map(g => ({ ...g, screens: S.filter(s => s.g === g.id).map(s => ({ num: s.num, name: s.name, note: s.note, frames: [make(s, 360), make(s, 744)] })) }));
     return {
