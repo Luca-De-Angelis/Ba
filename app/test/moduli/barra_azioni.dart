@@ -7,6 +7,7 @@ import 'package:ba/design_system/barra_navigazione.dart';
 import 'package:ba/design_system/icone.dart';
 import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/scheda_den.dart';
+import 'package:ba/design_system/splash.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
@@ -718,6 +719,130 @@ void main() {
       }
       // ignore: avoid_print
       print('MISURA temi a 20 dp: coppia più simile $minimo pixel diversi');
+    });
+  });
+
+  group('BaLogo animato e BaSplash (052c)', () {
+    Future<List<int>> disegna(WidgetTester tester, Widget logo) async {
+      final chiave = GlobalKey();
+      await tester.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: Align(alignment: Alignment.topLeft, child: RepaintBoundary(key: chiave, child: logo)),
+      ));
+      return (await tester.runAsync(() async {
+        final r = chiave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final dati = (await (await r.toImage()).toByteData())!;
+        return [for (var i = 0; i < dati.lengthInBytes; i++) dati.getUint8(i)];
+      }))!;
+    }
+
+    testWidgets('senza animazione il logo è quello di sempre; a onda finita l\'animato è identico al fermo', (tester) async {
+      final fermo = await disegna(tester, const BaLogo(lato: 128, semanticsLabel: 'BA'));
+      expect(fermo.where((b) => b != 0).length, greaterThan(1000), reason: 'il logo si vede');
+      final fine = BaAnimazioneLogo(
+        orologio: const AlwaysStoppedAnimation(1.0),
+        raggio: BaSplashValori.raggio,
+        scala: BaSplashValori.scala,
+        lettere: BaSplashValori.lettere,
+      );
+      final animato = await disegna(tester, BaLogo(lato: 128, semanticsLabel: 'BA', animazione: fine));
+      expect(animato, fermo, reason: 'raggi tutti accesi, scala 1, «ba» pieno: lo stesso disegno, pixel per pixel');
+      final inizio = BaAnimazioneLogo(orologio: const AlwaysStoppedAnimation(0.0), raggio: BaSplashValori.raggio, scala: BaSplashValori.scala, lettere: BaSplashValori.lettere);
+      final primo = await disegna(tester, BaLogo(lato: 128, semanticsLabel: 'BA', animazione: inizio));
+      expect(primo, isNot(fermo), reason: 'all\'istante 0 i raggi sono al 30% e «ba» non c\'è');
+    });
+
+    test('l\'onda parte dall\'alto, i raggi si accendono in ordine e il passo chiude a 1180 ms', () {
+      expect(BaLogo.numeroRaggi, 28);
+      expect(BaSplashValori.raggio(0, 0), 0);
+      expect(BaSplashValori.raggio(0.1, 0), 0, reason: 'il primo parte a 120 ms (0,1 × 1180 = 118)');
+      expect(BaSplashValori.raggio(0.2, 0), greaterThan(0));
+      expect(BaSplashValori.raggio(0.2, 5), lessThan(BaSplashValori.raggio(0.2, 0)), reason: 'chi parte dopo è più indietro');
+      expect(BaSplashValori.raggio(1, 27), closeTo(1, 0.001), reason: 'l\'ultimo finisce a 1180 ms');
+      expect(BaSplashValori.scala(0.25), closeTo(BaSplashValori.picco, 0.02), reason: 'primo picco a metà del primo ciclo');
+      expect(BaSplashValori.scala(0.75), closeTo(BaSplashValori.picco, 0.02), reason: 'secondo picco');
+      expect(BaSplashValori.scala(0.5), closeTo(1, 0.001));
+      expect(BaSplashValori.scala(1), closeTo(1, 0.001));
+    });
+
+    Widget splash({bool ridotto = false, double larghezza = 360}) => Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(size: Size(larghezza, 800), disableAnimations: ridotto),
+            child: BaSplash(
+              nome: 'BA',
+              valoreAvvio: 'Sto aprendo BA',
+              valoreMeta: 'A metà',
+              valorePronto: 'Quasi pronto',
+              dopo: (_) => const Text('Accesso'),
+            ),
+          ),
+        );
+
+    SemanticsNode nodo(WidgetTester tester) =>
+        tester.getSemantics(find.byWidgetPredicate((w) => w is Semantics && w.properties.liveRegion == true));
+
+    Finder riempimento() => find.byType(FractionallySizedBox);
+
+    testWidgets('lo screen reader sente un solo elemento «BA»: il valore cambia due volte (da 50% e da 90%), mai a ogni fotogramma', (tester) async {
+      final sem = tester.ensureSemantics();
+      await tester.pumpWidget(splash());
+      final valori = <String>[];
+      final quote = <double>[];
+      for (var ms = 0; ms <= 1180; ms += 20) {
+        if (ms > 0) await tester.pump(const Duration(milliseconds: 20));
+        final n = nodo(tester);
+        expect(n.label, 'BA');
+        expect(n.flagsCollection.isLiveRegion, isTrue, reason: 'annuncio cortese');
+        if (valori.isEmpty || valori.last != n.value) valori.add(n.value);
+        if (tester.any(riempimento())) quote.add(tester.widget<FractionallySizedBox>(riempimento()).widthFactor!);
+      }
+      expect(valori, ['Sto aprendo BA', 'A metà', 'Quasi pronto'], reason: 'due passaggi, nell\'ordine: gli annunci sono due');
+      for (var i = 1; i < quote.length; i++) {
+        expect(quote[i], greaterThan(quote[i - 1]), reason: 'la barra non sta mai ferma');
+      }
+      expect(find.textContaining('%'), findsNothing, reason: 'nessuna percentuale');
+      sem.dispose();
+    });
+
+    testWidgets('a 1500 ms la schermata che segue c\'è e la splash non si legge più; il login prima non esiste', (tester) async {
+      final sem = tester.ensureSemantics();
+      await tester.pumpWidget(splash());
+      expect(find.text('Accesso'), findsNothing, reason: 'il login nasce all\'uscita (così prende il suo focus allora)');
+      await tester.pump(const Duration(milliseconds: 1181));
+      await tester.pump();
+      expect(find.text('Accesso'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 320));
+      expect(find.bySemanticsLabel('Accesso'), findsOneWidget);
+      expect(find.bySemanticsLabel('Sto aprendo BA'), findsNothing, reason: 'la splash è tolta dalla lettura');
+      expect(tester.takeException(), isNull);
+      sem.dispose();
+    });
+
+    testWidgets('con «riduci movimento»: logo fermo, barra a quattro scatti sullo stesso orologio, uscita subito', (tester) async {
+      await tester.pumpWidget(splash(ridotto: true));
+      expect(tester.widget<BaLogo>(find.byType(BaLogo)).animazione, isNull, reason: 'nessuna onda, nessuna pulsazione');
+      final scatti = <double>{};
+      for (var ms = 0; ms <= 1180; ms += 20) {
+        if (ms > 0) await tester.pump(const Duration(milliseconds: 20));
+        if (tester.any(riempimento())) scatti.add(tester.widget<FractionallySizedBox>(riempimento()).widthFactor!);
+      }
+      expect(scatti, {0.25, 0.5, 0.75, 1.0});
+      await tester.pump(const Duration(milliseconds: 40));
+      await tester.pump();
+      expect(find.text('Accesso'), findsOneWidget, reason: 'uscita immediata, durate 0 (D-066)');
+      expect(tester.widget<Opacity>(find.ancestor(of: find.text('Accesso'), matching: find.byType(Opacity)).first).opacity, 1);
+    });
+
+    testWidgets('sul tablet il logo è 168 e la barra 200 × 4; sul telefono 128 e 160 × 4', (tester) async {
+      await tester.pumpWidget(splash());
+      expect(tester.getSize(find.byType(BaLogo)), const Size(128, 128));
+      expect(tester.getSize(find.byType(DecoratedBox).first), const Size(160, BaSpazioTokens.xxs), reason: 'la traccia della barra');
+      await tester.pumpWidget(splash(larghezza: 744));
+      expect(tester.getSize(find.byType(BaLogo)), const Size(168, 168));
+      expect(tester.getSize(find.byType(DecoratedBox).first), const Size(200, BaSpazioTokens.xxs));
+      await tester.pump(const Duration(milliseconds: 1181));
+      await tester.pump(const Duration(milliseconds: 400));
     });
   });
 }
