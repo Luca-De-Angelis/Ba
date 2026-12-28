@@ -1324,7 +1324,7 @@ void main() {
 
     testWidgets('il caso che non entra (misura per il report): fascia e titolo su due righe a 360 × 640 sfora, senza scorrere', (tester) async {
       final r = await apri(tester, 360, 640, 2.0, fascia: true, nome: 'Libri a voce alta e vinili');
-      expect(r.palco.sfora, isTrue, reason: 'voce aperta (A168): servono circa 661 dp, non 640');
+      expect(r.palco.sfora, isTrue, reason: 'voce aperta (A169): servono circa 652 dp, non 640');
       expect(find.byType(Scrollable), findsNothing);
       expect(tester.takeException(), isNull);
     });
