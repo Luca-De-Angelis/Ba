@@ -31,6 +31,7 @@ import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/movimento_sipario.dart';
 import 'package:ba/design_system/punto_in_corso.dart';
 import 'package:ba/design_system/scheda_den.dart';
+import 'package:ba/design_system/splash.dart';
 import 'package:ba/design_system/glifo.dart';
 import 'package:ba/design_system/palco.dart';
 import 'package:ba/design_system/pillola.dart';
@@ -1282,7 +1283,9 @@ void main() {
       await apri(tester);
       expect(find.byType(BaBarraNavigazione), findsOneWidget);
       expect(find.byType(BaIcona), findsWidgets);
-      expect(find.byType(BaLogo), findsNWidgets(2));
+      expect(find.byType(BaLogo), findsNWidgets(3), reason: 'due loghi e quello della splash');
+      expect(find.byType(BaSplash), findsOneWidget);
+      expect(find.text('Ripeti la splash'), findsOneWidget);
       expect(find.byType(BaSchedaDen), findsNWidgets(7), reason: 'due schede, una riga di lato con due e la scheda a 1,0 · 1,5 · 2,0');
       for (final t in [BaTipoIcona.lucchettoAperto, BaTipoIcona.lucchettoChiuso, BaTipoIcona.chiacchiere, BaTipoIcona.musica, BaTipoIcona.libri, BaTipoIcona.cucina, BaTipoIcona.notte, BaTipoIcona.sport, BaTipoIcona.lavoro, BaTipoIcona.imparare]) {
         expect(find.byWidgetPredicate((w) => w is BaIcona && w.tipo == t), findsWidgets, reason: 'l\'icona $t in galleria');
@@ -1292,6 +1295,21 @@ void main() {
       expect(tester.getSize(find.byType(BaSchedaDen).at(2)).height, tester.getSize(find.byType(BaSchedaDen).at(3)).height, reason: 'la riga di lato: stessa altezza (D-067)');
       expect(find.byType(BaPuntoInCorso), findsNWidgets(2), reason: "uno nella scheda, uno da solo");
       expect(find.byType(BaArrivoAvviso), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('la splash si ripete su comando e a fine corsa lascia il posto a «Qui comincia il login» (052c)', (tester) async {
+      await apri(tester);
+      expect(find.text('Qui comincia il login'), findsNothing, reason: 'la splash è in corso');
+      await tester.pump(const Duration(milliseconds: 1181));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Qui comincia il login'), findsOneWidget);
+      await _tocca(tester, 'Ripeti la splash');
+      await tester.pump();
+      expect(find.text('Qui comincia il login'), findsNothing, reason: 'ricomincia');
+      await _tocca(tester, 'Riduci movimento');
+      await tester.pump();
+      expect(tester.widget<BaLogo>(find.byType(BaLogo).last).animazione, isNull, reason: 'con «Riduci movimento» il logo della splash è fermo');
       expect(tester.takeException(), isNull);
     });
 

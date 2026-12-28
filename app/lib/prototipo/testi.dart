@@ -72,6 +72,11 @@ abstract final class T {
 
   // La home di Sipario (050, 031 H1): testi del prototipo.
   static const String logoNome = 'BA';
+
+  // ------------------------------------------------------------- splash (052c)
+  static const String splashAvvio = 'Sto aprendo BA';
+  static const String splashMeta = 'A metà';
+  static const String splashPronto = 'Quasi pronto';
   static const String navNome = 'Principale';
   static const String navHome = 'Home';
   static const String navCerca = 'Cerca, non ancora disponibile';

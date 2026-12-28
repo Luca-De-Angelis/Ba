@@ -10,6 +10,7 @@ import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
 import 'package:ba/design_system/presenza.dart';
+import 'package:ba/prototipo/cornice.dart';
 
 import 'prototipo_aiuti.dart';
 
@@ -680,6 +681,23 @@ void main() {
   });
 
   group('focus e nome delle pagine', () {
+    testWidgets('il prototipo vero parte dalla splash e, a fine corsa, il login prende il focus (052c)', (tester) async {
+      final semantica = tester.ensureSemantics();
+      tester.view.physicalSize = const Size(1500, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const PrototipoApp());
+      await tester.pump();
+      expect(find.text('La tua email'), findsNothing, reason: 'all\'avvio c\'è la splash, non il login');
+      expect(find.bySemanticsLabel('BA'), findsWidgets);
+      await tester.pump(const Duration(milliseconds: 1181));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('La tua email'), findsOneWidget, reason: 'dopo circa 1,5 s c\'è il login');
+      expect(Focus.of(tester.element(find.text('La tua email'))).hasPrimaryFocus, isTrue, reason: 'il focus va al primo elemento del login');
+      expect(tester.takeException(), isNull);
+      semantica.dispose();
+    });
+
     testWidgets(
       'al cambio di pagina il titolo della pagina nuova prende il focus ed è un\'intestazione',
       (tester) async {
