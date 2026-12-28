@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BA 052 · Splash all’avvio · A Onda con pulsazione</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:wght@500..800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#0A0A09;color:#F2EEE9;font-family:'Instrument Sans',system-ui,sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace}
+header,section{padding:36px 56px}
+section{border-top:1px solid rgba(242,238,233,.12)}
+h1{margin:6px 0 0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-size:40px}
+h2{margin:0 0 12px;font-size:22px;font-weight:600}
+p,li{max-width:780px;line-height:1.6;color:#A09890;font-size:15px}
+b{font-weight:600;color:#F2EEE9}
+.k{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#FCD34D}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.btn{font:600 15px 'Instrument Sans',sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#FCD34D;color:#100F0E;cursor:pointer;box-shadow:0 6px 20px rgba(252,211,77,.28)}
+.btn.g{background:transparent;color:#F2EEE9;border:1px solid rgba(242,238,233,.28);box-shadow:none}
+label.sw{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:#C9C2BA;min-height:48px}
+label.sw input{width:22px;height:22px;accent-color:#FCD34D}
+.row{display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A837B;margin:0 0 10px}
+.fw{position:relative}
+.fr{position:absolute;left:0;top:0;transform-origin:0 0;background:#0D0C0B;border:1px solid rgba(242,238,233,.12);border-radius:28px;overflow:hidden}
+table{border-collapse:collapse;max-width:1000px;width:100%}
+td,th{border-bottom:1px solid rgba(242,238,233,.1);padding:9px 12px 9px 0;text-align:left;vertical-align:top;font-size:14px;line-height:1.5;color:#C9C2BA}
+th{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8A837B}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#F2EEE9}
+</style></head><body>
+<header><div class="k">BA · task 052 · splash all’avvio · passo A0 del 013 · scelta di Luca</div><h1>A · Onda con pulsazione</h1>
+<p>Solo il logo C22, un’onda di luce che gira una volta intorno ai raggi, una pulsazione che allarga e restringe il logo due volte, e una barra di avanzamento sottile. Compare solo all’avvio dall’icona, dura circa 1,5 s e mai oltre 3 s, poi passa al login 013 A1 senza toccarlo.</p>
+<p><a href="splash-a-onda-pulsazione.html" style="color:#FCD34D;font-weight:600">Apri la pagina animata a 375 e 744 dp</a> (con «riduci movimento», rallentatore e picco regolabile).</p></header>
+<section><h2>Tempi</h2><table><thead><tr><th>Che cosa</th><th>Valore</th></tr></thead><tbody>
+<tr><td>Durata tipica (prototipo simulato)</td><td>1500 ms: 1180 ms di avanzamento e 320 ms di uscita. L’onda e la pulsazione durano quanto la barra</td></tr>
+<tr><td>Minimo · massimo</td><td>600 ms (evita il lampo) · 3000 ms (oltre, passa comunque)</td></tr>
+<tr><td>Uscita</td><td>320 ms, sotto il limite di 400 ms: la splash svanisce in 180 ms, il login sale di 8 dp e compare in 320 ms</td></tr>
+<tr><td>Pulsazione</td><td>due volte da 590 ms, picco 106%, curvaAssestamento in salita e in discesa</td></tr>
+<tr><td>Barra, prototipo</td><td>non lineare e mai ferma, quattro tratti; in app segue l’avanzamento reale</td></tr>
+<tr><td>Quando non compare</td><td>apertura da un avviso o da un invito</td></tr></tbody></table></section>
+<section><h2>«Riduci movimento»</h2><p>Logo fermo con i raggi accesi, nessuna onda e nessuna pulsazione. La barra avanza a quattro scatti. Uscita immediata.</p></section>
+<section><h2>Per lo screen reader</h2><p>Nome <b>«BA»</b>, stato <b>«Sto aprendo BA»</b>, poi <b>«A metà»</b> e <b>«Quasi pronto»</b> (a 50% e a 90%, annunciati in modo cortese). Nessuna percentuale. Raggi e barra sono decorativi. All’uscita il focus va al primo elemento di A1.</p></section>
+<section><h2>Valori da proporre a parte (non applicati)</h2><p>Scala del picco della pulsazione (106%), durate tipica, massima e minima (1500 · 3000 · 600 ms), dimensioni di logo (128 dp, tablet 168) e barra (160 × 4 dp, tablet 200 × 4), curva della barra simulata (4 punti, solo prototipo) e il fondo #0D0C0B, che non è tra i primitivi di tokens.dart. Dettaglio in <code>changelog_052.md</code>.</p></section>
+</body></html>

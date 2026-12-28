@@ -7,6 +7,9 @@
 // La spunta non è un carattere («✓» dipenderebbe dal font, o da un font di
 // ripiego): è un piccolo disegno di due tratti, uguale su ogni piattaforma.
 //
+// **Icona facoltativa (053c):** un tema ha il suo segno accanto al nome, a `BaSpazioTokens.xl` (20 dp), dopo la spunta;
+// il nome per lo screen reader resta il testo.
+//
 // Per lo screen reader è un bottone `selected` quando è scelto. Il testo e
 // l'etichetta arrivano dal chiamante.
 //
@@ -18,6 +21,7 @@
 // Importa solo widgets.dart: nessuna eccezione.
 import 'package:flutter/widgets.dart';
 
+import 'icone.dart';
 import 'tokens.dart';
 import 'touchable.dart';
 
@@ -28,6 +32,7 @@ class BaChipScelta extends StatelessWidget {
     required this.scelto,
     required this.onTap,
     this.semanticsLabel,
+    this.icona,
   });
 
   final String testo;
@@ -38,6 +43,9 @@ class BaChipScelta extends StatelessWidget {
 
   /// Se manca: [testo].
   final String? semanticsLabel;
+
+  /// Il segno accanto al nome (l'icona di un tema), o niente.
+  final BaTipoIcona? icona;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +74,10 @@ class BaChipScelta extends StatelessWidget {
             children: [
               if (scelto) ...[
                 const _Spunta(),
+                const SizedBox(width: BaSpazioTokens.s),
+              ],
+              if (icona != null) ...[
+                BaIcona(tipo: icona!, lato: BaSpazioTokens.xl, colore: BaColorTokens.testoPrimo),
                 const SizedBox(width: BaSpazioTokens.s),
               ],
               Flexible(

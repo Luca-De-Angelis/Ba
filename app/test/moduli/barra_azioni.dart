@@ -40,6 +40,32 @@ Widget _barra(int n, {VoidCallback? onAltro, VoidCallback? onTap}) => BaBarraAzi
       semanticsLabelAltro: 'Altro',
     );
 
+/// La maschera (l'alfa di ogni pixel) di un'icona disegnata a [lato], sempre dello stesso colore: confronta le forme, non i colori.
+Future<List<int>> _maschera(WidgetTester tester, BaTipoIcona tipo, double lato) async {
+  final chiave = GlobalKey();
+  await tester.pumpWidget(Directionality(
+    textDirection: TextDirection.ltr,
+    child: Align(
+      alignment: Alignment.topLeft,
+      child: RepaintBoundary(key: chiave, child: BaIcona(tipo: tipo, lato: lato, colore: const Color(0xFFFFFFFF))),
+    ),
+  ));
+  return (await tester.runAsync(() async {
+    final r = chiave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final img = await r.toImage();
+    final dati = (await img.toByteData())!;
+    return [for (var i = 3; i < dati.lengthInBytes; i += 4) dati.getUint8(i)];
+  }))!;
+}
+
+int _diversi(List<int> a, List<int> b) {
+  var n = 0;
+  for (var i = 0; i < a.length; i++) {
+    if ((a[i] - b[i]).abs() > 64) n++;
+  }
+  return n;
+}
+
 void main() {
   group('i tre posti e «Altro»', () {
     for (final n in [1, 2, 3]) {
@@ -621,6 +647,40 @@ void main() {
       });
     }
 
+    // A160, D-069: le icone delle informazioni crescono a gradini con il testo (20 · 24 da 1,3 · 28 da 1,8).
+    for (final (testo, lato) in [(1.0, 20.0), (1.5, 24.0), (2.0, 28.0)]) {
+      testWidgets('a testo $testo le icone delle informazioni (lucchetto, segnaposto, persone, tema) sono $lato dp, sulla stessa linea di centro (053c)', (tester) async {
+        tester.view.physicalSize = const Size(360, 3000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_app(
+          const BaSchedaDen(
+            nome: 'Cena',
+            semanticsLabel: 'Cena',
+            tinta: 0,
+            tinte: [0],
+            sagome: [0],
+            larghezza: 360,
+            informazioni: [
+              BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
+              BaInfoScheda(icona: BaTipoIcona.persone, nome: '5 sul palco', parola: '5'),
+              BaInfoScheda(icona: BaTipoIcona.cucina, nome: 'Cucina'),
+            ],
+          ),
+          testo: testo,
+        ));
+        final icone = find.byType(BaIcona);
+        expect(icone, findsNWidgets(3));
+        for (var i = 0; i < 3; i++) {
+          expect(tester.getSize(icone.at(i)), Size(lato, lato), reason: 'icona $i a testo $testo');
+        }
+        final c0 = tester.getCenter(icone.at(0)).dy;
+        expect(tester.getCenter(icone.at(1)).dy, closeTo(c0, 0.5), reason: 'persone sulla linea del lucchetto');
+        expect(tester.getCenter(icone.at(2)).dy, closeTo(c0, 0.5), reason: 'tema sulla linea del lucchetto');
+        expect(tester.takeException(), isNull, reason: 'nessun overflow a testo $testo');
+      });
+    }
+
     testWidgets('il lucchetto non ha la parola, il numero sì; il nome accessibile resta', (tester) async {
       await tester.pumpWidget(_app(const BaSchedaDen(nome: 'Cucina', semanticsLabel: 'Cucina', tinta: 0, tinte: [0], sagome: [0], informazioni: informazioni, larghezza: 280)));
       expect(find.text('Aperto'), findsNothing);
@@ -630,34 +690,34 @@ void main() {
     });
 
     testWidgets('il lucchetto aperto e il chiuso si distinguono per forma, senza il colore', (tester) async {
-      Future<List<int>> alfa(BaTipoIcona tipo) async {
-        final chiave = GlobalKey();
-        await tester.pumpWidget(Directionality(
-          textDirection: TextDirection.ltr,
-          child: Align(
-            alignment: Alignment.topLeft,
-            child: RepaintBoundary(key: chiave, child: BaIcona(tipo: tipo, lato: BaSpazioTokens.xl, colore: const Color(0xFFFFFFFF))),
-          ),
-        ));
-        return (await tester.runAsync(() async {
-          final r = chiave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-          final img = await r.toImage();
-          final dati = (await img.toByteData())!;
-          return [for (var i = 3; i < dati.lengthInBytes; i += 4) dati.getUint8(i)];
-        }))!;
-      }
-
-      final aperto = await alfa(BaTipoIcona.lucchettoAperto);
-      final chiuso = await alfa(BaTipoIcona.lucchettoChiuso);
+      final aperto = await _maschera(tester, BaTipoIcona.lucchettoAperto, BaSpazioTokens.xl);
+      final chiuso = await _maschera(tester, BaTipoIcona.lucchettoChiuso, BaSpazioTokens.xl);
       expect(aperto.length, chiuso.length);
-      var diversi = 0;
-      for (var i = 0; i < aperto.length; i++) {
-        if ((aperto[i] - chiuso[i]).abs() > 64) diversi++;
-      }
-      final accesi = aperto.where((a) => a > 64).length;
+      final diversi = _diversi(aperto, chiuso);
       // ignore: avoid_print
-      print('MISURA lucchetti a 20 dp: $diversi pixel diversi su ~$accesi accesi');
-      expect(diversi, greaterThanOrEqualTo(4), reason: 'lo stesso colore, la stessa taglia: la forma sola li distingue');
+      print('MISURA lucchetti a 20 dp: $diversi pixel diversi su ~${aperto.where((a) => a > 64).length} accesi');
+      expect(diversi, greaterThanOrEqualTo(8), reason: 'lo stesso colore, la stessa taglia: la forma sola li distingue. La soglia è bassa (misurati 10 pixel, il 051 ne faceva 6) perché Luca ha scelto l\'aperto classico, con l\'arco attaccato al corpo, al posto dell\'arco staccato (46 pixel): scelta sua, riaperta in A158, da verificare con persone vere');
+    });
+
+    testWidgets('le otto icone dei temi si vedono a 20 dp e si distinguono tra loro per forma (053c)', (tester) async {
+      const temi = [
+        BaTipoIcona.chiacchiere, BaTipoIcona.musica, BaTipoIcona.libri, BaTipoIcona.cucina,
+        BaTipoIcona.notte, BaTipoIcona.sport, BaTipoIcona.lavoro, BaTipoIcona.imparare,
+      ];
+      final maschere = [for (final t in temi) await _maschera(tester, t, BaSpazioTokens.xl)];
+      for (var i = 0; i < temi.length; i++) {
+        expect(maschere[i].where((a) => a > 64).length, greaterThan(30), reason: '${temi[i].name} si vede a 20 dp');
+      }
+      var minimo = 1 << 30;
+      for (var i = 0; i < temi.length; i++) {
+        for (var j = i + 1; j < temi.length; j++) {
+          final d = _diversi(maschere[i], maschere[j]);
+          if (d < minimo) minimo = d;
+          expect(d, greaterThanOrEqualTo(60), reason: '${temi[i].name} e ${temi[j].name}: forme diverse a 20 dp');
+        }
+      }
+      // ignore: avoid_print
+      print('MISURA temi a 20 dp: coppia più simile $minimo pixel diversi');
     });
   });
 }

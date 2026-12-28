@@ -31,6 +31,7 @@ import '../design_system/punto_aggancio.dart';
 import '../design_system/riga_impostazione.dart';
 import '../design_system/tokens.dart';
 import 'barra_nav.dart';
+import 'icone_temi.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
 import 'testi.dart';
@@ -170,7 +171,7 @@ class PaginaElenco extends StatelessWidget {
     final chi = d.suInvito ? T.infoSuInvito : '${T.infoAperto}: entra chiunque';
     return BaSchedaDen(
       nome: d.nome,
-      semanticsLabel: T.schedaEtichetta(d.nome, chi, n),
+      semanticsLabel: T.schedaEtichetta(d.nome, chi, n, tema: d.tema),
       tinta: d.palco.isEmpty ? 0 : d.palco.first.tinta,
       tinte: d.palco.isEmpty ? const [0] : [for (final p in d.palco) p.tinta],
       sagome: [for (final p in d.palco) p.sagoma],
@@ -181,6 +182,8 @@ class PaginaElenco extends StatelessWidget {
         BaInfoScheda(icona: d.suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: chi),
         if (posizione != null) BaInfoScheda(icona: BaTipoIcona.segnaposto, nome: posizione == 'vicino a te' ? T.infoVicino : T.infoZona, parola: posizione == 'vicino a te' ? T.infoVicino : T.infoZona),
         if (n > 0) BaInfoScheda(icona: BaTipoIcona.persone, nome: T.infoSulPalco(n), parola: '$n'),
+        // Il tema: solo l'icona, il nome accessibile è il nome del tema (053c, D-069).
+        if (iconaDelTema(d.tema) case final icona?) BaInfoScheda(icona: icona, nome: d.tema!),
       ],
       frase: n == 0 ? d.frase : null,
       motivo: motivo,
@@ -308,7 +311,7 @@ class _Filtri extends StatelessWidget {
         child: Row(
           children: [
             for (final n in nomi) ...[
-              BaChipScelta(testo: n, scelto: stato.filtroHome == n, onTap: () => stato.scegliFiltroHome(n)),
+              BaChipScelta(testo: n, icona: iconaDelTema(n), scelto: stato.filtroHome == n, onTap: () => stato.scegliFiltroHome(n)),
               const SizedBox(width: BaSpazioTokens.s),
             ],
           ],

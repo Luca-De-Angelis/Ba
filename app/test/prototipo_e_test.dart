@@ -200,7 +200,7 @@ void main() {
       final vicini = stato.denVisibili.where((d) => d.vicino).length;
       expect(vicini, greaterThan(0), reason: 'passo: ci sono DEN vicini');
       expect(_posizione('Vicino'), findsNWidgets(vicini), reason: 'passo: il marcatore');
-      expect(find.bySemanticsLabel('Cucina di notte. Aperto: entra chiunque. 5 sul palco.'), findsOneWidget, reason: 'passo: la scheda intera');
+      expect(find.bySemanticsLabel('Cucina di notte. Aperto: entra chiunque. 5 sul palco. Cucina.'), findsOneWidget, reason: 'passo: la scheda intera, con il tema');
       expect(find.textContaining(RegExp(r'\d\s?(km|m)\b')), findsNothing, reason: 'passo: mai una distanza');
       expect(pillolaDi(tester, T.simHomeChiede).onTap, isNull, reason: 'passo: già data');
       expect(_testo('posizione ancora non chiesta'), findsOneWidget, reason: 'passo: la ragione');

@@ -8,6 +8,7 @@
 // sbagliato, scaduto, nuovo invio con attesa).
 import 'package:flutter/widgets.dart';
 
+import '../design_system/icone.dart';
 import '../design_system/banda_posto.dart';
 import '../design_system/campo_codice.dart';
 import '../design_system/campo_testo.dart';
@@ -25,7 +26,9 @@ const double _tablet = 744;
 const double _testoNormale = 1.0;
 const double _testoGrande = BaScalaTokens.maxTesto;
 
-const List<String> _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Viaggi', 'Cinema', 'Notte'];
+// «Cinema» non è tra gli otto temi di Design (053): resta senza icona, da decidere (`aperte.md`).
+const List<String> _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Cinema', 'Notte'];
+const List<BaTipoIcona?> _iconeTemi = [BaTipoIcona.cucina, BaTipoIcona.musica, BaTipoIcona.sport, BaTipoIcona.libri, BaTipoIcona.lavoro, null, BaTipoIcona.notte];
 
 class GalleriaAccesso extends StatefulWidget {
   const GalleriaAccesso({super.key});
@@ -258,7 +261,7 @@ class _GalleriaAccessoState extends State<GalleriaAccesso> {
           runSpacing: BaCreazioneTokens.chipGap,
           children: [
             for (var i = 0; i < _temi.length; i++)
-              BaChipScelta(testo: _temi[i], scelto: i == _tema, onTap: () => setState(() => _tema = i)),
+              BaChipScelta(testo: _temi[i], icona: _iconeTemi[i], scelto: i == _tema, onTap: () => setState(() => _tema = i)),
           ],
         ),
         const SizedBox(height: BaSpazioTokens.xxl),

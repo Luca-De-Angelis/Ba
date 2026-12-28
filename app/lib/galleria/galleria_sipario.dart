@@ -79,7 +79,7 @@ class _GalleriaSiparioState extends State<GalleriaSipario> {
                     attiva: _attiva,
                   ),
                   const SizedBox(height: BaSpazioTokens.xxl),
-                  galleriaTitolo('BaIcona'),
+                  galleriaTitolo('BaIcona · barra, lucchetti A (aperto e chiuso) e gli otto temi'),
                   Wrap(
                     spacing: BaSpazioTokens.l,
                     runSpacing: BaSpazioTokens.l,
@@ -113,6 +113,7 @@ class _GalleriaSiparioState extends State<GalleriaSipario> {
                       BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
                       BaInfoScheda(icona: BaTipoIcona.segnaposto, nome: 'Vicino', parola: 'Vicino'),
                       BaInfoScheda(icona: BaTipoIcona.persone, nome: '5 sul palco', parola: '5'),
+                      BaInfoScheda(icona: BaTipoIcona.cucina, nome: 'Cucina'),
                     ],
                     onTap: () {},
                   ),
@@ -147,8 +148,9 @@ class _GalleriaSiparioState extends State<GalleriaSipario> {
                             informazioni: const [
                               BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
                               BaInfoScheda(icona: BaTipoIcona.persone, nome: '8 sul palco', parola: '8'),
+                              BaInfoScheda(icona: BaTipoIcona.cucina, nome: 'Cucina'),
                             ],
-                            motivo: 'Perché: tema Cucina',
+                            motivo: 'Perché: in italiano',
                             onTap: () {},
                           ),
                           BaSchedaDen(
@@ -165,6 +167,30 @@ class _GalleriaSiparioState extends State<GalleriaSipario> {
                       ),
                     ),
                   ),
+                  const SizedBox(height: BaSpazioTokens.xxl),
+                  galleriaTitolo('Le icone delle informazioni crescono con il testo: 1,0 · 1,5 · 2,0 (20 · 24 · 28 dp)'),
+                  for (final scala in const [1.0, 1.5, 2.0]) ...[
+                    MediaQuery(
+                      data: media.copyWith(textScaler: TextScaler.linear(scala)),
+                      child: BaSchedaDen(
+                        nome: 'Cucina di notte',
+                        semanticsLabel: 'Cucina di notte, aperto, 5 sul palco, Cucina, testo $scala',
+                        tinta: 2,
+                        tinte: const [2, 5, 7],
+                        sagome: const [0, 1, 2],
+                        intensita: 0.4,
+                        larghezza: 320,
+                        informazioni: const [
+                          BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
+                          BaInfoScheda(icona: BaTipoIcona.segnaposto, nome: 'Vicino', parola: 'Vicino'),
+                          BaInfoScheda(icona: BaTipoIcona.persone, nome: '5 sul palco', parola: '5'),
+                          BaInfoScheda(icona: BaTipoIcona.cucina, nome: 'Cucina'),
+                        ],
+                        onTap: () {},
+                      ),
+                    ),
+                    const SizedBox(height: BaSpazioTokens.l),
+                  ],
                   const SizedBox(height: BaSpazioTokens.xxl),
                   galleriaTitolo('BaPuntoInCorso'),
                   const BaPuntoInCorso(testo: 'in corso'),

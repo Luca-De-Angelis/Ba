@@ -1149,9 +1149,9 @@ class StatoProto extends ChangeNotifier {
   /// Un DEN è proposto se ha un tema o una lingua scelti (mai per le persone: nessuna classifica).
   bool proposto(Den d) => (d.tema != null && temi.contains(d.tema)) || (d.lingua != null && lingue.contains(d.lingua));
 
-  /// Il motivo in una frase: il tema, altrimenti la lingua. Nessun participio, nessun conteggio.
+  /// Il motivo in una frase: la lingua. Il tema non ha più la frase «Perché: tema …»: lo dice l'icona del tema nella
+  /// riga delle informazioni della scheda (053c, D-069). Nessun participio, nessun conteggio.
   String? motivoDi(Den d) {
-    if (d.tema != null && temi.contains(d.tema)) return 'Perché: tema ${d.tema}';
     if (d.lingua != null && lingue.contains(d.lingua)) return 'Perché: in ${d.lingua}';
     return null;
   }

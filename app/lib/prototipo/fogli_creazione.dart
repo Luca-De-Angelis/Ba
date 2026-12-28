@@ -19,6 +19,7 @@ import '../design_system/riga_valore.dart';
 import '../design_system/scelta_den.dart';
 import 'fogli_partecipante.dart';
 import 'ganci.dart';
+import 'icone_temi.dart';
 import 'persone.dart';
 import 'stato.dart';
 import 'testi.dart';
@@ -169,6 +170,7 @@ class _CreaDenState extends State<_CreaDen> {
             maxRighe: 6,
             temaEtichetta: T.creaTema,
             temi: T.temi,
+            iconeTemi: [for (final t in T.temi) iconaDelTema(t)],
             temaScelto: _tema,
             onTema: (i) => setState(() => _tema = i),
             linguaEtichetta: T.creaLingua,
