@@ -23,6 +23,7 @@ import '../design_system/palco.dart';
 import '../design_system/pillola.dart';
 import '../design_system/pubblico.dart';
 import '../design_system/riga_stato.dart';
+import '../design_system/scheda_den.dart';
 import '../design_system/scheda_persona.dart';
 import '../design_system/tokens.dart';
 import 'fogli_coda.dart';
@@ -343,6 +344,12 @@ class _PaginaStanzaState extends State<PaginaStanza> {
     final sulPalco = stato.ruolo == Ruolo.sulPalco;
     final inCoda = stato.ruolo == Ruolo.inCoda;
     final persa = stato.lineaPersa;
+    // Da testo 1,3 la stanza è compatta (054c, D-068): la riga di stato e «N in ascolto» si fondono nella riga delle
+    // informazioni (lucchetto · persone · cuffie), il marcatore e le frasi fisse non si vedono ma restano nel nome per lo
+    // screen reader, il microfono sta nel testo del pulsante. Sotto 1,3 è com'era.
+    final compatta = stanzaCompatta(context);
+    final suInvito = den.suInvito;
+    final miePerLettura = inCoda ? T.codeStato : stato.ruolo == Ruolo.inAttesa ? T.attesaStato : (!sulPalco ? T.seiInAscolto : (stato.micAcceso ? T.tuMicAcceso : T.tuMicSpento));
 
     final azioni = _azioni(context, stato);
     final persone = [
@@ -389,6 +396,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                   nome: den.nome,
                   marcatore: den.suInvito ? 'su invito' : 'entra chiunque',
                   grande: true,
+                  marcatoreVisibile: !compatta,
                   inCorso: n > 0 && !persa ? T.inCorso : null,
                   stato: persa
                       ? BaStatoIntestazione.disconnessa
@@ -401,12 +409,26 @@ class _PaginaStanzaState extends State<PaginaStanza> {
             padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, 0),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: BaRigaStato(
-                fatti: T.suIlPalco(n),
-                iconaFatti: BaTipoIcona.persone,
-                iconaMie: sulPalco ? (stato.micAcceso ? BaTipoIcona.microfono : BaTipoIcona.microfonoBarrato) : BaTipoIcona.cuffie,
-                mie: inCoda ? T.codeStato : stato.ruolo == Ruolo.inAttesa ? T.attesaStato : (!sulPalco ? T.seiInAscolto : (stato.micAcceso ? T.tuMicAcceso : T.tuMicSpento)),
-              ),
+              child: compatta
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        BaRigaInformazioni(informazioni: [
+                          BaInfoScheda(icona: suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: suInvito ? T.infoSuInvito : '${T.infoAperto}: entra chiunque'),
+                          BaInfoScheda(icona: BaTipoIcona.persone, nome: T.suIlPalco(n), parola: '$n'),
+                          if (den.inAscolto > 0) BaInfoScheda(icona: BaTipoIcona.cuffie, nome: T.inAscolto(den.inAscolto), parola: '${den.inAscolto}'),
+                        ]),
+                        // Lo stato mio (microfono, coda, ascolto) non si vede qui: lo legge lo screen reader.
+                        Semantics(container: true, label: miePerLettura, child: const SizedBox.shrink()),
+                      ],
+                    )
+                  : BaRigaStato(
+                      fatti: T.suIlPalco(n),
+                      iconaFatti: BaTipoIcona.persone,
+                      iconaMie: sulPalco ? (stato.micAcceso ? BaTipoIcona.microfono : BaTipoIcona.microfonoBarrato) : BaTipoIcona.cuffie,
+                      mie: miePerLettura,
+                    ),
             ),
           ),
           if (stato.invitoDen == den.id && stato.invitoDa != null)
@@ -454,12 +476,14 @@ class _PaginaStanzaState extends State<PaginaStanza> {
               ),
             ),
           ),
-          BaPubblico(
-            conteggio: den.inAscolto,
-            testo: T.inAscolto(den.inAscolto),
-            tinte: const [0, 1, 2],
-            sagome: const [0, 1, 2],
-          ),
+          // Compatta: «N in ascolto» sta nella riga delle informazioni (cuffie con il numero), le tre bolle cedono.
+          if (!compatta)
+            BaPubblico(
+              conteggio: den.inAscolto,
+              testo: T.inAscolto(den.inAscolto),
+              tinte: const [0, 1, 2],
+              sagome: const [0, 1, 2],
+            ),
           if (stato.inGruppo)
             Padding(
               padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, 0),
@@ -468,6 +492,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                 tinte: const [3, 4, 5],
                 sagome: const [1, 2, 3],
                 frase: T.fasciaAttesa,
+                fraseBreve: compatta ? T.fasciaAttesaBreve : null,
                 // Solo per chi ha la capacità: senza, la riga non c'è e non lascia traccia.
                 lasciaTesto: stato.capacitaAspettare ? T.lasciaIlGruppo : null,
                 onLascia: stato.capacitaAspettare ? stato.lasciaIlGruppo : null,
@@ -479,10 +504,12 @@ class _PaginaStanzaState extends State<PaginaStanza> {
               child: banda,
             )
           else if (!sulPalco)
-            Padding(
-              padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, 0),
-              child: const Frase(T.saliraiMicSpento, piccola: true),
-            ),
+            compatta
+                ? Semantics(container: true, label: T.saliraiMicSpento, child: const SizedBox.shrink())
+                : Padding(
+                    padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, 0),
+                    child: const Frase(T.saliraiMicSpento, piccola: true),
+                  ),
           Padding(
             padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, BaSpazioTokens.l),
             // La barra cambia con la salita o la discesa: dissolvenza `scheda` (180 ms), senza spostamenti (051c).

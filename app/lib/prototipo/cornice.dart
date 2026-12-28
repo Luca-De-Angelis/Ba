@@ -38,18 +38,30 @@ const double _altezzaTablet = 1133;
 // A testo 2,0 la stanza con una nota lunga (il posto offerto, la linea persa) non entra in 896: un
 // telefono molto alto. Un telefono vero scorrerebbe; la cornice, qui, cresce.
 const double _altezzaTelefonoTestoGrande = 1200;
+// Il telefono più basso che si supporta (054c, D-068): 360 × 640. Solo uno strumento del prototipo, non un valore del
+// design system: la cornice, qui, non cresce e si vede se la stanza regge (il palco non scorre mai).
+const double _altezzaTelefonoBasso = 640;
 const double _larghezzaPannello = 320;
 // Il testo intermedio dello strumento, per provare la barra (task 036): fra 1,0 e 2,0 la barra del palco
 // in italiano è ancora in riga (si ripiega da circa 1,55). È un valore dello strumento, non del design.
 const double _testoIntermedio = 1.4;
 
-double _altezza(Strumento s) =>
-    s.larghezza == _tablet ? _altezzaTablet : (s.testo > 1.0 ? _altezzaTelefonoTestoGrande : _altezzaTelefono);
+double _altezza(Strumento s) => s.larghezza == _tablet
+    ? _altezzaTablet
+    : (s.telefonoBasso ? _altezzaTelefonoBasso : (s.testo > 1.0 ? _altezzaTelefonoTestoGrande : _altezzaTelefono));
 
 /// Le impostazioni dello **strumento**: non sono prodotto e non fanno parte dello
 /// stato finto.
 class Strumento extends ChangeNotifier {
   double testo = 1.0;
+
+  /// La cornice a 360 × 640 invece che alta (054c): il caso peggiore del palco a testo grande.
+  bool telefonoBasso = false;
+
+  void cambiaAltezza() {
+    telefonoBasso = !telefonoBasso;
+    notifyListeners();
+  }
   bool riduciMovimento = false;
   double larghezza = _telefono;
 
@@ -280,6 +292,7 @@ class _Pannello extends StatelessWidget {
               acceso: strumento.testo != 1.0,
               onTap: strumento.cambiaTesto,
             ),
+            _Comando(testo: T.strumentoTelefonoBasso, acceso: strumento.telefonoBasso, onTap: strumento.cambiaAltezza),
             _Comando(testo: T.strumentoRiduci, acceso: strumento.riduciMovimento, onTap: strumento.cambiaMovimento),
             _Comando(testo: T.strumentoTorna, acceso: false, onTap: tornaAllInizio),
           ],
