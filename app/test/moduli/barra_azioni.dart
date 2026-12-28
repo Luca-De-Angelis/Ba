@@ -662,7 +662,7 @@ void main() {
       final diversi = _diversi(aperto, chiuso);
       // ignore: avoid_print
       print('MISURA lucchetti a 20 dp: $diversi pixel diversi su ~${aperto.where((a) => a > 64).length} accesi');
-      expect(diversi, greaterThanOrEqualTo(4), reason: 'lo stesso colore, la stessa taglia: la forma sola li distingue');
+      expect(diversi, greaterThanOrEqualTo(30), reason: 'lo stesso colore, la stessa taglia: la forma sola li distingue (053c, lucchetto A)');
     });
 
     testWidgets('le otto icone dei temi si vedono a 20 dp e si distinguono tra loro per forma (053c)', (tester) async {

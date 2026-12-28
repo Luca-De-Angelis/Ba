@@ -4,9 +4,9 @@
 // `design/handoff/053/icone/` (nel disegno il tratto è 2,25; nel codice vince `_tratto` = 2).
 //
 // **Asset grafici, non token** (come BaLogo): la geometria è disegnata su una griglia di 24 × 24 e scala con il
-// lato. Il colore lo dà chi chiama (di norma il testo); il segno **non porta mai da solo uno stato**: sulle
-// schede c'è sempre la parola accanto («Aperto», «Vicino», «N sul palco»), nella barra il nome per lo screen
-// reader (050, §14). Solo widgets.dart.
+// lato. Il colore lo dà chi chiama (di norma il testo). Il segno **porta lo stato da solo solo dove D-067 lo
+// permette** (lucchetto e persone sulle schede DEN, con il nome per lo screen reader); altrove c'è la parola
+// accanto («Vicino»), e nella barra il nome per lo screen reader (050, §14). Solo widgets.dart.
 import 'package:flutter/widgets.dart';
 
 enum BaTipoIcona {
@@ -80,21 +80,22 @@ class _IconaPainter extends CustomPainter {
           ..moveTo(4.5, 21)
           ..quadraticBezierTo(4.5, 14, 12, 14)
           ..quadraticBezierTo(19.5, 14, 19.5, 21);
+      // Lucchetto A (053c, D-069): corpo a tratto 14 × 8; l'aperto ha l'arco **staccato sopra** il corpo, il chiuso ha
+      // l'arco che vi entra. A 20 dp differiscono di una quarantina di pixel (il lucchetto del 051 di sei).
       case BaTipoIcona.lucchettoAperto:
         p
-          ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 11, 14, 10), const Radius.circular(2)))
-          ..moveTo(8, 11)
-          ..lineTo(8, 7.5)
-          ..quadraticBezierTo(8, 4, 11.5, 4)
-          ..quadraticBezierTo(15, 4, 15.5, 6.5);
+          ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 13, 14, 8), const Radius.circular(2)))
+          ..moveTo(8, 8)
+          ..lineTo(8, 6)
+          ..arcToPoint(const Offset(16, 6), radius: const Radius.circular(4), clockwise: true)
+          ..lineTo(16, 8);
       case BaTipoIcona.lucchettoChiuso:
         p
-          ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 11, 14, 10), const Radius.circular(2)))
-          ..moveTo(8, 11)
-          ..lineTo(8, 7.5)
-          ..quadraticBezierTo(8, 4, 12, 4)
-          ..quadraticBezierTo(16, 4, 16, 7.5)
-          ..lineTo(16, 11);
+          ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 13, 14, 8), const Radius.circular(2)))
+          ..moveTo(8, 13)
+          ..lineTo(8, 9)
+          ..arcToPoint(const Offset(16, 9), radius: const Radius.circular(4), clockwise: true)
+          ..lineTo(16, 13);
       case BaTipoIcona.segnaposto:
         p
           ..moveTo(12, 21)
