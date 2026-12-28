@@ -9,6 +9,9 @@
 //     persone il numero; lo stato lo porta la forma, e il nome per lo screen reader dice il resto («Aperto: entra
 //     chiunque», «3 sul palco»). Le altre informazioni (per esempio «Vicino») tengono la parola. Se non entrano in
 //     una riga vanno a capo.
+//   • **le icone crescono con il testo, a gradini** (053c, A160, D-069): 20 dp sotto la scala 1,3, 24 da 1,3, 28 da 1,8,
+//     per il lucchetto, le persone, il tema e il segnaposto; il centro resta sulla linea del testo (051c). Le soglie
+//     sono **provvisorie** e locali (non sono token), come quelle di `BaMovimentoSipario`.
 //   • le schede di una riga che scorre di lato **hanno la stessa altezza** (quella della più alta): le tiene uguali
 //     chi le dispone, con `IntrinsicHeight`; la scheda riempie l'altezza che riceve e a testo grande cresce.
 //
@@ -33,6 +36,20 @@ class BaInfoScheda {
 
   /// Il testo accanto all'icona, o niente.
   final String? parola;
+}
+
+/// Le soglie provvisorie (D-069) della scala del testo oltre le quali le icone delle informazioni passano a 24 e a 28 dp.
+const double _soglia24 = 1.3;
+const double _soglia28 = 1.8;
+
+/// Il lato delle icone delle informazioni secondo la scala del testo: 20 · 24 · 28.
+/// 28 dp è `BaPresenzaTokens.glifo` (= sp7 di `tokens.dart`): `BaSpazioTokens` non ha ancora un nome per quel passo e
+/// i token non si toccano in questo task (un alias in `BaSpazioTokens` è rimandato, `aperte.md`).
+double latoIconaInfo(BuildContext context) {
+  final scala = BaScalaTokens.testo(context);
+  if (scala >= _soglia28) return BaPresenzaTokens.glifo;
+  if (scala >= _soglia24) return BaSpazioTokens.xxl;
+  return BaSpazioTokens.xl;
 }
 
 class BaSchedaDen extends StatelessWidget {
@@ -166,7 +183,7 @@ class _Info extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          BaIcona(tipo: info.icona, lato: BaSpazioTokens.xl, colore: BaColorTokens.testoSecondo),
+          BaIcona(tipo: info.icona, lato: latoIconaInfo(context), colore: BaColorTokens.testoSecondo),
           if (parola != null) ...[
             const SizedBox(width: BaSpazioTokens.xs),
             Flexible(child: Text(parola, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo))),

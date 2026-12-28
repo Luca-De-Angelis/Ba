@@ -647,6 +647,40 @@ void main() {
       });
     }
 
+    // A160, D-069: le icone delle informazioni crescono a gradini con il testo (20 · 24 da 1,3 · 28 da 1,8).
+    for (final (testo, lato) in [(1.0, 20.0), (1.5, 24.0), (2.0, 28.0)]) {
+      testWidgets('a testo $testo le icone delle informazioni (lucchetto, segnaposto, persone, tema) sono $lato dp, sulla stessa linea di centro (053c)', (tester) async {
+        tester.view.physicalSize = const Size(360, 3000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_app(
+          const BaSchedaDen(
+            nome: 'Cena',
+            semanticsLabel: 'Cena',
+            tinta: 0,
+            tinte: [0],
+            sagome: [0],
+            larghezza: 360,
+            informazioni: [
+              BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
+              BaInfoScheda(icona: BaTipoIcona.persone, nome: '5 sul palco', parola: '5'),
+              BaInfoScheda(icona: BaTipoIcona.cucina, nome: 'Cucina'),
+            ],
+          ),
+          testo: testo,
+        ));
+        final icone = find.byType(BaIcona);
+        expect(icone, findsNWidgets(3));
+        for (var i = 0; i < 3; i++) {
+          expect(tester.getSize(icone.at(i)), Size(lato, lato), reason: 'icona $i a testo $testo');
+        }
+        final c0 = tester.getCenter(icone.at(0)).dy;
+        expect(tester.getCenter(icone.at(1)).dy, closeTo(c0, 0.5), reason: 'persone sulla linea del lucchetto');
+        expect(tester.getCenter(icone.at(2)).dy, closeTo(c0, 0.5), reason: 'tema sulla linea del lucchetto');
+        expect(tester.takeException(), isNull, reason: 'nessun overflow a testo $testo');
+      });
+    }
+
     testWidgets('il lucchetto non ha la parola, il numero sì; il nome accessibile resta', (tester) async {
       await tester.pumpWidget(_app(const BaSchedaDen(nome: 'Cucina', semanticsLabel: 'Cucina', tinta: 0, tinte: [0], sagome: [0], informazioni: informazioni, larghezza: 280)));
       expect(find.text('Aperto'), findsNothing);

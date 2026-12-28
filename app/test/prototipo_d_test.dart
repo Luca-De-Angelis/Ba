@@ -75,7 +75,7 @@ void main() {
     await passo('temi e lingua di esempio dal pannello: i DEN passano in «Proposti per te» con il motivo, e non stanno in due liste', () async {
       await tocca(tester, T.simTemiEsempio);
       expect(find.text(T.nessunaProposta), findsNothing, reason: 'passo: le proposte compaiono');
-      expect(find.text('Perché: tema Cucina'), findsNWidgets(2), reason: 'passo: il motivo è il tema (Cucina di notte e, per un partecipante, Cena senza fretta)');
+      expect(find.text('Perché: tema Cucina'), findsNothing, reason: 'passo: il tema non ha più la frase, lo dice l\'icona del tema (053c)');
       expect(find.text('Perché: in italiano'), findsWidgets, reason: 'passo: il motivo è la lingua');
       final righe = schedeDen(tester);
       expect(righe.where((r) => r.motivo != null), hasLength(stato.denProposti.length), reason: 'passo: una riga con motivo per proposta');
@@ -366,7 +366,8 @@ void main() {
       expect(s.denAperti.length, s.denVisibili.length, reason: 'di partenza tutto è «Aperti ora»');
       s.scegliTema('Cucina');
       s.scegliLingua('italiano');
-      expect(s.motivoDi(s.denPerId('cucina')!), 'Perché: tema Cucina', reason: 'il tema vince');
+      expect(s.proposto(s.denPerId('cucina')!), isTrue, reason: 'il tema Cucina propone il DEN');
+      expect(s.motivoDi(s.denPerId('cucina')!), isNot(contains('tema')), reason: 'il tema non ha più la frase «Perché: tema …» (053c): lo dice l\'icona');
       expect(s.motivoDi(s.denPerId('fra')!), 'Perché: in italiano');
       expect(s.motivoDi(s.denPerId('radio')!), isNull, reason: 'in tedesco, altro tema');
       expect({...s.denProposti.map((d) => d.id)}.intersection({...s.denAperti.map((d) => d.id)}), isEmpty);
@@ -430,7 +431,7 @@ void main() {
 
     nessunNome('elenco di partenza');
     await tocca(tester, T.simTemiEsempio);
-    expect(find.text('Perché: tema Cucina'), findsWidgets, reason: 'le proposte ci sono');
+    expect(find.bySemanticsLabel(RegExp(r'Cucina\.$')), findsWidgets, reason: 'le proposte ci sono, e il tema è nel nome della scheda');
     nessunNome('con «Proposti per te»');
 
     stato.impostaRichiamo(true);

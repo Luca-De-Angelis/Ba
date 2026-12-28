@@ -95,7 +95,8 @@ abstract final class T {
   static const String seguiVuoto = 'Nessuno di chi segui è sul palco adesso. Quando sale qualcuno, lo trovi qui.';
   static const String seguiSulPalco = 'sul palco adesso';
   static const String nessunDenFiltro = 'Nessun DEN con questo filtro, per ora.';
-  static String schedaEtichetta(String nome, String chi, int n) => '$nome. $chi. ${infoSulPalco(n)}.';
+  static String schedaEtichetta(String nome, String chi, int n, {String? tema}) =>
+      '$nome. $chi. ${infoSulPalco(n)}.${tema == null ? '' : ' $tema.'}';
   static const String impostazioniRiga = 'Impostazioni';
 
   // ------------------------------------------------------------- stanza (002)
