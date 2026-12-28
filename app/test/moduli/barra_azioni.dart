@@ -584,6 +584,43 @@ void main() {
       });
     }
 
+    for (final testo in [1.0, 2.0]) {
+      testWidgets('a testo $testo le icone delle informazioni stanno sulla stessa linea di centro, anche su due righe (051c)', (tester) async {
+        tester.view.physicalSize = const Size(360, 3000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_app(
+          const BaSchedaDen(
+            nome: 'Fra due turni',
+            semanticsLabel: 'Fra due turni',
+            tinta: 0,
+            tinte: [0],
+            sagome: [0, 1],
+            larghezza: 200,
+            informazioni: [
+              BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
+              BaInfoScheda(icona: BaTipoIcona.persone, nome: '2 sul palco', parola: '2'),
+              BaInfoScheda(icona: BaTipoIcona.persone, nome: '12 sul palco', parola: '12'),
+              BaInfoScheda(icona: BaTipoIcona.lucchettoChiuso, nome: 'Su invito'),
+            ],
+          ),
+          testo: testo,
+          larghezza: 200,
+        ));
+        final icone = find.byType(BaIcona);
+        expect(icone, findsNWidgets(4));
+        final c = [for (var i = 0; i < 4; i++) tester.getCenter(icone.at(i)).dy];
+        expect(c[1], closeTo(c[0], 0.5), reason: 'lucchetto e persone con il numero, stessa linea (testo $testo)');
+        if (testo == 2.0) {
+          expect(c[2], greaterThan(c[0] + BaSpazioTokens.xl), reason: 'a 2,0 vanno a capo: due righe');
+          expect(c[3], closeTo(c[2], 0.5), reason: 'seconda riga: stessa linea');
+        } else {
+          expect(c[2], closeTo(c[0], 0.5), reason: 'a 1,0 tre icone sulla prima riga, stessa linea');
+        }
+        expect(tester.takeException(), isNull, reason: 'nessun overflow');
+      });
+    }
+
     testWidgets('il lucchetto non ha la parola, il numero sì; il nome accessibile resta', (tester) async {
       await tester.pumpWidget(_app(const BaSchedaDen(nome: 'Cucina', semanticsLabel: 'Cucina', tinta: 0, tinte: [0], sagome: [0], informazioni: informazioni, larghezza: 280)));
       expect(find.text('Aperto'), findsNothing);

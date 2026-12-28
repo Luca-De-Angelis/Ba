@@ -127,9 +127,12 @@ class BaSchedaDen extends StatelessWidget {
               ],
               if (informazioni.isNotEmpty) ...[
                 const SizedBox(height: BaSpazioTokens.m),
+                // Tutte le informazioni sulla stessa linea di centro, a 1,0, a 2,0 e quando vanno a capo: con il testo
+                // grande il numero è più alto dell'icona e senza il centro l'icona sola (il lucchetto) resterebbe in alto.
                 Wrap(
                   spacing: BaSpazioTokens.l,
                   runSpacing: BaSpazioTokens.s,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [for (final i in informazioni) _Info(info: i)],
                 ),
               ],
@@ -161,6 +164,7 @@ class _Info extends StatelessWidget {
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           BaIcona(tipo: info.icona, lato: BaSpazioTokens.xl, colore: BaColorTokens.testoSecondo),
           if (parola != null) ...[
