@@ -22,9 +22,7 @@ void main() {
     for (final (pagina, titolo) in [
       (Pagina.aggiungiPersone, T.aggiungiPersone),
       (Pagina.rubrica, T.rubricaNonCollegata),
-      (Pagina.chiPuoTrovarmi, T.chiPuoTrovarmi),
-      (Pagina.chiPuoiAvvisare, T.chiPuoiAvvisare),
-      (Pagina.chiPuoAvvisarti, T.chiPuoAvvisarti),
+      (Pagina.chiPuoTrovarmi, T.chiPuoTrovarmi), // si arriva anche dalla home: ambigua, resta a 22 (051c)
     ]) {
       stato.vai(Rotta(pagina));
       await tester.pump();
@@ -34,10 +32,27 @@ void main() {
       await tester.pump();
     }
 
-    // passo: le impostazioni a 22
-    stato.vai(const Rotta(Pagina.impostazioni));
+    // passo: le impostazioni e le pagine a cui si arriva da lì: titoloScheda, 24 (051c, D-065)
+    final scheda = BaTestoTokens.titoloScheda.fontSize!;
+    expect(scheda, 24);
+    for (final (pagina, titolo) in [
+      (Pagina.impostazioni, T.impostazioniTitolo),
+      (Pagina.bloccate, T.bloccateTitolo),
+      (Pagina.chiPuoiAvvisare, T.chiPuoiAvvisare),
+      (Pagina.chiPuoAvvisarti, T.chiPuoAvvisarti),
+      (Pagina.autorizzazioni, T.autorizzazioniTitolo),
+    ]) {
+      stato.vai(Rotta(pagina));
+      await tester.pump();
+      expect(_taglia(tester, titolo), scheda, reason: 'passo: «$titolo» parte dalle impostazioni: 24');
+      expect(tester.widget<Text>(find.text(titolo).first).style!.fontFamily, BaTestoTokens.famigliaTitoli, reason: 'passo: «$titolo» è in Bricolage');
+      stato.indietro();
+      await tester.pump();
+    }
+    // passo: «Dove sei di solito» si apre anche dalla home: ambigua, resta a 22
+    stato.vai(const Rotta(Pagina.zona));
     await tester.pump();
-    expect(_taglia(tester, T.impostazioniTitolo), stanza, reason: 'passo: impostazioni');
+    expect(_taglia(tester, T.zonaAbituale), stanza, reason: 'passo: zona, ambigua');
     stato.indietro();
     await tester.pump();
 

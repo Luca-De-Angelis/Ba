@@ -10,6 +10,7 @@ import '../design_system/foglio.dart';
 import '../design_system/pillola.dart';
 import '../design_system/riga_consenso.dart';
 import '../design_system/scelta_den.dart';
+import '../design_system/tokens.dart';
 import 'pagina_base.dart';
 import 'persone.dart';
 import 'stato.dart';
@@ -90,6 +91,7 @@ class PaginaChiPuoiAvvisare extends StatelessWidget {
     return PaginaProto(
       nome: T.chiPuoiAvvisare,
       titolo: T.chiPuoiAvvisare,
+      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
         const Frase(T.avvisareFrase),
         if (aggiunte.isEmpty)
@@ -127,6 +129,7 @@ class PaginaChiPuoAvvisarti extends StatelessWidget {
     return PaginaProto(
       nome: T.chiPuoAvvisarti,
       titolo: T.chiPuoAvvisarti,
+      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
         const Frase(T.avvisartiFrase),
         Column(

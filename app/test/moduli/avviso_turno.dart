@@ -77,7 +77,7 @@ void main() {
     semantica.dispose();
   });
 
-  testWidgets('Sipario (050): il giallo sul bordo e sul punto, il titolo in Bricolage, arriva in 320 ms (120 se ridotto)', (tester) async {
+  testWidgets('Sipario (050): il giallo sul bordo e sul punto, il titolo in Bricolage, arriva in 320 ms (subito, a durata 0, se ridotto)', (tester) async {
     await tester.pumpWidget(_app(_avviso()));
     final riquadro = tester.widgetList<DecoratedBox>(find.byType(DecoratedBox)).map((d) => d.decoration).whereType<BoxDecoration>().firstWhere((d) => d.border != null);
     expect((riquadro.border! as Border).top.color, BaColorTokens.azioneChiara);
@@ -89,8 +89,8 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(_app(_avviso(), ridotta: true));
     await tester.pump();
-    await tester.pump(BaMovimentoSipario.dissolvenzaRidotta);
-    expect(tester.widget<Opacity>(find.byType(Opacity).first).opacity, 1, reason: 'ridotto: solo una dissolvenza di 120 ms');
+    expect(tester.widget<Opacity>(find.byType(Opacity).first).opacity, 1, reason: 'ridotto: già lì al primo fotogramma, nessuna dissolvenza (D-066)');
+    expect(tester.widget<Transform>(find.byType(Transform).first).transform.getTranslation().y, 0, reason: 'ridotto: nessuno spostamento');
     await tester.pumpWidget(const SizedBox());
   });
 }

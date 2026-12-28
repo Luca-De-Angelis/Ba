@@ -515,7 +515,7 @@ void main() {
                 tinte: [0],
                 sagome: [0],
                 inCorso: 'in corso',
-                informazioni: [BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, parola: 'Aperto')],
+                informazioni: [BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque')],
               ),
             ),
           );
@@ -523,11 +523,141 @@ void main() {
       await tester.pumpAndSettle();
       final fermo = tester.widget<FadeTransition>(find.byType(FadeTransition).first);
       expect(fermo.opacity.value, 1.0, reason: 'fermo e pieno');
-      expect(find.text('Aperto'), findsOneWidget, reason: 'l\'icona ha la sua parola');
+      expect(find.text('Aperto'), findsNothing, reason: 'il lucchetto non ha la parola (051c, D-067)');
+      expect(tester.widget<BaSchedaDen>(find.byType(BaSchedaDen)).informazioni.single.nome, 'Aperto: entra chiunque', reason: 'ma ha il suo nome accessibile');
       await tester.pumpWidget(scheda(ridotta: false));
       await tester.pump(const Duration(milliseconds: 900));
       expect(tester.widget<FadeTransition>(find.byType(FadeTransition).first).opacity.value, lessThan(1.0), reason: 'a metà del respiro il punto è più tenue');
       await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  group('BaSchedaDen: segno senza parola e stessa altezza in una riga (051c, D-067)', () {
+    // Come le dispone la home: una Row in IntrinsicHeight dentro lo scroll orizzontale.
+    Widget riga(List<Widget> schede) => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final w in schede) ...[w, const SizedBox(width: BaSpazioTokens.m)]]),
+          ),
+        );
+    const informazioni = [
+      BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
+      BaInfoScheda(icona: BaTipoIcona.persone, nome: '8 sul palco', parola: '8'),
+    ];
+
+    for (final testo in [1.0, 2.0]) {
+      testWidgets('a testo $testo una scheda con otto presenze e «Perché» e una scheda breve hanno la stessa altezza', (tester) async {
+        // Con Ahem ogni lettera è larga quanto la taglia: il titolo lungo a 2,0 è alto, serve uno schermo alto.
+        tester.view.physicalSize = const Size(360, 3000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_app(
+          riga(const [
+            BaSchedaDen(
+              nome: 'Cucina di notte per tutti quelli che restano svegli',
+              semanticsLabel: 'lunga',
+              tinta: 0,
+              tinte: [0, 1, 2],
+              sagome: [0, 1, 2, 3, 4, 0, 1, 2],
+              informazioni: informazioni,
+              motivo: 'Perché: tema Cucina',
+              larghezza: 280,
+            ),
+            BaSchedaDen(
+              nome: 'Radio',
+              semanticsLabel: 'breve',
+              tinta: 1,
+              tinte: [1],
+              sagome: [],
+              informazioni: [BaInfoScheda(icona: BaTipoIcona.lucchettoChiuso, nome: 'Su invito')],
+              larghezza: 280,
+            ),
+          ]),
+          testo: testo,
+        ));
+        final schede = find.byType(BaSchedaDen);
+        final alta = tester.getSize(schede.at(0)).height;
+        final bassa = tester.getSize(schede.at(1)).height;
+        expect(bassa, alta, reason: 'la più bassa prende l\'altezza della più alta');
+        expect(tester.takeException(), isNull, reason: 'nessun overflow a testo $testo');
+        expect(find.text('Perché: tema Cucina'), findsOneWidget, reason: 'il motivo non si taglia');
+      });
+    }
+
+    for (final testo in [1.0, 2.0]) {
+      testWidgets('a testo $testo le icone delle informazioni stanno sulla stessa linea di centro, anche su due righe (051c)', (tester) async {
+        tester.view.physicalSize = const Size(360, 3000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_app(
+          const BaSchedaDen(
+            nome: 'Fra due turni',
+            semanticsLabel: 'Fra due turni',
+            tinta: 0,
+            tinte: [0],
+            sagome: [0, 1],
+            larghezza: 200,
+            informazioni: [
+              BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
+              BaInfoScheda(icona: BaTipoIcona.persone, nome: '2 sul palco', parola: '2'),
+              BaInfoScheda(icona: BaTipoIcona.persone, nome: '12 sul palco', parola: '12'),
+              BaInfoScheda(icona: BaTipoIcona.lucchettoChiuso, nome: 'Su invito'),
+            ],
+          ),
+          testo: testo,
+          larghezza: 200,
+        ));
+        final icone = find.byType(BaIcona);
+        expect(icone, findsNWidgets(4));
+        final c = [for (var i = 0; i < 4; i++) tester.getCenter(icone.at(i)).dy];
+        expect(c[1], closeTo(c[0], 0.5), reason: 'lucchetto e persone con il numero, stessa linea (testo $testo)');
+        if (testo == 2.0) {
+          expect(c[2], greaterThan(c[0] + BaSpazioTokens.xl), reason: 'a 2,0 vanno a capo: due righe');
+          expect(c[3], closeTo(c[2], 0.5), reason: 'seconda riga: stessa linea');
+        } else {
+          expect(c[2], closeTo(c[0], 0.5), reason: 'a 1,0 tre icone sulla prima riga, stessa linea');
+        }
+        expect(tester.takeException(), isNull, reason: 'nessun overflow');
+      });
+    }
+
+    testWidgets('il lucchetto non ha la parola, il numero sì; il nome accessibile resta', (tester) async {
+      await tester.pumpWidget(_app(const BaSchedaDen(nome: 'Cucina', semanticsLabel: 'Cucina', tinta: 0, tinte: [0], sagome: [0], informazioni: informazioni, larghezza: 280)));
+      expect(find.text('Aperto'), findsNothing);
+      expect(find.text('sul palco'), findsNothing);
+      expect(find.text('8'), findsOneWidget, reason: 'le persone: icona e numero');
+      expect(tester.widget<BaSchedaDen>(find.byType(BaSchedaDen)).informazioni.map((i) => i.nome), ['Aperto: entra chiunque', '8 sul palco'], reason: 'i nomi accessibili restano');
+    });
+
+    testWidgets('il lucchetto aperto e il chiuso si distinguono per forma, senza il colore', (tester) async {
+      Future<List<int>> alfa(BaTipoIcona tipo) async {
+        final chiave = GlobalKey();
+        await tester.pumpWidget(Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: RepaintBoundary(key: chiave, child: BaIcona(tipo: tipo, lato: BaSpazioTokens.xl, colore: const Color(0xFFFFFFFF))),
+          ),
+        ));
+        return (await tester.runAsync(() async {
+          final r = chiave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final img = await r.toImage();
+          final dati = (await img.toByteData())!;
+          return [for (var i = 3; i < dati.lengthInBytes; i += 4) dati.getUint8(i)];
+        }))!;
+      }
+
+      final aperto = await alfa(BaTipoIcona.lucchettoAperto);
+      final chiuso = await alfa(BaTipoIcona.lucchettoChiuso);
+      expect(aperto.length, chiuso.length);
+      var diversi = 0;
+      for (var i = 0; i < aperto.length; i++) {
+        if ((aperto[i] - chiuso[i]).abs() > 64) diversi++;
+      }
+      final accesi = aperto.where((a) => a > 64).length;
+      // ignore: avoid_print
+      print('MISURA lucchetti a 20 dp: $diversi pixel diversi su ~$accesi accesi');
+      expect(diversi, greaterThanOrEqualTo(4), reason: 'lo stesso colore, la stessa taglia: la forma sola li distingue');
     });
   });
 }

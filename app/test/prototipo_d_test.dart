@@ -9,6 +9,7 @@ import 'package:ba/design_system/barra_navigazione.dart';
 import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/punto_aggancio.dart';
 import 'package:ba/design_system/riga_persona.dart';
+import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
@@ -45,7 +46,18 @@ void main() {
       expect(find.text('In primo piano'), findsOneWidget, reason: 'passo: la scheda grande');
       expect(find.text('Vicino a te'), findsNWidgets(2), reason: 'passo: la pillola e il titolo della riga');
       expect(find.text('Di chi segui'), findsOneWidget, reason: 'passo: la riga con dati finti (ipotesi di Luca)');
-      expect(find.text('Aperto'), findsWidgets, reason: 'passo: l\'icona del lucchetto ha la sua parola');
+      expect(find.text('Aperto'), findsNothing, reason: 'passo: il lucchetto non ha la parola, solo il segno (051c, D-067)');
+      expect(find.textContaining(RegExp(r'\d sul palco')), findsNothing, reason: 'passo: le persone hanno icona e numero, senza «sul palco» (D-067)');
+      // passo: tutte le righe che scorrono di lato hanno schede della stessa altezza (D-067)
+      var righe = 0;
+      for (final scroll in find.byWidgetPredicate((w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal).evaluate()) {
+        final schede = find.descendant(of: find.byWidget(scroll.widget), matching: find.byType(BaSchedaDen));
+        if (schede.evaluate().length < 2) continue;
+        righe++;
+        final altezze = {for (var i = 0; i < schede.evaluate().length; i++) tester.getSize(schede.at(i)).height};
+        expect(altezze.length, 1, reason: 'passo: schede della stessa riga di altezza uguale: $altezze');
+      }
+      expect(righe, greaterThan(0), reason: 'passo: almeno una riga di lato con più schede');
       expect(find.byType(BaBarraNavigazione), findsOneWidget, reason: 'passo: la barra');
       final voci = tester.widget<BaBarraNavigazione>(find.byType(BaBarraNavigazione)).voci;
       expect(voci.map((v) => v.nome), [T.navHome, T.navCerca, T.creaUnDen, T.navPersone, T.navIo], reason: 'passo: cinque voci, i nomi sono per lo screen reader');
@@ -56,6 +68,7 @@ void main() {
       expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.where((d) => d.lingua == 'italiano').length), reason: 'passo: il filtro «In italiano»');
       await tocca(tester, T.filtroTutti);
       expect(schedeDenFinder(), findsNWidgets(stato.denVisibili.length), reason: 'passo: di nuovo tutti');
+      expect(tester.widget<AnimatedSize>(find.byType(AnimatedSize).first).duration, BaMovimentoTokens.ricompattamento, reason: 'passo: il filtro ricompatta le righe in 200 ms (051c)');
     });
 
     // passo: temi e lingua di esempio dal pannello: i DEN passano in «Proposti per te» con il motivo, e non stanno in due liste
@@ -87,13 +100,13 @@ void main() {
       expect(stato.reteHomeFallisce, isFalse, reason: 'passo: «Riprova»');
     });
 
-    // passo: «Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta
-    await passo('«Temi» e «Lingue dei DEN»: titolo a 22, la scelta cambia le proposte, «Indietro» riporta', () async {
+    // passo: «Temi» e «Lingue dei DEN»: titolo a 24, la scelta cambia le proposte, «Indietro» riporta
+    await passo('«Temi» e «Lingue dei DEN»: titolo a 24, la scelta cambia le proposte, «Indietro» riporta', () async {
       await tocca(tester, 'Io');
       expect(find.text('Lingue'), findsNothing, reason: 'passo: la riga non si chiama «Lingue»: c\'è già «Lingua»');
       expect(find.text('Lingue dei DEN'), findsOneWidget, reason: 'passo: 038 punto 5, la riga delle impostazioni si chiama «Lingue dei DEN»');
       await tocca(tester, T.temiRiga);
-      expect(_taglia(tester, T.temiTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
+      expect(_taglia(tester, T.temiTitolo), BaTestoTokens.titoloScheda.fontSize, reason: 'passo: titolo di una pagina delle impostazioni (051c, D-065)');
       await tocca(tester, 'Musica');
       expect(stato.temi, {'Cucina', 'Musica'}, reason: 'passo: Musica scelto');
       await tocca(tester, 'Musica');
@@ -108,7 +121,7 @@ void main() {
       await tocca(tester, T.lingueRiga);
       expect(find.text('Lingue dei DEN'), findsWidgets, reason: 'passo: 038 punto 5, anche il titolo della pagina');
       expect(find.text('Lingue'), findsNothing, reason: 'passo: 038 punto 5, mai «Lingue» da sole');
-      expect(_taglia(tester, T.lingueTitolo), BaTestoTokens.stanza.fontSize, reason: 'passo: titolo di flusso');
+      expect(_taglia(tester, T.lingueTitolo), BaTestoTokens.titoloScheda.fontSize, reason: 'passo: titolo di una pagina delle impostazioni (051c, D-065)');
       await tocca(tester, 'Italiano');
       expect(stato.lingue, isEmpty, reason: 'passo: «Italiano» tolto');
       await tocca(tester, 'Tedesco');

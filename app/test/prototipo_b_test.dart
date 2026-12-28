@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/palco.dart';
 import 'package:ba/prototipo/schermo_bloccato.dart';
@@ -165,6 +167,11 @@ void main() {
           );
           await _tocca(tester, 'Sali sul palco');
           expect(stato.ruolo, Ruolo.sulPalco);
+          // 051c: la barra nuova compare in dissolvenza di `scheda` (180 ms), senza spostamenti.
+          final dissolvenza = find.ancestor(of: find.byType(BaBarraAzioni), matching: find.byType(Opacity)).first;
+          expect(tester.widget<Opacity>(dissolvenza).opacity, lessThan(1), reason: 'la barra sfuma in ingresso');
+          await tester.pump(BaMovimentoTokens.scheda);
+          expect(tester.widget<Opacity>(dissolvenza).opacity, 1, reason: 'dopo 180 ms è piena');
           expect(
             stato.micAcceso,
             isFalse,

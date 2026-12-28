@@ -33,6 +33,7 @@ class PaginaScelta extends StatelessWidget {
     return PaginaProto(
       nome: lingue ? T.lingueTitolo : T.temiTitolo,
       titolo: lingue ? T.lingueTitolo : T.temiTitolo,
+      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
         Frase(lingue ? T.lingueFrase : T.temiFrase),
         Wrap(

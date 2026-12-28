@@ -75,13 +75,13 @@ Le frasi sono d’esempio; le etichette dei pulsanti no (decise).
 
 - Il DEN è vuoto: «Nessuno sul palco, per ora. Il palco è libero: sali tu, o mettiti in attesa.»
 - Sei in coda: «Sei in coda. Quando si libera un posto, ti avvisiamo subito.»
-- La linea è caduta: «La linea è caduta. Non ti sentono e non li senti. Riprovo io.» *(senza numero: il tempo non promette mai più del reale, 015 P1 bis)*
+- La linea è caduta: «La linea è caduta. Non ti sentono e non li senti. Riprovo io fra 8 secondi.» *(confermato nel task 051, come in Fase 2 5f)*
 - Microfono negato: «Il microfono è chiuso nelle impostazioni del telefono. Resti in ascolto quanto vuoi.»
 - Turno scaduto, il testo già deciso (039 T1): «Il tuo turno è scaduto» · «Non è arrivata una risposta in tempo, così il posto è andato al prossimo. Sei fuori dalla coda.» · «Mettiti in coda di nuovo».
 - Vicino a te, vuoto: «Nessun DEN qui vicino, per ora. Intanto guarda i temi.»
 - Di chi segui, vuoto: «Nessuno di chi segui è sul palco adesso. Quando sale qualcuno, lo trovi qui.» *(dipende dalla decisione aperta, sezione 12)*
 
-**Attenzione:** la schermata «linea persa» già decisa (Fase 2, 5f) contiene ancora «Riprovo io fra 8 secondi». Questa pagina non la tocca: se Luca è d’accordo con il numero tolto, va allineata anche lì.
+**Allineato (task 051):** «Riprovo io fra 8 secondi» resta, come nella schermata «linea persa» della Fase 2 (5f).
 
 ### 11. Costo sui token (proposta, non applicata)
 

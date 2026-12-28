@@ -171,7 +171,7 @@ class BaSchedaPersona extends StatelessWidget {
               Text(
                 nome,
                 textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
-                style: BaTestoTokens.foglio.copyWith(
+                style: BaTestoTokens.titoloSchedaPiccola.copyWith(
                   color: BaColorTokens.testoPrimo,
                 ),
               ),

@@ -4,9 +4,13 @@
 //     superficie; il colore non porta mai da solo un'informazione;
 //   • il marcatore «in corso» (parola e punto che pulsa piano: fermo con «riduci animazioni»), se qualcuno parla;
 //   • il titolo in Bricolage (24 nelle schede, 34 nella scheda grande);
-//   • il campione delle presenze e le **informazioni, ognuna con la sua icona e la sua parola** («Aperto»,
-//     «Vicino», «3 sul palco»): l'icona da sola non dice niente, e il nome per lo screen reader contiene la
-//     parola visibile («Aperto: entra chiunque»). Se non entrano in una riga vanno a capo.
+//   • il campione delle presenze e le **informazioni**, ognuna con la sua icona e il suo **nome accessibile**.
+//     Dal 051c (D-067) il lucchetto (aperto o chiuso) e le persone **non hanno la parola**: solo il segno, e per le
+//     persone il numero; lo stato lo porta la forma, e il nome per lo screen reader dice il resto («Aperto: entra
+//     chiunque», «3 sul palco»). Le altre informazioni (per esempio «Vicino») tengono la parola. Se non entrano in
+//     una riga vanno a capo.
+//   • le schede di una riga che scorre di lato **hanno la stessa altezza** (quella della più alta): le tiene uguali
+//     chi le dispone, con `IntrinsicHeight`; la scheda riempie l'altezza che riceve e a testo grande cresce.
 //
 // Importa solo widgets.dart. Non sostituisce BaRigaDen (la riga delle altre pagine).
 import 'package:flutter/widgets.dart';
@@ -17,12 +21,18 @@ import 'sagoma.dart';
 import 'tokens.dart';
 import 'touchable.dart';
 
-/// Un'informazione della scheda: l'icona e la sua parola.
+/// Un'informazione della scheda: l'icona, il suo [nome] per lo screen reader (sempre) e, se serve, un testo visibile
+/// ([parola]: una parola o un numero). Senza [parola] resta il solo segno (051c, D-067).
 @immutable
 class BaInfoScheda {
-  const BaInfoScheda({required this.icona, required this.parola});
+  const BaInfoScheda({required this.icona, required this.nome, this.parola});
   final BaTipoIcona icona;
-  final String parola;
+
+  /// Il nome accessibile («Aperto: entra chiunque», «3 sul palco»).
+  final String nome;
+
+  /// Il testo accanto all'icona, o niente.
+  final String? parola;
 }
 
 class BaSchedaDen extends StatelessWidget {
@@ -94,7 +104,7 @@ class BaSchedaDen extends StatelessWidget {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: MainAxisSize.max,
             children: [
               if (inCorso != null) ...[
                 BaPuntoInCorso(testo: inCorso!),
@@ -117,9 +127,12 @@ class BaSchedaDen extends StatelessWidget {
               ],
               if (informazioni.isNotEmpty) ...[
                 const SizedBox(height: BaSpazioTokens.m),
+                // Tutte le informazioni sulla stessa linea di centro, a 1,0, a 2,0 e quando vanno a capo: con il testo
+                // grande il numero è più alto dell'icona e senza il centro l'icona sola (il lucchetto) resterebbe in alto.
                 Wrap(
                   spacing: BaSpazioTokens.l,
                   runSpacing: BaSpazioTokens.s,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [for (final i in informazioni) _Info(info: i)],
                 ),
               ],
@@ -145,13 +158,21 @@ class _Info extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        BaIcona(tipo: info.icona, lato: BaSpazioTokens.xl, colore: BaColorTokens.testoSecondo),
-        const SizedBox(width: BaSpazioTokens.xs),
-        Flexible(child: Text(info.parola, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo))),
-      ],
+    final parola = info.parola;
+    return Semantics(
+      label: info.nome,
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          BaIcona(tipo: info.icona, lato: BaSpazioTokens.xl, colore: BaColorTokens.testoSecondo),
+          if (parola != null) ...[
+            const SizedBox(width: BaSpazioTokens.xs),
+            Flexible(child: Text(parola, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo))),
+          ],
+        ],
+      ),
     );
   }
 }

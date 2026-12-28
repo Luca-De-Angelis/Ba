@@ -254,7 +254,7 @@ class _CorpoRichiesta extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(titolo, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
+        Text(titolo, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.titoloSchedaPiccola.copyWith(color: BaColorTokens.testoPrimo)),
         if (sottotitolo != null) ...[
           const SizedBox(height: BaSpazioTokens.m),
           Text(

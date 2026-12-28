@@ -377,17 +377,17 @@ void main() {
     });
   });
 
-  testWidgets('a testo 2,0 titolo e corpo fanno entrambi 32, ma si distinguono per peso e colore (041, A125)', (tester) async {
+  testWidgets('a testo 2,0 titolo (35,2, Bricolage 700) e corpo (32) si distinguono per peso e colore (041, A125; 051c)', (tester) async {
     _vista(tester, testo: 2.0);
     await tester.pumpWidget(_app((_) => _richiesta()));
     await _apriFoglio(tester);
     await tester.pump(const Duration(milliseconds: 400));
     final titolo = tester.widget<Text>(find.text(_titolo));
     final corpo = tester.widget<Text>(find.text('Accendi il microfono per parlare.'));
-    // La taglia che si vede: dimensione × scala. Il titolo si ferma a maxTitolo (1,6), il corpo cresce con il testo (2,0).
-    expect(titolo.style!.fontSize! * BaScalaTokens.maxTitolo, 32);
+    // La taglia che si vede: dimensione × scala. Il titolo (22 dal 051c) si ferma a maxTitolo (1,6), il corpo cresce con il testo (2,0).
+    expect(titolo.style!.fontSize! * BaScalaTokens.maxTitolo, closeTo(35.2, 0.001));
     expect(corpo.style!.fontSize! * 2.0, 32);
-    expect(titolo.style!.fontWeight, FontWeight.w600, reason: 'il titolo è a 600');
+    expect(titolo.style!.fontWeight, FontWeight.w700, reason: 'il titolo è a 700 (titoloSchedaPiccola)');
     expect(corpo.style!.fontWeight, isNull, reason: 'il corpo è a 400 (il peso normale)');
     expect(titolo.style!.color, BaColorTokens.testoPrimo, reason: 'il titolo è a piena luce');
     expect(corpo.style!.color, BaColorTokens.testoSecondo, reason: 'il corpo è smorzato');

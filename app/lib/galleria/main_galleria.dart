@@ -22,6 +22,7 @@ import 'galleria_persone_inviti.dart';
 import 'galleria_autorizzazioni.dart';
 import 'galleria_code_attesa.dart';
 import 'galleria_scoperta.dart';
+import 'galleria_sipario.dart';
 import 'galleria_presenza.dart';
 import 'galleria_touchable.dart';
 
@@ -51,7 +52,7 @@ class GalleriaApp extends StatelessWidget {
 }
 
 /// Le pagine della galleria, una per componente (o gruppo di componenti).
-enum _Pagina { touchable, presenza, palco, controlli, fogli, accesso, fogliContenuto, fogliCreazione, stanzaElenco, personeInviti, scoperta, codeAttesa, autorizzazioni }
+enum _Pagina { touchable, presenza, palco, controlli, fogli, accesso, fogliContenuto, fogliCreazione, stanzaElenco, personeInviti, scoperta, codeAttesa, autorizzazioni, sipario }
 
 class _Galleria extends StatefulWidget {
   const _Galleria();
@@ -145,6 +146,11 @@ class _GalleriaState extends State<_Galleria> {
                     _pagina == _Pagina.autorizzazioni,
                     () => setState(() => _pagina = _Pagina.autorizzazioni),
                   ),
+                  galleriaInterruttore(
+                    'Sipario',
+                    _pagina == _Pagina.sipario,
+                    () => setState(() => _pagina = _Pagina.sipario),
+                  ),
                 ],
                 ),
               ),
@@ -165,6 +171,7 @@ class _GalleriaState extends State<_Galleria> {
               _Pagina.scoperta => const GalleriaScoperta(),
               _Pagina.codeAttesa => const GalleriaCodeAttesa(),
               _Pagina.autorizzazioni => const GalleriaAutorizzazioni(),
+              _Pagina.sipario => const GalleriaSipario(),
             },
           ),
         ],

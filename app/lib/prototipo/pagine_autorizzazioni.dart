@@ -16,6 +16,7 @@ import '../design_system/conferma_revoca.dart';
 import '../design_system/foglio.dart';
 import '../design_system/pagina_autorizzazioni.dart';
 import '../design_system/pillola.dart';
+import '../design_system/tokens.dart';
 import 'fogli_partecipante.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
@@ -37,7 +38,7 @@ class PaginaAutorizzazioni extends StatelessWidget {
     return PaginaGuscio(
       nome: T.autorizzazioniNome,
       figlio: (context, titoloFocus) {
-        final titolo = TitoloPagina(focus: titoloFocus, testo: T.autorizzazioniTitolo);
+        final titolo = TitoloPagina(focus: titoloFocus, testo: T.autorizzazioniTitolo, stile: BaTestoTokens.titoloScheda);
         return ha
             ? BaPaginaAutorizzazioni.con(
                 titolo: titolo,
@@ -85,7 +86,7 @@ class PaginaRevoca extends StatelessWidget {
     return PaginaGuscio(
       nome: T.revocaTitolo,
       figlio: (context, titoloFocus) => BaConfermaRevoca.pagina(
-        titolo: TitoloPagina(focus: titoloFocus, testo: T.revocaTitolo),
+        titolo: TitoloPagina(focus: titoloFocus, testo: T.revocaTitolo, stile: BaTestoTokens.titoloScheda),
         paragrafi: const [T.revocaP1, T.revocaP2],
         paragrafiMinori: const [T.revocaP3],
         revocaTesto: T.revocaAzione,

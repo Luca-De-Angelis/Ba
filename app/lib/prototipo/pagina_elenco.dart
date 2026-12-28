@@ -73,7 +73,12 @@ class PaginaElenco extends StatelessWidget {
               const BaMessaggio(testo: T.reteHomeErrore, variante: BaVarianteMessaggio.errore),
               const SizedBox(height: BaSpazioTokens.m),
               pillola(T.riprova, stato.cambiaReteHome),
-            ] else ...[
+            ] else
+              // Scegliendo un filtro le righe si ricompongono in 200 ms (`ricompattamento`, 051c); la spunta della pillola è subito.
+              _Ricompatta(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
               if (primo != null) ...[
                 _Titolo(T.primoPiano),
                 _scheda(stato, primo, grande: true, motivo: stato.motivoDi(primo)),
@@ -109,7 +114,9 @@ class PaginaElenco extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [for (final d in aperti) Padding(padding: const EdgeInsets.only(bottom: BaSpazioTokens.l), child: _scheda(stato, d))],
                 ),
-            ],
+                  ],
+                ),
+              ),
             if (stato.agganciVisibili) ...const [
               SizedBox(height: BaSpazioTokens.m),
               BaPuntoAggancio(titolo: T.aggancioEvidenza, sottotitolo: 'G14'),
@@ -145,9 +152,13 @@ class PaginaElenco extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: BaSpazioTokens.xl),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [for (var i = 0; i < schede.length; i++) ...[if (i > 0) const SizedBox(width: BaSpazioTokens.m), schede[i]]],
+        // Le schede di una riga hanno la stessa altezza, quella della più alta (051c, D-067): nessuna altezza fissa,
+        // a testo grande la più alta cresce e le altre la seguono.
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (var i = 0; i < schede.length; i++) ...[if (i > 0) const SizedBox(width: BaSpazioTokens.m), schede[i]]],
+          ),
         ),
       ),
     );
@@ -166,9 +177,10 @@ class PaginaElenco extends StatelessWidget {
       intensita: n / _palcoMassimo,
       inCorso: n > 0 ? T.inCorso : null,
       informazioni: [
-        BaInfoScheda(icona: d.suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, parola: d.suInvito ? T.infoSuInvito : T.infoAperto),
-        if (posizione != null) BaInfoScheda(icona: BaTipoIcona.segnaposto, parola: posizione == 'vicino a te' ? T.infoVicino : T.infoZona),
-        if (n > 0) BaInfoScheda(icona: BaTipoIcona.persone, parola: T.infoSulPalco(n)),
+        // Lucchetto e persone: solo il segno (e il numero), il nome accessibile dice il resto (051c, D-067).
+        BaInfoScheda(icona: d.suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: chi),
+        if (posizione != null) BaInfoScheda(icona: BaTipoIcona.segnaposto, nome: posizione == 'vicino a te' ? T.infoVicino : T.infoZona, parola: posizione == 'vicino a te' ? T.infoVicino : T.infoZona),
+        if (n > 0) BaInfoScheda(icona: BaTipoIcona.persone, nome: T.infoSulPalco(n), parola: '$n'),
       ],
       frase: n == 0 ? d.frase : null,
       motivo: motivo,
@@ -186,7 +198,7 @@ class PaginaElenco extends StatelessWidget {
         sagome: [p.sagoma],
         intensita: 0.5,
         inCorso: T.inCorso,
-        informazioni: const [BaInfoScheda(icona: BaTipoIcona.persone, parola: T.seguiSulPalco)],
+        informazioni: const [BaInfoScheda(icona: BaTipoIcona.persone, nome: T.seguiSulPalco, parola: T.seguiSulPalco)],
         larghezza: larghezza,
         onTap: () => stato.entraInDen(d),
       );
@@ -302,6 +314,25 @@ class _Filtri extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Le righe sotto i filtri: quando cambiano altezza (un filtro tolto o messo) si ricompongono con
+/// `BaMovimentoTokens.ricompattamento` (200 ms), dall'alto; con «riduci movimento» subito (D-066). Animazione
+/// implicita, niente `Timer`.
+class _Ricompatta extends StatelessWidget {
+  const _Ricompatta({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSize(
+      alignment: Alignment.topCenter,
+      duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.ricompattamento),
+      curve: BaMovimentoTokens.curvaAssestamento,
+      child: child,
     );
   }
 }

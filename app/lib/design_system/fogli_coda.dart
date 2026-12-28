@@ -43,7 +43,7 @@ Widget _corpo(String titolo, List<Widget> voci) => Column(
           builder: (context) => Text(
             titolo,
             textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
-            style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo),
+            style: BaTestoTokens.titoloSchedaPiccola.copyWith(color: BaColorTokens.testoPrimo),
           ),
         ),
         for (final v in voci) ...[

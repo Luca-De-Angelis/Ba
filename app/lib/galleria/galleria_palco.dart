@@ -410,7 +410,7 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
           children: [
             Padding(
               padding: const EdgeInsets.only(bottom: BaSpazioTokens.m),
-              child: Text('Altro', style: BaTestoTokens.foglio.copyWith(color: BaColorTokens.testoPrimo)),
+              child: Text('Altro', style: BaTestoTokens.titoloSchedaPiccola.copyWith(color: BaColorTokens.testoPrimo)),
             ),
             for (final t in _azioniInAltro)
               BaRigaAzione(titolo: t, onTap: () => Navigator.of(foglio).pop()),
