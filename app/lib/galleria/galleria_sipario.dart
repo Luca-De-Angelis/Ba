@@ -13,6 +13,7 @@ import '../design_system/logo.dart';
 import '../design_system/movimento_sipario.dart';
 import '../design_system/punto_in_corso.dart';
 import '../design_system/scheda_den.dart';
+import '../design_system/splash.dart';
 import '../design_system/tokens.dart';
 import 'comuni.dart';
 
@@ -34,6 +35,7 @@ class _GalleriaSiparioState extends State<GalleriaSipario> {
   bool _ridotto = false;
   int _attiva = 0;
   int _avvisi = 0;
+  int _splash = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -203,6 +205,21 @@ class _GalleriaSiparioState extends State<GalleriaSipario> {
                     child: Text(
                       'È il tuo turno: puoi salire sul palco.',
                       style: BaTestoTokens.titoloSchedaPiccola.copyWith(color: BaColorTokens.testoPrimo),
+                    ),
+                  ),
+                  const SizedBox(height: BaSpazioTokens.xxl),
+                  galleriaTitolo('BaSplash · la splash all\'avvio (con «Riduci movimento» niente onda e barra a quattro scatti)'),
+                  galleriaInterruttore('Ripeti la splash', false, () => setState(() => _splash++)),
+                  const SizedBox(height: BaSpazioTokens.m),
+                  SizedBox(
+                    height: 480,
+                    child: BaSplash(
+                      key: ValueKey(_splash),
+                      nome: 'BA',
+                      valoreAvvio: 'Sto aprendo BA',
+                      valoreMeta: 'A metà',
+                      valorePronto: 'Quasi pronto',
+                      dopo: (_) => Center(child: Text('Qui comincia il login', style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo))),
                     ),
                   ),
                 ],
