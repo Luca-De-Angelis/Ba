@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/chip_scelta.dart';
+import 'package:ba/design_system/icone.dart';
 import 'package:ba/design_system/tokens.dart';
 
 const _chiaveGruppo = ValueKey('gruppo');
@@ -34,7 +35,7 @@ Widget _gruppo(List<String> testi, {int? scelto, void Function(int)? onTap}) => 
       ),
     );
 
-const _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Viaggi', 'Cinema', 'Notte'];
+const _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Cinema', 'Notte'];
 
 Finder _spunte() => find.descendant(
       of: find.byType(BaChipScelta),
@@ -174,5 +175,43 @@ void main() {
       );
       semantica.dispose();
     });
+  });
+
+  group('con l\'icona del tema (053c)', () {
+    const nomi = ['Chiacchiere', 'Musica', 'Libri', 'Cucina', 'Notte', 'Sport', 'Lavoro', 'Imparare'];
+    const icone = [
+      BaTipoIcona.chiacchiere,
+      BaTipoIcona.musica,
+      BaTipoIcona.libri,
+      BaTipoIcona.cucina,
+      BaTipoIcona.notte,
+      BaTipoIcona.sport,
+      BaTipoIcona.lavoro,
+      BaTipoIcona.imparare,
+    ];
+    for (final testo in [1.0, 2.0]) {
+      testWidgets('a testo $testo gli otto temi con l\'icona vanno a capo, nessun chip si taglia e l\'icona è 20 dp', (tester) async {
+        tester.view.physicalSize = const Size(360, 3000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_app(
+          Wrap(
+            spacing: BaCreazioneTokens.chipGap,
+            runSpacing: BaCreazioneTokens.chipGap,
+            children: [for (var i = 0; i < nomi.length; i++) BaChipScelta(testo: nomi[i], icona: icone[i], scelto: i == 3, onTap: () {})],
+          ),
+          testo: testo,
+        ));
+        expect(find.byType(BaIcona), findsNWidgets(8));
+        for (var i = 0; i < 8; i++) {
+          expect(tester.getSize(find.byType(BaIcona).at(i)), const Size(BaSpazioTokens.xl, BaSpazioTokens.xl));
+          final r = tester.getRect(find.byType(BaChipScelta).at(i));
+          expect(r.left, greaterThanOrEqualTo(0), reason: 'chip $i a sinistra');
+          expect(r.right, lessThanOrEqualTo(360), reason: 'chip $i a destra, a testo $testo');
+        }
+        expect(tester.takeException(), isNull, reason: 'nessun overflow a testo $testo');
+        expect(find.bySemanticsLabel('Cucina'), findsOneWidget, reason: 'il nome accessibile è il tema');
+      });
+    }
   });
 }

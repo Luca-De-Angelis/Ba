@@ -25,6 +25,7 @@ import 'campo_testo.dart';
 import 'chip_scelta.dart';
 import 'foglio.dart';
 import 'foglio_passi.dart';
+import 'icone.dart';
 import 'messaggio.dart';
 import 'punto_aggancio.dart';
 import 'riga_valore.dart';
@@ -110,6 +111,7 @@ abstract final class BaPassiCreazione {
     required int maxRighe,
     required String temaEtichetta,
     required List<String> temi,
+    List<BaTipoIcona?>? iconeTemi,
     required int? temaScelto,
     required ValueChanged<int> onTema,
     required String linguaEtichetta,
@@ -131,7 +133,7 @@ abstract final class BaPassiCreazione {
             maxRighe: maxRighe,
             onChanged: onDescrizione,
           ),
-          _GruppoChip(etichetta: temaEtichetta, voci: temi, scelta: temaScelto, onScelta: onTema),
+          _GruppoChip(etichetta: temaEtichetta, voci: temi, icone: iconeTemi, scelta: temaScelto, onScelta: onTema),
           _GruppoChip(etichetta: linguaEtichetta, voci: lingue, scelta: linguaScelta, onScelta: onLingua),
         ],
         azione: azione,
@@ -219,10 +221,13 @@ class _Frase extends StatelessWidget {
 /// Un gruppo di chip a scelta singola: il marcatore («Tema») e i chip, che
 /// vanno a capo a distanza `chipGap`.
 class _GruppoChip extends StatelessWidget {
-  const _GruppoChip({required this.etichetta, required this.voci, required this.scelta, required this.onScelta});
+  const _GruppoChip({required this.etichetta, required this.voci, this.icone, required this.scelta, required this.onScelta});
 
   final String etichetta;
   final List<String> voci;
+
+  /// Le icone delle voci, nello stesso ordine (facoltative: 053c, i temi).
+  final List<BaTipoIcona?>? icone;
   final int? scelta;
   final ValueChanged<int> onScelta;
 
@@ -242,7 +247,7 @@ class _GruppoChip extends StatelessWidget {
           runSpacing: BaCreazioneTokens.chipGap,
           children: [
             for (var i = 0; i < voci.length; i++)
-              BaChipScelta(testo: voci[i], scelto: i == scelta, onTap: () => onScelta(i)),
+              BaChipScelta(testo: voci[i], icona: icone == null ? null : icone![i], scelto: i == scelta, onTap: () => onScelta(i)),
           ],
         ),
       ],

@@ -18,6 +18,7 @@
 // fogli la coprono, come su un telefono.
 import 'package:flutter/widgets.dart';
 
+import '../design_system/icone.dart';
 import '../design_system/foglio.dart';
 import '../design_system/foglio_passi.dart';
 import '../design_system/fogli_gestione.dart';
@@ -189,6 +190,16 @@ BaAzioneFoglio _azione(String testo, VoidCallback? onTap) =>
 enum _Passo { tipo, nome, dettagli, invitati, riepilogo, nonCreato }
 
 const _temi = ['Chiacchiere', 'Musica', 'Libri', 'Cucina', 'Notte', 'Sport', 'Lavoro', 'Imparare'];
+const _iconeTemi = <BaTipoIcona?>[
+  BaTipoIcona.chiacchiere,
+  BaTipoIcona.musica,
+  BaTipoIcona.libri,
+  BaTipoIcona.cucina,
+  BaTipoIcona.notte,
+  BaTipoIcona.sport,
+  BaTipoIcona.lavoro,
+  BaTipoIcona.imparare,
+];
 const _lingue = ['Italiano', 'Deutsch'];
 
 /// «Crea un DEN»: C1 → C2 → C3 → [C4 solo il privato] → C5 e, se la creazione non
@@ -312,6 +323,7 @@ class _CreaDenState extends State<_CreaDen> {
             maxRighe: 6,
             temaEtichetta: 'Tema',
             temi: _temi,
+            iconeTemi: _iconeTemi,
             temaScelto: _tema,
             onTema: (i) => setState(() => _tema = i),
             linguaEtichetta: 'Lingua',

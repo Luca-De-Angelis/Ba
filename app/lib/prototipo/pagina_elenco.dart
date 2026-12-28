@@ -311,7 +311,7 @@ class _Filtri extends StatelessWidget {
         child: Row(
           children: [
             for (final n in nomi) ...[
-              BaChipScelta(testo: n, scelto: stato.filtroHome == n, onTap: () => stato.scegliFiltroHome(n)),
+              BaChipScelta(testo: n, icona: iconaDelTema(n), scelto: stato.filtroHome == n, onTap: () => stato.scegliFiltroHome(n)),
               const SizedBox(width: BaSpazioTokens.s),
             ],
           ],

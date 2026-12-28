@@ -11,6 +11,7 @@ import '../design_system/campo_testo.dart';
 import '../design_system/chip_scelta.dart';
 import '../design_system/pillola.dart';
 import '../design_system/tokens.dart';
+import 'icone_temi.dart';
 import 'pagina_base.dart';
 import 'stato.dart';
 import 'testi.dart';
@@ -43,6 +44,7 @@ class PaginaScelta extends StatelessWidget {
             for (final v in voci)
               BaChipScelta(
                 testo: lingue ? conMaiuscola(v) : v,
+                icona: lingue ? null : iconaDelTema(v),
                 scelto: scelti.contains(v),
                 onTap: () => lingue ? stato.scegliLingua(v) : stato.scegliTema(v),
               ),
