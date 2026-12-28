@@ -48,3 +48,38 @@ Non toccato: tutto il resto, compreso `tokens.dart`.
 - **Non coperto:** la stanza con la fascia «chi mi sente» (sotto-DEN) vale almeno 72 dp in più (622 dp con il titolo su una riga), non disegnata; il nome del DEN non ha un limite di caratteri (regge fino a tre righe di titolo su 640); il tedesco non è provato.
 - **Titolo:** a 1,6 passa da 57,6 a 38,4: un gradino, e a 1,6 le sagome crescono da 58 a 71 dp. Se preferisci niente gradino serve un token nuovo (tetto del titolo della stanza), che non propongo.
 - **Il «Viaggi»** resta solo nella storia dei changelog 053.
+
+## Secondo giro: la stanza con le righe che ha già
+
+Claude Code ha provato il primo giro sulla stanza vera (486 dp fuori dal palco a 360 × 640 contro i miei circa 380). Il primo disegno non aveva tre righe; ora ci sono tutte. **I numeri del primo giro (62 dp, 550/592) sono superati da quelli sotto.**
+
+**Tarature e correzioni**
+- Il simulatore è tarato sulla tua misura: stanza com'è a 2,0 → **40 dp su 360 × 640 (tu 39)**, **49 su 375 × 667 (tu 49)**, 132 su 744, con 486 dp fuori dal palco. Un solo scarto fisso (18 dp) porta il modello a 486: se Code misura altro, è l'unico numero da ritoccare.
+- 640 è l'altezza dell'**area dell'app**, barre di sistema escluse (nel primo giro contavo 24 dp di barra dentro i 640). In verticale non conto i 18 dp d'anello (3 righe = 3d + 34), come la tua formula.
+
+**Le righe, a 2,0** (tabella completa nella pagina): «In corso», titolo, lucchetto, palco, azioni e «Altro» **restano**; la riga di stato su due righe si **fonde** nella riga delle informazioni (persone con il numero, nome «N sul palco») e il microfono sta solo nel testo del pulsante; «N in ascolto» si **fonde** (cuffie con il numero, nome «N in ascolto») e le tre bolle **cedono**. «Altro»: a destra della riga di «Esci», 48 × 48, non aggiunge altezza; serve solo con più di tre azioni.
+
+**Da quale scala:** la stanza va compatta **da 1,3** (360 × 640, 8 persone, diametro in dp):
+
+| Testo | Com'è, senza fascia | Com'è, con fascia | Compatta, senza fascia | Compatta, con fascia |
+| --- | --- | --- | --- | --- |
+| 1,0 | 88 | 67 | 88 | 88 |
+| 1,3 | 76 | 55 | 88 | 87 |
+| 1,5 | 37 | no (16) | 71 | 49 |
+| 1,6 | 50 | no (28) | 85 | 63 |
+| 1,8 | 45 | no (21) | 80 | 59 |
+| 2,0 | 40 | no (14) | 75 | 54 |
+
+**Fascia «chi mi sente» a 2,0:** una riga di parole su 72 dp (il minimo del token), la seconda riga cede al nome per lo screen reader; cedono prima i margini verticali del palco, poi la scala delle sagome. **Frasi di esempio mie** («Parli al tuo gruppo», «Parli a tutti»): il testo vero è nel codice.
+
+**Prove, 8 persone, 2,0, compatta** (diametro · tutto visibile, tutte sì; «com'è» con la fascia: no a 360 × 640 e a 375 × 667):
+
+| Schermo | Senza fascia | Con fascia |
+| --- | --- | --- |
+| 360 × 640 | 75 · sì | 54 · sì |
+| 375 × 667 | 84 · sì | 63 · sì |
+| 744 × 1133 | 132 · sì | 132 · sì |
+
+**Altezza minima** (360 di larghezza, 2,0, 8 persone, compatta; sagoma a 32 · a 50): senza fascia 510 · 564 dp (titolo su una riga), 550 · 604 (due righe), 592 · 646 (tre); con fascia **574 · 628**, **614 · 668**, **656 · 710**. **I 640 reggono con la fascia fino a due righe di titolo; a tre righe servono 656 dp (16 in più).** Non cambio i 640: serve un tetto ai caratteri del nome del DEN (014), oppure si accetta di scendere sotto 32 in quel caso.
+
+**File cambiati nel secondo giro:** `design/handoff/054/Palco 054.html` (riscritta con le righe vere), `design/handoff/054/screenshots/` (rifatte), `design/handoff/054/GLOSSARY.md` («Stanza compatta», «Palco a testo grande»), `BA - decisioni consolidate` (D-068 riscritta), `BA - Inventario componenti` (`BaPalco`, `BaPubblico`, `BaAscoltoTokens`). Hash di `tokens.dart` invariato; nessun `proposta-token-054.md`. Cuffie e microfono nel disegno sono sagome di riferimento.
