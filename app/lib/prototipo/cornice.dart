@@ -18,6 +18,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../design_system/pillola.dart';
+import '../design_system/splash.dart';
 import '../design_system/tokens.dart';
 import 'fogli_avvisi.dart';
 import 'fuori_app.dart';
@@ -72,7 +73,11 @@ class Strumento extends ChangeNotifier {
 /// L'applicazione del prototipo: lo stato finto, lo strumento, la cornice e il
 /// pannello.
 class PrototipoApp extends StatefulWidget {
-  const PrototipoApp({super.key});
+  /// [conSplash]: il prototipo parte dalla splash (052c), come l'app all'avvio dall'icona. I test partono dal login e
+  /// passano `false`: il comportamento vero (`true`) non cambia.
+  const PrototipoApp({super.key, this.conSplash = true});
+
+  final bool conSplash;
 
   @override
   State<PrototipoApp> createState() => _PrototipoAppState();
@@ -115,7 +120,7 @@ class _PrototipoAppState extends State<PrototipoApp> {
       home: ProtoScope(
         key: _chiave,
         stato: _stato,
-        child: _Schermo(strumento: _strumento, tornaAllInizio: _tornaAllInizio),
+        child: _Schermo(strumento: _strumento, tornaAllInizio: _tornaAllInizio, conSplash: widget.conSplash),
       ),
     );
   }
@@ -123,7 +128,9 @@ class _PrototipoAppState extends State<PrototipoApp> {
 
 /// La finestra: la cornice e il pannello, uno accanto all'altro se c'è posto.
 class _Schermo extends StatelessWidget {
-  const _Schermo({required this.strumento, required this.tornaAllInizio});
+  const _Schermo({required this.strumento, required this.tornaAllInizio, required this.conSplash});
+
+  final bool conSplash;
 
   final Strumento strumento;
   final VoidCallback tornaAllInizio;
@@ -137,7 +144,7 @@ class _Schermo extends StatelessWidget {
           listenable: strumento,
           builder: (context, _) {
             final larga = vincoli.maxWidth >= strumento.larghezza + _larghezzaPannello + 3 * BaSpazioTokens.xxl;
-            final cornice = _Cornice(strumento: strumento);
+            final cornice = _Cornice(strumento: strumento, conSplash: conSplash);
             final pannelloInterno = _Pannello(strumento: strumento, tornaAllInizio: tornaAllInizio);
             // Accanto alla cornice il pannello scorre da solo, alto quanto lei: con le simulazioni è lungo.
             final pannello = larga
@@ -171,9 +178,10 @@ class _Schermo extends StatelessWidget {
 
 /// La cornice da telefono: ciò che sta dentro è il prodotto.
 class _Cornice extends StatelessWidget {
-  const _Cornice({required this.strumento});
+  const _Cornice({required this.strumento, required this.conSplash});
 
   final Strumento strumento;
+  final bool conSplash;
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +205,16 @@ class _Cornice extends StatelessWidget {
           viewPadding: EdgeInsets.zero,
           viewInsets: EdgeInsets.zero,
         ),
-        child: const _Strati(),
+        // «Torna all'inizio» rifà la cornice, quindi anche la splash (052c): solo all'avvio, mai da un avviso o da un invito.
+        child: conSplash
+            ? BaSplash(
+                nome: T.logoNome,
+                valoreAvvio: T.splashAvvio,
+                valoreMeta: T.splashMeta,
+                valorePronto: T.splashPronto,
+                dopo: (_) => const _Strati(),
+              )
+            : const _Strati(),
       ),
     );
   }

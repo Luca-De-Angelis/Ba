@@ -43,7 +43,7 @@ Future<StatoProto> avvia(
     await toccaIlBersaglio(tester, torna);
     await tester.pump();
   } else {
-    await tester.pumpWidget(const PrototipoApp());
+    await tester.pumpWidget(const PrototipoApp(conSplash: false));
     await tester.pump();
   }
   return statoDi(tester);
