@@ -11,6 +11,7 @@
 // i DEN creati da chi usa il prototipo «Gestisci» e «Nuovo sotto-DEN» in «Altro».
 import 'package:flutter/widgets.dart';
 
+import '../design_system/icone.dart';
 import '../design_system/alone.dart';
 import '../design_system/banda_posto.dart';
 import '../design_system/barra_azioni.dart';
@@ -363,9 +364,20 @@ class _PaginaStanzaState extends State<PaginaStanza> {
         ),
     ];
 
+    // Il lavaggio della stanza (050, `den/lavaggio`): le tinte delle presenze sul palco, dall'alto, sempre più lievi.
+    final tinteSulPalco = {for (final p in stato.palco) p.tinta}.take(3).toList();
+    final intensita = (n / 8).clamp(0.0, 1.0);
+    final lavaggio = [
+      for (final t in tinteSulPalco) BaLavaggioTokens.colore(BaTintaTokens.mazzo[t % BaTintaTokens.mazzo.length], intensita),
+      const Color(0x00000000),
+    ];
     return PaginaGuscio(
       nome: den.nome,
-      figlio: (context, focus) => Column(
+      figlio: (context, focus) => DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: tinteSulPalco.isEmpty ? null : LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: lavaggio),
+        ),
+        child: Column(
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.l, margine, 0),
@@ -376,6 +388,8 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                 child: BaIntestazione(
                   nome: den.nome,
                   marcatore: den.suInvito ? 'su invito' : 'entra chiunque',
+                  grande: true,
+                  inCorso: n > 0 && !persa ? T.inCorso : null,
                   stato: persa
                       ? BaStatoIntestazione.disconnessa
                       : (den.suInvito ? BaStatoIntestazione.suInvito : BaStatoIntestazione.pubblica),
@@ -389,6 +403,8 @@ class _PaginaStanzaState extends State<PaginaStanza> {
               alignment: Alignment.centerLeft,
               child: BaRigaStato(
                 fatti: T.suIlPalco(n),
+                iconaFatti: BaTipoIcona.persone,
+                iconaMie: sulPalco ? (stato.micAcceso ? BaTipoIcona.microfono : BaTipoIcona.microfonoBarrato) : BaTipoIcona.cuffie,
                 mie: inCoda ? T.codeStato : stato.ruolo == Ruolo.inAttesa ? T.attesaStato : (!sulPalco ? T.seiInAscolto : (stato.micAcceso ? T.tuMicAcceso : T.tuMicSpento)),
               ),
             ),
@@ -476,6 +492,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
             ),
           ),
         ],
+      ),
       ),
     );
   }

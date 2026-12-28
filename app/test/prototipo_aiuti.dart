@@ -5,6 +5,8 @@ import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/campo_codice.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/scheda_den.dart';
+import 'package:ba/design_system/touchable.dart';
 import 'package:ba/prototipo/cornice.dart';
 import 'package:ba/prototipo/navigatore.dart';
 import 'package:ba/prototipo/stato.dart';
@@ -77,12 +79,18 @@ Future<void> tocca(WidgetTester tester, String testo) async {
   // dei test è finto: non costa nulla).
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
-  final f = find.text(testo).first;
+  // Le voci della barra in basso (050) non hanno testo: si toccano per il nome che leggerebbe lo screen reader.
+  final f = find.text(testo).evaluate().isNotEmpty ? find.text(testo).first : find.byWidgetPredicate((w) => w is BaTouchable && w.semanticsLabel == testo).first;
   await tester.ensureVisible(f);
   await tester.pump();
   await toccaIlBersaglio(tester, f);
   await tester.pump();
 }
+
+/// Le schede dei DEN della home (050), senza quelle di «Di chi segui» (sono persone, con dati finti): ogni DEN sta in una sola.
+bool _eSeguito(BaSchedaDen s) => s.semanticsLabel.endsWith('sul palco adesso');
+Finder schedeDenFinder() => find.byWidgetPredicate((w) => w is BaSchedaDen && !_eSeguito(w));
+List<BaSchedaDen> schedeDen(WidgetTester tester) => tester.widgetList<BaSchedaDen>(schedeDenFinder()).toList();
 
 /// Un tocco dentro il foglio aperto (la pagina sotto può avere lo stesso testo; se il titolo e
 /// un'azione hanno lo stesso testo, vince l'azione).

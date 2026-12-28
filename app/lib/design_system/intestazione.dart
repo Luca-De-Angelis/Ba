@@ -18,6 +18,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'marcatore.dart';
+import 'punto_in_corso.dart';
 import 'tokens.dart';
 
 enum BaStatoIntestazione { pubblica, suInvito, viva, inIngresso, disconnessa }
@@ -28,7 +29,15 @@ class BaIntestazione extends StatelessWidget {
     required this.nome,
     required this.marcatore,
     this.stato = BaStatoIntestazione.viva,
+    this.grande = false,
+    this.inCorso,
   });
+
+  /// Il titolo della stanza di Sipario (050): Bricolage a 36. Senza, come prima (22).
+  final bool grande;
+
+  /// La parola del marcatore «in corso» sopra il titolo, con il punto che pulsa piano; nulla = non c'è.
+  final String? inCorso;
 
   final String nome;
 
@@ -40,6 +49,10 @@ class BaIntestazione extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spenta = stato == BaStatoIntestazione.disconnessa;
+    // A testo molto grande (dove il titolo smette di crescere, `BaScalaTokens.maxTitolo`) la stanza torna compatta: il
+    // titolo a 22 e senza «in corso». Il testo scala, la geometria cede: lo spazio serve al palco.
+    final compatta = MediaQuery.textScalerOf(context).scale(1) >= BaScalaTokens.maxTitolo;
+    final titoloGrande = grande && !compatta;
     return Semantics(
       container: true,
       header: true,
@@ -49,10 +62,14 @@ class BaIntestazione extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (inCorso != null && !compatta) ...[
+            BaPuntoInCorso(testo: inCorso!),
+            const SizedBox(height: BaSpazioTokens.s),
+          ],
           Text(
             nome,
             textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
-            style: BaTestoTokens.stanza.copyWith(
+            style: (titoloGrande ? BaTestoTokens.titoloStanza : BaTestoTokens.stanza).copyWith(
               color: spenta ? BaColorTokens.testoTerzo : BaColorTokens.testoPrimo,
             ),
           ),

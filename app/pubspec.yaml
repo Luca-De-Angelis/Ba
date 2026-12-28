@@ -38,6 +38,12 @@ flutter:
           weight: 500
         - asset: assets/fonts/instrument-sans/InstrumentSans-SemiBold.ttf
           weight: 600
+    # Bricolage Grotesque (OFL, 050): solo i titoli di Sipario (BaTestoTokens.famigliaTitoli). File variabile
+    # (assi opsz, wdth, wght): il peso 700 si chiede con FontVariation('wght', 700) nei token.
+    - family: Bricolage Grotesque
+      fonts:
+        - asset: assets/fonts/bricolage-grotesque/BricolageGrotesque.ttf
+          weight: 700
     - family: IBM Plex Mono
       fonts:
         - asset: assets/fonts/ibm-plex-mono/IBMPlexMono-Regular.ttf

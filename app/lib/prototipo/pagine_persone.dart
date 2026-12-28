@@ -16,6 +16,7 @@ import '../design_system/pillola.dart';
 import '../design_system/ricerca_persone.dart';
 import '../design_system/riga_persona.dart';
 import '../design_system/tokens.dart';
+import 'barra_nav.dart';
 import 'pagina_base.dart';
 import 'fogli_scoperta.dart';
 import 'persone.dart';
@@ -187,6 +188,7 @@ class _PaginaAggiungiPersoneState extends State<PaginaAggiungiPersone> {
         pillola(T.dallaRubrica, () => _rubrica(context), variante: BaVariantePillola.spenta),
       ],
       azioni: [pillola(T.chiudi, stato.indietro, variante: BaVariantePillola.spenta)],
+      piede: const BarraProto(),
     );
   }
 }

@@ -40,6 +40,9 @@ Future<void> _caricaFont() async {
     await f.load();
     expect(peso, isNotNull);
   }
+  // Bricolage Grotesque (050): file variabile, un solo FontLoader.
+  final b = FontLoader('Bricolage Grotesque')..addFont(rootBundle.load('assets/fonts/bricolage-grotesque/BricolageGrotesque.ttf'));
+  await b.load();
 }
 
 double _larghezzaTesto(String testo, TextStyle stile, {double scala = 1.0}) {
@@ -1180,6 +1183,25 @@ void main() {
       expect(_larghezzaTesto('Berechtigungen', BaTestoTokens.stanza, scala: 2.0), greaterThan(colonna), reason: 'senza il tetto si spezzerebbe');
       expect(_larghezzaTesto('l’autorizzazione?', BaTestoTokens.stanza, scala: 1.6), lessThanOrEqualTo(colonna));
       expect(_larghezzaTesto('l’autorizzazione?', BaTestoTokens.stanza, scala: 2.0), greaterThan(colonna), reason: 'senza il tetto si spezzerebbe');
+    });
+  });
+
+  group('i titoli di Sipario con il font vero (050)', () {
+    const colonna = 360.0 - 2 * 24; // il telefono più stretto, margini di 24
+    test('le parole più lunghe dei titoli stanno nella colonna a 40 e a 36, a testo 1,0', () {
+      for (final parola in ['Berechtigungen', 'Entdeckungen', 'Einstellungen', 'autorizzazione', 'conversations']) {
+        for (final (nome, stile) in [('home 40', BaTestoTokens.titoloHome), ('stanza 36', BaTestoTokens.titoloStanza), ('hero 34', BaTestoTokens.titoloHero)]) {
+          final w = _larghezzaTesto(parola, stile);
+          // ignore: avoid_print
+          print('MISURA titolo Sipario $nome · $parola: ${w.toStringAsFixed(1)} dp');
+          expect(w, lessThanOrEqualTo(colonna), reason: '$nome · $parola');
+        }
+      }
+    });
+    test('Bricolage è caricato davvero: un titolo a 36 è più alto del corpo e diverso da Instrument Sans', () {
+      final bricolage = _larghezzaTesto('Cucina di notte', BaTestoTokens.titoloStanza);
+      final instrument = _larghezzaTesto('Cucina di notte', BaTestoTokens.stanza.copyWith(fontSize: 36));
+      expect(bricolage, isNot(closeTo(instrument, 0.5)));
     });
   });
 }

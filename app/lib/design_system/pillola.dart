@@ -173,7 +173,9 @@ class BaPillola extends StatelessWidget {
     return BaTouchable(
       semanticsLabel: semanticsLabel,
       onTap: onTap,
-      suChiara: variante == BaVariantePillola.chiara,
+      // 050: l'anello sta FUORI dalla pillola, sul fondo scuro: attorno al giallo è `focusAnello` (avorio), non
+      // lo scuro, che lì non si vedrebbe. `suChiara` resta per un anello che cada sopra una superficie chiara.
+      suChiara: false,
       estensione: estensione,
       raggio: BaRaggioTokens.pillola,
       builder: (context, stato) => _corpo(inattiva: stato.inattivo, informativa: false),
@@ -224,6 +226,16 @@ class BaPillola extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(BaRaggioTokens.pillola),
         border: bordo == null ? null : Border.all(color: bordo),
+        // La luce leggera sotto la chiara piena (050, `azione/chiara-ombra`): solo sulle chiare piene.
+        boxShadow: chiara
+            ? const [
+                BoxShadow(
+                  color: BaColorTokens.azioneChiaraOmbra,
+                  blurRadius: BaColorTokens.azioneChiaraOmbraSfocatura,
+                  offset: Offset(0, BaColorTokens.azioneChiaraOmbraSpostamento),
+                ),
+              ]
+            : null,
         gradient: fondo == null
             ? null
             : LinearGradient(

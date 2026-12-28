@@ -18,7 +18,7 @@ void main() {
         await passo('la ricerca filtra davvero; le due Sara; nessun risultato; aggiunta privata; errore di rete', () async {
           final stato = await dentro(tester);
           // passo: l'ingresso è una riga nell'elenco, con i suggeriti
-          await tocca(tester, 'Aggiungi persone');
+          await tocca(tester, 'Persone');
           expect(
             find.text('CHI HAI FREQUENTATO DI PIÙ'),
             findsOneWidget,
@@ -116,7 +116,7 @@ void main() {
         // passo: la rubrica: il rifiuto è senza colpa (R2); con il permesso «Su BA» e «Non ancora su BA» (R3)
         await passo('la rubrica: il rifiuto è senza colpa (R2); con il permesso «Su BA» e «Non ancora su BA» (R3)', () async {
           final stato = await dentro(tester);
-          await tocca(tester, 'Aggiungi persone');
+          await tocca(tester, 'Persone');
           // passo: il foglio del permesso, il rifiuto
           await tocca(tester, 'Dalla rubrica');
           await sale(tester);
@@ -178,7 +178,7 @@ void main() {
         // passo: parte «Chi conosco»; il richiamo parte spento; un consenso per persona in due versi
         await passo('parte «Chi conosco»; il richiamo parte spento; un consenso per persona in due versi', () async {
           final stato = await dentro(tester);
-          await tocca(tester, 'Impostazioni');
+          await tocca(tester, 'Io');
           // passo: «Chi può trovarmi»
           expect(
             stato.visibilita,
@@ -458,7 +458,7 @@ void main() {
     ) async {
       final stato = await dentro(tester);
       await tocca(tester, 'Testo 1,0');
-      await tocca(tester, 'Aggiungi persone');
+      await tocca(tester, 'Persone');
       await scriviNellaPagina(tester, 'sar');
       expect(
         tester.takeException(),

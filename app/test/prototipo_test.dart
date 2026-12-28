@@ -7,8 +7,9 @@ import 'package:ba/design_system/barra_azioni.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/marcatore.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/tokens.dart';
+import 'package:ba/design_system/touchable.dart';
 import 'package:ba/design_system/presenza.dart';
-import 'package:ba/design_system/riga_den.dart';
 
 import 'prototipo_aiuti.dart';
 
@@ -185,9 +186,7 @@ void main() {
       (tester) async {
         await _avvia(tester);
         await _accedi(tester);
-        final righe = tester
-            .widgetList<BaRigaDen>(find.byType(BaRigaDen))
-            .toList();
+        final righe = schedeDen(tester);
         expect(righe.map((r) => r.nome), [
           'Cucina di notte',
           'Fra due turni',
@@ -196,17 +195,13 @@ void main() {
           'Serra',
           'Famiglia',
         ]);
-        expect(righe.map((r) => r.stato), [
-          BaStatoRigaDen.viva,
-          BaStatoRigaDen.viva,
-          BaStatoRigaDen.spenta,
-          BaStatoRigaDen.viva,
-          BaStatoRigaDen.viva,
-          BaStatoRigaDen.viva,
-        ]);
+        // Il palco vuoto è «spento» (la scheda non ha sagome): solo «Radio insonni».
+        expect(righe.map((r) => r.sagome.isEmpty), [false, false, true, false, false, false]);
         await _tocca(tester, 'Cucina di notte');
         expect(find.text('Sali sul palco'), findsOneWidget);
         expect(find.text('5 SUL PALCO'), findsOneWidget);
+        expect(find.text('IN CORSO'), findsOneWidget, reason: '050: il marcatore «in corso», parola e punto');
+        expect(tester.widget<Text>(find.text('Cucina di notte')).style!.fontSize, BaTestoTokens.titoloStanza.fontSize, reason: '050: il titolo della stanza a 36');
         expect(find.text('SEI IN ASCOLTO'), findsOneWidget);
         expect(find.text('Salirai a microfono spento.'), findsOneWidget);
         expect(find.text('Esci'), findsOneWidget);
@@ -353,7 +348,7 @@ void main() {
         );
 
         await _tocca(tester, 'Esci');
-        await _tocca(tester, 'Impostazioni');
+        await _tocca(tester, 'Io');
         expect(find.text('4 persone'), findsOneWidget);
         await _tocca(tester, 'Persone bloccate');
         expect(find.text('Marta B.'), findsOneWidget);
@@ -463,7 +458,7 @@ void main() {
     Future<void> alleImpostazioni(WidgetTester tester) async {
       await _avvia(tester);
       await _accedi(tester);
-      await _tocca(tester, 'Impostazioni');
+      await _tocca(tester, 'Io');
     }
 
     testWidgets('in ascolto la riga «Parlare» è una frase ferma e «Privacy e autorizzazioni» dice che non l\'hai data (037 N3, V3)', (
@@ -495,7 +490,7 @@ void main() {
         await _tocca(tester, 'Sali sul palco');
         await _diventaPartecipante(tester, 'Acconsento e salgo');
         await _tocca(tester, 'Esci');
-        await _tocca(tester, 'Impostazioni');
+        await _tocca(tester, 'Io');
         expect(find.text('Parlare'), findsOneWidget);
         expect(
           find.text('Puoi parlare. Se ascolti soltanto, non registriamo niente.'),
@@ -657,7 +652,7 @@ void main() {
         await _diventaPartecipante(tester, 'Acconsento e continuo');
         await _toccaNelFoglio(tester, 'Non ora');
         await _sale(tester);
-        expect(_pillola(tester, 'Crea un DEN').onTap, isNotNull);
+        expect(tester.widgetList<BaTouchable>(find.byType(BaTouchable)).firstWhere((t) => t.semanticsLabel == 'Crea un DEN').onTap, isNotNull);
       },
     );
   });

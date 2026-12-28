@@ -3,8 +3,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/barra_azioni.dart';
+import 'package:ba/design_system/barra_navigazione.dart';
+import 'package:ba/design_system/icone.dart';
+import 'package:ba/design_system/logo.dart';
+import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/tokens.dart';
+import 'package:ba/design_system/touchable.dart';
 
 Widget _app(Widget barra, {double testo = 1.0, double larghezza = 360}) => Directionality(
       textDirection: TextDirection.ltr,
@@ -434,6 +439,95 @@ void main() {
       final b = tester.getRect(find.byType(BaPillola).at(2));
       expect(b.top, greaterThanOrEqualTo(a.bottom), reason: 'una sotto l\'altra: il ripiego a colonna non si tocca');
       expect(a.width, 360);
+    });
+  });
+
+  group('la barra in basso di Sipario, il logo e le icone (050)', () {
+    BaBarraNavigazione barra({int attiva = 0, VoidCallback? cerca}) => BaBarraNavigazione(
+          attiva: attiva,
+          voci: [
+            BaVoceNavigazione(icona: BaTipoIcona.casa, nome: 'Home', onTap: () {}),
+            BaVoceNavigazione(icona: BaTipoIcona.lente, nome: 'Cerca, non ancora disponibile', onTap: cerca),
+            BaVoceNavigazione(icona: BaTipoIcona.piu, nome: 'Crea un DEN', onTap: () {}, centrale: true),
+            BaVoceNavigazione(icona: BaTipoIcona.persone, nome: 'Persone', onTap: () {}),
+            BaVoceNavigazione(icona: BaTipoIcona.io, nome: 'Io', onTap: () {}),
+          ],
+        );
+
+    testWidgets('cinque voci di sole icone, con il nome per lo screen reader e nessun testo', (tester) async {
+      final semantica = tester.ensureSemantics();
+      await tester.pumpWidget(_app(barra()));
+      expect(find.byType(Text), findsNothing, reason: 'la barra non scrive parole');
+      expect(find.byType(BaIcona), findsNWidgets(5));
+      for (final nome in ['Home', 'Cerca, non ancora disponibile', 'Crea un DEN', 'Persone', 'Io']) {
+        expect(find.bySemanticsLabel(nome), findsOneWidget, reason: nome);
+      }
+      semantica.dispose();
+    });
+
+    testWidgets('«Crea un DEN» è il bottone giallo di 56: la sola chiara; la voce attiva ha la pillola 64 × 44', (tester) async {
+      await tester.pumpWidget(_app(barra()));
+      final dischi = tester.widgetList<Container>(find.byType(Container)).where((c) {
+        final d = c.decoration;
+        return d is BoxDecoration && d.gradient is LinearGradient && (d.gradient! as LinearGradient).colors == BaColorTokens.azioneChiaraPiena;
+      });
+      expect(dischi.length, 1, reason: 'una sola chiara');
+      expect(dischi.single.constraints!.maxWidth, BaControlloTokens.primario);
+      expect((dischi.single.decoration! as BoxDecoration).boxShadow!.single.color, BaColorTokens.azioneChiaraOmbra);
+      final pillole = tester.widgetList<AnimatedContainer>(find.byType(AnimatedContainer)).where((c) => c.decoration is BoxDecoration && (c.decoration! as BoxDecoration).gradient != null);
+      expect(pillole.length, 1, reason: 'solo la voce attiva ha la pillola');
+      expect(tester.getSize(find.byType(AnimatedContainer).first), const Size(64, 44));
+    });
+
+    testWidgets('una voce non disponibile non prende il tocco e ha il colore dell\'inattivo', (tester) async {
+      var toccato = false;
+      await tester.pumpWidget(_app(barra()));
+      BaTouchable voce() => tester.widgetList<BaTouchable>(find.byType(BaTouchable)).firstWhere((t) => t.semanticsLabel == 'Cerca, non ancora disponibile');
+      expect(voce().onTap, isNull, reason: 'nessun tocco, nessun focus');
+      final lente = tester.widgetList<BaIcona>(find.byType(BaIcona)).firstWhere((i) => i.tipo == BaTipoIcona.lente);
+      expect(lente.colore, BaColorTokens.testoInattivo);
+      await tester.pumpWidget(_app(barra(cerca: () => toccato = true)));
+      expect(voce().onTap, isNotNull);
+      voce().onTap!();
+      expect(toccato, isTrue);
+    });
+
+    testWidgets('il logo ha un nome e il lato che gli si dà; le icone non hanno semantica propria', (tester) async {
+      final semantica = tester.ensureSemantics();
+      await tester.pumpWidget(_app(const Column(children: [
+        BaLogo(lato: 48, semanticsLabel: 'BA'),
+        BaIcona(tipo: BaTipoIcona.lucchettoAperto, lato: 24, colore: BaColorTokens.testoPrimo),
+      ])));
+      expect(tester.getSize(find.byType(BaLogo)), const Size(48, 48));
+      expect(find.bySemanticsLabel('BA'), findsOneWidget);
+      semantica.dispose();
+    });
+
+    testWidgets('«in corso»: il punto pulsa; con «riduci animazioni» sta fermo e pieno (050)', (tester) async {
+      Widget scheda({required bool ridotta}) => Directionality(
+            textDirection: TextDirection.ltr,
+            child: MediaQuery(
+              data: MediaQueryData(size: const Size(360, 800), disableAnimations: ridotta),
+              child: const BaSchedaDen(
+                nome: 'Cucina di notte',
+                semanticsLabel: 'Cucina di notte',
+                tinta: 0,
+                tinte: [0],
+                sagome: [0],
+                inCorso: 'in corso',
+                informazioni: [BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, parola: 'Aperto')],
+              ),
+            ),
+          );
+      await tester.pumpWidget(scheda(ridotta: true));
+      await tester.pumpAndSettle();
+      final fermo = tester.widget<FadeTransition>(find.byType(FadeTransition).first);
+      expect(fermo.opacity.value, 1.0, reason: 'fermo e pieno');
+      expect(find.text('Aperto'), findsOneWidget, reason: 'l\'icona ha la sua parola');
+      await tester.pumpWidget(scheda(ridotta: false));
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(tester.widget<FadeTransition>(find.byType(FadeTransition).first).opacity.value, lessThan(1.0), reason: 'a metà del respiro il punto è più tenue');
+      await tester.pumpWidget(const SizedBox());
     });
   });
 }

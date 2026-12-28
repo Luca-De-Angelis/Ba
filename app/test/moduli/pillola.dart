@@ -85,7 +85,8 @@ void main() {
       final d = _decorazione(tester);
       expect((d.gradient! as LinearGradient).colors, BaColorTokens.azioneChiaraPiena);
       expect(d.border, isNull);
-      expect(tester.widget<BaTouchable>(find.byType(BaTouchable)).suChiara, isTrue);
+      expect(d.boxShadow!.single.color, BaColorTokens.azioneChiaraOmbra, reason: '050: la luce sotto la chiara piena');
+      expect(tester.widget<BaTouchable>(find.byType(BaTouchable)).suChiara, isFalse, reason: '050: l\'anello sta fuori dalla chiara, sul fondo scuro: avorio, non scuro');
     });
 
     testWidgets('attiva: fondo e bordo azioneAttiva', (tester) async {

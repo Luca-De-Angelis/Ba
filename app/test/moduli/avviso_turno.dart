@@ -2,14 +2,16 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/avviso_turno.dart';
+import 'package:ba/design_system/movimento_sipario.dart';
 import 'package:ba/design_system/pillola.dart';
+import 'package:ba/design_system/tokens.dart';
 
 // BaAvvisoTurno (task 039, N1–N5): la struttura dell'avviso. Le superfici di sistema (isola, notifica) non sono qui.
 
-Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Directionality(
+Widget _app(Widget child, {double testo = 1.0, double larghezza = 360, bool ridotta = false}) => Directionality(
       textDirection: TextDirection.ltr,
       child: MediaQuery(
-        data: MediaQueryData(size: Size(larghezza, 800), textScaler: TextScaler.linear(testo)),
+        data: MediaQueryData(size: Size(larghezza, 800), textScaler: TextScaler.linear(testo), disableAnimations: ridotta),
         child: Shortcuts(
           shortcuts: WidgetsApp.defaultShortcuts,
           child: Align(alignment: Alignment.topLeft, child: SizedBox(width: larghezza, child: child)),
@@ -73,5 +75,22 @@ void main() {
     expect(find.bySemanticsLabel('Entra'), findsOneWidget);
     expect(find.bySemanticsLabel('Esci dalla coda'), findsOneWidget);
     semantica.dispose();
+  });
+
+  testWidgets('Sipario (050): il giallo sul bordo e sul punto, il titolo in Bricolage, arriva in 320 ms (120 se ridotto)', (tester) async {
+    await tester.pumpWidget(_app(_avviso()));
+    final riquadro = tester.widgetList<DecoratedBox>(find.byType(DecoratedBox)).map((d) => d.decoration).whereType<BoxDecoration>().firstWhere((d) => d.border != null);
+    expect((riquadro.border! as Border).top.color, BaColorTokens.azioneChiara);
+    expect(tester.widget<Text>(find.text('Cucina di notte')).style!.fontFamily, BaTestoTokens.famigliaTitoli);
+    expect(tester.widget<Opacity>(find.byType(Opacity).first).opacity, 0, reason: 'all\'inizio è invisibile');
+    await tester.pump();
+    await tester.pump(BaMovimentoSipario.arrivoAvviso);
+    expect(tester.widget<Opacity>(find.byType(Opacity).first).opacity, 1, reason: 'dopo 320 ms è lì');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(_app(_avviso(), ridotta: true));
+    await tester.pump();
+    await tester.pump(BaMovimentoSipario.dissolvenzaRidotta);
+    expect(tester.widget<Opacity>(find.byType(Opacity).first).opacity, 1, reason: 'ridotto: solo una dissolvenza di 120 ms');
+    await tester.pumpWidget(const SizedBox());
   });
 }

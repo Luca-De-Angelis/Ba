@@ -94,6 +94,7 @@ class PaginaProto extends StatelessWidget {
     this.intestazione,
     this.corpo = const [],
     this.azioni = const [],
+    this.piede,
   }) : assert(titolo != null || intestazione != null, 'la pagina ha un titolo o un titolo composto');
 
   /// Il nome della pagina per lo screen reader.
@@ -111,6 +112,9 @@ class PaginaProto extends StatelessWidget {
 
   /// Le azioni ancorate in basso: una sola chiara, dove il gesto è obbligato.
   final List<Widget> azioni;
+
+  /// Ciò che sta in fondo a tutta larghezza, sotto le azioni: la barra in basso della home (050).
+  final Widget? piede;
 
   @override
   Widget build(BuildContext context) {
@@ -166,6 +170,7 @@ class PaginaProto extends StatelessWidget {
                 ),
               ),
             ),
+          ?piede,
         ],
       ),
     );
