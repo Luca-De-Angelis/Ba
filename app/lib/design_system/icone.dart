@@ -80,15 +80,15 @@ class _IconaPainter extends CustomPainter {
           ..moveTo(4.5, 21)
           ..quadraticBezierTo(4.5, 14, 12, 14)
           ..quadraticBezierTo(19.5, 14, 19.5, 21);
-      // Lucchetto A (053c, D-069): corpo a tratto 14 × 8; l'aperto ha l'arco **staccato sopra** il corpo, il chiuso ha
-      // l'arco che vi entra. A 20 dp differiscono di una quarantina di pixel (il lucchetto del 051 di sei).
+      // Lucchetto A (053c, D-069): corpo a tratto 14 × 8; l'aperto è **classico**: l'arco resta attaccato al corpo dalla gamba
+      // sinistra e si apre verso destra (scelta di Luca, che prevale sul disegno A di Design, arco staccato); il chiuso è
+      // la variante A, tutto a tratto. A 20 dp differiscono di circa dieci pixel (46 con l'arco staccato, 6 nel 051): A158.
       case BaTipoIcona.lucchettoAperto:
         p
           ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 13, 14, 8), const Radius.circular(2)))
-          ..moveTo(8, 8)
-          ..lineTo(8, 6)
-          ..arcToPoint(const Offset(16, 6), radius: const Radius.circular(4), clockwise: true)
-          ..lineTo(16, 8);
+          ..moveTo(8, 13)
+          ..lineTo(8, 9)
+          ..arcToPoint(const Offset(15.8, 8), radius: const Radius.circular(4), clockwise: true);
       case BaTipoIcona.lucchettoChiuso:
         p
           ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 13, 14, 8), const Radius.circular(2)))

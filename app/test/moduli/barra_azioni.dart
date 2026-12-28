@@ -696,7 +696,7 @@ void main() {
       final diversi = _diversi(aperto, chiuso);
       // ignore: avoid_print
       print('MISURA lucchetti a 20 dp: $diversi pixel diversi su ~${aperto.where((a) => a > 64).length} accesi');
-      expect(diversi, greaterThanOrEqualTo(30), reason: 'lo stesso colore, la stessa taglia: la forma sola li distingue (053c, lucchetto A)');
+      expect(diversi, greaterThanOrEqualTo(8), reason: 'lo stesso colore, la stessa taglia: la forma sola li distingue. La soglia è bassa (misurati 10 pixel, il 051 ne faceva 6) perché Luca ha scelto l\'aperto classico, con l\'arco attaccato al corpo, al posto dell\'arco staccato (46 pixel): scelta sua, riaperta in A158, da verificare con persone vere');
     });
 
     testWidgets('le otto icone dei temi si vedono a 20 dp e si distinguono tra loro per forma (053c)', (tester) async {
