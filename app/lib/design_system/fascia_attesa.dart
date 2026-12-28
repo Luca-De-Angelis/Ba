@@ -33,6 +33,7 @@ class BaFasciaAttesa extends StatelessWidget {
     this.lasciaTesto,
     this.onLascia,
     this.lasciaSemanticsLabel,
+    this.fraseBreve,
   })  : assert(conteggio >= 1 && conteggio <= BaCodaTokens.gruppoMax,
             'il gruppo d\'attesa è di 1–8 persone'),
         assert((lasciaTesto == null) == (onLascia == null),
@@ -58,9 +59,15 @@ class BaFasciaAttesa extends StatelessWidget {
   /// Se manca: [lasciaTesto].
   final String? lasciaSemanticsLabel;
 
+  /// La fascia **compatta** (054c, stanza da testo 1,3): una sola riga di parole, a taglia azione, alta quanto il minimo
+  /// (`BaAscoltoTokens.altezzaMinima`, 72); senza sagome. Il testo è la prima riga della frase; la seconda **cede al nome
+  /// per lo screen reader**, che resta la [frase] intera. Nulla = la fascia di sempre.
+  final String? fraseBreve;
+
   @override
   Widget build(BuildContext context) {
     final n = conteggio.clamp(1, BaCodaTokens.gruppoMax);
+    final breve = fraseBreve;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(BaAscoltoTokens.raggio),
@@ -83,19 +90,28 @@ class BaFasciaAttesa extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Le persone non si leggono: la frase dice a chi parlo.
-              ExcludeSemantics(
-                child: Wrap(
-                  spacing: BaCodaTokens.gruppoPresenzaGap,
-                  runSpacing: BaCodaTokens.gruppoPresenzaGap,
-                  children: [
-                    for (var i = 0; i < n; i++)
-                      BaSagoma(tinta: tinte[i % tinte.length], sagoma: sagome[i % sagome.length], lato: BaCodaTokens.gruppoPresenzaLato),
-                  ],
+              if (breve != null)
+                // Compatta: una riga di parole; la frase intera è il nome per lo screen reader.
+                Semantics(
+                  label: frase,
+                  excludeSemantics: true,
+                  child: Text(breve, style: BaTestoTokens.azione.copyWith(color: BaColorTokens.testoPrimo)),
+                )
+              else ...[
+                // Le persone non si leggono: la frase dice a chi parlo.
+                ExcludeSemantics(
+                  child: Wrap(
+                    spacing: BaCodaTokens.gruppoPresenzaGap,
+                    runSpacing: BaCodaTokens.gruppoPresenzaGap,
+                    children: [
+                      for (var i = 0; i < n; i++)
+                        BaSagoma(tinta: tinte[i % tinte.length], sagoma: sagome[i % sagome.length], lato: BaCodaTokens.gruppoPresenzaLato),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: BaSpazioTokens.s),
-              Text(frase, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoPrimo)),
+                const SizedBox(height: BaSpazioTokens.s),
+                Text(frase, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoPrimo)),
+              ],
               if (onLascia != null)
                 Align(
                   alignment: Alignment.centerLeft,

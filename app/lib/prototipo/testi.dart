@@ -229,6 +229,8 @@ abstract final class T {
   static const String aspettaP2 = 'Quando si libera un posto, lasci il gruppo e sali sul palco, a microfono spento.';
   static const String entraNelGruppo = 'Entra nel gruppo';
   static const String fasciaAttesa = 'Parli al gruppo di chi aspetta. Il palco non ti sente.';
+  /// La prima riga della frase, per la fascia compatta della stanza a testo grande (054c): la seconda cede al nome per lo screen reader.
+  static const String fasciaAttesaBreve = 'Parli al gruppo di chi aspetta.';
   static const String lasciaIlGruppo = 'Lascia il gruppo';
   static const String codeTitolo = 'Le tue code e attese';
   static const String codeFrase = 'Ti avvisiamo quando tocca a te. Intanto puoi fare altro.';
@@ -604,6 +606,7 @@ abstract final class T {
   static const String strumentoTesto = 'Testo';
   static const String strumentoRiduci = 'Riduci movimento';
   static const String strumentoLarghezza = 'Larghezza';
+  static const String strumentoTelefonoBasso = 'Telefono basso 360 × 640';
   static const String codiceGiusto = '123456';
   static const String codiceDiScaduto = '000000';
 }

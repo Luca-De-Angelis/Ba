@@ -52,6 +52,35 @@ double latoIconaInfo(BuildContext context) {
   return BaSpazioTokens.xl;
 }
 
+/// Da quale scala del testo la stanza va **compatta** (054c, D-068): la riga di stato e «N in ascolto» si fondono nella riga
+/// delle informazioni e la fascia «chi mi sente» è di una riga. **Provvisoria e locale**, come le soglie delle icone:
+/// non è un token (D-069 per le soglie delle icone, D-068 per questa). Sotto, la stanza è com'era.
+const double sogliaStanzaCompatta = 1.3;
+
+/// Vero se la stanza va compatta (testo da 1,3, a ogni larghezza: una sola regola).
+bool stanzaCompatta(BuildContext context) => BaScalaTokens.testo(context) >= sogliaStanzaCompatta;
+
+/// La riga delle informazioni: ognuna col suo segno e il suo nome accessibile, tutte sulla stessa linea di centro,
+/// a capo se non entrano. È la riga della scheda DEN e, dal 054c, quella della stanza compatta (lucchetto · persone ·
+/// cuffie). Le icone crescono a gradini con il testo (`latoIconaInfo`).
+class BaRigaInformazioni extends StatelessWidget {
+  const BaRigaInformazioni({super.key, required this.informazioni});
+
+  final List<BaInfoScheda> informazioni;
+
+  @override
+  Widget build(BuildContext context) {
+    // Tutte le informazioni sulla stessa linea di centro, a 1,0, a 2,0 e quando vanno a capo: con il testo
+    // grande il numero è più alto dell'icona e senza il centro l'icona sola (il lucchetto) resterebbe in alto.
+    return Wrap(
+      spacing: BaSpazioTokens.l,
+      runSpacing: BaSpazioTokens.s,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [for (final i in informazioni) _Info(info: i)],
+    );
+  }
+}
+
 class BaSchedaDen extends StatelessWidget {
   const BaSchedaDen({
     super.key,
@@ -144,14 +173,7 @@ class BaSchedaDen extends StatelessWidget {
               ],
               if (informazioni.isNotEmpty) ...[
                 const SizedBox(height: BaSpazioTokens.m),
-                // Tutte le informazioni sulla stessa linea di centro, a 1,0, a 2,0 e quando vanno a capo: con il testo
-                // grande il numero è più alto dell'icona e senza il centro l'icona sola (il lucchetto) resterebbe in alto.
-                Wrap(
-                  spacing: BaSpazioTokens.l,
-                  runSpacing: BaSpazioTokens.s,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [for (final i in informazioni) _Info(info: i)],
-                ),
+                BaRigaInformazioni(informazioni: informazioni),
               ],
               if (frase != null) ...[
                 const SizedBox(height: BaSpazioTokens.s),
