@@ -16,6 +16,16 @@ import 'package:ba/design_system/riga_impostazione.dart';
 import 'package:ba/design_system/riga_valore.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import 'package:ba/design_system/intestazione.dart';
+import 'package:ba/design_system/palco.dart';
+import 'package:ba/design_system/presenza.dart';
+import 'package:ba/design_system/palco/disposizione.dart';
+import 'package:ba/design_system/pubblico.dart';
+import 'package:ba/design_system/riga_stato.dart';
+import 'package:ba/design_system/scheda_den.dart';
+import 'package:ba/design_system/fascia_attesa.dart';
+import 'package:ba/prototipo/pagina_stanza.dart';
+import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
 
 // Misure con il **font vero** (task 032c). I widget test, da soli, disegnano con Ahem, in cui ogni
@@ -1204,6 +1214,119 @@ void main() {
       final bricolage = _larghezzaTesto('Cucina di notte', BaTestoTokens.titoloStanza);
       final instrument = _larghezzaTesto('Cucina di notte', BaTestoTokens.stanza.copyWith(fontSize: 36));
       expect(bricolage, isNot(closeTo(instrument, 0.5)));
+    });
+  });
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // La stanza a testo grande (054c, D-068): il palco non scorre mai, tutte le sagome stanno a schermo. La stanza è
+  // quella vera del prototipo (`PaginaStanza`), con 8 persone, io sul palco, il font vero. I diametri sono **misurati**
+  // (±2), non quelli del modello di Design: dove sono più grandi è un vantaggio (report 054c).
+  group('la stanza a testo grande, con il font vero (054c)', () {
+    // (larghezza, altezza, scala, con la fascia «chi mi sente») → diametro misurato.
+    const misure = <(double, double, double, bool, double)>[
+      (360, 640, 1.3, false, 88.0), (360, 640, 1.5, false, 88.0), (360, 640, 1.6, false, 88.0), (360, 640, 1.8, false, 88.0), (360, 640, 2.0, false, 76.0),
+      (360, 640, 1.3, true, 88.0), (360, 640, 1.5, true, 66.1), (360, 640, 1.6, true, 67.9), (360, 640, 1.8, true, 60.6), (360, 640, 2.0, true, 39.4),
+      (375, 667, 2.0, false, 85.9), (375, 667, 2.0, true, 49.3),
+      (744, 1133, 2.0, false, 132.0), (744, 1133, 2.0, true, 132.0),
+    ];
+
+    Future<({StatoProto stato, BaDisposizionePalco palco, Rect rettPalco})> apri(WidgetTester tester, double w, double h, double scala, {required bool fascia, int persone = 8, String nome = 'Cucina di notte'}) async {
+      tester.view.physicalSize = Size(w, h);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final stato = StatoProto();
+      stato.den.add(Den(id: 'x', nome: nome, palco: const [], inAscolto: 14));
+      stato.entraInDen(stato.denPerId('x')!);
+      stato.daiLAutorizzazione();
+      final altri = stato.denPerId('tavolo')!.palco;
+      stato.palco = [...altri.sublist(0, persone - 1), stato.io];
+      stato.ruolo = Ruolo.sulPalco;
+      stato.inGruppo = fascia;
+      await tester.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: MediaQuery(
+          data: MediaQueryData(size: Size(w, h), textScaler: TextScaler.linear(scala)),
+          child: ColoredBox(color: BaColorTokens.fondoApp, child: ProtoScope(stato: stato, child: const PaginaStanza(den: 'x'))),
+        ),
+      ));
+      await tester.pump();
+      final r = tester.getRect(find.byType(BaPalco));
+      return (stato: stato, palco: disponiPalco(persone: persone, scatola: r.size, larghezzaSchermo: w), rettPalco: r);
+    }
+
+
+    for (final (w, h, scala, fascia, atteso) in misure) {
+      testWidgets('${w.toInt()} × ${h.toInt()}, testo $scala, 8 persone${fascia ? ', con la fascia' : ''}: sagome da ${atteso.toStringAsFixed(1)} dp, niente scorre né sfora', (tester) async {
+        final r = await apri(tester, w, h, scala, fascia: fascia);
+        // ignore: avoid_print
+        print('MISURA 054c ${w.toInt()}x${h.toInt()} testo $scala fascia=$fascia: diametro ${r.palco.diametro.toStringAsFixed(1)}');
+        expect(r.palco.diametro, closeTo(atteso, 2), reason: 'la misura con il font vero');
+        expect(r.palco.diametro, greaterThanOrEqualTo(BaPresenzaTokens.minimo), reason: 'mai sotto 32');
+        expect(r.palco.sfora, isFalse, reason: 'tutte le sagome stanno nella scatola del palco');
+        expect(find.byType(Scrollable), findsNothing, reason: 'il palco non scorre mai (regola 8)');
+        expect(tester.takeException(), isNull, reason: 'nessun overflow');
+        expect(find.byType(BaPresenza), findsNWidgets(8), reason: 'otto sagome, mai un «+N»');
+        // Titolo, riga delle informazioni, azioni e (se c'è) la fascia stanno dentro lo schermo.
+        for (final t in [BaIntestazione, BaRigaInformazioni, BaBarraAzioni, if (fascia) BaFasciaAttesa]) {
+          final rect = tester.getRect(find.byType(t));
+          expect(rect.top, greaterThanOrEqualTo(0), reason: '$t dentro, in alto');
+          expect(rect.bottom, lessThanOrEqualTo(h), reason: '$t dentro, in basso');
+        }
+        // L'ordine, dall'alto: intestazione, informazioni, palco, (fascia,) azioni; niente si sovrappone.
+        expect(tester.getRect(find.byType(BaRigaInformazioni)).bottom, lessThanOrEqualTo(r.rettPalco.top + 0.5));
+        expect(r.rettPalco.bottom, lessThanOrEqualTo(tester.getRect(find.byType(BaBarraAzioni)).top + 0.5));
+        // La fascia compatta è di parole e quanto basta; la frase intera resta il nome per lo screen reader.
+        if (fascia) {
+          expect(find.text(T.fasciaAttesaBreve), findsOneWidget);
+          expect(find.text(T.fasciaAttesa), findsNothing, reason: 'la seconda riga cede al nome');
+        }
+        // La riga di stato e «N in ascolto» si sono fuse nella riga delle informazioni.
+        expect(find.byType(BaRigaStato), findsNothing);
+        expect(find.byType(BaPubblico), findsNothing);
+        expect(find.byType(BaRigaInformazioni), findsOneWidget);
+        expect(find.text('IN CORSO'), findsOneWidget, reason: '«In corso» resta da 1,3 in su');
+      });
+    }
+
+    for (final scala in [1.0, 1.29]) {
+      testWidgets('a testo $scala la stanza è com\'è: riga di stato e pubblico al loro posto, il marcatore visibile', (tester) async {
+        await apri(tester, 360, 896, scala, fascia: false);
+        expect(find.byType(BaRigaStato), findsOneWidget);
+        expect(find.byType(BaPubblico), findsOneWidget);
+        expect(find.byType(BaRigaInformazioni), findsNothing);
+        expect(find.text('ENTRA CHIUNQUE'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('con 2 e 5 persone a 2,0 su 360 × 640 tutto sta a schermo e le sagome sono almeno 32', (tester) async {
+      for (final n in [2, 5]) {
+        final r = await apri(tester, 360, 640, 2.0, fascia: false, persone: n);
+        expect(r.palco.diametro, greaterThanOrEqualTo(BaPresenzaTokens.minimo), reason: '$n persone');
+        expect(r.palco.sfora, isFalse);
+        expect(find.byType(Scrollable), findsNothing);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('i nomi per lo screen reader delle righe tolte alla vista restano (D-067, 054c)', (tester) async {
+      final semantica = tester.ensureSemantics();
+      await apri(tester, 360, 640, 2.0, fascia: true);
+      expect(find.bySemanticsLabel('Aperto: entra chiunque'), findsOneWidget);
+      expect(find.bySemanticsLabel('8 sul palco'), findsOneWidget);
+      expect(find.bySemanticsLabel('14 in ascolto'), findsOneWidget, reason: 'le cuffie con il numero');
+      expect(find.bySemanticsLabel(T.tuMicSpento), findsOneWidget, reason: 'lo stato del microfono non si vede, si legge');
+      expect(find.bySemanticsLabel(T.fasciaAttesa), findsOneWidget, reason: 'la frase intera, anche se si vede la prima riga');
+      expect(find.bySemanticsLabel(RegExp('Cucina di notte')), findsWidgets);
+      semantica.dispose();
+    });
+
+    testWidgets('il caso che non entra (misura per il report): fascia e titolo su due righe a 360 × 640 sfora, senza scorrere', (tester) async {
+      final r = await apri(tester, 360, 640, 2.0, fascia: true, nome: 'Libri a voce alta e vinili');
+      expect(r.palco.sfora, isTrue, reason: 'voce aperta (A168): servono circa 661 dp, non 640');
+      expect(find.byType(Scrollable), findsNothing);
+      expect(tester.takeException(), isNull);
     });
   });
 }
