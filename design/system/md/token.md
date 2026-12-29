@@ -390,6 +390,61 @@ Da D-019 i token hanno **due livelli**. Le primitive (BaPaletteTokens, BaPrimiti
 
 **Barra delle azioni con testo grande.** La primaria sta sopra, a tutta larghezza; sotto, le due secondarie con «Altro» (48) a destra. Se la parola più lunga di una secondaria non entra nella sua pillola, le due secondarie vanno una sotto l'altra, a tutta larghezza, e «Altro» sta a destra sulla riga dell'ultima. Le pillole della stessa riga hanno la stessa altezza. Nessuna parola si spezza: una pillola cresce in altezza e porta il testo a capo fra le parole.
 
+## T12  Consolidamento dei token provvisori 056
+
+Un solo intervento su tokens.dart, solo aggiunte: nessun valore è cambiato, nessun token è stato tolto o rinominato, le sei voci di D-064 non si toccano. Si dà un nome a ciò che esisteva già. La colonna *da provare* dice quali tempi non sono ancora stati misurati su un telefono: stanno nei token lo stesso, e se la prova li cambia si cambiano per primi nel file.
+
+28 dp con un nome pubblico (A162)
+
+| costante di oggi                                                 | token nuovo                                                   | valore | da provare |
+|------------------------------------------------------------------|---------------------------------------------------------------|--------|------------|
+| sp7 privato (BaPrimitiveTokens), raggiungibile solo come \_S.sp7 | BaSpazioTokens.xxl28                                          | 28 dp  | no         |
+| BaPresenzaTokens.glifo = \_S.sp7                                 | BaPresenzaTokens.glifo = BaSpazioTokens.xxl28 (stesso valore) | 28 dp  | no         |
+
+Splash (052, A164)
+
+| costante di oggi                                      | token nuovo                                                  | valore                                                          | da provare |
+|-------------------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------------------|------------|
+| picco della pulsazione, 106 %                         | BaSplashTokens.pulsazionePicco                               | 1,06                                                            | sì         |
+| due cicli da 590 ms                                   | BaSplashTokens.pulsazioneCiclo · pulsazioneCicli             | 590 ms · 2                                                      | sì         |
+| durata tipica                                         | BaSplashTokens.durataTipica                                  | 1500 ms                                                         | sì         |
+| durata massima                                        | BaSplashTokens.durataMax                                     | 3000 ms                                                         | sì         |
+| durata minima                                         | BaSplashTokens.durataMin                                     | 600 ms                                                          | sì         |
+| logo, telefono · tablet                               | BaSplashTokens.logoLato · logoLatoTablet                     | 128 · 168 dp                                                    | no         |
+| barra, telefono · tablet                              | BaSplashTokens.barraLarghezza · barraLarghezzaTablet         | 160 · 200 dp                                                    | no         |
+| altezza della barra                                   | BaSplashTokens.barraAltezza = BaSpazioTokens.xxs             | 4 dp                                                            | no         |
+| curva della barra simulata                            | BaSplashTokens.barraCurvaProva                               | (0;0) (220;0,2) (620;0,5) (980;0,82) (1180;1), ms e avanzamento | sì         |
+| primo raggio                                          | BaSplashTokens.raggioPrimo                                   | 120 ms                                                          | sì         |
+| passo fra i raggi                                     | BaSplashTokens.raggioPasso                                   | 27,4 ms                                                         | sì         |
+| durata di un raggio                                   | BaSplashTokens.raggioDurata = BaMovimentoTokens.assestamento | 320 ms                                                          | sì         |
+| spostamento del raggio acceso                         | BaSplashTokens.raggioSpostamento                             | 5 (unità del disegno)                                           | no         |
+| opacità del raggio spento                             | BaSplashTokens.raggioSpentoOpacita                           | 0,3                                                             | no         |
+| comparsa di «ba»                                      | BaSplashTokens.baComparsa = BaMovimentoTokens.scheda         | 180 ms                                                          | sì         |
+| frasi per lo screen reader, «A metà» e «Quasi pronto» | BaSplashTokens.letturaAMeta · letturaQuasiPronto             | 50 % · 90 %                                                     | no         |
+
+Movimento di Sipario (050 §9, A153)
+
+| costante di oggi                                   | token nuovo                                                                              | valore                                  | da provare |
+|----------------------------------------------------|------------------------------------------------------------------------------------------|-----------------------------------------|------------|
+| pillola della barra in basso, 240 ms               | BaMovimentoTokens.pillolaBarra (= foglio) · curvaPillolaBarra                            | 240 ms · cubic-bezier(0,2; 0,8; 0,2; 1) | sì         |
+| arrivo dell'avviso, 320 ms                         | BaMovimentoTokens.arrivoAvviso (= assestamento) · curvaArrivoAvviso                      | 320 ms · cubic-bezier(0,2; 0,9; 0,3; 1) | sì         |
+| punto «in corso», 1,8 s                            | BaMovimentoTokens.puntoInCorso                                                           | 1800 ms · senza curva nella tabella     | sì         |
+| barra di azioni della stanza, 180 ms               | BaMovimentoTokens.barraAzioniStanza (= scheda) · curvaBarraAzioniStanza (= curvaScheda)  | 180 ms                                  | sì         |
+| righe della home che si ricompattano, 200 ms       | BaMovimentoTokens.righeHome (= ricompattamento) · curvaRigheHome (= curvaAssestamento)   | 200 ms                                  | sì         |
+| microfono, 140 ms (già glifo in BaMovimentoTokens) | BaMovimentoTokens.microfonoCambio (= glifo) · curvaMicrofonoCambio (= curvaAssestamento) | 140 ms                                  | sì         |
+| blob del palco che si assesta, 320 ms (A151)       | BaMovimentoTokens.blobPalco (= assestamento) · curvaBlobPalco (= curvaAssestamento)      | 320 ms                                  | sì         |
+
+Soglie della scala del testo (D-068, D-069)
+
+| costante di oggi                 | token nuovo                                                | valore                             | da provare |
+|----------------------------------|------------------------------------------------------------|------------------------------------|------------|
+| icone informative: da 20 a 24 dp | BaScalaTokens.iconaInfoMediaDa                             | 1,3                                | no         |
+| icone informative: da 24 a 28 dp | BaScalaTokens.iconaInfoGrandeDa                            | 1,8                                | no         |
+| stanza compatta                  | BaScalaTokens.stanzaCompattaDa                             | 1,3                                | no         |
+| le tre misure delle icone        | BaScalaTokens.iconaInfo · iconaInfoMedia · iconaInfoGrande | 20 · 24 · 28 dp (xl · xxl · xxl28) | no         |
+
+**Classe nuova: una, BaSplashTokens.** Il resto sta nelle classi che c'erano: BaSpazioTokens, BaScalaTokens, BaMovimentoTokens. **Le due soglie 1,3 sono due soglie con due nomi** (icone informative e stanza compatta): oggi valgono uguale, ma nascono da due decisioni provate separatamente. BaPersoneTokens.azioneSottoDa (1,3, task 032c) è una terza, della lista persone, e resta dov'è. **Il glifo usa il nuovo nome:** BaPresenzaTokens.glifo punta a BaSpazioTokens.xxl28, che è lo stesso 28 di prima. Logo e icone restano asset, non token.
+
 ## Cosa manca ancora
 
 La **vibrazione** resta fuori, ed è l'unica assenza voluta: è la §8.4 del brief e merita un passaggio suo. In un'app dove la voce arriva a telefono in tasca, il tocco aptico è un canale di uscita vero — dire "è entrato qualcuno" senza accendere lo schermo — non la vibrazione di conferma di un pulsante. Deciderla insieme al resto la ridurrebbe a quello.

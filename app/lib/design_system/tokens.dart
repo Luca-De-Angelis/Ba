@@ -418,7 +418,7 @@ class BaPresenzaTokens {
   static const double tettoLuminanza = 0.18;
 
   // glifo sulla presenza (voce mutata, bloccata)
-  static const double glifo = _S.sp7;
+  static const double glifo = BaSpazioTokens.xxl28; // 28, stesso valore di prima: ora passa dal nome pubblico (056)
   static const double glifoRipiego = _S.sp8; // solo se a 28 non si legge: cresce, non si colora
   static const double glifoOpacitaSpento = 0.45; // → 1 quando la voce mutata parla
 
@@ -551,6 +551,22 @@ class BaScalaTokens {
   static const double maxTitolo = 1.6; // titoli: a 2,0 una parola lunga non starebbe in 320 dp (task 040). Il titolo del foglio (20) e il corpo (16) a 2,0 fanno entrambi 32: la gerarchia è il peso (600 contro 400) e il colore (pieno contro smorzato), task 041
   static const double iniziali = 1.0; // non scalano mai: sono un ritratto
 
+  // Soglie di Dynamic Type (056, A162 · D-068 · D-069). Rapporti, non misure.
+  // DUE soglie con DUE nomi anche se oggi valgono entrambe 1,3: una decide
+  // la dimensione delle icone informative (D-069), l'altra la stanza compatta
+  // (D-068). Sono state provate separatamente e una può spostarsi senza
+  // trascinare l'altra. BaPersoneTokens.azioneSottoDa (1,3, task 032c) è una
+  // terza soglia, della lista persone: resta dov'è.
+  static const double iconaInfoMediaDa = 1.3; // da qui le icone informative passano da 20 a 24 dp
+  static const double iconaInfoGrandeDa = 1.8; // da qui passano a 28 dp, che è il tetto
+  static const double stanzaCompattaDa = 1.3; // da qui la stanza è compatta (D-068)
+
+  // Le tre misure delle icone informative (D-069): sotto iconaInfoMediaDa la
+  // prima, da lì la seconda, da iconaInfoGrandeDa la terza.
+  static const double iconaInfo = BaSpazioTokens.xl; // 20
+  static const double iconaInfoMedia = BaSpazioTokens.xxl; // 24
+  static const double iconaInfoGrande = BaSpazioTokens.xxl28; // 28, tetto
+
   static double testo(BuildContext c) =>
       MediaQuery.textScalerOf(c).scale(1.0).clamp(1.0, maxTesto);
   static double marcatore(BuildContext c) =>
@@ -569,6 +585,14 @@ class BaSpazioTokens {
   static const double m = _S.sp3, md = _S.sp3_5, l = _S.sp4, xl = _S.sp5;
   static const double xxl = _S.sp6, xxxl = _S.sp8, sezione = _S.sp11;
   static const double margineSchermo = _S.sp5;
+
+  /// 28 dp con un nome pubblico (056, A162). Prima esisteva solo il passo
+  /// privato sp7, raggiungibile da fuori come _S.sp7 e usato in silenzio da
+  /// BaPresenzaTokens.glifo. Il numero nel nome dice che è un'ECCEZIONE alla
+  /// serie xs…xxxl (fra xxl = 24 e xxxl = 32), come text22: 28 non entra nella
+  /// scala per nome, ma lo usano il glifo sulla presenza e il tetto delle
+  /// icone che crescono col testo (BaScalaTokens.iconaInfoGrande).
+  static const double xxl28 = _S.sp7;
 }
 
 /// Layout per larghezza, mobile first. La base è il telefono; da sm (600) il
@@ -677,6 +701,38 @@ class BaMovimentoTokens {
   static const Duration sogliaPersa = Duration(seconds: 12);
   static const Duration riprovaAutomatica = Duration(seconds: 8);
 
+  // ---------------------------------------------------------------- Sipario
+  // Movimento di Sipario (050 §9, A153), con durata e curva di ogni momento.
+  // DA PROVARE SU DISPOSITIVO: i valori sono quelli della tabella, non ancora
+  // misurati su un telefono. Stanno qui perché un numero non ha casa fuori
+  // dai token; se la prova li cambia, si cambiano qui e per primi.
+  // Le durate che coincidono con una già esistente ne sono un alias: se quella
+  // si sposta, si sposta anche il momento (come badgeMicrofono). Con
+  // statico(c) ogni durata diventa Duration.zero, come per le altre.
+  //
+  // CURVE: le due della 050 non coincidono con le tre sopra. Una curva in più
+  // ha bisogno di una ragione, ed è la tabella; se la prova su dispositivo le
+  // trova indistinguibili da curvaAssestamento, si fondono con quella e questi
+  // due nomi spariscono.
+  static const Cubic curvaPillolaBarra = Cubic(0.2, 0.8, 0.2, 1.0); // 050 §9
+  static const Cubic curvaArrivoAvviso = Cubic(0.2, 0.9, 0.3, 1.0); // 050 §9
+
+  static const Duration pillolaBarra = foglio; // 240 · la pillola della barra in basso
+  static const Duration arrivoAvviso = assestamento; // 320 · l'avviso scende dall'alto e prende luce
+  static const Duration puntoInCorso = Duration(milliseconds: 1800); // il punto «in corso» pulsa piano; stesso valore di skeleton, non lo stesso movimento
+  static const Duration barraAzioniStanza = scheda; // 180 · la barra di azioni della stanza
+  static const Duration righeHome = ricompattamento; // 200 · le righe della home si ricompattano
+  static const Duration microfonoCambio = glifo; // 140 · il segno del microfono sulla presenza
+  static const Duration blobPalco = assestamento; // 320 · il blob del palco si assesta (A151)
+
+  // Curve dei sette momenti. Solo le prime due vengono dalla tabella 050; le
+  // altre prendono la curva del token con la stessa durata (vedi changelog_056,
+  // «da chiarire»).
+  static const Cubic curvaBarraAzioniStanza = curvaScheda;
+  static const Cubic curvaRigheHome = curvaAssestamento;
+  static const Cubic curvaMicrofonoCambio = curvaAssestamento;
+  static const Cubic curvaBlobPalco = curvaAssestamento;
+
   /// Ripiego statico: movimento ridotto e screen reader. Non è una modalità
   /// nostra, è quella del telefono. È l'unico punto da cui passa la regola:
   /// ogni durata dell'app esce da durata(). Il degrado termico non è un segnale
@@ -688,6 +744,59 @@ class BaMovimentoTokens {
 
   static Duration durata(BuildContext c, Duration d) =>
       statico(c) ? Duration.zero : d;
+}
+
+// -------------------------------------------------------------------- splash
+
+/// Splash all'avvio (task 052, A164): solo il logo C22, un'onda di luce sui
+/// 28 raggi, la pulsazione e una barra sottile. Il logo e i raggi sono ASSET,
+/// non token: qui stanno solo i numeri che li muovono e li misurano. Classe
+/// nuova: nessuna delle esistenti è dello splash. Nessun colore nuovo (traccia
+/// pietra600, riempimento giallo300). Tempi da provare su dispositivo.
+class BaSplashTokens {
+  BaSplashTokens._();
+
+  // durata complessiva
+  static const Duration durataTipica = Duration(milliseconds: 1500);
+  static const Duration durataMax = Duration(milliseconds: 3000); // oltre, si passa comunque
+  static const Duration durataMin = Duration(milliseconds: 600); // evita il lampo
+
+  // pulsazione: due cicli 1 → picco → 1, con curvaAssestamento
+  static const double pulsazionePicco = 1.06; // eccezione: 106%
+  static const Duration pulsazioneCiclo = Duration(milliseconds: 590);
+  static const int pulsazioneCicli = 2;
+
+  // onda sui raggi: il primo parte a 120 ms, gli altri a passi di 27,4 ms
+  static const Duration raggioPrimo = Duration(milliseconds: 120);
+  static const Duration raggioPasso = Duration(microseconds: 27400); // eccezione: (1180 − 120 − 320) ÷ 27
+  static const Duration raggioDurata = BaMovimentoTokens.assestamento; // 320
+  static const double raggioSpostamento = 5; // eccezione: unità del disegno (viewBox), non dp
+  static const double raggioSpentoOpacita = 0.3; // il raggio spento è al 30%
+
+  // il segno «ba» compare con la scheda
+  static const Duration baComparsa = BaMovimentoTokens.scheda; // 180
+
+  // logo e barra: telefono e tablet (da BaLayoutTokens)
+  static const double logoLato = 128;
+  static const double logoLatoTablet = 168;
+  static const double barraLarghezza = 160;
+  static const double barraLarghezzaTablet = 200;
+  static const double barraAltezza = BaSpazioTokens.xxs; // 4
+
+  // barra del prototipo: (millisecondi, avanzamento 0…1), non lineare e mai
+  // ferma. In app la barra segue l'avanzamento reale: questa curva è solo
+  // del prototipo.
+  static const List<Offset> barraCurvaProva = [
+    Offset(0, 0),
+    Offset(220, 0.2),
+    Offset(620, 0.5),
+    Offset(980, 0.82),
+    Offset(1180, 1),
+  ];
+
+  // screen reader: «Sto aprendo BA» → «A metà» → «Quasi pronto»
+  static const double letturaAMeta = 0.5;
+  static const double letturaQuasiPronto = 0.9;
 }
 
 // --------------------------------------------------- quando lo spazio non basta
