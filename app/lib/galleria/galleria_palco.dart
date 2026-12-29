@@ -7,12 +7,15 @@
 import 'package:flutter/widgets.dart';
 
 import '../design_system/barra_azioni.dart';
+import '../design_system/fascia_attesa.dart';
 import '../design_system/foglio.dart';
+import '../design_system/icone.dart';
 import '../design_system/intestazione.dart';
 import '../design_system/palco.dart';
 import '../design_system/palco/disposizione.dart';
 import '../design_system/pillola.dart';
 import '../design_system/pubblico.dart';
+import '../design_system/scheda_den.dart';
 import '../design_system/scheda_persona.dart';
 import '../design_system/tokens.dart';
 import '../l10n/app_localizations.dart';
@@ -33,7 +36,13 @@ const double _tablet = 744;
 /// prima (1060 … 910) non facevano più scendere il palco per gradi: ora sono
 /// 960 … 860, poi 940 … 840 (task 040c: il titolo si ferma a 1,6 e l'intestazione è più bassa a 2,0). Più in basso il palco avrebbe meno dei 150 dp che servono a otto
 /// presenze al minimo e uscirebbe sull'intestazione (`sfora`).
-const List<double> _altezze = [940, 900, 870, 840];
+///
+/// Dal 055c, da testo 1,3 la stanza finta è **compatta** come quella vera (054c, D-068:
+/// `stanzaCompatta`): titolo senza marcatore, una riga di informazioni al posto del
+/// pubblico, fascia «chi mi sente» in una riga. A 2,0 la compatta sta anche nei due
+/// telefoni bassi, in coda alla lista: 667 (375 × 667) e 640 (360 × 640), con 8
+/// persone e con o senza fascia. Le quattro altezze di prima non cambiano.
+const List<double> _altezze = [940, 900, 870, 840, 667, 640];
 
 /// I due testi del testo di sistema da provare (C6: oltre 2,0 non si scala).
 const double _testoNormale = 1.0;
@@ -88,6 +97,7 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
   int _altezza = 0; // indice in _altezze
   double _testo = _testoNormale;
   bool _riduciMovimento = false;
+  bool _fascia = false; // la fascia «chi mi sente» sotto il palco (054c)
   bool _dietro = false; // un foglio è aperto: le presenze vanno dietro
   int _lingua = 0;
   int _primo = 0; // indice in _statiPrimo
@@ -191,6 +201,7 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
           _testo == _testoGrande,
           () => setState(() => _testo = _testo == _testoNormale ? _testoGrande : _testoNormale),
         ),
+        galleriaInterruttore('Fascia', _fascia, () => setState(() => _fascia = !_fascia)),
         galleriaInterruttore(
           'Riduci movimento',
           _riduciMovimento,
@@ -288,7 +299,13 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
               // crescono in altezza, e il palco cede.
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: BaIntestazione(nome: 'Serata sul balcone', marcatore: '$_persone sul palco'),
+                child: BaIntestazione(
+                  nome: 'Serata sul balcone',
+                  grande: true, // come la stanza vera (050c): Bricolage a 36, da 1,6 a 24 → 38,4
+                  marcatore: '$_persone sul palco',
+                  // Compatta da 1,3: il marcatore non si vede (resta nel nome accessibile).
+                  marcatoreVisibile: !stanzaCompatta(contesto),
+                ),
               ),
             ),
             // L'indicatore sta nel flusso, sopra il palco, a altezza naturale e senza
@@ -318,12 +335,7 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
             ),
             // In fondo, ancorati: il pubblico e la barra delle azioni veri (task
             // 020). A testo grande crescono loro e il palco, sopra, cede.
-            BaPubblico(
-              conteggio: _ascoltano,
-              testo: '$_ascoltano in ascolto',
-              tinte: const [0, 1, 2],
-              sagome: const [0, 1, 2],
-            ),
+            ..._sottoIlPalco(contesto, margine),
             Padding(
               padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, BaSpazioTokens.l),
               child: _barra(contesto),
@@ -470,6 +482,46 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
       onAltro: () => _apriAltro(contesto),
       semanticsLabelAltro: 'Altro',
     );
+  }
+
+  /// Sotto il palco: fino a 1,29 il pubblico vero (con le sue tre sagome); da 1,3 la
+  /// stanza è compatta (054c, D-068) e al suo posto sta la riga delle informazioni
+  /// (lucchetto · persone · cuffie, senza parole). La fascia «chi mi sente», se
+  /// accesa, ha la frase breve quando la stanza è compatta.
+  List<Widget> _sottoIlPalco(BuildContext contesto, double margine) {
+    final compatta = stanzaCompatta(contesto);
+    return [
+      if (compatta)
+        Padding(
+          padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, 0),
+          child: Align(
+            alignment: Alignment.center,
+            child: BaRigaInformazioni(informazioni: [
+              const BaInfoScheda(icona: BaTipoIcona.lucchettoAperto, nome: 'Aperto: entra chiunque'),
+              BaInfoScheda(icona: BaTipoIcona.persone, nome: '$_persone sul palco', parola: '$_persone'),
+              const BaInfoScheda(icona: BaTipoIcona.cuffie, nome: '$_ascoltano in ascolto', parola: '$_ascoltano'),
+            ]),
+          ),
+        )
+      else
+        BaPubblico(
+          conteggio: _ascoltano,
+          testo: '$_ascoltano in ascolto',
+          tinte: const [0, 1, 2],
+          sagome: const [0, 1, 2],
+        ),
+      if (_fascia)
+        Padding(
+          padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, 0),
+          child: BaFasciaAttesa(
+            conteggio: 3,
+            tinte: const [3, 4, 5],
+            sagome: const [1, 2, 3],
+            frase: 'Parli al gruppo di chi aspetta. Il palco non ti sente.',
+            fraseBreve: compatta ? 'Parli al gruppo di chi aspetta.' : null,
+          ),
+        ),
+    ];
   }
 
   Widget _indicatore(_Misura? m) {

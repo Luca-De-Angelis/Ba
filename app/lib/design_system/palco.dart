@@ -3,9 +3,21 @@
 // di palco/disposizione.dart) e mette una BaPresenza per persona. È l'unico
 // punto dell'app dove un layout decide una misura.
 //
-// Senza movimento (task 011): le presenze compaiono e spariscono e la
-// disposizione si ricalcola subito. L'assestamento animato (320 ms, 200 ms al
-// ricompattamento, 4 s e 6 s di attesa) è rimandato.
+// L'ASSESTAMENTO (task 055c, A151, T8 di 050): quando qualcuno sale o scende (cambia
+// l'elenco degli id), chi c'era si sposta e cambia diametro dalla disposizione di
+// prima a quella nuova in 320 ms (`BaMovimentoTokens.assestamento`, curva
+// `curvaAssestamento`), a durata 0 con «riduci movimento» (D-066). Un solo
+// `AnimationController`, nessun `Timer`. Chi arriva compare SUBITO, già alla sua
+// posizione e al suo diametro finali, senza nessun effetto: mentre gli altri si
+// muovono possono sovrapporsi per un attimo, ed è voluto. Chi esce sparisce subito.
+// Si interpola solo tra due disposizioni calcolate sulla STESSA scatola: se nello
+// stesso momento cambia la scatola (rotazione, testo, larghezza) scatta senza
+// animare, e così con un foglio aperto (`dietro`) e con lo scheletro. Se ne parte
+// un secondo mentre il primo è in volo, riparte dal punto in cui si trova (T8).
+// Non cambia nessuna misura di arrivo: a fine corsa il disegno è quello di
+// `disponiPalco`. Non ci sono le attese di 4 s e 6 s (`attesaIngresso`,
+// `attesaUscita`): servirebbero un `Timer`, e le decide chi produce l'elenco.
+// Il ricompattamento a 200 ms non è fatto qui.
 //
 // Chi è sul palco è a schermo: nessuna presenza viene tolta, nemmeno quando la
 // scatola è troppo piccola (`sfora`); il palco non scorre mai.
@@ -177,8 +189,57 @@ class BaPalco extends StatefulWidget {
   State<BaPalco> createState() => _BaPalcoState();
 }
 
-class _BaPalcoState extends State<BaPalco> {
+class _BaPalcoState extends State<BaPalco> with SingleTickerProviderStateMixin {
   bool _sfora = false;
+
+  /// Il controllo dell'assestamento: un solo, 0 → 1.
+  late final AnimationController _assestamento = AnimationController(vsync: this);
+
+  /// Dov'erano (centro e diametro) le presenze nell'ultimo disegno, per id.
+  Map<String, (Offset, double)> _mostrata = const {};
+  Size? _scatolaMostrata;
+
+  /// Da dove parte l'assestamento in corso: la disposizione mostrata quando è cambiato l'elenco.
+  Map<String, (Offset, double)> _da = const {};
+  Size? _scatolaDa;
+  bool _animando = false;
+
+  @override
+  void dispose() {
+    _assestamento.dispose();
+    super.dispose();
+  }
+
+  List<String>? _ids(BaPalco w) =>
+      w.stato is _BaPalcoScheletro ? null : [for (final p in w.persone) p.id];
+
+  @override
+  void didUpdateWidget(covariant BaPalco vecchio) {
+    super.didUpdateWidget(vecchio);
+    final prima = _ids(vecchio);
+    final dopo = _ids(widget);
+    final cambia = prima != null && dopo != null && !_stessaLista(prima, dopo);
+    final durata = BaMovimentoTokens.durata(context, BaMovimentoTokens.assestamento);
+    if (cambia && !widget.dietro && durata > Duration.zero && _mostrata.isNotEmpty) {
+      // Riparte da dove si trova, anche se il precedente era in volo.
+      _da = _mostrata;
+      _scatolaDa = _scatolaMostrata;
+      _animando = true;
+      _assestamento.duration = durata;
+      _assestamento.forward(from: 0);
+    } else if (cambia || widget.dietro != vecchio.dietro || (dopo == null) != (prima == null)) {
+      _assestamento.stop();
+      _animando = false;
+    }
+  }
+
+  static bool _stessaLista(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
 
   int get _conteggio => switch (widget.stato) {
         _BaPalcoScheletro(:final conteggio) => conteggio,
@@ -245,7 +306,6 @@ class _BaPalcoState extends State<BaPalco> {
         _avvisaSfora(disposizione.sfora, scatola, disposizione.diametro);
 
         final d = disposizione.diametro;
-        final lato = BaPresenza.ingombro(d);
 
         return SizedBox.fromSize(
           size: scatola,
@@ -266,27 +326,56 @@ class _BaPalcoState extends State<BaPalco> {
                   sigmaX: BaPresenzaTokens.dietroSfocatura,
                   sigmaY: BaPresenzaTokens.dietroSfocatura,
                 ),
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    if (n == 0) _invito(),
-                    for (var i = 0; i < n; i++)
-                      Positioned(
-                        key: _chiave(i),
-                        left: disposizione.centri[i].dx - lato / 2,
-                        top: disposizione.centri[i].dy - lato / 2,
-                        width: lato,
-                        height: lato,
-                        child: BaDiametro(
-                          diametro: d,
-                          child: Semantics(
-                            container: true,
-                            sortKey: OrdinalSortKey(i.toDouble()),
-                            child: _presenza(i),
+                child: AnimatedBuilder(
+                  animation: _assestamento,
+                  builder: (context, _) {
+                    // Quanto manca all'arrivo (0 = dove erano, 1 = disposizione nuova).
+                    final u = _animando && _scatolaDa == scatola && !BaMovimentoTokens.statico(context)
+                        ? BaMovimentoTokens.curvaAssestamento.transform(_assestamento.value)
+                        : 1.0;
+                    final mostrata = <String, (Offset, double)>{};
+                    final posti = <Widget>[];
+                    for (var i = 0; i < n; i++) {
+                      var centro = disposizione.centri[i];
+                      var di = d;
+                      final id = _idDi(i);
+                      final da = u < 1 ? _da[id] : null;
+                      // Chi c'era si muove; chi arriva sta già al suo posto e al suo diametro.
+                      if (da != null) {
+                        centro = Offset.lerp(da.$1, centro, u)!;
+                        di = da.$2 + (d - da.$2) * u;
+                      }
+                      mostrata[id] = (centro, di);
+                      final lato = BaPresenza.ingombro(di);
+                      posti.add(
+                        Positioned(
+                          key: _chiave(i),
+                          left: centro.dx - lato / 2,
+                          top: centro.dy - lato / 2,
+                          width: lato,
+                          height: lato,
+                          child: BaDiametro(
+                            diametro: di,
+                            child: Semantics(
+                              container: true,
+                              sortKey: OrdinalSortKey(i.toDouble()),
+                              child: _presenza(i),
+                            ),
                           ),
                         ),
-                      ),
-                  ],
+                      );
+                    }
+                    // Quello che si vede ora: da qui riparte un assestamento interrotto.
+                    _mostrata = widget.stato is _BaPalcoScheletro ? const {} : mostrata;
+                    _scatolaMostrata = scatola;
+                    return Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        if (n == 0) _invito(),
+                        ...posti,
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -295,6 +384,11 @@ class _BaPalcoState extends State<BaPalco> {
       },
     );
   }
+
+  String _idDi(int i) => switch (widget.stato) {
+        _BaPalcoScheletro() => 'scheletro-$i',
+        _ => widget.persone[i].id,
+      };
 
   Key _chiave(int i) => switch (widget.stato) {
         _BaPalcoScheletro() => ValueKey('scheletro-$i'),

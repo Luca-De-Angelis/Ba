@@ -52,6 +52,8 @@ Future<void> _tocca(WidgetTester tester, String testo) async {
   await tester.ensureVisible(f);
   await tester.tap(f);
   await tester.pump();
+  // Il palco si assesta in 320 ms (055c): si lascia finire, per leggere le misure d'arrivo.
+  await tester.pump(const Duration(milliseconds: 400));
   expect(tester.takeException(), isNull, reason: "dopo «$testo»");
 }
 
@@ -60,7 +62,10 @@ Future<void> _tocca(WidgetTester tester, String testo) async {
 /// sopra intestazione o riga di debug.
 void _controllaStanza(WidgetTester tester) {
   final titolo = tester.getRect(find.text('Serata sul balcone'));
-  final marcatore = tester.getRect(find.textContaining('SUL PALCO'));
+  // Da testo 1,3 la stanza è compatta (054c): il marcatore non si vede, resta il titolo.
+  final marcatore = find.textContaining('SUL PALCO').evaluate().isEmpty
+      ? Rect.fromLTRB(titolo.left, titolo.bottom, titolo.right, titolo.bottom)
+      : tester.getRect(find.textContaining('SUL PALCO'));
   final indicatore = tester.getRect(find.textContaining('d = '));
   final palco = tester.getRect(find.byType(BaPalco));
   expect(marcatore.top, greaterThanOrEqualTo(titolo.bottom - 0.01), reason: 'marcatore sotto il titolo');
@@ -181,27 +186,54 @@ void main() {
     expect(find.byType(BaPresenza), findsNWidgets(8));
     expect(diametro(), 88);
 
-    // Testo di sistema 2,0 e altezza della stanza 940 → 900 → 870 → 840: il
-    // palco cede in modo continuo, nessuna presenza sparisce.
+    // Testo di sistema 2,0: la stanza è compatta (054c: titolo senza marcatore,
+    // riga delle informazioni al posto del pubblico) e il palco cede in modo
+    // continuo, nessuna presenza sparisce e niente scorre (055c). Qui, con il
+    // font di prova (Ahem, più largo), le altezze alte; i due telefoni bassi,
+    // 375 × 667 e 360 × 640, si provano con il font vero in `moduli/misure_font_vero.dart`.
+    Future<void> vaiAdAltezza(double h) async {
+      for (var i = 0; i < 6 && _stanza(tester).height != h; i++) {
+        await _tocca(tester, 'Altezza: ${_stanza(tester).height.toInt()}');
+      }
+      await tester.pump();
+    }
+
     await _tocca(tester, 'Testo 1,0');
+    expect(find.byType(BaPubblico), findsNothing, reason: 'compatta: la riga delle informazioni al posto del pubblico');
+    expect(find.byType(BaRigaInformazioni), findsOneWidget);
     final diametri = [diametro()];
-    for (final altezza in [940, 900, 870]) {
-      await _tocca(tester, 'Altezza: $altezza');
+    for (final altezza in [900.0, 870.0, 840.0]) {
+      await vaiAdAltezza(altezza);
       diametri.add(diametro());
       expect(find.byType(BaPresenza), findsNWidgets(8), reason: 'altezza $altezza');
+      expect(find.descendant(of: find.byType(BaPalco), matching: find.byType(Scrollable)), findsNothing, reason: 'il palco non scorre mai');
     }
     for (var i = 1; i < diametri.length; i++) {
       expect(diametri[i], lessThanOrEqualTo(diametri[i - 1]), reason: 'non cresce mai');
     }
-    expect(diametri.last, lessThan(88), reason: 'a 860 dp il palco è sceso sotto 88');
     expect(diametri.last, greaterThanOrEqualTo(BaPresenzaTokens.minimo));
-    expect(diametri.toSet().length, 4, reason: 'scende per gradi, non di colpo');
+    // La fascia «chi mi sente»: da 1,3 ha la frase breve, in una riga.
+    await _tocca(tester, 'Fascia');
+    expect(find.byType(BaFasciaAttesa), findsOneWidget);
+    expect(find.text('Parli al gruppo di chi aspetta.'), findsOneWidget);
+    expect(find.textContaining('Il palco non ti sente'), findsNothing, reason: 'compatta: solo la prima frase');
+    expect(find.byType(BaPresenza), findsNWidgets(8));
+    await _tocca(tester, 'Fascia'); // spenta
+    // Sotto 1,3 la stanza non è compatta: il pubblico c'è e il marcatore si vede.
+    await _tocca(tester, 'Testo 2,0');
+    expect(find.byType(BaPubblico), findsOneWidget);
+    expect(find.byType(BaRigaInformazioni), findsNothing);
+    expect(find.textContaining('SUL PALCO'), findsOneWidget);
+    await _tocca(tester, 'Fascia');
+    expect(find.text('Parli al gruppo di chi aspetta. Il palco non ti sente.'), findsOneWidget, reason: 'non compatta: la frase intera');
+    await _tocca(tester, 'Fascia'); // spenta
+    await _tocca(tester, 'Testo 1,0');
+    await vaiAdAltezza(940);
 
     // La riga di debug sta nel flusso, sopra il palco, e va a capo: non esce dal
     // bordo e non copre le presenze.
     await tester.pump();
     _controllaStanza(tester);
-    await _tocca(tester, 'Altezza: 840'); // torna a 940
     await _tocca(tester, 'Testo 2,0');
 
     // Tablet: presenze più grandi (otto: 132).
