@@ -728,9 +728,9 @@ class BaMovimentoTokens {
   // Curve dei sette momenti. Solo le prime due vengono dalla tabella 050; le
   // altre prendono la curva del token con la stessa durata (vedi changelog_056,
   // «da chiarire»).
-  static const Cubic curvaBarraAzioniStanza = curvaScheda;
+  static const Cubic curvaBarraAzioniStanza = curvaFoglio;
   static const Cubic curvaRigheHome = curvaAssestamento;
-  static const Cubic curvaMicrofonoCambio = curvaAssestamento;
+  static const Curve curvaMicrofonoCambio = Curves.linear; // lineare: il tipo passa da Cubic a Curve, Curves.linear non è un Cubic
   static const Cubic curvaBlobPalco = curvaAssestamento;
 
   /// Ripiego statico: movimento ridotto e screen reader. Non è una modalità

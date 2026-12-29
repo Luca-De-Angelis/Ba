@@ -530,7 +530,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
 }
 
 /// La barra delle azioni che cambia con il ruolo (sali, scendi, coda): la nuova compare in dissolvenza di
-/// `BaMovimentoTokens.barraAzioniStanza` (= `scheda`, 180 ms, 051c; la curva resta `curvaFoglio`, non `curvaScheda`: 056c). Solo la nuova sfuma, la vecchia non resta sotto: un solo
+/// `BaMovimentoTokens.barraAzioniStanza` (= `scheda`, 180 ms, 051c; la curva è `curvaBarraAzioniStanza` = `curvaFoglio`, senza rimbalzo: 057c). Solo la nuova sfuma, la vecchia non resta sotto: un solo
 /// albero di azioni alla volta. Con «riduci movimento» la durata è 0 (D-066). Il tocco e lo screen reader
 /// vedono la barra subito, anche a opacità bassa. Niente `Timer`.
 class _DissolvenzaBarra extends StatelessWidget {
@@ -545,7 +545,7 @@ class _DissolvenzaBarra extends StatelessWidget {
       key: ValueKey(chiave),
       tween: Tween<double>(begin: 0, end: 1),
       duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.barraAzioniStanza),
-      curve: BaMovimentoTokens.curvaFoglio,
+      curve: BaMovimentoTokens.curvaBarraAzioniStanza,
       builder: (context, t, figlio) => Opacity(opacity: t.clamp(0.0, 1.0), alwaysIncludeSemantics: true, child: figlio),
       child: child,
     );
