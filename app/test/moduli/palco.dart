@@ -19,11 +19,12 @@ Widget _app(
   Widget child, {
   Size schermo = _telefono,
   double testo = 1,
+  bool riduci = false,
 }) =>
     Directionality(
       textDirection: TextDirection.ltr,
       child: MediaQuery(
-        data: MediaQueryData(size: schermo, textScaler: TextScaler.linear(testo)),
+        data: MediaQueryData(size: schermo, textScaler: TextScaler.linear(testo), disableAnimations: riduci),
         child: Align(alignment: Alignment.topLeft, child: child),
       ),
     );
@@ -140,12 +141,14 @@ void main() {
       await tester.pumpWidget(_app(_palco(_persone(1), scatola: scatola, schermo: _tablet), schermo: _tablet));
       expect(_diametro(tester), 312);
       await tester.pumpWidget(_app(_palco(_persone(2), scatola: scatola, schermo: _tablet), schermo: _tablet));
+      await tester.pumpAndSettle(); // salire una persona assesta il palco in 320 ms (055c)
       expect(_diametro(tester), 234);
     });
 
     testWidgets('i centri sono quelli di disponiPalco, nell\'ordine della lista', (tester) async {
       for (final n in [2, 3, 5, 7]) {
         await tester.pumpWidget(_app(_palco(_persone(n))));
+        await tester.pumpAndSettle(); // l'assestamento (055c)
         final centri = _centri(tester);
         final attesi = _attesi(n, _scatola, _telefono);
         for (var i = 0; i < n; i++) {
@@ -155,10 +158,10 @@ void main() {
       }
     });
 
-    testWidgets('cambio del numero di persone: disposizione nuova al primo fotogramma, senza animazioni',
+    testWidgets('con «riduci movimento», cambio del numero di persone: disposizione nuova al primo fotogramma, senza animazioni',
         (tester) async {
-      await tester.pumpWidget(_app(_palco(_persone(2))));
-      await tester.pumpWidget(_app(_palco(_persone(5))));
+      await tester.pumpWidget(_app(_palco(_persone(2)), riduci: true));
+      await tester.pumpWidget(_app(_palco(_persone(5)), riduci: true));
       expect(_presenze(), findsNWidgets(5));
       final centri = _centri(tester);
       final attesi = _attesi(5, _scatola, _telefono);
@@ -167,8 +170,138 @@ void main() {
         expect(centri[i].dy, closeTo(attesi[i].dy, 1e-6));
       }
       expect(tester.hasRunningAnimations, isFalse);
-      await tester.pumpWidget(_app(_palco(_persone(3))));
+      await tester.pumpWidget(_app(_palco(_persone(3)), riduci: true));
       expect(_presenze(), findsNWidgets(3));
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    // ---- L'assestamento (055c, A151): 320 ms, solo la posizione e il diametro di chi c'era.
+
+    /// Il diametro della presenza i-esima (nell'ordine della lista).
+    double diametroDi(WidgetTester tester, int i) =>
+        tester.getSize(_presenze().at(i)).width - 2 * BaPresenza.banda;
+
+    /// Ogni sagoma almeno al minimo e dentro la scatola del palco.
+    void dentro(WidgetTester tester, String quando) {
+      final centri = _centri(tester);
+      for (var i = 0; i < centri.length; i++) {
+        final d = diametroDi(tester, i);
+        expect(d, greaterThanOrEqualTo(BaPresenzaTokens.minimo - 1e-6), reason: '$quando: presenza $i sotto il minimo');
+        expect(centri[i].dx - d / 2, greaterThanOrEqualTo(-0.01), reason: '$quando: presenza $i fuori a sinistra');
+        expect(centri[i].dy - d / 2, greaterThanOrEqualTo(-0.01), reason: '$quando: presenza $i fuori in alto');
+        expect(centri[i].dx + d / 2, lessThanOrEqualTo(_scatola.width + 0.01), reason: '$quando: presenza $i fuori a destra');
+        expect(centri[i].dy + d / 2, lessThanOrEqualTo(_scatola.height + 0.01), reason: '$quando: presenza $i fuori in basso');
+      }
+      expect(find.descendant(of: find.byType(BaPalco), matching: find.byType(Scrollable)), findsNothing, reason: 'il palco non scorre mai');
+    }
+
+    testWidgets('salgono tre persone: chi c\'era si assesta in 320 ms, chi arriva sta già al suo posto', (tester) async {
+      await tester.pumpWidget(_app(_palco(_persone(2))));
+      await tester.pumpAndSettle();
+      final prima = _attesi(2, _scatola, _telefono);
+      final dopo = _attesi(5, _scatola, _telefono);
+      final d2 = disponiPalco(persone: 2, scatola: _scatola, larghezzaSchermo: 360).diametro;
+      final d5 = disponiPalco(persone: 5, scatola: _scatola, larghezzaSchermo: 360).diametro;
+      expect(d5, lessThan(d2), reason: 'la prova ha senso: cambiano posizione e diametro');
+
+      await tester.pumpWidget(_app(_palco(_persone(5))));
+      expect(tester.hasRunningAnimations, isTrue, reason: 'un solo controllo, in corso');
+      // Primo fotogramma: chi c'era è dov'era; chi arriva compare già alla sua posizione e al suo
+      // diametro finali, senza effetti. Mentre gli altri si muovono possono sovrapporsi per un
+      // attimo: è voluto (T8: le presenze compaiono, solo chi c'era si sposta).
+      var centri = _centri(tester);
+      for (var i = 0; i < 2; i++) {
+        expect(centri[i].dx, closeTo(prima[i].dx, 1e-6));
+        expect(centri[i].dy, closeTo(prima[i].dy, 1e-6));
+        expect(diametroDi(tester, i), closeTo(d2, 1e-6));
+      }
+      for (var i = 2; i < 5; i++) {
+        expect(centri[i].dx, closeTo(dopo[i].dx, 1e-6), reason: 'chi arriva sta già al suo posto');
+        expect(centri[i].dy, closeTo(dopo[i].dy, 1e-6));
+        expect(diametroDi(tester, i), closeTo(d5, 1e-6), reason: 'e al suo diametro');
+      }
+      dentro(tester, 'a 0 ms');
+
+      // A metà: chi c'era sta fra le due disposizioni, tutti dentro la scatola e almeno 32.
+      await tester.pump(const Duration(milliseconds: 160));
+      centri = _centri(tester);
+      for (var i = 0; i < 2; i++) {
+        final dMezzo = diametroDi(tester, i);
+        expect(dMezzo, lessThan(d2));
+        expect(dMezzo, greaterThan(d5));
+        final c = prima[i] + (dopo[i] - prima[i]) * 0.5;
+        expect((centri[i] - prima[i]).distance, greaterThan(0), reason: 'si è mosso');
+        expect((centri[i] - dopo[i]).distance, greaterThan(0), reason: 'non è ancora arrivato');
+        expect((centri[i] - c).distance, lessThan((dopo[i] - prima[i]).distance), reason: 'sta sul percorso, non fuori');
+      }
+      dentro(tester, 'a 160 ms');
+
+      // A 320 ms: la disposizione di disponiPalco, esatta.
+      await tester.pump(const Duration(milliseconds: 160));
+      await tester.pumpAndSettle();
+      expect(tester.hasRunningAnimations, isFalse);
+      centri = _centri(tester);
+      for (var i = 0; i < 5; i++) {
+        expect(centri[i].dx, closeTo(dopo[i].dx, 1e-6));
+        expect(centri[i].dy, closeTo(dopo[i].dy, 1e-6));
+        expect(diametroDi(tester, i), closeTo(d5, 1e-6));
+      }
+      dentro(tester, 'a 320 ms');
+    });
+
+    testWidgets('chi esce sparisce subito e gli altri si assestano; un secondo cambio riparte dal punto in cui è', (tester) async {
+      await tester.pumpWidget(_app(_palco(_persone(8))));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(_app(_palco(_persone(5))));
+      expect(_presenze(), findsNWidgets(5), reason: 'chi esce non resta');
+      await tester.pump(const Duration(milliseconds: 100));
+      final aMeta = _centri(tester);
+      final dMeta = diametroDi(tester, 0);
+      dentro(tester, 'a 100 ms');
+      // Ne arrivano due mentre il primo assestamento è in volo: riparte da dove sono.
+      await tester.pumpWidget(_app(_palco(_persone(7))));
+      final subito = _centri(tester);
+      for (var i = 0; i < 5; i++) {
+        expect(subito[i].dx, closeTo(aMeta[i].dx, 1e-6), reason: 'riparte dal punto in cui è');
+        expect(subito[i].dy, closeTo(aMeta[i].dy, 1e-6));
+      }
+      expect(diametroDi(tester, 0), closeTo(dMeta, 1e-6));
+      await tester.pumpAndSettle();
+      final fine = _centri(tester);
+      final attesi = _attesi(7, _scatola, _telefono);
+      for (var i = 0; i < 7; i++) {
+        expect(fine[i].dx, closeTo(attesi[i].dx, 1e-6));
+        expect(fine[i].dy, closeTo(attesi[i].dy, 1e-6));
+      }
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('se cambia anche la scatola, o c\'è un foglio aperto, scatta senza animare', (tester) async {
+      await tester.pumpWidget(_app(_palco(_persone(2))));
+      await tester.pumpAndSettle();
+      // Insieme e scatola cambiano nello stesso momento: si interpola solo sulla stessa scatola.
+      const altra = Size(260, 300);
+      await tester.pumpWidget(_app(_palco(_persone(5), scatola: altra)));
+      final attesi = disponiPalco(persone: 5, scatola: altra, larghezzaSchermo: 360).centri;
+      final centri = _centri(tester);
+      for (var i = 0; i < 5; i++) {
+        expect(centri[i].dx, closeTo(attesi[i].dx, 1e-6));
+        expect(centri[i].dy, closeTo(attesi[i].dy, 1e-6));
+      }
+      await tester.pumpAndSettle();
+      // Con un foglio aperto (`dietro`) l'assestamento non anima.
+      Widget dietro(int n) => _app(SizedBox.fromSize(
+            size: _scatola,
+            child: BaPalco(persone: _persone(n), larghezzaSchermo: 360, semanticsLabel: 'Palco', dietro: true),
+          ));
+      await tester.pumpWidget(dietro(3));
+      await tester.pumpWidget(dietro(6));
+      final conFoglio = _centri(tester);
+      final attesi6 = _attesi(6, _scatola, _telefono);
+      for (var i = 0; i < 6; i++) {
+        expect(conFoglio[i].dx, closeTo(attesi6[i].dx, 1e-6));
+        expect(conFoglio[i].dy, closeTo(attesi6[i].dy, 1e-6));
+      }
       expect(tester.hasRunningAnimations, isFalse);
     });
 
@@ -354,6 +487,7 @@ void main() {
       final semantica = tester.ensureSemantics();
       for (final n in [2, 3, 5, 7, 8]) {
         await tester.pumpWidget(_app(_palco(_persone(n))));
+        await tester.pumpAndSettle(); // l'assestamento (055c)
         final centri = _centri(tester);
         // L'ordine della lista è anche l'ordine dei centri (dall'alto in
         // basso, da sinistra a destra)...

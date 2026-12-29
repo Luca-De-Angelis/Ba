@@ -52,6 +52,8 @@ Future<void> _tocca(WidgetTester tester, String testo) async {
   await tester.ensureVisible(f);
   await tester.tap(f);
   await tester.pump();
+  // Il palco si assesta in 320 ms (055c): si lascia finire, per leggere le misure d'arrivo.
+  await tester.pump(const Duration(milliseconds: 400));
   expect(tester.takeException(), isNull, reason: "dopo «$testo»");
 }
 
