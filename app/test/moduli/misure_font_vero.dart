@@ -24,6 +24,7 @@ import 'package:ba/design_system/pubblico.dart';
 import 'package:ba/design_system/riga_stato.dart';
 import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/fascia_attesa.dart';
+import 'package:ba/galleria/main_galleria.dart';
 import 'package:ba/prototipo/pagina_stanza.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
@@ -1328,5 +1329,52 @@ void main() {
       expect(find.byType(Scrollable), findsNothing);
       expect(tester.takeException(), isNull);
     });
+
+    // La galleria (055c): la stanza finta compatta a 375 × 667 e 360 × 640, 8 persone,
+    // con e senza la fascia. Con il font vero: con Ahem le righe sono più larghe e
+    // la stanza finta non entra. La galleria ha in più la riga dell'indicatore (36 dp).
+    // (altezza, fascia, diametro misurato, sfora): a 640 con la fascia la stanza finta sfora
+    // (titolo su due righe e indicatore: è il caso di A169, solo più stretto di quello vero).
+    for (final (altezza, fascia, atteso, sfora) in [(667.0, false, 83.3, false), (667.0, true, 40.8, false), (640.0, false, 73.4, false), (640.0, true, 32.0, true)]) {
+      testWidgets('la galleria, stanza compatta a ${altezza.toInt()} dp${fascia ? ', con la fascia' : ''}: 8 persone, niente scorre, la barra è intera', (tester) async {
+        tester.view.physicalSize = const Size(900, 1800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(const GalleriaApp());
+        await tester.pump();
+        Future<void> tocca(String testo) async {
+          final f = find.text(testo).first;
+          await tester.ensureVisible(f);
+          await tester.tap(f);
+          await tester.pump();
+        }
+
+        await tocca('BaPalco');
+        for (var i = 0; i < 7; i++) {
+          await tocca('Persone +');
+        }
+        await tocca('Testo 1,0'); // 2,0
+        for (var i = 0; i < 6 && tester.getSize(find.byType(BaBarraAzioni)).height > 0; i++) {
+          final stanza = tester.getRect(find.ancestor(of: find.byType(BaBarraAzioni), matching: find.byType(Container)).first);
+          if (stanza.height == altezza) break;
+          await tocca('Altezza: ${stanza.height.toInt()}');
+        }
+        if (fascia) await tocca('Fascia');
+        await tester.pump();
+        final palco = tester.getRect(find.byType(BaPalco));
+        final barra = tester.getRect(find.byType(BaBarraAzioni));
+        final disp = disponiPalco(persone: 8, scatola: palco.size, larghezzaSchermo: 360);
+        debugPrint('MISURA 055c galleria ${altezza.toInt()} fascia=$fascia: scatola ${palco.size} diametro ${disp.diametro.toStringAsFixed(1)} sfora ${disp.sfora}');
+        expect(find.byType(BaPresenza), findsNWidgets(8));
+        expect(find.byType(BaRigaInformazioni), findsOneWidget);
+        expect(find.byType(BaPubblico), findsNothing);
+        expect(find.descendant(of: find.byType(BaPalco), matching: find.byType(Scrollable)), findsNothing, reason: 'il palco non scorre mai');
+        expect(disp.diametro, closeTo(atteso, 2), reason: 'misura con il font vero');
+        expect(disp.sfora, sfora);
+        if (!sfora) expect(disp.diametro, greaterThanOrEqualTo(BaPresenzaTokens.minimo), reason: 'ogni sagoma almeno 32');
+        expect(barra.height, greaterThan(0));
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }
