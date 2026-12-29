@@ -22,7 +22,7 @@ Le stesse misure oggi compaiono in più file, e questo produce codice incoerente
 
 ## T1  Come si legge
 
-I nomi sono famiglia/ruolo, in italiano, e descrivono **il mestiere del valore, non il suo aspetto**: azione/chiara resta valido se domani è verde, sabbia no. Le tinte delle presenze fanno eccezione e sono numerate: non hanno un ruolo, sono dodici posti in un mazzo.
+I nomi sono famiglia/ruolo, in italiano, e descrivono **il mestiere del valore, non il suo aspetto**: azione/chiara resta valido oggi che è gialla (prima era sabbia) e se domani è verde, sabbia no. Le tinte delle presenze fanno eccezione e sono numerate: non hanno un ruolo, sono dodici posti in un mazzo.
 
 **Tema unico, scuro.** Non ci sono coppie chiaro/scuro: l'alpha ha un tema solo, quindi i token sono valori assoluti e non alias. Il giorno che serve un tema chiaro si aggiunge un livello sopra questo, non si riscrive.
 
@@ -424,15 +424,15 @@ Splash (052, A164)
 
 Movimento di Sipario (050 §9, A153)
 
-| costante di oggi                                   | token nuovo                                                                              | valore                                  | da provare |
-|----------------------------------------------------|------------------------------------------------------------------------------------------|-----------------------------------------|------------|
-| pillola della barra in basso, 240 ms               | BaMovimentoTokens.pillolaBarra (= foglio) · curvaPillolaBarra                            | 240 ms · cubic-bezier(0,2; 0,8; 0,2; 1) | sì         |
-| arrivo dell'avviso, 320 ms                         | BaMovimentoTokens.arrivoAvviso (= assestamento) · curvaArrivoAvviso                      | 320 ms · cubic-bezier(0,2; 0,9; 0,3; 1) | sì         |
-| punto «in corso», 1,8 s                            | BaMovimentoTokens.puntoInCorso                                                           | 1800 ms · senza curva nella tabella     | sì         |
-| barra di azioni della stanza, 180 ms               | BaMovimentoTokens.barraAzioniStanza (= scheda) · curvaBarraAzioniStanza (= curvaScheda)  | 180 ms                                  | sì         |
-| righe della home che si ricompattano, 200 ms       | BaMovimentoTokens.righeHome (= ricompattamento) · curvaRigheHome (= curvaAssestamento)   | 200 ms                                  | sì         |
-| microfono, 140 ms (già glifo in BaMovimentoTokens) | BaMovimentoTokens.microfonoCambio (= glifo) · curvaMicrofonoCambio (= curvaAssestamento) | 140 ms                                  | sì         |
-| blob del palco che si assesta, 320 ms (A151)       | BaMovimentoTokens.blobPalco (= assestamento) · curvaBlobPalco (= curvaAssestamento)      | 320 ms                                  | sì         |
+| costante di oggi                                   | token nuovo                                                                                  | valore                                  | da provare |
+|----------------------------------------------------|----------------------------------------------------------------------------------------------|-----------------------------------------|------------|
+| pillola della barra in basso, 240 ms               | BaMovimentoTokens.pillolaBarra (= foglio) · curvaPillolaBarra                                | 240 ms · cubic-bezier(0,2; 0,8; 0,2; 1) | sì         |
+| arrivo dell'avviso, 320 ms                         | BaMovimentoTokens.arrivoAvviso (= assestamento) · curvaArrivoAvviso                          | 320 ms · cubic-bezier(0,2; 0,9; 0,3; 1) | sì         |
+| punto «in corso», 1,8 s                            | BaMovimentoTokens.puntoInCorso                                                               | 1800 ms · senza curva nella tabella     | sì         |
+| barra di azioni della stanza, 180 ms               | BaMovimentoTokens.barraAzioniStanza (= scheda) · curvaBarraAzioniStanza (= curvaFoglio, 057) | 180 ms                                  | sì         |
+| righe della home che si ricompattano, 200 ms       | BaMovimentoTokens.righeHome (= ricompattamento) · curvaRigheHome (= curvaAssestamento)       | 200 ms                                  | sì         |
+| microfono, 140 ms (già glifo in BaMovimentoTokens) | BaMovimentoTokens.microfonoCambio (= glifo) · curvaMicrofonoCambio (= Curves.linear, 057)    | 140 ms                                  | sì         |
+| blob del palco che si assesta, 320 ms (A151)       | BaMovimentoTokens.blobPalco (= assestamento) · curvaBlobPalco (= curvaAssestamento)          | 320 ms                                  | sì         |
 
 Soglie della scala del testo (D-068, D-069)
 
