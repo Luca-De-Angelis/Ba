@@ -45,7 +45,7 @@ class BaGlifo extends StatelessWidget {
   final BaTipoGlifo tipo;
 
   /// Spento = opacità `glifoOpacitaSpento` (0,45); acceso = 1. Il passaggio dura
-  /// `BaMovimentoTokens.glifo` (140 ms, lineare) e con «riduci movimento» è
+  /// `BaMovimentoTokens.microfonoCambio` (= `glifo`, 140 ms, lineare) e con «riduci movimento» è
   /// immediato.
   final bool acceso;
 
@@ -70,7 +70,7 @@ class BaGlifo extends StatelessWidget {
     return ExcludeSemantics(
       child: AnimatedOpacity(
         opacity: acceso ? 1 : BaPresenzaTokens.glifoOpacitaSpento,
-        duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.glifo),
+        duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.microfonoCambio),
         curve: Curves.linear,
         child: SizedBox.square(
           dimension: dimensione,

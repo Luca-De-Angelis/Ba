@@ -12,7 +12,6 @@
 import 'package:flutter/widgets.dart';
 
 import 'icone.dart';
-import 'movimento_sipario.dart';
 import 'tokens.dart';
 import 'touchable.dart';
 
@@ -118,8 +117,8 @@ class _Voce extends StatelessWidget {
             ? BaColorTokens.testoPrimo
             : BaColorTokens.testoSecondo;
     return AnimatedContainer(
-      duration: BaMovimentoSipario.durata(context, BaMovimentoSipario.pillolaBarra),
-      curve: BaMovimentoSipario.curvaSalita,
+      duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.pillolaBarra),
+      curve: BaMovimentoTokens.curvaPillolaBarra,
       width: BaBarraNavigazione._pillolaLarghezza,
       height: BaControlloTokens.areaMinima,
       alignment: Alignment.center,

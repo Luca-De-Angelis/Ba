@@ -4,7 +4,6 @@
 import 'package:flutter/widgets.dart';
 
 import 'marcatore.dart';
-import 'movimento_sipario.dart';
 import 'tokens.dart';
 
 /// «in corso»: la parola e il punto che pulsa piano (1,8 s). Con «riduci animazioni» il punto sta fermo.
@@ -17,7 +16,7 @@ class BaPuntoInCorso extends StatefulWidget {
 }
 
 class _BaPuntoInCorsoState extends State<BaPuntoInCorso> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: BaMovimentoSipario.puntoInCorso);
+  late final AnimationController _c = AnimationController(vsync: this, duration: BaMovimentoTokens.puntoInCorso);
 
   @override
   void didChangeDependencies() {

@@ -741,28 +741,28 @@ void main() {
       expect(fermo.where((b) => b != 0).length, greaterThan(1000), reason: 'il logo si vede');
       final fine = BaAnimazioneLogo(
         orologio: const AlwaysStoppedAnimation(1.0),
-        raggio: BaSplashValori.raggio,
-        scala: BaSplashValori.scala,
-        lettere: BaSplashValori.lettere,
+        raggio: BaSplashMovimento.raggio,
+        scala: BaSplashMovimento.scala,
+        lettere: BaSplashMovimento.lettere,
       );
       final animato = await disegna(tester, BaLogo(lato: 128, semanticsLabel: 'BA', animazione: fine));
       expect(animato, fermo, reason: 'raggi tutti accesi, scala 1, «ba» pieno: lo stesso disegno, pixel per pixel');
-      final inizio = BaAnimazioneLogo(orologio: const AlwaysStoppedAnimation(0.0), raggio: BaSplashValori.raggio, scala: BaSplashValori.scala, lettere: BaSplashValori.lettere);
+      final inizio = BaAnimazioneLogo(orologio: const AlwaysStoppedAnimation(0.0), raggio: BaSplashMovimento.raggio, scala: BaSplashMovimento.scala, lettere: BaSplashMovimento.lettere);
       final primo = await disegna(tester, BaLogo(lato: 128, semanticsLabel: 'BA', animazione: inizio));
       expect(primo, isNot(fermo), reason: 'all\'istante 0 i raggi sono al 30% e «ba» non c\'è');
     });
 
     test('l\'onda parte dall\'alto, i raggi si accendono in ordine e il passo chiude a 1180 ms', () {
       expect(BaLogo.numeroRaggi, 28);
-      expect(BaSplashValori.raggio(0, 0), 0);
-      expect(BaSplashValori.raggio(0.1, 0), 0, reason: 'il primo parte a 120 ms (0,1 × 1180 = 118)');
-      expect(BaSplashValori.raggio(0.2, 0), greaterThan(0));
-      expect(BaSplashValori.raggio(0.2, 5), lessThan(BaSplashValori.raggio(0.2, 0)), reason: 'chi parte dopo è più indietro');
-      expect(BaSplashValori.raggio(1, 27), closeTo(1, 0.001), reason: 'l\'ultimo finisce a 1180 ms');
-      expect(BaSplashValori.scala(0.25), closeTo(BaSplashValori.picco, 0.02), reason: 'primo picco a metà del primo ciclo');
-      expect(BaSplashValori.scala(0.75), closeTo(BaSplashValori.picco, 0.02), reason: 'secondo picco');
-      expect(BaSplashValori.scala(0.5), closeTo(1, 0.001));
-      expect(BaSplashValori.scala(1), closeTo(1, 0.001));
+      expect(BaSplashMovimento.raggio(0, 0), 0);
+      expect(BaSplashMovimento.raggio(0.1, 0), 0, reason: 'il primo parte a 120 ms (0,1 × 1180 = 118)');
+      expect(BaSplashMovimento.raggio(0.2, 0), greaterThan(0));
+      expect(BaSplashMovimento.raggio(0.2, 5), lessThan(BaSplashMovimento.raggio(0.2, 0)), reason: 'chi parte dopo è più indietro');
+      expect(BaSplashMovimento.raggio(1, 27), closeTo(1, 0.001), reason: 'l\'ultimo finisce a 1180 ms');
+      expect(BaSplashMovimento.scala(0.25), closeTo(BaSplashTokens.pulsazionePicco, 0.02), reason: 'primo picco a metà del primo ciclo');
+      expect(BaSplashMovimento.scala(0.75), closeTo(BaSplashTokens.pulsazionePicco, 0.02), reason: 'secondo picco');
+      expect(BaSplashMovimento.scala(0.5), closeTo(1, 0.001));
+      expect(BaSplashMovimento.scala(1), closeTo(1, 0.001));
     });
 
     Widget splash({bool ridotto = false, double larghezza = 360}) => Directionality(

@@ -322,7 +322,7 @@ class _Filtri extends StatelessWidget {
 }
 
 /// Le righe sotto i filtri: quando cambiano altezza (un filtro tolto o messo) si ricompongono con
-/// `BaMovimentoTokens.ricompattamento` (200 ms), dall'alto; con «riduci movimento» subito (D-066). Animazione
+/// `BaMovimentoTokens.righeHome` (= `ricompattamento`, 200 ms), dall'alto; con «riduci movimento» subito (D-066). Animazione
 /// implicita, niente `Timer`.
 class _Ricompatta extends StatelessWidget {
   const _Ricompatta({required this.child});
@@ -333,8 +333,8 @@ class _Ricompatta extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedSize(
       alignment: Alignment.topCenter,
-      duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.ricompattamento),
-      curve: BaMovimentoTokens.curvaAssestamento,
+      duration: BaMovimentoTokens.durata(context, BaMovimentoTokens.righeHome),
+      curve: BaMovimentoTokens.curvaRigheHome,
       child: child,
     );
   }
