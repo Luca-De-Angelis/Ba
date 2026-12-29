@@ -5,8 +5,8 @@
 //
 // L'ASSESTAMENTO (task 055c, A151, T8 di 050): quando qualcuno sale o scende (cambia
 // l'elenco degli id), chi c'era si sposta e cambia diametro dalla disposizione di
-// prima a quella nuova in 320 ms (`BaMovimentoTokens.assestamento`, curva
-// `curvaAssestamento`), a durata 0 con «riduci movimento» (D-066). Un solo
+// prima a quella nuova in 320 ms (`BaMovimentoTokens.blobPalco`, curva
+// `curvaBlobPalco`), a durata 0 con «riduci movimento» (D-066). Un solo
 // `AnimationController`, nessun `Timer`. Chi arriva compare SUBITO, già alla sua
 // posizione e al suo diametro finali, senza nessun effetto: mentre gli altri si
 // muovono possono sovrapporsi per un attimo, ed è voluto. Chi esce sparisce subito.
@@ -219,7 +219,7 @@ class _BaPalcoState extends State<BaPalco> with SingleTickerProviderStateMixin {
     final prima = _ids(vecchio);
     final dopo = _ids(widget);
     final cambia = prima != null && dopo != null && !_stessaLista(prima, dopo);
-    final durata = BaMovimentoTokens.durata(context, BaMovimentoTokens.assestamento);
+    final durata = BaMovimentoTokens.durata(context, BaMovimentoTokens.blobPalco);
     if (cambia && !widget.dietro && durata > Duration.zero && _mostrata.isNotEmpty) {
       // Riparte da dove si trova, anche se il precedente era in volo.
       _da = _mostrata;
@@ -331,7 +331,7 @@ class _BaPalcoState extends State<BaPalco> with SingleTickerProviderStateMixin {
                   builder: (context, _) {
                     // Quanto manca all'arrivo (0 = dove erano, 1 = disposizione nuova).
                     final u = _animando && _scatolaDa == scatola && !BaMovimentoTokens.statico(context)
-                        ? BaMovimentoTokens.curvaAssestamento.transform(_assestamento.value)
+                        ? BaMovimentoTokens.curvaBlobPalco.transform(_assestamento.value)
                         : 1.0;
                     final mostrata = <String, (Offset, double)>{};
                     final posti = <Widget>[];

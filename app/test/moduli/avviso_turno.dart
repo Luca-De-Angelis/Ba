@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/avviso_turno.dart';
-import 'package:ba/design_system/movimento_sipario.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/tokens.dart';
 
@@ -84,7 +83,7 @@ void main() {
     expect(tester.widget<Text>(find.text('Cucina di notte')).style!.fontFamily, BaTestoTokens.famigliaTitoli);
     expect(tester.widget<Opacity>(find.byType(Opacity).first).opacity, 0, reason: 'all\'inizio è invisibile');
     await tester.pump();
-    await tester.pump(BaMovimentoSipario.arrivoAvviso);
+    await tester.pump(BaMovimentoTokens.arrivoAvviso);
     expect(tester.widget<Opacity>(find.byType(Opacity).first).opacity, 1, reason: 'dopo 320 ms è lì');
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(_app(_avviso(), ridotta: true));

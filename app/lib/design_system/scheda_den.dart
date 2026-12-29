@@ -10,8 +10,8 @@
 //     chiunque», «3 sul palco»). Le altre informazioni (per esempio «Vicino») tengono la parola. Se non entrano in
 //     una riga vanno a capo.
 //   • **le icone crescono con il testo, a gradini** (053c, A160, D-069): 20 dp sotto la scala 1,3, 24 da 1,3, 28 da 1,8,
-//     per il lucchetto, le persone, il tema e il segnaposto; il centro resta sulla linea del testo (051c). Le soglie
-//     sono **provvisorie** e locali (non sono token), come quelle di `BaMovimentoSipario`.
+//     per il lucchetto, le persone, il tema e il segnaposto; il centro resta sulla linea del testo (051c). Soglie e
+//     misure sono token dal 056c (`BaScalaTokens.iconaInfoMediaDa`, `iconaInfoGrandeDa`, `iconaInfo`…).
 //   • le schede di una riga che scorre di lato **hanno la stessa altezza** (quella della più alta): le tiene uguali
 //     chi le dispone, con `IntrinsicHeight`; la scheda riempie l'altezza che riceve e a testo grande cresce.
 //
@@ -38,27 +38,20 @@ class BaInfoScheda {
   final String? parola;
 }
 
-/// Le soglie provvisorie (D-069) della scala del testo oltre le quali le icone delle informazioni passano a 24 e a 28 dp.
-const double _soglia24 = 1.3;
-const double _soglia28 = 1.8;
-
-/// Il lato delle icone delle informazioni secondo la scala del testo: 20 · 24 · 28.
-/// 28 dp è `BaPresenzaTokens.glifo` (= sp7 di `tokens.dart`): `BaSpazioTokens` non ha ancora un nome per quel passo e
-/// i token non si toccano in questo task (un alias in `BaSpazioTokens` è rimandato, `aperte.md`).
+/// Il lato delle icone delle informazioni secondo la scala del testo: 20 · 24 · 28 (D-069). Soglie e misure sono token
+/// (`BaScalaTokens.iconaInfoMediaDa`, `iconaInfoGrandeDa`, `iconaInfo`, `iconaInfoMedia`, `iconaInfoGrande`, 056c).
 double latoIconaInfo(BuildContext context) {
   final scala = BaScalaTokens.testo(context);
-  if (scala >= _soglia28) return BaPresenzaTokens.glifo;
-  if (scala >= _soglia24) return BaSpazioTokens.xxl;
-  return BaSpazioTokens.xl;
+  if (scala >= BaScalaTokens.iconaInfoGrandeDa) return BaScalaTokens.iconaInfoGrande;
+  if (scala >= BaScalaTokens.iconaInfoMediaDa) return BaScalaTokens.iconaInfoMedia;
+  return BaScalaTokens.iconaInfo;
 }
 
 /// Da quale scala del testo la stanza va **compatta** (054c, D-068): la riga di stato e «N in ascolto» si fondono nella riga
-/// delle informazioni e la fascia «chi mi sente» è di una riga. **Provvisoria e locale**, come le soglie delle icone:
-/// non è un token (D-069 per le soglie delle icone, D-068 per questa). Sotto, la stanza è com'era.
-const double sogliaStanzaCompatta = 1.3;
-
+/// delle informazioni e la fascia «chi mi sente» è di una riga. La soglia è `BaScalaTokens.stanzaCompattaDa` (056c, D-068),
+/// distinta da `iconaInfoMediaDa` (D-069) anche se oggi valgono uguale. Sotto, la stanza è com'era.
 /// Vero se la stanza va compatta (testo da 1,3, a ogni larghezza: una sola regola).
-bool stanzaCompatta(BuildContext context) => BaScalaTokens.testo(context) >= sogliaStanzaCompatta;
+bool stanzaCompatta(BuildContext context) => BaScalaTokens.testo(context) >= BaScalaTokens.stanzaCompattaDa;
 
 /// La riga delle informazioni: ognuna col suo segno e il suo nome accessibile, tutte sulla stessa linea di centro,
 /// a capo se non entrano. È la riga della scheda DEN e, dal 054c, quella della stanza compatta (lucchetto · persone ·

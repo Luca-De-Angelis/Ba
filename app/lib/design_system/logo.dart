@@ -70,8 +70,8 @@ class _LogoPainter extends CustomPainter {
   static const double _centro = _vista / 2;
 
   /// Quanto un raggio acceso si sposta in fuori al massimo, nel viewBox (052).
-  static const double _spostamento = 5;
-  static const double _opacitaSpento = 0.3;
+  static const double _spostamento = BaSplashTokens.raggioSpostamento;
+  static const double _opacitaSpento = BaSplashTokens.raggioSpentoOpacita;
   static const double _vista = 170; // il lato del viewBox del file
   static const double _tratto = 4.252; // lo spessore dei raggi, nel viewBox
   // x1, y1, x2, y2 per ogni raggio.
