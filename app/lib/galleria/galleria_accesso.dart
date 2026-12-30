@@ -26,8 +26,8 @@ const double _tablet = 744;
 const double _testoNormale = 1.0;
 const double _testoGrande = BaScalaTokens.maxTesto;
 
-// «Cinema» non è tra gli otto temi di Design (053): resta senza icona, da decidere (`aperte.md`).
-const List<String> _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Cinema', 'Notte'];
+// Sette degli otto temi di Design (D-067); «Cinema» non è tra gli otto e non c'è più (A163, 057c: sostituito con «Imparare»).
+const List<String> _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Imparare', 'Notte'];
 const List<BaTipoIcona?> _iconeTemi = [BaTipoIcona.cucina, BaTipoIcona.musica, BaTipoIcona.sport, BaTipoIcona.libri, BaTipoIcona.lavoro, null, BaTipoIcona.notte];
 
 class GalleriaAccesso extends StatefulWidget {

@@ -1,5 +1,5 @@
 // Il tema di un DEN ha la sua icona (053c, D-069): la mappa dal nome del tema all'icona sta qui, nel prototipo, non nel
-// design system. Un tema senza icona (per esempio «Cinema», fuori dagli otto: `aperte.md`) resta senza segno.
+// design system. Un tema senza icona (un tema fuori dagli otto di D-067) resta senza segno.
 import '../design_system/icone.dart';
 
 const Map<String, BaTipoIcona> iconeDeiTemi = {

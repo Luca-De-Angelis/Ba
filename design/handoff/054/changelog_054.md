@@ -83,3 +83,8 @@ Claude Code ha provato il primo giro sulla stanza vera (486 dp fuori dal palco a
 **Altezza minima** (360 di larghezza, 2,0, 8 persone, compatta; sagoma a 32 · a 50): senza fascia 510 · 564 dp (titolo su una riga), 550 · 604 (due righe), 592 · 646 (tre); con fascia **574 · 628**, **614 · 668**, **656 · 710**. **I 640 reggono con la fascia fino a due righe di titolo; a tre righe servono 656 dp (16 in più).** Non cambio i 640: serve un tetto ai caratteri del nome del DEN (014), oppure si accetta di scendere sotto 32 in quel caso.
 
 **File cambiati nel secondo giro:** `design/handoff/054/Palco 054.html` (riscritta con le righe vere), `design/handoff/054/screenshots/` (rifatte), `design/handoff/054/GLOSSARY.md` («Stanza compatta», «Palco a testo grande»), `BA - decisioni consolidate` (D-068 riscritta), `BA - Inventario componenti` (`BaPalco`, `BaPubblico`, `BaAscoltoTokens`). Hash di `tokens.dart` invariato; nessun `proposta-token-054.md`. Cuffie e microfono nel disegno sono sagome di riferimento.
+
+
+## Nota del 055 (A167)
+
+Le tabelle «con fascia» di questo changelog sono **superate**: con le misure con il font vero (8 persone, 2,0) la fascia costa 126 dp e non 63. Valgono 73 · 32 su 360 × 640 e 83 · 41 su 375 × 667; 640 non regge la fascia (servono circa 642 dp). Tabelle rifatte in `Palco 054.html` e in `changelog_055.md`. Le schermate di `screenshots/` mostrano ancora i numeri vecchi con la fascia.

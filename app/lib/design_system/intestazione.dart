@@ -34,7 +34,12 @@ class BaIntestazione extends StatelessWidget {
     this.grande = false,
     this.inCorso,
     this.marcatoreVisibile = true,
+    this.unaRiga = false,
   });
+
+  /// Il titolo su una riga con i puntini (A169, decisione 057: `titoloUnaRigaConFascia`). Il nome intero resta nel
+  /// nome per lo screen reader.
+  final bool unaRiga;
 
   /// Falso nella stanza compatta (054c): il marcatore («entra chiunque») non si vede, lo dice il lucchetto nella riga
   /// delle informazioni, e per lo screen reader resta nel nome «nome. marcatore».
@@ -76,6 +81,8 @@ class BaIntestazione extends StatelessWidget {
           ],
           Text(
             nome,
+            maxLines: unaRiga ? 1 : null,
+            overflow: unaRiga ? TextOverflow.ellipsis : TextOverflow.clip,
             textScaler: TextScaler.linear(BaScalaTokens.titolo(context)),
             style: stile.copyWith(
               color: spenta ? BaColorTokens.testoTerzo : BaColorTokens.testoPrimo,

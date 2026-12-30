@@ -164,3 +164,10 @@ Il tedesco usa già le forme inclusive («Zuhörer:in», «Co-Administrator:in»
 | Icone che crescono con il testo | Le icone dei metadati passano da 20 dp (xl) a 24 (sp6) da scala 1,3 e a 28 (sp7, tetto) da scala 1,8, così restano alte almeno quanto il numero accanto (A160) |
 | Stanza compatta | La stanza da testo 1,3 in su: la riga di stato si fonde nelle informazioni (persone con il numero, cuffie con il numero), il microfono sta solo nel pulsante, la fascia «chi mi sente» è una riga. Non scorre mai (D-068, task 054) |
 | Palco a testo grande | A testo grande il palco non scorre mai (regola 8): tutte le sagome restano a schermo, fino a 8, con il diametro che la scatola concede (fino a 32). Mai un «+N» (D-068) |
+
+
+## Ricalibrazione del 055 (A167)
+
+| Termine | Significato |
+| --- | --- |
+| Fascia «chi mi sente» (misura vera) | Costa 126 dp di altezza, non 72: a 2,0 con 8 persone il diametro è 73 senza fascia e 32 con la fascia su 360 × 640 (sfora di circa 3 dp), 83 e 41 su 375 × 667. La frase cresce a capo (91 dp a due righe) e non si taglia mai |

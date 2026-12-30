@@ -23,6 +23,22 @@ import 'sagoma.dart';
 import 'tokens.dart';
 import 'touchable.dart';
 
+// A169, decisione 057 (D-072): a telefono basso, con la fascia e il testo grande, la stanza non regge un titolo a due
+// righe. Le due soglie sono **costanti locali, non token**: Design propone `BaScalaTokens.titoloUnaRigaConFasciaDa`
+// (aperte.md). Il 1,8 coincide con `BaScalaTokens.iconaInfoGrandeDa` ma è un'altra decisione.
+const double _altezzaSottoCuiUnaRiga = 700; // A169, decisione 057: altezza dell'area dell'app, in dp
+const double _scalaDaCuiUnaRiga = 1.8; // A169, decisione 057: scala del testo
+
+/// Vero se la stanza con la fascia «chi mi sente» visibile sta stretta (A169, decisione 057): altezza dell'area
+/// dell'app (`MediaQuery.sizeOf(context).height`) **sotto 700 dp** e testo **da 1,8**. Allora il titolo del DEN va su
+/// **una riga con i puntini** (`BaIntestazione.unaRiga`; lo screen reader legge il nome intero) e il margine fra la
+/// fascia e le azioni passa da `BaSpazioTokens.s` a `BaSpazioTokens.xxs`. Senza fascia, sopra 700 dp o sotto 1,8
+/// non cambia niente.
+bool titoloUnaRigaConFascia(BuildContext context, {required bool fascia}) =>
+    fascia &&
+    MediaQuery.sizeOf(context).height < _altezzaSottoCuiUnaRiga &&
+    BaScalaTokens.testo(context) >= _scalaDaCuiUnaRiga;
+
 class BaFasciaAttesa extends StatelessWidget {
   const BaFasciaAttesa({
     super.key,
