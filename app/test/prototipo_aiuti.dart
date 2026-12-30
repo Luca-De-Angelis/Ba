@@ -9,6 +9,7 @@ import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/touchable.dart';
 import 'package:ba/prototipo/cornice.dart';
 import 'package:ba/prototipo/navigatore.dart';
+import 'package:ba/prototipo/pagina_ingresso.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'aiuti_tocco.dart';
 
@@ -121,6 +122,10 @@ Future<void> altro(WidgetTester tester) async {
   await tester.pump();
   await sale(tester);
 }
+
+/// Il secondario a filetto dell'ingresso con quel testo (059c: «Indietro», «Non ora», «Mandalo di nuovo» non sono pillole).
+SecondarioIngresso secondarioDi(WidgetTester tester, String testo) =>
+    tester.widget<SecondarioIngresso>(find.widgetWithText(SecondarioIngresso, testo).first);
 
 BaPillola pillolaDi(WidgetTester tester, String testo) =>
     tester.widget<BaPillola>(find.widgetWithText(BaPillola, testo).first);

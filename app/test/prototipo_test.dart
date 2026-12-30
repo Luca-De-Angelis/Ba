@@ -9,7 +9,10 @@ import 'package:ba/design_system/marcatore.dart';
 import 'package:ba/design_system/pillola.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/design_system/touchable.dart';
+import 'aiuti_tocco.dart';
+import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/presenza.dart';
+import 'package:ba/prototipo/pagina_ingresso.dart';
 import 'package:ba/prototipo/cornice.dart';
 
 import 'prototipo_aiuti.dart';
@@ -77,7 +80,7 @@ void main() {
       // Dopo il nickname il passo facoltativo (037 G1, D-057): «Non ora» porta all'elenco, in ascolto.
       expect(find.text('Vuoi poter parlare?'), findsOneWidget, reason: 'il passo facoltativo');
       expect(_pillola(tester, 'Verifica il numero ora').variante, BaVariantePillola.chiara, reason: 'alla pari (047): la principale è chiara');
-      expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.attiva, reason: 'alla pari: «Non ora» è attiva');
+      expect(secondarioDi(tester, 'Non ora').onTap, isNotNull, reason: 'alla pari: «Non ora» è un secondario a filetto (059c), attivo');
       await _tocca(tester, 'Non ora');
       expect(find.text('Cucina di notte'), findsOneWidget);
       expect(find.text('IN ASCOLTO'), findsOneWidget);
@@ -138,7 +141,7 @@ void main() {
       await _tocca(tester, 'Manda un nuovo codice');
       expect(find.text('Ne puoi chiedere un altro fra poco.'), findsOneWidget);
       expect(
-        _pillola(tester, 'Mandalo di nuovo').onTap,
+        secondarioDi(tester, 'Mandalo di nuovo').onTap,
         isNull,
         reason: 'in attesa: inattivo, nessun conto alla rovescia',
       );
@@ -883,4 +886,88 @@ void main() {
       }
     });
   });
+
+  group('lo stile Sipario dell\'ingresso (059c)', () {
+    testWidgets('A1: il logo è 64 dp, il punto d\'aggancio «Continua con…» non c\'è', (tester) async {
+      await _avvia(tester);
+      expect(find.text('La tua email'), findsOneWidget);
+      expect(tester.getSize(find.byType(BaLogo).first), const Size(IngressoValori.logo, IngressoValori.logo));
+      expect(find.textContaining('Continua con'), findsNothing, reason: 'tolto su richiesta di Luca (059)');
+      expect(find.textContaining('punto di aggancio'), findsNothing);
+    });
+
+    testWidgets('A7: il foglio ha il titolo a 24, l\'avviso ridotto e, nel codice, le azioni in colonna: Conferma, Mandalo di nuovo, Indietro, Non ora', (tester) async {
+      await _avvia(tester);
+      await _accedi(tester);
+      await _tocca(tester, 'Cucina di notte');
+      await _tocca(tester, 'Sali sul palco');
+      await _sale(tester);
+      expect(tester.widget<Text>(find.descendant(of: find.byType(BaFoglio), matching: find.text('Vuoi salire sul palco?'))).style!.fontSize, BaTestoTokens.titoloScheda.fontSize, reason: 'il titolo del foglio è titoloScheda (24)');
+      expect(find.descendant(of: find.byType(BaFoglio), matching: find.text('Se ascolti soltanto, non registriamo niente.')), findsOneWidget);
+      expect(find.descendant(of: find.byType(BaFoglio), matching: find.textContaining('Mentre parli')), findsNothing);
+      expect(find.descendant(of: find.byType(BaFoglio), matching: find.textContaining('Nessuna conversazione')), findsNothing);
+      await _tocca(tester, 'Continua');
+      await tester.enterText(find.descendant(of: find.byType(BaFoglio), matching: find.byType(EditableText)).first, '320 000 0000');
+      await tester.pump();
+      await _toccaNelFoglio(tester, 'Ricevi il codice');
+      double alto(String t) => tester.getTopLeft(find.descendant(of: find.byType(BaFoglio), matching: find.text(t))).dy;
+      expect(alto('Conferma'), lessThan(alto('Mandalo di nuovo')));
+      expect(alto('Mandalo di nuovo'), lessThan(alto('Indietro')));
+      expect(alto('Indietro'), lessThan(alto('Non ora')));
+      expect(find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(SecondarioIngresso, 'Mandalo di nuovo')), findsOneWidget, reason: 'è un secondario in colonna, non una riga nel corpo');
+      await tester.enterText(_campoCodice(), '000000');
+      await tester.pump();
+      await _toccaNelFoglio(tester, 'Conferma');
+      expect(find.text('Mandalo di nuovo'), findsNothing, reason: 'scaduto: l\'azione che serve è la primaria');
+    });
+
+    testWidgets('a 2,0 su 360 × 640 i secondari stanno in colonna sotto la chiara, tutti uguali, e si raggiungono scorrendo', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(() {
+        tester.view.reset();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      final toccati = <String>[];
+      await tester.pumpWidget(WidgetsApp(
+        color: BaColorTokens.fondoApp,
+        pageRouteBuilder: <T>(settings, builder) =>
+            PageRouteBuilder<T>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
+        home: PaginaIngresso(
+          nome: 'prova',
+          titolo: 'Il codice',
+          corpo: [for (var i = 0; i < 6; i++) FraseIngresso('Una frase di prova numero ${i + 1}, abbastanza lunga da andare a capo.')],
+          azioni: [
+            BaPillola(testo: 'Conferma', semanticsLabel: 'Conferma', variante: BaVariantePillola.chiara, onTap: () => toccati.add('Conferma')),
+            SecondarioIngresso(testo: 'Mandalo di nuovo', semanticsLabel: 'Mandalo di nuovo', onTap: () => toccati.add('Mandalo di nuovo')),
+            SecondarioIngresso(testo: 'Indietro', semanticsLabel: 'Indietro', onTap: () => toccati.add('Indietro')),
+            const SecondarioIngresso(testo: 'Inattivo', semanticsLabel: 'Inattivo'),
+          ],
+        ),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      final conferma = tester.getRect(find.widgetWithText(BaPillola, 'Conferma'));
+      final sec = [for (final t in ['Mandalo di nuovo', 'Indietro', 'Inattivo']) tester.getRect(find.widgetWithText(SecondarioIngresso, t))];
+      for (final r in sec) {
+        expect(r.left, closeTo(conferma.left, 0.01), reason: 'stessa colonna');
+        expect(r.width, closeTo(conferma.width, 0.01), reason: 'stessa larghezza');
+        expect(r.height, greaterThanOrEqualTo(BaControlloTokens.coppia), reason: 'almeno 48 dp');
+      }
+      expect(sec[0].top, greaterThanOrEqualTo(conferma.bottom), reason: 'in colonna, sotto la chiara');
+      expect(sec[1].top, greaterThanOrEqualTo(sec[0].bottom));
+      expect(sec[2].top, greaterThanOrEqualTo(sec[1].bottom));
+      expect(sec.last.bottom, lessThanOrEqualTo(640), reason: 'le azioni restano ancorate in fondo, dentro lo schermo');
+      expect(tester.takeException(), isNull);
+      // I tocchi arrivano (senza tacere l'avviso del bersaglio): l'ultimo secondario attivo, scorrendo se serve.
+      await tester.ensureVisible(find.text('Indietro'));
+      await toccaIlBersaglio(tester, find.text('Indietro'));
+      await tester.pump();
+      await toccaIlBersaglio(tester, find.text('Inattivo'));
+      await tester.pump();
+      expect(toccati, ['Indietro'], reason: 'il secondario inattivo non fa niente');
+    });
+  });
+
 }

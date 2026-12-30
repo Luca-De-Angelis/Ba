@@ -247,6 +247,47 @@ void main() {
     });
   });
 
+  group('l\'aspetto dell\'ingresso, per parametri (059c)', () {
+    Future<void> mostra(WidgetTester tester, {bool conParametri = false}) async {
+      await tester.pumpWidget(WidgetsApp(
+        color: BaColorTokens.fondoApp,
+        pageRouteBuilder: <T>(settings, builder) =>
+            PageRouteBuilder<T>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
+        home: BaFoglioPassi(
+          nome: 'Diventa partecipante',
+          passo: _avviso().conAltreAzioni([_azione('Indietro')]),
+          nonOra: _azione('Non ora'),
+          stileTitolo: conParametri ? BaTestoTokens.titoloScheda : BaTestoTokens.titoloSchedaPiccola,
+          disegnaSecondaria: conParametri
+              ? (context, a) => Text('secondaria: ${a.testo}', textDirection: TextDirection.ltr)
+              : null,
+        ),
+      ));
+      await tester.pump();
+    }
+
+    testWidgets('senza parametri: titolo a 22 e secondari pillole spente, come sempre', (tester) async {
+      _vista(tester);
+      await mostra(tester);
+      expect(tester.widget<Text>(find.text('Vuoi salire sul palco?')).style!.fontSize, BaTestoTokens.titoloSchedaPiccola.fontSize);
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Indietro')).variante, BaVariantePillola.spenta);
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Non ora')).variante, BaVariantePillola.spenta);
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Continua')).variante, BaVariantePillola.chiara);
+    });
+
+    testWidgets('con i parametri: titolo a 24, i secondari li disegna chi usa il foglio, la primaria resta pillola chiara', (tester) async {
+      _vista(tester);
+      await mostra(tester, conParametri: true);
+      expect(tester.widget<Text>(find.text('Vuoi salire sul palco?')).style!.fontSize, BaTestoTokens.titoloScheda.fontSize);
+      expect(find.text('secondaria: Indietro'), findsOneWidget);
+      expect(find.text('secondaria: Non ora'), findsOneWidget);
+      expect(find.widgetWithText(BaPillola, 'Indietro'), findsNothing);
+      expect(find.widgetWithText(BaPillola, 'Non ora'), findsNothing);
+      expect(tester.widget<BaPillola>(find.widgetWithText(BaPillola, 'Continua')).variante, BaVariantePillola.chiara);
+      expect(tester.getTopLeft(find.text('secondaria: Indietro')).dy, lessThan(tester.getTopLeft(find.text('secondaria: Non ora')).dy), reason: 'in colonna, nell\'ordine');
+    });
+  });
+
   group('tutti i passi a testo 2,0 e sul tablet', () {
     final passi = <String, BaPassoFoglio Function()>{
       'avviso': _avviso,

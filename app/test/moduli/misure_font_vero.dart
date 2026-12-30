@@ -24,6 +24,8 @@ import 'package:ba/design_system/pubblico.dart';
 import 'package:ba/design_system/riga_stato.dart';
 import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/fascia_attesa.dart';
+import 'package:ba/design_system/foglio.dart';
+import 'package:ba/prototipo/fogli_partecipante.dart';
 import 'package:ba/galleria/main_galleria.dart';
 import 'package:ba/prototipo/pagina_stanza.dart';
 import 'package:ba/prototipo/stato.dart';
@@ -1427,4 +1429,73 @@ void main() {
       });
     }
   });
+
+  // 059c, punto 10: il foglio A7 (avviso, numero, codice, consenso) a 360 × 640, con i tre secondari in colonna: quanti dp
+  // di corpo si vedono sopra le azioni (la finestra dello scorrimento), a 1,0 e a 2,0. Solo misure: nessuna correzione.
+  // Un caso solo che cicla su scale e passi (la suite resta sotto il tetto).
+  group('il foglio A7 a 360 × 640: la finestra del corpo sopra le azioni (059c)', () {
+    testWidgets('avviso, numero, codice e consenso, a 1,0 e a 2,0: il corpo si vede, le azioni stanno dentro lo schermo', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(() {
+        tester.view.reset();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      final finestre = <String, double>{};
+      for (final scala in [1.0, 2.0]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scala;
+        await tester.pumpWidget(WidgetsApp(
+          color: BaColorTokens.fondoApp,
+          pageRouteBuilder: <R>(settings, builder) =>
+              PageRouteBuilder<R>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
+          home: Builder(builder: (context) => Center(
+                child: BaTouchable(
+                  semanticsLabel: 'apri',
+                  onTap: () => apriFoglioPartecipante(context, perCreare: false, alTermine: () {}),
+                  child: const SizedBox(width: 80, height: 80),
+                ),
+              )),
+        ));
+        await tester.tap(find.byType(BaTouchable));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+
+        double finestra() {
+          final corpo = tester.getSize(find.descendant(of: find.byType(BaFoglio), matching: find.byType(SingleChildScrollView)).first).height;
+          expect(tester.getRect(find.descendant(of: find.byType(BaFoglio), matching: find.text(T.nonOra))).bottom, lessThanOrEqualTo(640), reason: 'l\'ultima azione sta dentro lo schermo');
+          return corpo;
+        }
+
+        Future<void> tocca(String testo) async {
+          await tester.tap(find.descendant(of: find.byType(BaFoglio), matching: find.text(testo)));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+
+        Future<void> scrivi(String testo, {int quale = 0}) async {
+          await tester.enterText(find.descendant(of: find.byType(BaFoglio), matching: find.byType(EditableText)).at(quale), testo);
+          await tester.pump();
+        }
+
+        finestre['avviso $scala'] = finestra();
+        await tocca(T.continua);
+        finestre['numero $scala'] = finestra();
+        await scrivi('320 000 0000');
+        await tocca(T.paNumeroAzione);
+        finestre['codice $scala'] = finestra();
+        await scrivi(T.codiceGiusto);
+        await tocca(T.conferma);
+        finestre['consenso $scala'] = finestra();
+        expect(find.text(T.paConsensoSali), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tocca(T.nonOra);
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      expect(finestre.length, 8);
+      for (final e in finestre.entries) {
+        expect(e.value, greaterThan(0), reason: e.key);
+      }
+    });
+  });
+
 }

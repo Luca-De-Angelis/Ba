@@ -13,6 +13,8 @@ import '../design_system/campo_codice.dart';
 import '../design_system/foglio.dart';
 import '../design_system/foglio_passi.dart';
 import '../design_system/pillola.dart';
+import '../design_system/tokens.dart';
+import 'pagina_ingresso.dart';
 import 'testi.dart';
 import 'util.dart';
 
@@ -115,10 +117,10 @@ class _FoglioPartecipanteState extends State<FoglioPartecipante> {
           id: 'avviso',
           titolo: crea ? T.paAvvisoCreaTitolo : T.paAvvisoTitolo,
           paragrafi: [
+            // 059c: restano la prima frase e «Se ascolti soltanto…»; «Mentre parli…» e «Nessuna conversazione…» sono tolte
+            // (testi legali di 013 P1: il legale va informato, A182).
             BaParagrafoPasso(crea ? T.paAvvisoCrea : T.paAvvisoSali),
-            const BaParagrafoPasso(T.paAvviso2),
-            const BaParagrafoPasso(T.paAvviso3, evidenza: true),
-            const BaParagrafoPasso(T.soloAscolto),
+            const BaParagrafoPasso(T.soloAscolto, evidenza: true),
           ],
           azione: _primaria(T.continua),
         ),
@@ -131,6 +133,7 @@ class _FoglioPartecipanteState extends State<FoglioPartecipante> {
           segnaposto: T.paNumeroSegnaposto,
           errore: _numeroVuoto ? T.paNumeroErrore : null,
           nota: T.paNumeroNota,
+          scalaMassimaCampo: IngressoValori.scalaCampoNumero,
           onChanged: (_) {
             if (_numeroVuoto) setState(() => _numeroVuoto = false);
           },
@@ -155,14 +158,7 @@ class _FoglioPartecipanteState extends State<FoglioPartecipante> {
               setState(() => _statoCodice = BaStatoCodice.scrittura);
             }
           },
-          // Scaduto: la riga non c'è, l'azione che serve è la primaria.
-          mandaDiNuovo: _statoCodice == BaStatoCodice.scaduto ? null : T.mandaDiNuovo,
-          onMandaDiNuovo: _statoCodice == BaStatoCodice.attesa || _statoCodice == BaStatoCodice.scaduto
-              ? null
-              : () => setState(() {
-                    _codice.clear();
-                    _statoCodice = BaStatoCodice.attesa;
-                  }),
+          // «Mandalo di nuovo» non sta nel corpo: è un secondario in colonna, come «Indietro» (059c, `build`).
           azione: _primaria(
             _statoCodice == BaStatoCodice.scaduto ? T.mandaNuovoCodice : T.conferma,
             attiva: _statoCodice != BaStatoCodice.attesa,
@@ -185,13 +181,29 @@ class _FoglioPartecipanteState extends State<FoglioPartecipante> {
   Widget build(BuildContext context) {
     var passo = _passoCorrente;
     final primo = widget.perRegistrazione ? _Passo.numero : _Passo.avviso;
-    if (_passo != primo) {
+    final altre = <BaAzioneFoglio>[
+      // Nel passo del codice, «Mandalo di nuovo» sta in colonna fra «Conferma» e «Indietro». Scaduto: la riga non c'è,
+      // l'azione che serve è la primaria. Durante l'attesa è inattivo.
+      if (_passo == _Passo.codice && _statoCodice != BaStatoCodice.scaduto)
+        azioneFoglio(
+          T.mandaDiNuovo,
+          _statoCodice == BaStatoCodice.attesa
+              ? null
+              : () => setState(() {
+                    _codice.clear();
+                    _statoCodice = BaStatoCodice.attesa;
+                  }),
+        ),
       // «Indietro» c'è in ogni passo dopo il primo.
-      passo = passo.conAltreAzioni([azioneFoglio(T.indietro, _indietro)]);
-    }
+      if (_passo != primo) azioneFoglio(T.indietro, _indietro),
+    ];
+    if (altre.isNotEmpty) passo = passo.conAltreAzioni(altre);
     return BaFoglioPassi(
       nome: T.partecipanteNome,
       passo: passo,
+      stileTitolo: BaTestoTokens.titoloScheda,
+      disegnaSecondaria: (context, a) =>
+          SecondarioIngresso(testo: a.testo, semanticsLabel: a.semanticsLabel, onTap: a.onTap),
       nonOra: azioneFoglio(T.nonOra, () => Navigator.of(context).pop(false), variante: BaVariantePillola.spenta),
     );
   }

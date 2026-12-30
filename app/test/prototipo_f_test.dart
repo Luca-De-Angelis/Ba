@@ -134,18 +134,18 @@ void main() {
   });
 
   testWidgets('fine registrazione (D-057): «Vuoi poter parlare?» con «Verifica il numero ora» e «Non ora»', (tester) async {
-    final stanza = BaTestoTokens.stanza.fontSize!;
+    final hero = BaTestoTokens.titoloHero.fontSize!;
 
-    // passo: dopo il nickname il passo facoltativo, a 22, con le due azioni alla pari
-    await passo('dopo il nickname il passo facoltativo, a 22, con le due azioni alla pari', () async {
+    // passo: dopo il nickname il passo facoltativo, a 34 (059c), con la chiara e «Non ora» a filetto
+    await passo('dopo il nickname il passo facoltativo, a 34 (059c), con la chiara e «Non ora» a filetto', () async {
       final stato = await avvia(tester);
       await accedi(tester, passoParlare: false);
       expect(stato.corrente.pagina, Pagina.vuoiParlare, reason: 'passo: G1');
-      expect(_taglia(tester, T.vuoiParlareTitolo), stanza, reason: 'passo: titolo di flusso');
+      expect(_taglia(tester, T.vuoiParlareTitolo), hero, reason: 'passo: titolo di pagina d\'ingresso (059c)');
       expect(find.text(T.vuoiParlareFrase), findsOneWidget, reason: 'passo: la frase');
       expect(find.text(T.soloAscolto), findsOneWidget, reason: 'passo: chi ascolta soltanto non è registrato');
       expect(pillolaDi(tester, T.verificaOra).variante, BaVariantePillola.chiara, reason: 'passo: 037 G1, alla pari (047): la principale è chiara');
-      expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.attiva, reason: 'passo: alla pari: «Non ora» è attiva');
+      expect(secondarioDi(tester, T.nonOra).onTap, isNotNull, reason: 'passo: «Non ora» è un secondario a filetto (059c), attivo');
     });
 
     // passo: «Verifica il numero ora» riusa numero, codice e consenso (senza l'avviso e senza «Salirai a microfono spento») e porta all'elenco con «PUOI PARLARE»
@@ -248,7 +248,9 @@ void main() {
       await sale(tester);
       expect(inFoglio(T.paAvvisoTitolo), findsOneWidget, reason: 'passo: P1');
       expect(inFoglio(T.soloAscolto), findsOneWidget, reason: 'passo: P1 dice che chi ascolta non è registrato');
-      expect(tester.getTopLeft(inFoglio(T.soloAscolto)).dy, greaterThan(tester.getTopLeft(inFoglio(T.paAvviso3)).dy), reason: 'passo: P1, dopo gli altri paragrafi');
+      expect(tester.getTopLeft(inFoglio(T.soloAscolto)).dy, greaterThan(tester.getTopLeft(inFoglio(T.paAvvisoSali)).dy), reason: 'passo: P1, dopo la prima frase');
+      expect(inFoglio(T.paAvviso2), findsNothing, reason: 'passo: P1, «Mentre parli…» è tolta (059c, legale da informare)');
+      expect(inFoglio(T.paAvviso3), findsNothing, reason: 'passo: P1, «Nessuna conversazione…» è tolta (059c)');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
       await dentro(tester, autorizzato: false);
@@ -256,7 +258,9 @@ void main() {
       await sale(tester);
       expect(inFoglio(T.paAvvisoCreaTitolo), findsOneWidget, reason: 'passo: R1');
       expect(inFoglio(T.soloAscolto), findsOneWidget, reason: 'passo: R1 dice che chi ascolta non è registrato');
-      expect(tester.getTopLeft(inFoglio(T.soloAscolto)).dy, greaterThan(tester.getTopLeft(inFoglio(T.paAvviso3)).dy), reason: 'passo: R1, dopo gli altri paragrafi');
+      expect(tester.getTopLeft(inFoglio(T.soloAscolto)).dy, greaterThan(tester.getTopLeft(inFoglio(T.paAvvisoCrea)).dy), reason: 'passo: R1, dopo la prima frase');
+      expect(inFoglio(T.paAvviso2), findsNothing, reason: 'passo: R1, «Mentre parli…» è tolta (059c)');
+      expect(inFoglio(T.paAvviso3), findsNothing, reason: 'passo: R1, «Nessuna conversazione…» è tolta (059c)');
     });
   });
 

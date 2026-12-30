@@ -247,6 +247,37 @@ void main() {
     });
   });
 
+  group('il tetto alla scala del testo del campo (059c)', () {
+    // Il numero di telefono sta su una riga a 2,0 perché il suo testo cresce fino a 1,55 e non oltre. Il tetto è solo del
+    // testo del campo: l'etichetta e la frase sotto seguono il testo di sistema.
+    Widget campo(double? tetto) => BaCampoTesto(
+          controller: TextEditingController(text: '320 000 0000'),
+          etichetta: 'Numero',
+          prefisso: '+39',
+          errore: 'Scrivi il tuo numero di telefono.',
+          scalaMassimaCampo: tetto,
+        );
+
+    testWidgets('a 2,0 con il tetto 1,55 il campo è alto come a 1,55 senza tetto; la frase sotto no', (tester) async {
+      await tester.pumpWidget(_app(campo(1.55), testo: 2.0));
+      final conTetto = tester.getSize(find.byType(EditableText)).height;
+      final fraseConTetto = tester.getSize(find.text('Scrivi il tuo numero di telefono.')).height;
+      await tester.pumpWidget(_app(campo(null), testo: 1.55));
+      expect(tester.getSize(find.byType(EditableText)).height, closeTo(conTetto, 0.01), reason: 'il testo del campo si ferma a 1,55');
+      await tester.pumpWidget(_app(campo(null), testo: 2.0));
+      expect(tester.getSize(find.byType(EditableText)).height, greaterThan(conTetto), reason: 'senza tetto cresce ancora');
+      expect(tester.getSize(find.text('Scrivi il tuo numero di telefono.')).height, closeTo(fraseConTetto, 0.01), reason: 'la frase segue il testo di sistema, tetto o no');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('con un tetto sopra la scala (o senza) non cambia niente', (tester) async {
+      await tester.pumpWidget(_app(campo(3.0), testo: 1.0));
+      final alto = tester.getSize(find.byType(BaCampoTesto)).height;
+      await tester.pumpWidget(_app(campo(null), testo: 1.0));
+      expect(tester.getSize(find.byType(BaCampoTesto)).height, alto);
+    });
+  });
+
   group('il segnaposto di un campo di una riga non va a capo (task 032c)', () {
     testWidgets('a 2,0 e 360 dp «nome@esempio.it» e il numero stanno su una riga, con i puntini', (tester) async {
       for (final segnaposto in ['nome@esempio.it', '320 000 0000']) {

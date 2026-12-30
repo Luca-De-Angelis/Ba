@@ -73,7 +73,8 @@ class BaPassoFoglio {
 
   /// Numero (P2): un [BaCampoTesto] con il [prefisso] del telefono («+39»: lo dà
   /// il chiamante), la [nota] sotto il campo e l'azione («Ricevi il codice»).
-  /// Non valida il numero: mostra l'[errore] che gli si dà.
+  /// Non valida il numero: mostra l'[errore] che gli si dà. [scalaMassimaCampo] è il tetto alla scala del solo testo del
+  /// campo (vedi [BaCampoTesto.scalaMassimaCampo]); nullo = nessun tetto.
   factory BaPassoFoglio.numero({
     required Object id,
     required String titolo,
@@ -85,6 +86,7 @@ class BaPassoFoglio {
     String? nota,
     FocusNode? focusNode,
     ValueChanged<String>? onChanged,
+    double? scalaMassimaCampo,
     required BaAzioneFoglio azione,
   }) =>
       BaPassoFoglio(
@@ -94,6 +96,7 @@ class BaPassoFoglio {
           BaCampoTesto(
             controller: controller,
             focusNode: focusNode,
+            scalaMassimaCampo: scalaMassimaCampo,
             etichetta: etichetta,
             prefisso: prefisso,
             segnaposto: segnaposto,
@@ -197,6 +200,8 @@ class BaFoglioPassi extends StatefulWidget {
     required this.nome,
     required this.passo,
     required this.nonOra,
+    this.stileTitolo = BaTestoTokens.titoloSchedaPiccola,
+    this.disegnaSecondaria,
   });
 
   /// Il nome del foglio per lo screen reader («Diventa partecipante»), fisso per
@@ -207,6 +212,15 @@ class BaFoglioPassi extends StatefulWidget {
 
   /// «Non ora»: in fondo a ogni passo, senza colpa e senza conseguenze.
   final BaAzioneFoglio nonOra;
+
+  /// Lo stile del titolo del passo. Il default è `titoloSchedaPiccola` (22), com'è sempre stato; l'ingresso (059c) dà
+  /// `titoloScheda` (24).
+  final TextStyle stileTitolo;
+
+  /// Se c'è, disegna lui le azioni **secondarie** (le [BaPassoFoglio.altreAzioni] e [nonOra]): chi usa il foglio può dare
+  /// loro un altro aspetto senza toccare [BaPillola] (059c: i secondari a filetto dell'ingresso). Se manca, sono pillole
+  /// spente come sempre. La primaria resta quella di sempre.
+  final Widget Function(BuildContext context, BaAzioneFoglio azione)? disegnaSecondaria;
 
   @override
   State<BaFoglioPassi> createState() => _BaFoglioPassiState();
@@ -233,13 +247,18 @@ class _BaFoglioPassiState extends State<BaFoglioPassi> {
     super.dispose();
   }
 
-  Widget _pillola(BaAzioneFoglio a, BaVariantePillola predefinita) => BaPillola(
-        testo: a.testo,
-        semanticsLabel: a.semanticsLabel,
-        onTap: a.onTap,
-        variante: a.variante ?? predefinita,
-        estensione: const EdgeInsets.symmetric(vertical: BaControlloTokens.areaEstesa),
-      );
+  Widget _pillola(BuildContext context, BaAzioneFoglio a, BaVariantePillola predefinita) {
+    if (predefinita == BaVariantePillola.spenta && widget.disegnaSecondaria != null) {
+      return widget.disegnaSecondaria!(context, a);
+    }
+    return BaPillola(
+      testo: a.testo,
+      semanticsLabel: a.semanticsLabel,
+      onTap: a.onTap,
+      variante: a.variante ?? predefinita,
+      estensione: const EdgeInsets.symmetric(vertical: BaControlloTokens.areaEstesa),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -257,11 +276,12 @@ class _BaFoglioPassiState extends State<BaFoglioPassi> {
           titolo: passo.titolo,
           corpo: passo.corpo,
           annuncia: _haCambiato,
+          stileTitolo: widget.stileTitolo,
         ),
         azioni: [
-          if (passo.azione != null) _pillola(passo.azione!, BaVariantePillola.chiara),
-          for (final a in passo.altreAzioni) _pillola(a, BaVariantePillola.spenta),
-          _pillola(widget.nonOra, BaVariantePillola.spenta),
+          if (passo.azione != null) _pillola(context, passo.azione!, BaVariantePillola.chiara),
+          for (final a in passo.altreAzioni) _pillola(context, a, BaVariantePillola.spenta),
+          _pillola(context, widget.nonOra, BaVariantePillola.spenta),
         ],
       ),
     );
@@ -272,8 +292,9 @@ class _BaFoglioPassiState extends State<BaFoglioPassi> {
 /// chiave dell'id del passo nasce di nuovo a ogni cambio di passo, e al primo
 /// fotogramma porta il focus sul titolo.
 class _Passo extends StatefulWidget {
-  const _Passo({super.key, required this.titolo, required this.corpo, required this.annuncia});
+  const _Passo({super.key, required this.titolo, required this.corpo, required this.annuncia, required this.stileTitolo});
 
+  final TextStyle stileTitolo;
   final String titolo;
   final List<Widget> corpo;
   final bool annuncia;
@@ -311,7 +332,7 @@ class _PassoState extends State<_Passo> {
             liveRegion: widget.annuncia,
             label: widget.titolo,
             excludeSemantics: true,
-            child: Text(widget.titolo, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: BaTestoTokens.titoloSchedaPiccola.copyWith(color: BaColorTokens.testoPrimo)),
+            child: Text(widget.titolo, textScaler: TextScaler.linear(BaScalaTokens.titolo(context)), style: widget.stileTitolo.copyWith(color: BaColorTokens.testoPrimo)),
           ),
         ),
         for (final w in widget.corpo) ...[
