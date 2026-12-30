@@ -85,6 +85,6 @@ Claude Code ha provato il primo giro sulla stanza vera (486 dp fuori dal palco a
 **File cambiati nel secondo giro:** `design/handoff/054/Palco 054.html` (riscritta con le righe vere), `design/handoff/054/screenshots/` (rifatte), `design/handoff/054/GLOSSARY.md` («Stanza compatta», «Palco a testo grande»), `BA - decisioni consolidate` (D-068 riscritta), `BA - Inventario componenti` (`BaPalco`, `BaPubblico`, `BaAscoltoTokens`). Hash di `tokens.dart` invariato; nessun `proposta-token-054.md`. Cuffie e microfono nel disegno sono sagome di riferimento.
 
 
-## Nota del 055 (A167)
+## Nota del 058 (A167)
 
-Le tabelle «con fascia» di questo changelog sono **superate**: con le misure con il font vero (8 persone, 2,0) la fascia costa 126 dp e non 63. Valgono 73 · 32 su 360 × 640 e 83 · 41 su 375 × 667; 640 non regge la fascia (servono circa 642 dp). Tabelle rifatte in `Palco 054.html` e in `changelog_055.md`. Le schermate di `screenshots/` mostrano ancora i numeri vecchi con la fascia.
+Le tabelle «con fascia» di questo changelog sono **superate** due volte. I numeri della nota del 055 (73 · 32 e 83 · 41, «126 dp») erano della galleria, non della stanza. Valgono le misure della stanza intera: 360 × 640 · 76,0 senza fascia e 39,4 con la fascia; 375 × 667 · 85,9 e 49,3. La fascia misura 92 dp con la frase del codice. Tabelle rifatte in `Palco 054.html` e in `changelog_058.md`. Le schermate di `screenshots/` mostrano ancora i numeri vecchi.

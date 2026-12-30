@@ -166,8 +166,8 @@ Il tedesco usa già le forme inclusive («Zuhörer:in», «Co-Administrator:in»
 | Palco a testo grande | A testo grande il palco non scorre mai (regola 8): tutte le sagome restano a schermo, fino a 8, con il diametro che la scatola concede (fino a 32). Mai un «+N» (D-068) |
 
 
-## Ricalibrazione del 055 (A167)
+## Ricalibrazione del 058 (A167)
 
 | Termine | Significato |
 | --- | --- |
-| Fascia «chi mi sente» (misura vera) | Costa 126 dp di altezza, non 72: a 2,0 con 8 persone il diametro è 73 senza fascia e 32 con la fascia su 360 × 640 (sfora di circa 3 dp), 83 e 41 su 375 × 667. La frase cresce a capo (91 dp a due righe) e non si taglia mai |
+| Fascia «chi mi sente» (misura vera) | Alta 72 dp come minimo e cresce con la frase: con la frase del codice (due righe a 2,0) misura 92 dp, con 8 dp di margine sopra. A 2,0 con 8 persone, misure della stanza intera: 76,0 senza fascia e 39,4 con la fascia su 360 × 640; 85,9 e 49,3 su 375 × 667 (i numeri del 055, 73 · 32 e 83 · 41, erano della galleria) |
