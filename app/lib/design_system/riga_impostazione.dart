@@ -62,7 +62,8 @@ class BaRigaImpostazione extends StatelessWidget {
         );
 
   /// Una riga con un interruttore: le parole «Acceso» e «Spento» le dà il
-  /// chiamante. Senza [onCambia] è inattiva.
+  /// chiamante. Senza [onCambia] è inattiva. Con [senzaParola] (060) l'interruttore è quello di Sipario, senza parola
+  /// a vista: le due parole restano per lo screen reader.
   BaRigaImpostazione.interruttore({
     Key? key,
     required String titolo,
@@ -72,6 +73,7 @@ class BaRigaImpostazione extends StatelessWidget {
     required String parolaSpento,
     ValueChanged<bool>? onCambia,
     String? semanticsLabel,
+    bool senzaParola = false,
   }) : this._(
           key: key,
           figlio: BaInterruttoreRiga(
@@ -82,6 +84,7 @@ class BaRigaImpostazione extends StatelessWidget {
             parolaSpento: parolaSpento,
             onCambia: onCambia,
             semanticsLabel: semanticsLabel,
+            senzaParola: senzaParola,
           ),
         );
 

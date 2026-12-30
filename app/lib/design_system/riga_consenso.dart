@@ -31,6 +31,7 @@ class BaRigaConsenso extends StatelessWidget {
     required this.parolaSpento,
     this.onCambia,
     this.semanticsLabel,
+    this.senzaParola = false,
   });
 
   final String nome;
@@ -56,6 +57,9 @@ class BaRigaConsenso extends StatelessWidget {
   /// Se manca: nome e alias. Lo stato lo dice `toggled`, non il testo.
   final String? semanticsLabel;
 
+  /// L'interruttore di Sipario, senza parola (060): vedi `BaInterruttoreRiga.senzaParola`. Default `false`.
+  final bool senzaParola;
+
   @override
   Widget build(BuildContext context) {
     return BaRigaPersona(
@@ -68,6 +72,7 @@ class BaRigaConsenso extends StatelessWidget {
       parolaSpento: parolaSpento,
       onCambia: onCambia,
       azioneSemanticsLabel: semanticsLabel,
+      senzaParola: senzaParola,
     );
   }
 }

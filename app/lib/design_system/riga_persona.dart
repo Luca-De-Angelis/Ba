@@ -51,6 +51,7 @@
 // Importa solo widgets.dart: nessuna eccezione.
 import 'package:flutter/widgets.dart';
 
+import 'interruttore_riga.dart' show PistaInterruttore;
 import 'sagoma.dart';
 import 'tokens.dart';
 import 'touchable.dart';
@@ -89,6 +90,7 @@ class BaRigaPersona extends StatelessWidget {
     this.parolaSpento,
     this.onCambia,
     this.disponibile,
+    this.senzaParola = false,
   })  : assert(disponibile == null || disponibile != '', 'il segno «Disponibile» non va mai senza la parola'),
         assert(acceso == null || (voce == null && azione == null), 'l\'interruttore sta al posto dell\'azione'),
         assert(acceso == null || (parolaAcceso != null && parolaSpento != null), 'l\'interruttore ha le sue due parole'),
@@ -135,6 +137,9 @@ class BaRigaPersona extends StatelessWidget {
 
   /// Chiamata col valore nuovo. Nulla, con un interruttore = inattivo.
   final ValueChanged<bool>? onCambia;
+
+  /// L'interruttore di Sipario (060), senza parola: vedi `BaInterruttoreRiga.senzaParola`. Default `false`.
+  final bool senzaParola;
 
   // Con un'azione senza voce («Rimuovi», «Togli», 044 A136) la riga ha il contorno e la disposizione delle voci.
   bool get _nuova => voce != null || acceso != null || azione != null;
@@ -220,6 +225,7 @@ class BaRigaPersona extends StatelessWidget {
     return Semantics(
       container: true,
       toggled: acceso,
+      value: senzaParola ? (acceso! ? parolaAcceso : parolaSpento) : null,
       child: BaTouchable(
         semanticsLabel: azioneSemanticsLabel ?? [nome, ?alias, ?disponibile].join('. '),
         onTap: onCambia == null ? null : () => onCambia!(!acceso!),
@@ -230,7 +236,7 @@ class BaRigaPersona extends StatelessWidget {
   }
 
   Widget _destraOInterruttore(bool interruttore) =>
-      interruttore ? _Interruttore(acceso: acceso!, parola: acceso! ? parolaAcceso! : parolaSpento!) : _destra();
+      interruttore ? _Interruttore(acceso: acceso!, parola: acceso! ? parolaAcceso! : parolaSpento!, senzaParola: senzaParola) : _destra();
 
   /// Testo normale: l'azione accanto al nome (a capo, sotto, solo se non c'è posto).
   Widget _affiancata(bool interruttore) => Wrap(
@@ -384,13 +390,15 @@ class _PittoreSpunta extends CustomPainter {
 /// L'interruttore e, sotto, la sua parola (come in `BaInterruttoreRiga`, con la
 /// forma di `BaPersoneTokens.consensoInterruttore*`).
 class _Interruttore extends StatelessWidget {
-  const _Interruttore({required this.acceso, required this.parola});
+  const _Interruttore({required this.acceso, required this.parola, this.senzaParola = false});
 
   final bool acceso;
   final String parola;
+  final bool senzaParola;
 
   @override
   Widget build(BuildContext context) {
+    if (senzaParola) return PistaInterruttore(acceso: acceso);
     final colore = acceso ? BaColorTokens.azioneChiara : BaColorTokens.testoTerzo;
     return Column(
       mainAxisSize: MainAxisSize.min,

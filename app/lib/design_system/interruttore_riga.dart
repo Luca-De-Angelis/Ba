@@ -12,7 +12,9 @@
 // va a capo e l'interruttore resta a destra.
 //
 // Nessuna animazione del pallino: T8 non ne prevede, e lo spostamento è
-// immediato, come la comparsa delle presenze.
+// immediato, come la comparsa delle presenze. **Eccezione, solo con `senzaParola` (060):** il disegno di Sipario
+// cambia con `glifo` (140 ms; 0 con «riduci movimento»). `PistaInterruttore` è il suo disegno, condiviso con
+// `BaRigaPersona`: un aiuto interno del design system, non un componente.
 //
 // Il fondo dell'interruttore acceso è `BaCodaTokens.interruttoreFondoAcceso` (sabbia300 a16) e
 // il pallino spento è a metà (`interruttorePallinoSpentoOpacita`): token del task 032.
@@ -33,6 +35,7 @@ class BaInterruttoreRiga extends StatelessWidget {
     required this.parolaSpento,
     this.onCambia,
     this.semanticsLabel,
+    this.senzaParola = false,
   });
 
   final String titolo;
@@ -52,6 +55,12 @@ class BaInterruttoreRiga extends StatelessWidget {
 
   /// Se manca: titolo e descrizione. Lo stato lo dice `toggled`, non il testo.
   final String? semanticsLabel;
+
+  /// Il disegno di Sipario (060): **nessuna parola** accanto all'interruttore; acceso = pista piena gialla e pallino
+  /// scuro a destra, spento = filetto e pallino a sinistra. Lo stato non è solo colore (cambiano riempimento e
+  /// posizione del pallino) e per lo screen reader resta il suo nome (`value` = [parolaAcceso] o [parolaSpento]).
+  /// Default `false`: il disegno di sempre, con la parola sotto.
+  final bool senzaParola;
 
   /// Il titolo e, sotto, la descrizione (che può andare a capo).
   Widget _testi(ValueChanged<bool>? onCambia) => Column(
@@ -80,6 +89,7 @@ class BaInterruttoreRiga extends StatelessWidget {
     return Semantics(
       container: true,
       toggled: acceso,
+      value: senzaParola ? (acceso ? parolaAcceso : parolaSpento) : null,
       child: BaTouchable(
         semanticsLabel: semanticsLabel ?? [titolo, ?descrizione].join('. '),
         onTap: onCambia == null ? null : () => onCambia(!acceso),
@@ -103,7 +113,7 @@ class BaInterruttoreRiga extends StatelessWidget {
                   children: [
                     _testi(onCambia),
                     const SizedBox(height: BaSpazioTokens.s),
-                    _Interruttore(acceso: acceso, parola: acceso ? parolaAcceso : parolaSpento),
+                    _Interruttore(acceso: acceso, parola: acceso ? parolaAcceso : parolaSpento, senzaParola: senzaParola),
                   ],
                 )
               : Row(
@@ -113,7 +123,7 @@ class BaInterruttoreRiga extends StatelessWidget {
                 child: _testi(onCambia),
               ),
               const SizedBox(width: BaSpazioTokens.md),
-              _Interruttore(acceso: acceso, parola: acceso ? parolaAcceso : parolaSpento),
+              _Interruttore(acceso: acceso, parola: acceso ? parolaAcceso : parolaSpento, senzaParola: senzaParola),
             ],
           ),
         ),
@@ -124,13 +134,15 @@ class BaInterruttoreRiga extends StatelessWidget {
 
 /// L'interruttore e, sotto, la sua parola.
 class _Interruttore extends StatelessWidget {
-  const _Interruttore({required this.acceso, required this.parola});
+  const _Interruttore({required this.acceso, required this.parola, this.senzaParola = false});
 
   final bool acceso;
   final String parola;
+  final bool senzaParola;
 
   @override
   Widget build(BuildContext context) {
+    if (senzaParola) return PistaInterruttore(acceso: acceso);
     final colore = acceso ? BaColorTokens.azioneChiara : BaColorTokens.testoTerzo;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -168,6 +180,51 @@ class _Interruttore extends StatelessWidget {
           style: BaTestoTokens.marcatore.copyWith(color: colore),
         ),
       ],
+    );
+  }
+}
+
+/// L'interruttore di Sipario (060), senza parola: pista piena `azioneChiara` e pallino scuro a destra se acceso;
+/// filetto e pallino a sinistra se spento. Stesse misure di sempre (`BaCodaTokens`). Il cambio dura `glifo`, e 0 con
+/// «riduci movimento» (D-066): il pallino si sposta e la pista si riempie con `AnimatedAlign`/`AnimatedContainer`.
+class PistaInterruttore extends StatelessWidget {
+  const PistaInterruttore({super.key, required this.acceso});
+
+  final bool acceso;
+
+  @override
+  Widget build(BuildContext context) {
+    final durata = BaMovimentoTokens.durata(context, BaMovimentoTokens.glifo);
+    return SizedBox(
+      width: BaCodaTokens.interruttoreLarghezza,
+      height: BaCodaTokens.interruttoreAltezza,
+      child: AnimatedContainer(
+        duration: durata,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(BaRaggioTokens.pillola),
+          border: Border.all(
+            color: acceso ? BaColorTokens.azioneChiara : BaColorTokens.filettoMarcato,
+            width: BaCodaTokens.interruttoreBordo,
+          ),
+          color: acceso ? BaColorTokens.azioneChiara : null,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: BaSpazioTokens.xxs),
+          child: AnimatedAlign(
+            duration: durata,
+            alignment: acceso ? Alignment.centerRight : Alignment.centerLeft,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: acceso
+                    ? BaColorTokens.testoSuChiara
+                    : BaColorTokens.testoPrimo.withValues(alpha: BaCodaTokens.interruttorePallinoSpentoOpacita),
+              ),
+              child: const SizedBox.square(dimension: BaCodaTokens.interruttorePallino),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

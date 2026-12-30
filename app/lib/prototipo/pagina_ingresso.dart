@@ -39,11 +39,14 @@ class IngressoValori {
 
 /// Il lavaggio di tinta, lo stesso su tutte le schermate dell'ingresso: non porta nessuna informazione.
 class LavaggioIngresso extends StatelessWidget {
-  const LavaggioIngresso({super.key});
+  /// [grado] è il grado di tinta: 1,0 all'ingresso (059c), 0,4 in «Io» (060c, `IoValori.lavaggioGrado`).
+  const LavaggioIngresso({super.key, this.grado = IngressoValori.lavaggioGrado});
+
+  final double grado;
 
   @override
   Widget build(BuildContext context) {
-    final tinta = BaLavaggioTokens.colore(BaTintaTokens.mazzo[0], IngressoValori.lavaggioGrado);
+    final tinta = BaLavaggioTokens.colore(BaTintaTokens.mazzo[0], grado);
     return Positioned(
       left: 0,
       right: 0,
