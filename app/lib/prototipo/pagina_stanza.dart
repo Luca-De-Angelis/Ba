@@ -348,6 +348,8 @@ class _PaginaStanzaState extends State<PaginaStanza> {
     // informazioni (lucchetto · persone · cuffie), il marcatore e le frasi fisse non si vedono ma restano nel nome per lo
     // screen reader, il microfono sta nel testo del pulsante. Sotto 1,3 è com'era.
     final compatta = stanzaCompatta(context);
+    // A169 (decisione 057): fascia visibile, area sotto 700 dp e testo da 1,8 → titolo su una riga e margine xxs sopra le azioni.
+    final unaRiga = titoloUnaRigaConFascia(context, fascia: stato.inGruppo);
     final suInvito = den.suInvito;
     final miePerLettura = inCoda ? T.codeStato : stato.ruolo == Ruolo.inAttesa ? T.attesaStato : (!sulPalco ? T.seiInAscolto : (stato.micAcceso ? T.tuMicAcceso : T.tuMicSpento));
 
@@ -397,6 +399,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                   marcatore: den.suInvito ? 'su invito' : 'entra chiunque',
                   grande: true,
                   marcatoreVisibile: !compatta,
+                  unaRiga: unaRiga,
                   inCorso: n > 0 && !persa ? T.inCorso : null,
                   stato: persa
                       ? BaStatoIntestazione.disconnessa
@@ -511,7 +514,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                     child: const Frase(T.saliraiMicSpento, piccola: true),
                   ),
           Padding(
-            padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, BaSpazioTokens.l),
+            padding: EdgeInsets.fromLTRB(margine, unaRiga ? BaSpazioTokens.xxs : BaSpazioTokens.s, margine, BaSpazioTokens.l),
             // La barra cambia con la salita o la discesa: dissolvenza `scheda` (180 ms), senza spostamenti (051c).
             child: _DissolvenzaBarra(
               chiave: stato.ruolo,
