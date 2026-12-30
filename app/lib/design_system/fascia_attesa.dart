@@ -31,9 +31,9 @@ const double _scalaDaCuiUnaRiga = 1.8; // A169, decisione 057: scala del testo
 
 /// Vero se la stanza con la fascia «chi mi sente» visibile sta stretta (A169, decisione 057): altezza dell'area
 /// dell'app (`MediaQuery.sizeOf(context).height`) **sotto 700 dp** e testo **da 1,8**. Allora il titolo del DEN va su
-/// **una riga con i puntini** (`BaIntestazione.unaRiga`; lo screen reader legge il nome intero) e il margine fra la
-/// fascia e le azioni passa da `BaSpazioTokens.s` a `BaSpazioTokens.xxs`. Senza fascia, sopra 700 dp o sotto 1,8
-/// non cambia niente.
+/// **una riga con i puntini** (`BaIntestazione.unaRiga`; lo screen reader legge il nome intero). **Il margine di 4 dp**
+/// fra la fascia e le azioni **è stato tolto dal 058** (restano 8, `BaSpazioTokens.s`). Senza fascia, sopra 700 dp o
+/// sotto 1,8 non cambia niente.
 bool titoloUnaRigaConFascia(BuildContext context, {required bool fascia}) =>
     fascia &&
     MediaQuery.sizeOf(context).height < _altezzaSottoCuiUnaRiga &&

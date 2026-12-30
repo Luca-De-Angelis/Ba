@@ -338,7 +338,7 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
             // 020). A testo grande crescono loro e il palco, sopra, cede.
             ..._sottoIlPalco(contesto, margine),
             Padding(
-              padding: EdgeInsets.fromLTRB(margine, titoloUnaRigaConFascia(contesto, fascia: _fascia) ? BaSpazioTokens.xxs : BaSpazioTokens.s, margine, BaSpazioTokens.l),
+              padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, BaSpazioTokens.l),
               child: _barra(contesto),
             ),
           ],
