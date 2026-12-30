@@ -35,7 +35,7 @@ Widget _gruppo(List<String> testi, {int? scelto, void Function(int)? onTap}) => 
       ),
     );
 
-const _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Cinema', 'Notte'];
+const _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Imparare', 'Notte'];
 
 Finder _spunte() => find.descendant(
       of: find.byType(BaChipScelta),
