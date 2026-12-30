@@ -1226,8 +1226,8 @@ void main() {
     // (larghezza, altezza, scala, con la fascia «chi mi sente») → diametro misurato.
     const misure = <(double, double, double, bool, double)>[
       (360, 640, 1.3, false, 88.0), (360, 640, 1.5, false, 88.0), (360, 640, 1.6, false, 88.0), (360, 640, 1.8, false, 88.0), (360, 640, 2.0, false, 76.0),
-      (360, 640, 1.3, true, 88.0), (360, 640, 1.5, true, 66.1), (360, 640, 1.6, true, 67.9), (360, 640, 1.8, true, 60.6), (360, 640, 2.0, true, 39.4),
-      (375, 667, 2.0, false, 85.9), (375, 667, 2.0, true, 49.3),
+      (360, 640, 1.3, true, 88.0), (360, 640, 1.5, true, 66.1), (360, 640, 1.6, true, 70.1), (360, 640, 1.8, true, 65.7), (360, 640, 2.0, true, 46.7),
+      (375, 667, 2.0, false, 85.9), (375, 667, 2.0, true, 56.6),
       (744, 1133, 2.0, false, 132.0), (744, 1133, 2.0, true, 132.0),
     ];
 
@@ -1318,19 +1318,19 @@ void main() {
       expect(find.bySemanticsLabel('8 sul palco'), findsOneWidget);
       expect(find.bySemanticsLabel('14 in ascolto'), findsOneWidget, reason: 'le cuffie con il numero');
       expect(find.bySemanticsLabel(T.tuMicSpento), findsOneWidget, reason: 'lo stato del microfono non si vede, si legge');
-      expect(find.bySemanticsLabel(T.fasciaAttesa), findsOneWidget, reason: 'la frase intera, anche se si vede la prima riga');
+      expect(find.bySemanticsLabel(T.fasciaAttesaEtichetta), findsOneWidget, reason: 'la frase intera (tutte e due), anche se si vede la prima riga');
       expect(find.bySemanticsLabel(RegExp('Cucina di notte')), findsWidgets);
       semantica.dispose();
     });
 
     // A169, decisione 057 (D-072): con la fascia, area sotto 700 dp e testo da 1,8 il titolo va su una riga con i
     // puntini e il margine sopra le azioni è xxs. Misure con il font vero, titolo lungo, 8 persone, 2,0: Design
-    // attendeva 33 dp a 360 × 640 e 42 a 375 × 667 (modello); misurati 39,4 e 49,3 senza il margine di 4 dp (058c): il titolo lungo ha la stessa altezza del corto.
+    // attendeva 33 dp a 360 × 640 e 42 a 375 × 667 (modello); misurati 46,7 e 56,6 con la frase della fascia a una riga (058c): il titolo lungo ha la stessa altezza del corto.
     testWidgets('A169: fascia e titolo lungo a 360 × 640 (era `sfora`): ora una riga con i puntini, sagome da 32 in su, senza scorrere', (tester) async {
       final r = await apri(tester, 360, 640, 2.0, fascia: true, nome: 'Libri a voce alta e vinili');
       expect(r.palco.sfora, isFalse, reason: 'A169 (a): con la regola il titolo sta su una riga e le sagome non sforano');
       expect(r.palco.diametro, greaterThanOrEqualTo(BaPresenzaTokens.minimo), reason: 'a 640 il margine sul minimo 32 è di 1 dp');
-      expect(r.palco.diametro, closeTo(39.4, 2), reason: 'misura 058c: 39,4 dp, senza il margine di 4 dp (il modello di Design 057 dava 33; il 058 è ricalibrato)');
+      expect(r.palco.diametro, closeTo(46.7, 2), reason: 'misura 058c: 46,7 dp con la frase a una riga (Design 058 stimava circa 46)');
       final titolo = tester.widget<Text>(find.descendant(of: find.byType(BaIntestazione), matching: find.text('Libri a voce alta e vinili')));
       expect(titolo.maxLines, 1, reason: 'il titolo su una riga');
       expect(titolo.overflow, TextOverflow.ellipsis, reason: 'con i puntini');
@@ -1338,10 +1338,10 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('A169: a 375 × 667 con fascia e titolo lungo la regola dà 49,3 dp; senza fascia, sopra 700 dp o sotto 1,8 il titolo non cambia', (tester) async {
+    testWidgets('A169: a 375 × 667 con fascia e titolo lungo la regola dà 56,6 dp; senza fascia, sopra 700 dp o sotto 1,8 il titolo non cambia', (tester) async {
       final r = await apri(tester, 375, 667, 2.0, fascia: true, nome: 'Libri a voce alta e vinili');
       expect(r.palco.sfora, isFalse);
-      expect(r.palco.diametro, closeTo(49.3, 2), reason: 'misura 058c: 49,3 dp, senza il margine di 4 dp (il modello di Design 057 dava 42)');
+      expect(r.palco.diametro, closeTo(56.6, 2), reason: 'misura 058c: 56,6 dp con la frase a una riga (Design 058 stimava circa 55)');
       for (final (w, h, scala, fascia) in <(double, double, double, bool)>[(360, 640, 2.0, false), (360, 720, 2.0, true), (360, 640, 1.6, true)]) {
         await apri(tester, w, h, scala, fascia: fascia, nome: 'Libri a voce alta e vinili');
         final t = tester.widget<Text>(find.descendant(of: find.byType(BaIntestazione), matching: find.text('Libri a voce alta e vinili')));
@@ -1353,11 +1353,10 @@ void main() {
     // La galleria (055c): la stanza finta compatta a 375 × 667 e 360 × 640, 8 persone,
     // con e senza la fascia. Con il font vero: con Ahem le righe sono più larghe e
     // la stanza finta non entra. La galleria ha in più la riga dell'indicatore (36 dp).
-    // (altezza, fascia, diametro misurato, sfora): a 640 con la fascia la stanza finta sfora (A169): la galleria
-    // ha in più la riga dell'indicatore (36 dp). Con il margine di 4 dp del 057 stava a 32,4 senza sforare; dal 058
-    // il margine è tornato a 8 e la frase della fascia (due righe, 92 dp) è quella di prima: 32,0 e `sfora`.
-    // Con la frase a una riga (058c, punto 5) la misura cambia ancora.
-    for (final (altezza, fascia, atteso, sfora) in [(667.0, false, 83.3, false), (667.0, true, 40.8, false), (640.0, false, 73.4, false), (640.0, true, 32.0, true)]) {
+    // (altezza, fascia, diametro misurato, sfora): la galleria ha in più la riga dell'indicatore (36 dp). A 640 con la
+    // fascia la stanza finta sforava (A169, 32,0); con la frase a una riga (058: «Ti sente il gruppo», fascia a 72 dp
+    // invece di 92) sta a 44,1 dp senza sforare, anche con il margine di 8.
+    for (final (altezza, fascia, atteso, sfora) in [(667.0, false, 83.3, false), (667.0, true, 54.0, false), (640.0, false, 73.4, false), (640.0, true, 44.1, false)]) {
       testWidgets('la galleria, stanza compatta a ${altezza.toInt()} dp${fascia ? ', con la fascia' : ''}: 8 persone, niente scorre, la barra è intera', (tester) async {
         tester.view.physicalSize = const Size(900, 1800);
         tester.view.devicePixelRatio = 1;

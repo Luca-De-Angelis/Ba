@@ -518,8 +518,9 @@ class _GalleriaPalcoState extends State<GalleriaPalco> {
             conteggio: 3,
             tinte: const [3, 4, 5],
             sagome: const [1, 2, 3],
-            frase: 'Parli al gruppo di chi aspetta. Il palco non ti sente.',
-            fraseBreve: compatta ? 'Parli al gruppo di chi aspetta.' : null,
+            frase: 'Ti sente il gruppo. Il palco non ti sente.',
+            fraseBreve: compatta ? 'Ti sente il gruppo' : null,
+            etichetta: compatta ? 'Ti sente il gruppo di chi aspetta. Il palco non ti sente.' : null,
           ),
         ),
     ];

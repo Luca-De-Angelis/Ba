@@ -1,6 +1,6 @@
 // BaFasciaAttesa: il sotto-DEN d'attesa (Inventario C4, W2): un gruppo di chi
 // aspetta nella stessa coda, fino a 8, che NON è il palco. Presenze piccole, una
-// frase («Parli al gruppo di chi aspetta. Il palco non ti sente.») e, solo per
+// frase («Ti sente il gruppo. Il palco non ti sente.», 058: dice chi ti sente) e, solo per
 // chi ha la capacità, «Lascia il gruppo».
 //
 // **Le presenze non portano numeri né segni:** sono sagome, senza iniziali, e per
@@ -50,6 +50,7 @@ class BaFasciaAttesa extends StatelessWidget {
     this.onLascia,
     this.lasciaSemanticsLabel,
     this.fraseBreve,
+    this.etichetta,
   })  : assert(conteggio >= 1 && conteggio <= BaCodaTokens.gruppoMax,
             'il gruppo d\'attesa è di 1–8 persone'),
         assert((lasciaTesto == null) == (onLascia == null),
@@ -80,6 +81,10 @@ class BaFasciaAttesa extends StatelessWidget {
   /// per lo screen reader**, che resta la [frase] intera. Nulla = la fascia di sempre.
   final String? fraseBreve;
 
+  /// Il nome per lo screen reader della fascia **compatta** (058): la frase intera, con la seconda frase («Ti sente il
+  /// gruppo di chi aspetta. Il palco non ti sente.»). Se manca, è [frase].
+  final String? etichetta;
+
   @override
   Widget build(BuildContext context) {
     final n = conteggio.clamp(1, BaCodaTokens.gruppoMax);
@@ -109,7 +114,7 @@ class BaFasciaAttesa extends StatelessWidget {
               if (breve != null)
                 // Compatta: una riga di parole; la frase intera è il nome per lo screen reader.
                 Semantics(
-                  label: frase,
+                  label: etichetta ?? frase,
                   excludeSemantics: true,
                   child: Text(breve, style: BaTestoTokens.azione.copyWith(color: BaColorTokens.testoPrimo)),
                 )

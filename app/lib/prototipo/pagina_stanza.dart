@@ -496,6 +496,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                 sagome: const [1, 2, 3],
                 frase: T.fasciaAttesa,
                 fraseBreve: compatta ? T.fasciaAttesaBreve : null,
+                etichetta: compatta ? T.fasciaAttesaEtichetta : null,
                 // Solo per chi ha la capacità: senza, la riga non c'è e non lascia traccia.
                 lasciaTesto: stato.capacitaAspettare ? T.lasciaIlGruppo : null,
                 onLascia: stato.capacitaAspettare ? stato.lasciaIlGruppo : null,
