@@ -1300,6 +1300,31 @@ void main() {
       });
     }
 
+    // 058c, punto 8: la stanza con la fascia a una riga («Ti sente il gruppo»), titolo lungo, 8 persone: diametro, y e altezza del
+    // palco (il rettangolo che contiene le sagome, non la scatola) e altezza della fascia. Servono a verificare la tabella
+    // di A177 di Design (a 2,0: 123–295 a 640 e 261–691 a 744, che sono del modello: qui le misure del codice).
+    // (larghezza, altezza, scala, diametro, alto delle sagome, basso delle sagome, altezza della fascia)
+    const palcoConFascia = <(double, double, double, double, double, double, double)>[
+      (360, 640, 1.0, 47.8, 197, 357, 84), (360, 640, 1.3, 74.1, 181, 413, 72), (360, 640, 2.0, 46.7, 140, 297, 72),
+      (375, 667, 1.0, 71.6, 159, 384, 84), (375, 667, 1.3, 84.0, 181, 440, 72), (375, 667, 2.0, 56.6, 140, 324, 72),
+      (744, 1133, 1.0, 132.0, 309, 700, 84), (744, 1133, 1.3, 132.0, 324, 714, 72), (744, 1133, 2.0, 132.0, 322, 713, 72),
+    ];
+    for (final (w, h, scala, d, alto, basso, fascia) in palcoConFascia) {
+      testWidgets('058c: ${w.toInt()} × ${h.toInt()}, testo $scala, con la fascia: sagome da ${d.toStringAsFixed(1)} dp, palco da $alto a $basso, fascia ${fascia.toInt()}', (tester) async {
+        final r = await apri(tester, w, h, scala, fascia: true, nome: 'Libri a voce alta e vinili');
+        final centri = r.palco.centri;
+        final y0 = r.rettPalco.top + centri.map((o) => o.dy).reduce((x, y) => x < y ? x : y) - r.palco.diametro / 2;
+        final y1 = r.rettPalco.top + centri.map((o) => o.dy).reduce((x, y) => x > y ? x : y) + r.palco.diametro / 2;
+        expect(r.palco.sfora, isFalse);
+        expect(r.palco.diametro, closeTo(d, 2), reason: 'diametro misurato');
+        expect(y0, closeTo(alto, 2), reason: 'alto delle sagome');
+        expect(y1, closeTo(basso, 2), reason: 'basso delle sagome');
+        expect(tester.getSize(find.byType(BaFasciaAttesa)).height, closeTo(fascia, 0.5), reason: 'compatta: una riga, 72 dp (BaAscoltoTokens.altezzaMinima)');
+        expect(find.byType(Scrollable), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     testWidgets('con 2 e 5 persone a 2,0 su 360 × 640 tutto sta a schermo e le sagome sono almeno 32', (tester) async {
       for (final n in [2, 5]) {
         final r = await apri(tester, 360, 640, 2.0, fascia: false, persone: n);
