@@ -19,7 +19,7 @@ Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Direc
       ),
     );
 
-const _frase = 'Parli al gruppo di chi aspetta. Il palco non ti sente.';
+const _frase = 'Ti sente il gruppo. Il palco non ti sente.';
 
 Widget _fascia({int n = 4, VoidCallback? onLascia, bool conLascia = true}) => BaFasciaAttesa(
       conteggio: n,
@@ -78,6 +78,17 @@ void main() {
       expect(find.bySemanticsLabel(_frase), findsOneWidget);
       // Le sagome sono escluse dalla semantica.
       expect(find.descendant(of: find.byType(BaFasciaAttesa), matching: find.byType(ExcludeSemantics)), findsWidgets);
+      // Compatta (058): si vede la prima frase, il nome per lo screen reader è l'etichetta con tutte e due.
+      await tester.pumpWidget(_app(const BaFasciaAttesa(
+        conteggio: 4,
+        tinte: [0, 1, 2],
+        sagome: [0, 1, 2],
+        frase: _frase,
+        fraseBreve: 'Ti sente il gruppo',
+        etichetta: 'Ti sente il gruppo di chi aspetta. Il palco non ti sente.',
+      )));
+      expect(find.text('Ti sente il gruppo'), findsOneWidget);
+      expect(find.bySemanticsLabel('Ti sente il gruppo di chi aspetta. Il palco non ti sente.'), findsOneWidget);
       semantica.dispose();
     });
   });

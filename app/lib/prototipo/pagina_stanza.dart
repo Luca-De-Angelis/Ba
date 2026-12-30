@@ -348,7 +348,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
     // informazioni (lucchetto · persone · cuffie), il marcatore e le frasi fisse non si vedono ma restano nel nome per lo
     // screen reader, il microfono sta nel testo del pulsante. Sotto 1,3 è com'era.
     final compatta = stanzaCompatta(context);
-    // A169 (decisione 057): fascia visibile, area sotto 700 dp e testo da 1,8 → titolo su una riga e margine xxs sopra le azioni.
+    // A169 (decisione 057, margine tolto dal 058): fascia visibile, area sotto 700 dp e testo da 1,8 → titolo su una riga.
     final unaRiga = titoloUnaRigaConFascia(context, fascia: stato.inGruppo);
     final suInvito = den.suInvito;
     final miePerLettura = inCoda ? T.codeStato : stato.ruolo == Ruolo.inAttesa ? T.attesaStato : (!sulPalco ? T.seiInAscolto : (stato.micAcceso ? T.tuMicAcceso : T.tuMicSpento));
@@ -418,7 +418,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         BaRigaInformazioni(informazioni: [
-                          BaInfoScheda(icona: suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: suInvito ? T.infoSuInvito : '${T.infoAperto}: entra chiunque'),
+                          BaInfoScheda(icona: suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: suInvito ? T.infoLucchettoSuInvito : '${T.infoAperto}: entra chiunque'),
                           BaInfoScheda(icona: BaTipoIcona.persone, nome: T.suIlPalco(n), parola: '$n'),
                           if (den.inAscolto > 0) BaInfoScheda(icona: BaTipoIcona.cuffie, nome: T.inAscolto(den.inAscolto), parola: '${den.inAscolto}'),
                         ]),
@@ -496,6 +496,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                 sagome: const [1, 2, 3],
                 frase: T.fasciaAttesa,
                 fraseBreve: compatta ? T.fasciaAttesaBreve : null,
+                etichetta: compatta ? T.fasciaAttesaEtichetta : null,
                 // Solo per chi ha la capacità: senza, la riga non c'è e non lascia traccia.
                 lasciaTesto: stato.capacitaAspettare ? T.lasciaIlGruppo : null,
                 onLascia: stato.capacitaAspettare ? stato.lasciaIlGruppo : null,
@@ -514,7 +515,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                     child: const Frase(T.saliraiMicSpento, piccola: true),
                   ),
           Padding(
-            padding: EdgeInsets.fromLTRB(margine, unaRiga ? BaSpazioTokens.xxs : BaSpazioTokens.s, margine, BaSpazioTokens.l),
+            padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.s, margine, BaSpazioTokens.l),
             // La barra cambia con la salita o la discesa: dissolvenza `scheda` (180 ms), senza spostamenti (051c).
             child: _DissolvenzaBarra(
               chiave: stato.ruolo,

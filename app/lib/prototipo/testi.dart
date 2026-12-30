@@ -95,6 +95,9 @@ abstract final class T {
   static const String infoVicino = 'Vicino';
   static const String infoZona = 'Zona abituale';
   static const String infoSuInvito = 'Su invito';
+  /// Il nome del lucchetto nella riga delle informazioni della **stanza compatta** (058, A171): dice quello che il marcatore
+  /// non mostra più, come «Aperto: entra chiunque». Non è il nome della scheda della home (resta `infoSuInvito`).
+  static const String infoLucchettoSuInvito = 'Chiuso: su invito';
   static String infoSulPalco(int n) => '$n sul palco';
   static const String vicinoVuoto = 'Nessun DEN qui vicino, per ora. Intanto guarda i temi.';
   static const String seguiVuoto = 'Nessuno di chi segui è sul palco adesso. Quando sale qualcuno, lo trovi qui.';
@@ -228,9 +231,12 @@ abstract final class T {
       'Un gruppo di chi aspetta come te, fino a 8. Sentite il DEN e parlate fra voi. Dal palco nessuno vi sente.';
   static const String aspettaP2 = 'Quando si libera un posto, lasci il gruppo e sali sul palco, a microfono spento.';
   static const String entraNelGruppo = 'Entra nel gruppo';
-  static const String fasciaAttesa = 'Parli al gruppo di chi aspetta. Il palco non ti sente.';
+  /// La fascia «chi mi sente», stato «gruppo» (058, A168: dice chi ti sente). La seconda frase resta visibile dove la prima non è sola.
+  static const String fasciaAttesa = 'Ti sente il gruppo. Il palco non ti sente.';
+  /// Il nome per lo screen reader della fascia compatta (Design 058: la frase intera, tutte e due).
+  static const String fasciaAttesaEtichetta = 'Ti sente il gruppo di chi aspetta. Il palco non ti sente.';
   /// La prima riga della frase, per la fascia compatta della stanza a testo grande (054c): la seconda cede al nome per lo screen reader.
-  static const String fasciaAttesaBreve = 'Parli al gruppo di chi aspetta.';
+  static const String fasciaAttesaBreve = 'Ti sente il gruppo';
   static const String lasciaIlGruppo = 'Lascia il gruppo';
   static const String codeTitolo = 'Le tue code e attese';
   static const String codeFrase = 'Ti avvisiamo quando tocca a te. Intanto puoi fare altro.';

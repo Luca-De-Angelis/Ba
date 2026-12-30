@@ -1,5 +1,8 @@
 # changelog 055 · chiudere le voci aperte
 
+> **Superato in parte dal 058:** i «126 dp» e i «54 dp non scomposti» non esistono (erano tarati sulla galleria); la fascia vera misura 92 dp. Le frasi della fascia sono del 058.
+
+
 **`tokens.dart` non è stato toccato.** sha256 nel file dello zip: `cd0f9217500dce8e39b3fe4a483095572e350bae3ec8957a0d3ce53eb6cded4a` (uguale a quello della 056). Dove una risposta chiedeva un token diverso, è una proposta nella tabella «da chiarire».
 
 Le decisioni non hanno numero: li assegna il registro del codice. Voce nelle decisioni consolidate: 5.X.

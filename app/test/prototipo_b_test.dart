@@ -103,12 +103,12 @@ void main() {
         await _sale(tester);
         expect(stato.inGruppo, isTrue);
         expect(
-          find.text('Parli al gruppo di chi aspetta. Il palco non ti sente.'),
+          find.text('Ti sente il gruppo. Il palco non ti sente.'),
           findsOneWidget,
         );
         await _tocca(tester, 'Lascia il gruppo');
         expect(
-          find.text('Parli al gruppo di chi aspetta. Il palco non ti sente.'),
+          find.text('Ti sente il gruppo. Il palco non ti sente.'),
           findsNothing,
         );
         expect(

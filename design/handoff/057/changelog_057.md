@@ -1,5 +1,8 @@
 # changelog 057 · due alias nei token e il caso 640 con la fascia
 
+> **Superato in parte dal 058:** il margine di 4 dp è tolto, il «secondo passo» cade, i numeri 33 e 42 sono 39,4 e 49,3 (misure della stanza); le frasi di tedesco e francese sono sostituite da una forma sola in cinque lingue.
+
+
 Secondo intervento autorizzato su `tokens.dart`: **due righe**, nient'altro. Nessun altro valore, nessun altro nome, nessun token nuovo. Il codice usa già queste curve: nulla di visibile cambia.
 
 **sha256 di `tokens.dart` (prima, 056):** `cd0f9217500dce8e39b3fe4a483095572e350bae3ec8957a0d3ce53eb6cded4a`  

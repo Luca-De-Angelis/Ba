@@ -28,7 +28,7 @@ const double _testoGrande = BaScalaTokens.maxTesto;
 
 // Sette degli otto temi di Design (D-067); «Cinema» non è tra gli otto e non c'è più (A163, 057c: sostituito con «Imparare»).
 const List<String> _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Imparare', 'Notte'];
-const List<BaTipoIcona?> _iconeTemi = [BaTipoIcona.cucina, BaTipoIcona.musica, BaTipoIcona.sport, BaTipoIcona.libri, BaTipoIcona.lavoro, null, BaTipoIcona.notte];
+const List<BaTipoIcona?> _iconeTemi = [BaTipoIcona.cucina, BaTipoIcona.musica, BaTipoIcona.sport, BaTipoIcona.libri, BaTipoIcona.lavoro, BaTipoIcona.imparare, BaTipoIcona.notte];
 
 class GalleriaAccesso extends StatefulWidget {
   const GalleriaAccesso({super.key});
@@ -318,7 +318,7 @@ class _GalleriaAccessoState extends State<GalleriaAccesso> {
           conteggio: 4,
           tinte: const [0, 1, 2, 3],
           sagome: const [0, 1, 2, 3],
-          frase: 'Parli al gruppo di chi aspetta. Il palco non ti sente.',
+          frase: 'Ti sente il gruppo. Il palco non ti sente.',
           lasciaTesto: 'Lascia il gruppo',
           onLascia: () {},
         ),
@@ -327,7 +327,7 @@ class _GalleriaAccessoState extends State<GalleriaAccesso> {
           conteggio: 8,
           tinte: [4, 5, 6, 7],
           sagome: [4, 3, 2, 1],
-          frase: 'Parli al gruppo di chi aspetta. Il palco non ti sente.',
+          frase: 'Ti sente il gruppo. Il palco non ti sente.',
         ),
         const SizedBox(height: BaSpazioTokens.xxl),
         galleriaTitolo('Banda del posto · 30 secondi e 5 minuti, e la permanenza'),

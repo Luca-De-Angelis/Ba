@@ -215,7 +215,7 @@ void main() {
     // La fascia «chi mi sente»: da 1,3 ha la frase breve, in una riga.
     await _tocca(tester, 'Fascia');
     expect(find.byType(BaFasciaAttesa), findsOneWidget);
-    expect(find.text('Parli al gruppo di chi aspetta.'), findsOneWidget);
+    expect(find.text('Ti sente il gruppo'), findsOneWidget);
     expect(find.textContaining('Il palco non ti sente'), findsNothing, reason: 'compatta: solo la prima frase');
     expect(find.byType(BaPresenza), findsNWidgets(8));
     await _tocca(tester, 'Fascia'); // spenta
@@ -225,7 +225,7 @@ void main() {
     expect(find.byType(BaRigaInformazioni), findsNothing);
     expect(find.textContaining('SUL PALCO'), findsOneWidget);
     await _tocca(tester, 'Fascia');
-    expect(find.text('Parli al gruppo di chi aspetta. Il palco non ti sente.'), findsOneWidget, reason: 'non compatta: la frase intera');
+    expect(find.text('Ti sente il gruppo. Il palco non ti sente.'), findsOneWidget, reason: 'non compatta: la frase intera');
     await _tocca(tester, 'Fascia'); // spenta
     await _tocca(tester, 'Testo 1,0');
     await vaiAdAltezza(940);
