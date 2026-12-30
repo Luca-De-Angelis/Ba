@@ -25,6 +25,7 @@ const List<String> _attesi = [
   'architettura.md',
   'componenti.md',
   'schermate.md',
+  'schermate-ingresso-e-profilo.md',
   'regole.md',
   'aperte.md',
   'coppie-fogli.md',
