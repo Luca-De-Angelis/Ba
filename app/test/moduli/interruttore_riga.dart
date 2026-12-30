@@ -17,7 +17,12 @@ Widget _app(Widget child, {double testo = 1.0, double larghezza = 360}) => Direc
       ),
     );
 
-Widget _riga({bool acceso = false, ValueChanged<bool>? onCambia, String? descrizione = 'Quando si libera un posto, entri tu.'}) =>
+Widget _riga({
+  bool acceso = false,
+  ValueChanged<bool>? onCambia,
+  String? descrizione = 'Quando si libera un posto, entri tu.',
+  bool senzaParola = false,
+}) =>
     BaInterruttoreRiga(
       titolo: 'Fammi entrare automaticamente',
       descrizione: descrizione,
@@ -25,6 +30,7 @@ Widget _riga({bool acceso = false, ValueChanged<bool>? onCambia, String? descriz
       parolaAcceso: 'Acceso',
       parolaSpento: 'Spento',
       onCambia: onCambia,
+      senzaParola: senzaParola,
     );
 
 /// L'interruttore: il SizedBox 44 × 26 dei token.
@@ -62,6 +68,19 @@ void main() {
       final sw = tester.getRect(_interruttore());
       expect(tester.getRect(_pallino()).center.dx, greaterThan(sw.center.dx));
       expect(find.text('ACCESO'), findsOneWidget);
+
+      // senzaParola (060c): nessuna parola a vista; acceso = pista piena gialla e pallino scuro a destra, spento = pallino a sinistra.
+      await tester.pumpWidget(_app(_riga(acceso: true, onCambia: (_) {}, senzaParola: true)));
+      expect(find.text('ACCESO'), findsNothing, reason: 'senzaParola: nessuna parola');
+      expect(_decorazione(tester).color, BaColorTokens.azioneChiara, reason: 'senzaParola: pista piena gialla');
+      expect(tester.getSize(_interruttore()), const Size(44, 26), reason: 'senzaParola: stesse misure di sempre');
+      final sw2 = tester.getRect(_interruttore());
+      expect(tester.getRect(_pallino()).center.dx, greaterThan(sw2.center.dx), reason: 'senzaParola: acceso, pallino a destra');
+      await tester.pumpWidget(_app(_riga(acceso: false, onCambia: (_) {}, senzaParola: true)));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('SPENTO'), findsNothing, reason: 'senzaParola: nessuna parola nemmeno da spento');
+      expect(_decorazione(tester).color, isNull, reason: 'senzaParola: spento, nessun riempimento');
+      expect(tester.getRect(_pallino()).center.dx, lessThan(sw2.center.dx), reason: 'senzaParola: spento, pallino a sinistra');
     });
 
     testWidgets('l\'interruttore è 44 × 26 con il pallino da 16', (tester) async {
@@ -129,6 +148,10 @@ void main() {
           hasTapAction: true,
         ),
       );
+      // senzaParola (060c): per lo screen reader resta il nome dello stato.
+      await tester.pumpWidget(_app(_riga(acceso: true, onCambia: (_) {}, senzaParola: true)));
+      expect(tester.getSemantics(find.byType(BaInterruttoreRiga)).value, 'Acceso', reason: 'senzaParola: il valore è la parola');
+      expect(tester.getSemantics(find.byType(BaInterruttoreRiga)).flagsCollection.isToggled.toString(), contains('isTrue'), reason: 'senzaParola: resta un interruttore acceso');
       semantica.dispose();
     });
 

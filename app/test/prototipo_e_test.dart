@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/pillola.dart';
-import 'package:ba/design_system/chip_scelta.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/prototipo/persone.dart';
 import 'package:ba/prototipo/pagina_ingresso.dart';
@@ -26,7 +25,6 @@ Finder _posizione(String parola) => find.text(parola);
 void main() {
   testWidgets('gli avvisi sui DEN: la richiesta, il rifiuto, le notifiche spente dal telefono, il pannello, il banner e la stanza a microfono spento', (tester) async {
     final stato = await dentro(tester);
-    final stanza = BaTestoTokens.stanza.fontSize!;
 
     // passo: «Avvisi sui DEN» sta sopra «Temi» e «Lingue dei DEN», parte spento e dice «Mai per le persone»
     await passo('«Avvisi sui DEN» sta sopra «Temi» e «Lingue dei DEN», parte spento e dice «Mai per le persone»', () async {

@@ -950,8 +950,8 @@ void main() {
       final toccati = <String>[];
       await tester.pumpWidget(WidgetsApp(
         color: BaColorTokens.fondoApp,
-        pageRouteBuilder: <T>(settings, builder) =>
-            PageRouteBuilder<T>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
+        pageRouteBuilder: <R>(settings, builder) =>
+            PageRouteBuilder<R>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
         home: PaginaIngresso(
           nome: 'prova',
           titolo: 'Il codice',
