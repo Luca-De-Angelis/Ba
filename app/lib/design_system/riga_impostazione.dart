@@ -42,7 +42,8 @@ class BaRigaImpostazione extends StatelessWidget {
   const BaRigaImpostazione._({super.key, required this.figlio});
 
   /// Titolo e valore («Lingua · Italiano»). Con [onTap] la riga apre qualcosa e,
-  /// senza valore, mostra la freccia.
+  /// senza valore, mostra la freccia. Con [valoreADestra] (060c) il valore sta a destra e la freccia in fondo a destra,
+  /// con o senza valore: vedi `BaRigaValore.valoreADestra`.
   BaRigaImpostazione.valore({
     Key? key,
     required String titolo,
@@ -50,6 +51,7 @@ class BaRigaImpostazione extends StatelessWidget {
     String? sottotitolo,
     VoidCallback? onTap,
     String? semanticsLabel,
+    bool valoreADestra = false,
   }) : this._(
           key: key,
           figlio: BaRigaValore(
@@ -58,6 +60,7 @@ class BaRigaImpostazione extends StatelessWidget {
             sottotitolo: sottotitolo,
             onTap: onTap,
             semanticsLabel: semanticsLabel,
+            valoreADestra: valoreADestra,
           ),
         );
 

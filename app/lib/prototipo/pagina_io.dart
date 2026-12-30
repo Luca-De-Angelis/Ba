@@ -45,6 +45,7 @@ class PaginaIo extends StatelessWidget {
     this.azioni = const [],
     this.piede,
     this.centrata = false,
+    this.intestazioneFissa = false,
   });
 
   final String nome;
@@ -57,7 +58,13 @@ class PaginaIo extends StatelessWidget {
 
   /// A tutta larghezza, sotto le azioni: la barra in basso, nelle Impostazioni.
   final Widget? piede;
+
+  /// Centra il corpo nell'altezza (B11). Senza, il contenuto sta in alto (B3, B9…).
   final bool centrata;
+
+  /// Il logo, il segno e il titolo restano fermi in alto e scorre solo il corpo (B1, Design 060: «B1-base-tel-10-fine»).
+  /// Senza, scorrono via insieme al corpo.
+  final bool intestazioneFissa;
 
   @override
   Widget build(BuildContext context) {
@@ -67,36 +74,55 @@ class PaginaIo extends StatelessWidget {
     return PaginaGuscio(
       nome: nome,
       figlio: (context, titoloFocus) {
+        final testata = <Widget>[
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: BaLogo(lato: IngressoValori.logo, semanticsLabel: T.logoNome),
+          ),
+          const SizedBox(height: BaSpazioTokens.m),
+          ?sopraTitolo,
+          if (sopraTitolo != null) const SizedBox(height: BaSpazioTokens.s),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TitoloPagina(focus: titoloFocus, testo: titolo, stile: BaTestoTokens.titoloScheda),
+          ),
+        ];
+        final righe = [for (final w in corpo) ...[const SizedBox(height: BaSpazioTokens.m), w]];
         final contenuto = Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: BaLogo(lato: IngressoValori.logo, semanticsLabel: T.logoNome),
-            ),
-            const SizedBox(height: BaSpazioTokens.m),
-            ?sopraTitolo,
-            if (sopraTitolo != null) const SizedBox(height: BaSpazioTokens.s),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TitoloPagina(focus: titoloFocus, testo: titolo, stile: BaTestoTokens.titoloScheda),
-            ),
-            for (final w in corpo) ...[const SizedBox(height: BaSpazioTokens.m), w],
-          ],
+          children: [if (!intestazioneFissa) ...testata, ...righe],
         );
         return Stack(
           children: [
             const LavaggioIngresso(grado: IoValori.lavaggioGrado),
             Column(
               children: [
+                if (intestazioneFissa)
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.xxl, margine, 0),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: colonna),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: testata),
+                      ),
+                    ),
+                  ),
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, c) => SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(margine, BaSpazioTokens.xxl, margine, BaSpazioTokens.s),
+                      padding: EdgeInsets.fromLTRB(
+                        margine,
+                        intestazioneFissa ? 0 : BaSpazioTokens.xxl,
+                        margine,
+                        BaSpazioTokens.s,
+                      ),
                       child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: c.maxHeight - BaSpazioTokens.xxl - BaSpazioTokens.s),
-                        child: Center(
+                        constraints: BoxConstraints(
+                          minHeight: c.maxHeight - (intestazioneFissa ? 0 : BaSpazioTokens.xxl) - BaSpazioTokens.s,
+                        ),
+                        child: Align(
+                          alignment: centrata ? Alignment.center : Alignment.topCenter,
                           child: ConstrainedBox(constraints: BoxConstraints(maxWidth: colonna), child: contenuto),
                         ),
                       ),
@@ -183,9 +209,11 @@ class RigaSceltaIo extends StatelessWidget {
                 const SizedBox(width: BaSpazioTokens.s),
                 const _SpuntaGialla(),
                 const SizedBox(width: BaSpazioTokens.xs),
+                // La parola in Plex Mono maiuscolo, in secondo piano (Design 060): la spunta gialla e la parola dicono che è scelta.
                 Text(
-                  parolaScelto,
-                  style: BaTestoTokens.controllo.copyWith(color: BaColorTokens.azioneChiara),
+                  parolaScelto.toUpperCase(),
+                  textScaler: TextScaler.linear(BaScalaTokens.marcatore(context)),
+                  style: BaTestoTokens.marcatore.copyWith(color: BaColorTokens.testoTerzo),
                 ),
               ],
             ],

@@ -47,6 +47,7 @@ void main() {
       stato.vai(Rotta(pagina));
       await tester.pump();
       expect(_taglia(tester, titolo), scheda, reason: 'passo: «$titolo» parte dalle impostazioni: 24');
+      expect(tester.getTopLeft(find.text(titolo).first).dy, lessThan(250), reason: 'passo: «$titolo» sta in alto sotto il logo, non al centro (060c)');
       expect(tester.widget<Text>(find.text(titolo).first).style!.fontFamily, BaTestoTokens.famigliaTitoli, reason: 'passo: «$titolo» è in Bricolage');
       stato.indietro();
       await tester.pump();

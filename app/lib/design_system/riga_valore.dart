@@ -38,6 +38,7 @@ class BaRigaValore extends StatelessWidget {
     this.sottotitolo,
     this.onTap,
     this.semanticsLabel,
+    this.valoreADestra = false,
   });
 
   final String etichetta;
@@ -54,6 +55,12 @@ class BaRigaValore extends StatelessWidget {
   /// Se manca: etichetta, sottotitolo e valore, uno di seguito all'altro.
   final String? semanticsLabel;
 
+  /// Il disegno di Sipario (060c, D-075): l'etichetta (e la frase sotto) a sinistra, il **valore a destra** e, se la riga apre
+  /// qualcosa, la freccia «›» **in fondo a destra**, con o senza valore. Da `azioneSottoDa` (1,3) il valore scende sotto
+  /// l'etichetta, come sempre, e la freccia resta a destra. Default `false`: il disegno di sempre (il valore segue
+  /// l'etichetta, la freccia solo senza valore).
+  final bool valoreADestra;
+
   bool get _toccabile => onTap != null;
 
   @override
@@ -63,7 +70,8 @@ class BaRigaValore extends StatelessWidget {
       etichetta: etichetta,
       valore: valore,
       sottotitolo: sottotitolo,
-      freccia: _toccabile && valore == null,
+      freccia: _toccabile && (valoreADestra || valore == null),
+      valoreADestra: valoreADestra,
     );
     if (!_toccabile) {
       return Semantics(container: true, label: parole, excludeSemantics: true, child: contenuto);
@@ -86,15 +94,18 @@ class _Contenuto extends StatelessWidget {
     required this.valore,
     required this.sottotitolo,
     required this.freccia,
+    this.valoreADestra = false,
   });
 
   final String etichetta;
   final String? valore;
   final String? sottotitolo;
   final bool freccia;
+  final bool valoreADestra;
 
   @override
   Widget build(BuildContext context) {
+    if (valoreADestra) return _aDestra(context);
     return Container(
       constraints: const BoxConstraints(
         minHeight: BaControlloTokens.coppia,
@@ -130,6 +141,51 @@ class _Contenuto extends StatelessWidget {
             Text(sottotitolo!, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Il disegno di Sipario: etichetta e frase a sinistra, valore e freccia a destra.
+extension on _Contenuto {
+  Widget _aDestra(BuildContext context) {
+    final grande = BaScalaTokens.testo(context) >= BaPersoneTokens.azioneSottoDa;
+    final testi = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(etichetta, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoPrimo)),
+        if (grande && valore != null) Text(valore!, style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoSecondo)),
+        if (sottotitolo != null) ...[
+          const SizedBox(height: BaSpazioTokens.xxs),
+          Text(sottotitolo!, style: BaTestoTokens.minore.copyWith(color: BaColorTokens.testoSecondo)),
+        ],
+      ],
+    );
+    return Container(
+      constraints: const BoxConstraints(minHeight: BaControlloTokens.coppia, minWidth: double.infinity),
+      padding: const EdgeInsets.symmetric(vertical: BaSpazioTokens.s),
+      decoration: const BoxDecoration(border: Border(top: BorderSide(color: BaColorTokens.filettoDivisorio))),
+      // Il valore prende la sua larghezza (al massimo metà riga) e sta a destra: l'etichetta si prende il resto.
+      child: LayoutBuilder(
+        builder: (context, vincoli) => Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(child: testi),
+            if (!grande && valore != null) ...[
+              const SizedBox(width: BaSpazioTokens.m),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: vincoli.maxWidth / 2),
+                child: Text(
+                  valore!,
+                  textAlign: TextAlign.right,
+                  style: BaTestoTokens.corpo.copyWith(color: BaColorTokens.testoSecondo),
+                ),
+              ),
+            ],
+            if (freccia) ...[const SizedBox(width: BaSpazioTokens.xs), const _Freccia()],
+          ],
+        ),
       ),
     );
   }

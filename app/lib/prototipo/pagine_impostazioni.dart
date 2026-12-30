@@ -38,18 +38,19 @@ class PaginaImpostazioni extends StatelessWidget {
     return PaginaIo(
       nome: T.impostazioniNome,
       titolo: T.impostazioniTitolo,
+      intestazioneFissa: true,
       corpo: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Di sola lettura: nel prototipo la lingua è una e il permesso è dato.
-            BaRigaImpostazione.valore(titolo: T.lingua, valore: T.italiano),
+            BaRigaImpostazione.valore(valoreADestra: true, titolo: T.lingua, valore: T.italiano),
             // Il permesso lo cambia il pannello; «Apri» simula il ritorno dalle impostazioni del telefono
             // con il permesso dato.
             if (stato.permessoMic)
-              BaRigaImpostazione.valore(titolo: T.microfono, valore: T.consentito)
+              BaRigaImpostazione.valore(valoreADestra: true, titolo: T.microfono, valore: T.consentito)
             else ...[
-              BaRigaImpostazione.valore(titolo: T.microfono, sottotitolo: T.micNegata),
+              BaRigaImpostazione.valore(valoreADestra: true, titolo: T.microfono, sottotitolo: T.micNegata),
               Padding(
                 padding: const EdgeInsets.only(bottom: BaSpazioTokens.s),
                 child: Align(
@@ -67,6 +68,7 @@ class PaginaImpostazioni extends StatelessWidget {
             const SpazioGruppo(),
             // «Chi può trovarmi» (030 V1): parte «Chi conosco».
             BaRigaImpostazione.valore(
+              valoreADestra: true,
               titolo: T.chiPuoTrovarmi,
               valore: switch (stato.visibilita) {
                 Visibilita.nessuno => T.visNessuno,
@@ -115,11 +117,13 @@ class PaginaImpostazioni extends StatelessWidget {
               ),
             // I temi e le lingue dei DEN che si scelgono: da loro nascono «Proposti per te» (024d).
             BaRigaImpostazione.valore(
+              valoreADestra: true,
               titolo: T.temiRiga,
               valore: T.nTemi(stato.temi.length),
               onTap: () => stato.vai(const Rotta(Pagina.temi)),
             ),
             BaRigaImpostazione.valore(
+              valoreADestra: true,
               titolo: T.lingueRiga,
               valore: T.nTemi(stato.lingue.length),
               onTap: () => stato.vai(const Rotta(Pagina.lingue)),
@@ -129,6 +133,7 @@ class PaginaImpostazioni extends StatelessWidget {
             // La posizione (024e, 031 Z1–Z4): si usa solo mentre guardi l'elenco; mai distanze da persone. Non chiesta,
             // la riga apre la richiesta; dato o negato, il permesso si cambia dal telefono (qui, dal pannello).
             BaRigaImpostazione.valore(
+              valoreADestra: true,
               titolo: T.posizioneAttuale,
               sottotitolo: T.posizioneSotto,
               valore: switch (stato.permessoPosizione) {
@@ -139,6 +144,7 @@ class PaginaImpostazioni extends StatelessWidget {
               onTap: stato.permessoPosizione == PermessoSistema.nonChiesto ? () => apriRichiestaPosizione(context) : null,
             ),
             BaRigaImpostazione.valore(
+              valoreADestra: true,
               titolo: T.zonaAbituale,
               sottotitolo: T.zonaSotto,
               valore: stato.zona,
@@ -157,12 +163,14 @@ class PaginaImpostazioni extends StatelessWidget {
             ),
             if (stato.richiamoAcceso) ...[
               BaRigaImpostazione.valore(
+                valoreADestra: true,
                 titolo: T.chiPuoiAvvisare,
                 sottotitolo: T.chiPuoiAvvisareSotto,
                 valore: T.nPersone(stato.avvisoA.length),
                 onTap: () => stato.vai(const Rotta(Pagina.chiPuoiAvvisare)),
               ),
               BaRigaImpostazione.valore(
+                valoreADestra: true,
                 titolo: T.chiPuoAvvisarti,
                 sottotitolo: T.chiPuoAvvisartiSotto,
                 onTap: () => stato.vai(const Rotta(Pagina.chiPuoAvvisarti)),
@@ -171,6 +179,7 @@ class PaginaImpostazioni extends StatelessWidget {
             ],
             const SpazioGruppo(),
             BaRigaImpostazione.valore(
+              valoreADestra: true,
               titolo: T.personeBloccate,
               valore: T.nPersone(stato.bloccate.length),
               onTap: () => stato.vai(const Rotta(Pagina.bloccate)),
@@ -180,6 +189,7 @@ class PaginaImpostazioni extends StatelessWidget {
             // «Privacy e autorizzazioni», non in evidenza (D-056). Riga ferma: non è un'azione.
             RigaFermaIo(titolo: T.parlareRiga, sottotitolo: stato.puoParlare ? T.parlareCon : T.parlareSenza),
             BaRigaImpostazione.valore(
+              valoreADestra: true,
               titolo: T.privacyRiga,
               sottotitolo: T.privacySotto,
               onTap: () => stato.vai(const Rotta(Pagina.autorizzazioni)),

@@ -13,6 +13,7 @@ import 'aiuti_tocco.dart';
 import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/presenza.dart';
 import 'package:ba/prototipo/pagina_ingresso.dart';
+import 'package:ba/prototipo/pagina_io.dart';
 import 'package:ba/prototipo/cornice.dart';
 import 'package:ba/prototipo/testi.dart';
 
@@ -481,6 +482,20 @@ void main() {
       expect(find.text('3 persone'), findsOneWidget);
       expect(find.text('Italiano'), findsOneWidget);
       expect(find.text('Consentito'), findsOneWidget);
+      // 060c: il valore sta a destra dell'etichetta e allineato al bordo destro; il titolo resta fermo mentre la lista scorre.
+      expect(tester.getRect(find.text('Italiano')).left, greaterThan(tester.getRect(find.text('Lingua')).right), reason: 'valore a destra');
+      expect(tester.getRect(find.text('Italiano')).right, closeTo(tester.getRect(find.text('Consentito')).right, 0.5), reason: 'i valori sono allineati a destra');
+      expect(
+        tester.getRect(find.text('3 persone')).right,
+        lessThan(tester.getRect(find.text('Italiano')).right),
+        reason: 'la freccia «›» è in fondo a destra, dopo il valore: il valore si ferma prima',
+      );
+      final yTitolo = tester.getTopLeft(find.text('Impostazioni').first).dy;
+      await tester.drag(find.descendant(of: find.byType(PaginaIo), matching: find.byType(SingleChildScrollView)).first, const Offset(0, -300));
+      await tester.pump();
+      expect(tester.getTopLeft(find.text('Impostazioni').first).dy, yTitolo, reason: 'il titolo resta fermo in alto, scorre solo la lista');
+      await tester.drag(find.descendant(of: find.byType(PaginaIo), matching: find.byType(SingleChildScrollView)).first, const Offset(0, 300));
+      await tester.pump();
       await _tocca(tester, 'Privacy e autorizzazioni');
       expect(find.text('Non l\'hai data. La dai quando vuoi parlare.'), findsOneWidget, reason: 'V3');
       expect(find.text('Revoca'), findsNothing, reason: 'senza autorizzazione nessun tasto');

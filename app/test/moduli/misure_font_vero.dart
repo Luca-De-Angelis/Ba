@@ -1500,7 +1500,7 @@ void main() {
   });
 
   // 060c, punto 9: nel disegno di Design (B1) il valore a destra («Consentito», «Chi conosco») si taglia sul bordo a 2,0. Qui si
-  // misura la pagina vera, col font vero, a 360 × 640: a 1,0 il valore sta sulla riga dell'etichetta, a 2,0 scende **sotto**, e a
+  // misura la pagina vera, col font vero, a 360 × 640: a 1,0 il valore sta a destra dell'etichetta, a 2,0 scende **sotto**, e a
   // nessuna scala esce dal bordo destro della colonna. Solo misure: nessuna correzione. Un caso solo che cicla sulle scale.
   group('Impostazioni a 360 × 640: le righe con valore (060c)', () {
     testWidgets('a 1,0 e a 2,0 il valore non esce dal bordo; a 2,0 sta sotto l\'etichetta', (tester) async {
@@ -1527,7 +1527,7 @@ void main() {
           if (scala >= 2.0) {
             expect(v.top, greaterThanOrEqualTo(e.bottom - 0.5), reason: '«$valore» a 2,0 sta sotto «$etichetta»');
           } else {
-            expect(v.top, lessThan(e.bottom), reason: '«$valore» a 1,0 sta sulla riga di «$etichetta»');
+            expect(v.left, greaterThanOrEqualTo(e.right), reason: '«$valore» a 1,0 sta a destra di «$etichetta» (060c: valore a destra)');
           }
         }
       }
