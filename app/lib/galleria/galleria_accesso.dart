@@ -28,7 +28,7 @@ const double _testoGrande = BaScalaTokens.maxTesto;
 
 // Sette degli otto temi di Design (D-067); «Cinema» non è tra gli otto e non c'è più (A163, 057c: sostituito con «Imparare»).
 const List<String> _temi = ['Cucina', 'Musica', 'Sport', 'Libri', 'Lavoro', 'Imparare', 'Notte'];
-const List<BaTipoIcona?> _iconeTemi = [BaTipoIcona.cucina, BaTipoIcona.musica, BaTipoIcona.sport, BaTipoIcona.libri, BaTipoIcona.lavoro, null, BaTipoIcona.notte];
+const List<BaTipoIcona?> _iconeTemi = [BaTipoIcona.cucina, BaTipoIcona.musica, BaTipoIcona.sport, BaTipoIcona.libri, BaTipoIcona.lavoro, BaTipoIcona.imparare, BaTipoIcona.notte];
 
 class GalleriaAccesso extends StatefulWidget {
   const GalleriaAccesso({super.key});
