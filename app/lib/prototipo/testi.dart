@@ -95,6 +95,9 @@ abstract final class T {
   static const String infoVicino = 'Vicino';
   static const String infoZona = 'Zona abituale';
   static const String infoSuInvito = 'Su invito';
+  /// Il nome del lucchetto nella riga delle informazioni della **stanza compatta** (058, A171): dice quello che il marcatore
+  /// non mostra più, come «Aperto: entra chiunque». Non è il nome della scheda della home (resta `infoSuInvito`).
+  static const String infoLucchettoSuInvito = 'Chiuso: su invito';
   static String infoSulPalco(int n) => '$n sul palco';
   static const String vicinoVuoto = 'Nessun DEN qui vicino, per ora. Intanto guarda i temi.';
   static const String seguiVuoto = 'Nessuno di chi segui è sul palco adesso. Quando sale qualcuno, lo trovi qui.';

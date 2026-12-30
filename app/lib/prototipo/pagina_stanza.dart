@@ -418,7 +418,7 @@ class _PaginaStanzaState extends State<PaginaStanza> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         BaRigaInformazioni(informazioni: [
-                          BaInfoScheda(icona: suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: suInvito ? T.infoSuInvito : '${T.infoAperto}: entra chiunque'),
+                          BaInfoScheda(icona: suInvito ? BaTipoIcona.lucchettoChiuso : BaTipoIcona.lucchettoAperto, nome: suInvito ? T.infoLucchettoSuInvito : '${T.infoAperto}: entra chiunque'),
                           BaInfoScheda(icona: BaTipoIcona.persone, nome: T.suIlPalco(n), parola: '$n'),
                           if (den.inAscolto > 0) BaInfoScheda(icona: BaTipoIcona.cuffie, nome: T.inAscolto(den.inAscolto), parola: '${den.inAscolto}'),
                         ]),

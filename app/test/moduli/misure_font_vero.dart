@@ -1231,12 +1231,12 @@ void main() {
       (744, 1133, 2.0, false, 132.0), (744, 1133, 2.0, true, 132.0),
     ];
 
-    Future<({StatoProto stato, BaDisposizionePalco palco, Rect rettPalco})> apri(WidgetTester tester, double w, double h, double scala, {required bool fascia, int persone = 8, String nome = 'Cucina di notte'}) async {
+    Future<({StatoProto stato, BaDisposizionePalco palco, Rect rettPalco})> apri(WidgetTester tester, double w, double h, double scala, {required bool fascia, int persone = 8, String nome = 'Cucina di notte', bool suInvito = false}) async {
       tester.view.physicalSize = Size(w, h);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final stato = StatoProto();
-      stato.den.add(Den(id: 'x', nome: nome, palco: const [], inAscolto: 14));
+      stato.den.add(Den(id: 'x', nome: nome, palco: const [], inAscolto: 14, suInvito: suInvito));
       stato.entraInDen(stato.denPerId('x')!);
       stato.daiLAutorizzazione();
       final altri = stato.denPerId('tavolo')!.palco;
@@ -1320,6 +1320,10 @@ void main() {
       expect(find.bySemanticsLabel(T.tuMicSpento), findsOneWidget, reason: 'lo stato del microfono non si vede, si legge');
       expect(find.bySemanticsLabel(T.fasciaAttesaEtichetta), findsOneWidget, reason: 'la frase intera (tutte e due), anche se si vede la prima riga');
       expect(find.bySemanticsLabel(RegExp('Cucina di notte')), findsWidgets);
+      expect(find.bySemanticsLabel('Aperto: entra chiunque'), findsOneWidget, reason: 'il lucchetto dice quello che il marcatore non mostra');
+      // A171 (058): il DEN privato — il nome del lucchetto dice «Chiuso: su invito».
+      await apri(tester, 360, 640, 2.0, fascia: true, suInvito: true);
+      expect(find.bySemanticsLabel('Chiuso: su invito'), findsOneWidget);
       semantica.dispose();
     });
 
