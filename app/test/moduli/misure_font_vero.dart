@@ -1519,6 +1519,9 @@ void main() {
         ));
         await tester.pump();
         expect(tester.takeException(), isNull, reason: 'testo $scala');
+        expect(find.text(T.indietro), findsNothing, reason: 'B1 è la radice della scheda «Io»: niente «Indietro» (060c)');
+        // Senza il secondario la lista guadagna spazio (misura col font vero a 360 × 640: a 2,0 da 330 a 427 dp, +97; a 1,0 da 358 a 442, +84).
+        if (scala >= 2.0) expect(tester.getSize(find.byType(SingleChildScrollView).first).height, greaterThan(420), reason: 'la lista di B1 a 2,0 ha più spazio');
         for (final (etichetta, valore) in righe) {
           final e = tester.getRect(find.text(etichetta).first);
           final v = tester.getRect(find.text(valore).first);

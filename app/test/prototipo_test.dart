@@ -306,12 +306,10 @@ void main() {
         await _toccaNelFoglio(tester, 'Impostazioni');
         semantica.dispose();
         expect(find.text('Persone bloccate'), findsOneWidget);
-        await _tocca(tester, 'Indietro');
-        expect(
-          find.text('Accendi il microfono'),
-          findsOneWidget,
-          reason: '«Indietro» riporta alla stanza',
-        );
+        expect(find.text('Indietro'), findsNothing, reason: '060c: B1 è la radice della scheda «Io», non ha «Indietro»');
+        await tornaAllaHome(tester);
+        expect(find.text('Persone bloccate'), findsNothing, reason: '«Home» lascia le impostazioni');
+        expect(find.text('Cucina di notte'), findsOneWidget, reason: 'e porta alla home');
       },
     );
 
@@ -362,7 +360,7 @@ void main() {
         await tester.tap(find.widgetWithText(BaPillola, 'Sblocca').last);
         await tester.pump();
         await _tocca(tester, 'Indietro');
-        await _tocca(tester, 'Indietro');
+        await tornaAllaHome(tester);
         await _tocca(tester, 'Cucina di notte');
         expect(
           tester.widget<BaPresenza>(presenza('MB')).bloccata,
@@ -441,7 +439,9 @@ void main() {
         await _sale(tester);
         await _toccaNelFoglio(tester, 'Impostazioni');
         expect(find.text('Lingua'), findsOneWidget);
-        await _tocca(tester, 'Indietro');
+        expect(find.text('Indietro'), findsNothing, reason: '060c: B1 non ha «Indietro»');
+        await tornaAllaHome(tester);
+        await _tocca(tester, 'Cucina di notte');
         expect(find.text('Sali sul palco'), findsOneWidget);
 
         // Partecipante, sul palco: «Microfono», «Scendi dal palco», «Esci» e «Altro».
@@ -557,7 +557,7 @@ void main() {
           findsOneWidget,
           reason: 'N3: la riga è di nuovo la frase di chi non ha l\'autorizzazione',
         );
-        await _tocca(tester, 'Indietro');
+        await tornaAllaHome(tester);
         expect(find.text('IN ASCOLTO'), findsOneWidget, reason: 'l\'elenco dice «IN ASCOLTO»');
       },
     );

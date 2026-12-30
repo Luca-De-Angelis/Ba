@@ -129,7 +129,7 @@ void main() {
       expect(stato.lingue, {'tedesco'}, reason: 'passo: «Tedesco» scelto');
       expect(find.text(T.scelteValgonoSubito), findsOneWidget, reason: 'passo: anche Lingue dei DEN');
       await tocca(tester, T.chiudi);
-      await tocca(tester, T.indietro);
+      await tornaAllaHome(tester);
       expect(find.text('Perché: in tedesco'), findsOneWidget, reason: 'passo: Radio insonni è proposta per la lingua');
     });
   });
@@ -165,7 +165,8 @@ void main() {
       await nelFoglio(tester, T.accendi);
       await sale(tester);
       expect(stato.disponibile, isTrue, reason: 'passo: «Accendi»');
-      await tocca(tester, T.indietro);
+      expect(find.text(T.indietro), findsNothing, reason: 'passo: B1 non ha «Indietro» (060c)');
+      await tornaAllaHome(tester);
       expect(find.text(T.statoDisponibileTitolo), findsOneWidget, reason: 'passo: la riga di stato');
       expect(find.text(T.statoDisponibileFrase), findsOneWidget, reason: 'passo: la riga di stato');
       await tocca(tester, T.spegni);

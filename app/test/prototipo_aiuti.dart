@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/barra_azioni.dart';
+import 'package:ba/design_system/barra_navigazione.dart';
 import 'package:ba/design_system/campo_codice.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/pillola.dart';
@@ -11,6 +12,7 @@ import 'package:ba/prototipo/cornice.dart';
 import 'package:ba/prototipo/navigatore.dart';
 import 'package:ba/prototipo/pagina_ingresso.dart';
 import 'package:ba/prototipo/stato.dart';
+import 'package:ba/prototipo/testi.dart';
 import 'aiuti_tocco.dart';
 
 // Gli aiuti comuni dei test del prototipo (task 024c): una sola copia, invece di una per file.
@@ -190,4 +192,12 @@ Future<void> accedi(WidgetTester tester, {String nickname = 'Sara', bool passoPa
   await scriviNellaPagina(tester, nickname);
   await tocca(tester, 'Continua');
   if (passoParlare) await tocca(tester, 'Non ora');
+}
+
+/// Da B1 (060c) non si torna con «Indietro»: B1 è la radice della scheda «Io». Si lascia con la voce «Home» della barra.
+Future<void> tornaAllaHome(WidgetTester tester) async {
+  final voce = tester.widget<BaBarraNavigazione>(find.byType(BaBarraNavigazione)).voci.firstWhere((v) => v.nome == T.navHome);
+  voce.onTap!();
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
 }

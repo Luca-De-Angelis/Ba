@@ -200,7 +200,6 @@ class PaginaImpostazioni extends StatelessWidget {
           ],
         ),
       ],
-      azioni: [SecondarioIngresso(testo: T.indietro, semanticsLabel: T.indietro, onTap: stato.indietro)],
       piede: const BarraProto(),
     );
   }
