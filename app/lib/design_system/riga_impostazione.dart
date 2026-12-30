@@ -42,7 +42,8 @@ class BaRigaImpostazione extends StatelessWidget {
   const BaRigaImpostazione._({super.key, required this.figlio});
 
   /// Titolo e valore («Lingua · Italiano»). Con [onTap] la riga apre qualcosa e,
-  /// senza valore, mostra la freccia.
+  /// senza valore, mostra la freccia. Con [valoreADestra] (060c) il valore sta a destra e la freccia in fondo a destra,
+  /// con o senza valore: vedi `BaRigaValore.valoreADestra`.
   BaRigaImpostazione.valore({
     Key? key,
     required String titolo,
@@ -50,6 +51,7 @@ class BaRigaImpostazione extends StatelessWidget {
     String? sottotitolo,
     VoidCallback? onTap,
     String? semanticsLabel,
+    bool valoreADestra = false,
   }) : this._(
           key: key,
           figlio: BaRigaValore(
@@ -58,11 +60,13 @@ class BaRigaImpostazione extends StatelessWidget {
             sottotitolo: sottotitolo,
             onTap: onTap,
             semanticsLabel: semanticsLabel,
+            valoreADestra: valoreADestra,
           ),
         );
 
   /// Una riga con un interruttore: le parole «Acceso» e «Spento» le dà il
-  /// chiamante. Senza [onCambia] è inattiva.
+  /// chiamante. Senza [onCambia] è inattiva. Con [senzaParola] (060) l'interruttore è quello di Sipario, senza parola
+  /// a vista: le due parole restano per lo screen reader.
   BaRigaImpostazione.interruttore({
     Key? key,
     required String titolo,
@@ -72,6 +76,7 @@ class BaRigaImpostazione extends StatelessWidget {
     required String parolaSpento,
     ValueChanged<bool>? onCambia,
     String? semanticsLabel,
+    bool senzaParola = false,
   }) : this._(
           key: key,
           figlio: BaInterruttoreRiga(
@@ -82,6 +87,7 @@ class BaRigaImpostazione extends StatelessWidget {
             parolaSpento: parolaSpento,
             onCambia: onCambia,
             semanticsLabel: semanticsLabel,
+            senzaParola: senzaParola,
           ),
         );
 

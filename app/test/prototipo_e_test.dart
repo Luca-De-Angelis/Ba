@@ -3,9 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/pillola.dart';
-import 'package:ba/design_system/chip_scelta.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/prototipo/persone.dart';
+import 'package:ba/prototipo/pagina_ingresso.dart';
+import 'package:ba/prototipo/pagina_io.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
 
@@ -24,7 +25,6 @@ Finder _posizione(String parola) => find.text(parola);
 void main() {
   testWidgets('gli avvisi sui DEN: la richiesta, il rifiuto, le notifiche spente dal telefono, il pannello, il banner e la stanza a microfono spento', (tester) async {
     final stato = await dentro(tester);
-    final stanza = BaTestoTokens.stanza.fontSize!;
 
     // passo: «Avvisi sui DEN» sta sopra «Temi» e «Lingue dei DEN», parte spento e dice «Mai per le persone»
     await passo('«Avvisi sui DEN» sta sopra «Temi» e «Lingue dei DEN», parte spento e dice «Mai per le persone»', () async {
@@ -44,14 +44,14 @@ void main() {
       expect(inFoglio(T.avvisiRichiestaP1), findsOneWidget, reason: 'passo: la frase sul perché');
       expect(tester.widget<Text>(inFoglio(T.avvisiRichiestaP2)).style?.fontSize, BaTestoTokens.minore.fontSize, reason: 'passo: la seconda è più piccola');
       expect(pillolaDi(tester, T.consentiAvvisi).variante, BaVariantePillola.chiara, reason: 'passo: 031 N1, alla pari (047): la principale è chiara');
-      expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.attiva, reason: 'passo: alla pari: «Non ora» è attiva');
+      expect(secondarioNelFoglio(tester, T.nonOra).onTap, isNotNull, reason: 'passo: alla pari (060c): «Non ora» è il filetto di Sipario');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
       await sale(tester);
       expect(stato.permessoNotifiche, PermessoSistema.negato, reason: 'passo: «Non ora» è un rifiuto, senza colpa');
       expect(stato.avvisiAccesi, isFalse, reason: 'passo: restano spenti');
       expect(inFoglio(T.avvisiSpentiP1), findsOneWidget, reason: 'passo: N2');
-      expect(inFoglio(T.avvisiSpentiP2), findsOneWidget, reason: 'passo: N2 dice dove cambiare idea');
+      expect(inFoglio(T.avvisiSpentiP2), findsNothing, reason: 'passo: la frase «Se cambi idea…» è tolta (060c, A182)');
       expect(find.textContaining('ripensa'), findsNothing, reason: 'passo: nessun invito a ripensarci');
       await nelFoglio(tester, T.chiudi);
       await sale(tester);
@@ -63,8 +63,8 @@ void main() {
       await tocca(tester, T.avvisiTitolo);
       await sale(tester);
       expect(inFoglio(T.avvisiSpentiTitolo), findsOneWidget, reason: 'passo: N2 direttamente');
-      principaleEServizio(tester, T.apriImpostazioniTelefono, T.chiudi, variante: BaVariantePillola.chiara); // 031 N2 (041d, 047)
-      expect(pillolaNelFoglio(tester, T.chiudi).variante, BaVariantePillola.spenta, reason: '031 N2 (041d): «Chiudi» di servizio');
+      principaleESecondario(tester, T.apriImpostazioniTelefono, T.chiudi, variante: BaVariantePillola.chiara); // 031 N2 (060c: F3)
+      expect(secondarioNelFoglio(tester, T.chiudi).onTap, isNotNull, reason: '031 N2 (060c): «Chiudi» è il filetto di Sipario');
       await nelFoglio(tester, T.apriImpostazioniTelefono);
       await sale(tester);
       expect(stato.permessoNotifiche, PermessoSistema.consentito, reason: 'passo: permesso dato');
@@ -164,12 +164,12 @@ void main() {
       expect(stato.micAcceso, isFalse, reason: 'passo: a microfono spento');
     });
 
-    // passo: la pagina della zona ha il titolo a 22
-    await passo('la pagina della zona ha il titolo a 22', () async {
+    // passo: la pagina della zona ha il titolo a 24 (060c: titoloScheda)
+    await passo('la pagina della zona ha il titolo a 24', () async {
       stato.esciDallaStanza();
       stato.vai(const Rotta(Pagina.zona));
       await tester.pump();
-      expect(tester.widget<Text>(find.text(T.zonaAbituale).first).style!.fontSize, stanza, reason: 'passo: titolo di flusso');
+      expect(tester.widget<Text>(find.text(T.zonaAbituale).first).style!.fontSize, BaTestoTokens.titoloScheda.fontSize, reason: 'passo: titolo di una pagina di «Io» (060c)');
     });
   });
 
@@ -187,9 +187,9 @@ void main() {
       await sale(tester);
       expect(inFoglio(T.posRichiestaTitolo), findsOneWidget, reason: 'passo: Z1 sopra l\'elenco');
       expect(inFoglio(T.posRichiestaP1), findsOneWidget, reason: 'passo: come si usa');
-      expect(inFoglio(T.posRichiestaP2), findsOneWidget, reason: 'passo: nessuna distanza da persone');
+      expect(inFoglio(T.posRichiestaP2), findsNothing, reason: 'passo: la frase «Nessuno la vede…» è tolta (060c, A182)');
       expect(pillolaDi(tester, T.usaLaPosizione).variante, BaVariantePillola.chiara, reason: 'passo: 031 Z1, alla pari (047): la principale è chiara');
-      expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.attiva, reason: 'passo: alla pari: «Non ora» è attiva');
+      expect(secondarioNelFoglio(tester, T.nonOra).onTap, isNotNull, reason: 'passo: alla pari (060c): «Non ora» è il filetto di Sipario');
       await nelFoglio(tester, T.usaLaPosizione);
       await sale(tester);
       expect(stato.permessoPosizione, PermessoSistema.consentito, reason: 'passo: consentita');
@@ -221,20 +221,20 @@ void main() {
     await passo('«Cambia» porta alla zona: ricerca, scelta singola, e la home segue; «Indietro» c\'è', () async {
       await tocca(tester, T.cambia);
       expect(stato.corrente.pagina, Pagina.zona, reason: 'passo: la pagina della zona');
-      expect(find.byType(BaChipScelta), findsNWidgets(3), reason: 'passo: tre zone');
+      expect(find.byType(RigaSceltaIo), findsNWidgets(3), reason: 'passo: tre zone, righe a tutta larghezza (060c)');
       expect(find.text(T.zonaFrase), findsOneWidget, reason: 'passo: una zona, mai un indirizzo');
       expect(find.textContaining('La scelta vale subito.'), findsOneWidget, reason: 'passo: la frase singolare del design');
       expect(find.text(T.indietro), findsNothing, reason: 'passo: l’azione in fondo è «Chiudi»');
-      expect(pillolaDi(tester, T.chiudi).variante, BaVariantePillola.spenta, reason: 'passo: «Chiudi» è il filetto delle altre azioni');
-      expect(pillolaDi(tester, T.chiudi).onTap, isNotNull, reason: 'passo: «Chiudi» è attiva');
+      expect(find.byType(SecondarioIngresso), findsOneWidget, reason: 'passo: «Chiudi» è il filetto di Sipario (060c)');
+      expect(secondarioDi(tester, T.chiudi).onTap, isNotNull, reason: 'passo: «Chiudi» è attiva');
       await tester.enterText(find.byType(EditableText).first, 'mon');
       await tester.pump();
-      expect(find.byType(BaChipScelta), findsOneWidget, reason: 'passo: la ricerca restringe');
+      expect(find.byType(RigaSceltaIo), findsOneWidget, reason: 'passo: la ricerca restringe');
       await tester.enterText(find.byType(EditableText).first, '');
       await tester.pump();
       await tocca(tester, 'Milano sud');
       expect(stato.zona, 'Milano sud', reason: 'passo: scelta');
-      final scelti = tester.widgetList<BaChipScelta>(find.byType(BaChipScelta)).where((c) => c.scelto).map((c) => c.testo);
+      final scelti = tester.widgetList<RigaSceltaIo>(find.byType(RigaSceltaIo)).where((c) => c.scelto).map((c) => c.testo);
       expect(scelti, ['Milano sud'], reason: 'passo: una sola zona');
       await tocca(tester, T.chiudi);
       expect(find.text(T.zonaAbitualeMessaggio('Milano sud')), findsOneWidget, reason: 'passo: la home dice la nuova zona');

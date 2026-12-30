@@ -177,6 +177,13 @@ abstract final class T {
   static const String parlareSenza = 'Per parlare ti serve l\'autorizzazione: la dai quando sali sul palco.';
   static const String parlareCon = 'Puoi parlare. Se ascolti soltanto, non registriamo niente.';
   static const String esciDaBa = 'Esci da BA';
+  // «Esci da BA» chiede conferma (060, proposta di Design: i testi sono suoi, approvati da Luca). Porta ad A1.
+  static const String esciTitolo = 'Uscire da BA?';
+  static const String esciFrase = 'Torni alla pagina dell\'email. Per rientrare ti mandiamo un nuovo codice.';
+  // La nota di «Persone bloccate» del 041 (060: Design usa questa, non la frase di Code); `bloccateNota` non è più usata.
+  static const String bloccateNota041 = 'Chi blocchi non ti trova e non ti invita. Puoi sbloccare quando vuoi.';
+  // «Lingue dei DEN» (060, proposta di Design, approvata): `lingueFrase` non è più usata.
+  static const String lingueFrase060 = 'Scegli le lingue dei DEN per cui vuoi un avviso.';
 
   // L'autorizzazione a parlare e la revoca (037 V1–V3, R1–R3, D1–D4; D-056, D-058)
   static const String privacyRiga = 'Privacy e autorizzazioni';

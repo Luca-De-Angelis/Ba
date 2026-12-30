@@ -28,6 +28,7 @@ import 'package:ba/design_system/foglio.dart';
 import 'package:ba/prototipo/fogli_partecipante.dart';
 import 'package:ba/galleria/main_galleria.dart';
 import 'package:ba/prototipo/pagina_stanza.dart';
+import 'package:ba/prototipo/pagine_impostazioni.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
 
@@ -1494,6 +1495,44 @@ void main() {
       expect(finestre.length, 8);
       for (final e in finestre.entries) {
         expect(e.value, greaterThan(0), reason: e.key);
+      }
+    });
+  });
+
+  // 060c, punto 9: nel disegno di Design (B1) il valore a destra («Consentito», «Chi conosco») si taglia sul bordo a 2,0. Qui si
+  // misura la pagina vera, col font vero, a 360 × 640: a 1,0 il valore sta a destra dell'etichetta, a 2,0 scende **sotto**, e a
+  // nessuna scala esce dal bordo destro della colonna. Solo misure: nessuna correzione. Un caso solo che cicla sulle scale.
+  group('Impostazioni a 360 × 640: le righe con valore (060c)', () {
+    testWidgets('a 1,0 e a 2,0 il valore non esce dal bordo; a 2,0 sta sotto l\'etichetta', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      const righe = [(T.lingua, T.italiano), (T.microfono, T.consentito), (T.chiPuoTrovarmi, T.visConosco)];
+      final margine = BaLayoutTokens.margine(360);
+      for (final scala in [1.0, 2.0]) {
+        await tester.pumpWidget(Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(size: const Size(360, 640), textScaler: TextScaler.linear(scala)),
+            child: ProtoScope(stato: StatoProto(), child: const PaginaImpostazioni()),
+          ),
+        ));
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: 'testo $scala');
+        expect(find.text(T.indietro), findsNothing, reason: 'B1 è la radice della scheda «Io»: niente «Indietro» (060c)');
+        // Senza il secondario la lista guadagna spazio (misura col font vero a 360 × 640: a 2,0 da 330 a 427 dp, +97; a 1,0 da 358 a 442, +84).
+        if (scala >= 2.0) expect(tester.getSize(find.byType(SingleChildScrollView).first).height, greaterThan(420), reason: 'la lista di B1 a 2,0 ha più spazio');
+        for (final (etichetta, valore) in righe) {
+          final e = tester.getRect(find.text(etichetta).first);
+          final v = tester.getRect(find.text(valore).first);
+          expect(v.right, lessThanOrEqualTo(360 - margine + 0.5), reason: '«$valore» a testo $scala non esce dal bordo destro');
+          expect(v.left, greaterThanOrEqualTo(margine - 0.5), reason: '«$valore» a testo $scala non esce dal bordo sinistro');
+          if (scala >= 2.0) {
+            expect(v.top, greaterThanOrEqualTo(e.bottom - 0.5), reason: '«$valore» a 2,0 sta sotto «$etichetta»');
+          } else {
+            expect(v.left, greaterThanOrEqualTo(e.right), reason: '«$valore» a 1,0 sta a destra di «$etichetta» (060c: valore a destra)');
+          }
+        }
       }
     });
   });

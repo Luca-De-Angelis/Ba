@@ -677,7 +677,7 @@ void main() {
           expect(stato.permessoMic, isTrue);
 
           await _tocca(tester, 'microfono negato');
-          await _tocca(tester, 'Indietro');
+          await tornaAllaHome(tester);
           await _tocca(tester, 'Radio insonni');
           await _tocca(tester, 'Sali sul palco');
           await _tocca(tester, 'Accendi il microfono');
@@ -721,7 +721,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(_pillola(tester, 'Richiesta inviata').onTap, isNull);
+        expect(secondarioDi(tester, 'Richiesta inviata').onTap, isNull);
         expect(stato.revisioneRichiesta, isTrue);
 
         await _tocca(tester, 'blocco temporaneo');

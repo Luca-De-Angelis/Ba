@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ba/design_system/barra_azioni.dart';
+import 'package:ba/design_system/barra_navigazione.dart';
 import 'package:ba/design_system/campo_codice.dart';
 import 'package:ba/design_system/foglio.dart';
 import 'package:ba/design_system/pillola.dart';
@@ -11,6 +12,7 @@ import 'package:ba/prototipo/cornice.dart';
 import 'package:ba/prototipo/navigatore.dart';
 import 'package:ba/prototipo/pagina_ingresso.dart';
 import 'package:ba/prototipo/stato.dart';
+import 'package:ba/prototipo/testi.dart';
 import 'aiuti_tocco.dart';
 
 // Gli aiuti comuni dei test del prototipo (task 024c): una sola copia, invece di una per file.
@@ -100,8 +102,14 @@ Future<void> nelFoglio(WidgetTester tester, String testo) async {
     of: find.byType(BaFoglio),
     matching: find.widgetWithText(BaPillola, testo),
   );
+  final secondario = find.descendant(
+    of: find.byType(BaFoglio),
+    matching: find.widgetWithText(SecondarioIngresso, testo),
+  );
   final f = pillola.evaluate().isNotEmpty
       ? pillola.first
+      : secondario.evaluate().isNotEmpty
+      ? secondario.first
       : find
             .descendant(of: find.byType(BaFoglio), matching: find.text(testo))
             .first;
@@ -127,6 +135,11 @@ Future<void> altro(WidgetTester tester) async {
 SecondarioIngresso secondarioDi(WidgetTester tester, String testo) =>
     tester.widget<SecondarioIngresso>(find.widgetWithText(SecondarioIngresso, testo).first);
 
+/// Il secondario a filetto **dentro il foglio aperto** (060c: i fogli di «Io» hanno il filetto, non la pillola spenta).
+SecondarioIngresso secondarioNelFoglio(WidgetTester tester, String testo) => tester.widget<SecondarioIngresso>(
+  find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(SecondarioIngresso, testo)).first,
+);
+
 BaPillola pillolaDi(WidgetTester tester, String testo) =>
     tester.widget<BaPillola>(find.widgetWithText(BaPillola, testo).first);
 
@@ -147,6 +160,12 @@ void allaPari(WidgetTester tester, String prima, String seconda) {
 void principaleEServizio(WidgetTester tester, String principale, String servizio, {BaVariantePillola? variante}) {
   if (variante != null) expect(pillolaNelFoglio(tester, principale).variante, variante, reason: principale);
   expect(pillolaNelFoglio(tester, servizio).variante, BaVariantePillola.spenta, reason: '$servizio: servizio, spenta');
+}
+
+/// Come [principaleEServizio], per i fogli di «Io» (060c): la principale è una pillola, il servizio un secondario a filetto.
+void principaleESecondario(WidgetTester tester, String principale, String secondario, {BaVariantePillola? variante}) {
+  if (variante != null) expect(pillolaNelFoglio(tester, principale).variante, variante, reason: principale);
+  expect(secondarioNelFoglio(tester, secondario).onTap, isNotNull, reason: '$secondario: secondario a filetto, attivo');
 }
 
 Finder campoCodice() => find.descendant(
@@ -173,4 +192,12 @@ Future<void> accedi(WidgetTester tester, {String nickname = 'Sara', bool passoPa
   await scriviNellaPagina(tester, nickname);
   await tocca(tester, 'Continua');
   if (passoParlare) await tocca(tester, 'Non ora');
+}
+
+/// Da B1 (060c) non si torna con «Indietro»: B1 è la radice della scheda «Io». Si lascia con la voce «Home» della barra.
+Future<void> tornaAllaHome(WidgetTester tester) async {
+  final voce = tester.widget<BaBarraNavigazione>(find.byType(BaBarraNavigazione)).voci.firstWhere((v) => v.nome == T.navHome);
+  voce.onTap!();
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
 }

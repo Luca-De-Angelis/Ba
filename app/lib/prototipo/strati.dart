@@ -4,17 +4,18 @@
 // scompare da solo (niente timer): lo toglie il tocco o il prossimo evento.
 import 'package:flutter/widgets.dart';
 
-import '../design_system/foglio_passi.dart';
 import '../design_system/movimento_sipario.dart';
 import '../design_system/pillola.dart';
-import '../design_system/schermata_copertura.dart';
 import '../design_system/tokens.dart';
 import '../design_system/touchable.dart';
 import 'fogli_coda.dart';
 import 'fogli_invito.dart';
+import 'pagina_ingresso.dart';
+import 'pagina_io.dart';
 import 'persone.dart';
 import 'stato.dart';
 import 'testi.dart';
+import 'util.dart';
 
 /// Il banner in cima alla cornice.
 class BannerNotifica extends StatelessWidget {
@@ -158,8 +159,11 @@ void usaBanner(StatoProto stato) {
   );
 }
 
-/// L'account chiuso (B1), il blocco temporaneo (B1 bis) e la revisione richiesta (B2): una
-/// copertura sopra tutto, con una sola azione.
+/// L'account chiuso (B1), il blocco temporaneo (B1 bis) e la revisione richiesta (B2): una copertura sopra tutto, con una
+/// sola azione. Nello stile Sipario di «Io» (060c, B11): logo a 64 dp, lavaggio basso, titolo `titoloScheda` (24, non più
+/// il 28 di `titoloSchermata`: Design chiede se serve il 34), il corpo centrato e **una sola chiara**, «Richiedi
+/// revisione» (D-049). In revisione l'azione diventa «Richiesta inviata», inattiva, a filetto spento. Nessun «Esci».
+/// `BaSchermataCopertura` del design system non cambia: la pagina è composta qui.
 class CoperturaAccount extends StatelessWidget {
   const CoperturaAccount({super.key, required this.chiusura});
 
@@ -170,18 +174,31 @@ class CoperturaAccount extends StatelessWidget {
     final stato = ProtoScope.of(context);
     final inviata = stato.revisioneRichiesta;
     final chiuso = chiusura == Chiusura.chiuso;
-    return BaSchermataCopertura(
-      titolo: inviata ? T.revisioneTitolo : (chiuso ? T.chiusoTitolo : T.sospesoTitolo),
-      paragrafi: inviata
-          ? const [BaParagrafoPasso(T.revisioneP1)]
-          : (chiuso
-              ? const [BaParagrafoPasso(T.chiusoP1), BaParagrafoPasso(T.chiusoP2)]
-              : const [BaParagrafoPasso(T.sospesoP1), BaParagrafoPasso(T.sospesoP2)]),
-      riga: !inviata && !chiuso ? T.sospesoRiga : null,
-      richiedi: T.richiediRevisione,
-      onRichiedi: stato.richiediRevisione,
-      richiestaInviata: inviata,
-      inviata: T.richiestaInviata,
+    final titolo = inviata ? T.revisioneTitolo : (chiuso ? T.chiusoTitolo : T.sospesoTitolo);
+    final paragrafi = inviata
+        ? const [T.revisioneP1]
+        : (chiuso ? const [T.chiusoP1, T.chiusoP2] : const [T.sospesoP1, T.sospesoP2]);
+    final riga = !inviata && !chiuso ? T.sospesoRiga : null;
+    return PaginaIo(
+      nome: titolo,
+      titolo: titolo,
+      centrata: true,
+      corpo: [
+        for (var i = 0; i < paragrafi.length; i++) ...[
+          Frase(paragrafi[i]),
+          if (i == 0 && riga != null) Frase(riga, evidenza: true),
+        ],
+      ],
+      azioni: [
+        if (inviata)
+          Semantics(
+            container: true,
+            liveRegion: true,
+            child: SecondarioIngresso(testo: T.richiestaInviata, semanticsLabel: T.richiestaInviata),
+          )
+        else
+          pillola(T.richiediRevisione, stato.richiediRevisione, variante: BaVariantePillola.chiara),
+      ],
     );
   }
 }

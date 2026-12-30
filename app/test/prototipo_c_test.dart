@@ -188,7 +188,7 @@ void main() {
           await tocca(tester, 'Chi può trovarmi');
           await tocca(tester, 'Nessuno');
           expect(pillolaDi(tester, 'Salva').variante, BaVariantePillola.chiara, reason: '030 V2 (047): principale chiara (pagina con un piede)');
-          expect(pillolaDi(tester, 'Non ora').variante, BaVariantePillola.spenta, reason: '030 V2 (041d): «Non ora» di servizio');
+          expect(secondarioDi(tester, 'Non ora').onTap, isNotNull, reason: '030 V2 (060c): «Non ora» è il filetto di Sipario');
           await tocca(tester, 'Salva');
           expect(
             stato.visibilita,
@@ -228,8 +228,8 @@ void main() {
             findsOneWidget,
             reason: 'passo: conferma',
           );
-          principaleEServizio(tester, 'Avvisa Marta', 'Non ora', variante: BaVariantePillola.chiara); // 030 C4 (041d, 047)
-          expect(pillolaNelFoglio(tester, 'Non ora').variante, BaVariantePillola.spenta, reason: '030 C4 (041d): «Non ora» di servizio');
+          principaleESecondario(tester, 'Avvisa Marta', 'Non ora', variante: BaVariantePillola.chiara); // 030 C4 (060c: F5)
+          expect(secondarioNelFoglio(tester, 'Non ora').onTap, isNotNull, reason: '030 C4 (060c): «Non ora» è il filetto di Sipario');
           await nelFoglio(tester, 'Avvisa Marta');
           await sale(tester);
           expect(stato.avvisoA, [

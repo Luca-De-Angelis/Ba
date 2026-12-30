@@ -11,6 +11,7 @@ import 'package:ba/design_system/punto_aggancio.dart';
 import 'package:ba/design_system/riga_persona.dart';
 import 'package:ba/design_system/scheda_den.dart';
 import 'package:ba/design_system/tokens.dart';
+import 'package:ba/prototipo/pagina_ingresso.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
 
@@ -113,8 +114,8 @@ void main() {
       expect(stato.temi, {'Cucina'}, reason: 'passo: Musica tolto');
       expect(find.text(T.scelteValgonoSubito), findsOneWidget, reason: 'passo: Temi dice che le scelte valgono subito (038)');
       expect(find.text(T.indietro), findsNothing, reason: 'passo: l’azione in fondo è «Chiudi», non «Indietro»');
-      final chiudi = pillolaDi(tester, T.chiudi);
-      expect(chiudi.variante, BaVariantePillola.spenta, reason: 'passo: «Chiudi» è il filetto delle altre azioni');
+      final chiudi = secondarioDi(tester, T.chiudi);
+      expect(find.byType(SecondarioIngresso), findsOneWidget, reason: 'passo: «Chiudi» è il filetto di Sipario (060c)');
       expect(chiudi.onTap, isNotNull, reason: 'passo: «Chiudi» è attiva, non disabilitata');
       await tocca(tester, T.chiudi);
       expect(find.text('1 scelto'), findsNWidgets(2), reason: 'passo: le righe «Temi» e «Lingue dei DEN» mostrano il valore al ritorno (un tema, una lingua)');
@@ -128,7 +129,7 @@ void main() {
       expect(stato.lingue, {'tedesco'}, reason: 'passo: «Tedesco» scelto');
       expect(find.text(T.scelteValgonoSubito), findsOneWidget, reason: 'passo: anche Lingue dei DEN');
       await tocca(tester, T.chiudi);
-      await tocca(tester, T.indietro);
+      await tornaAllaHome(tester);
       expect(find.text('Perché: in tedesco'), findsOneWidget, reason: 'passo: Radio insonni è proposta per la lingua');
     });
   });
@@ -144,13 +145,14 @@ void main() {
       await tocca(tester, T.disponibileTitolo);
       await sale(tester);
       expect(find.byType(BaFoglio), findsOneWidget, reason: 'passo: il foglio');
-      for (final frase in [T.disponibileP1, T.disponibileP2, T.disponibileP3]) {
-        expect(inFoglio(frase), findsOneWidget, reason: 'passo: le tre frasi');
+      for (final frase in [T.disponibileP1, T.disponibileP2]) {
+        expect(inFoglio(frase), findsOneWidget, reason: 'passo: le due frasi (060c: la terza è tolta)');
       }
+      expect(inFoglio(T.disponibileP3), findsNothing, reason: 'passo: «Si spegne con un tocco…» è tolta (060c, A182)');
       expect(find.textContaining('chi puoi essere trovato'), findsNothing, reason: 'passo: la frase corretta');
-      expect(tester.widget<Text>(inFoglio(T.disponibileP3)).style?.fontSize, BaTestoTokens.minore.fontSize, reason: 'passo: la terza è più piccola');
-      principaleEServizio(tester, T.accendi, T.nonOra, variante: BaVariantePillola.chiara); // 031 D2 (041d, A128, 047)
-      expect(pillolaNelFoglio(tester, T.nonOra).variante, BaVariantePillola.spenta, reason: 'passo: «Non ora» è un servizio');
+      expect(tester.widget<Text>(inFoglio(T.disponibileP2)).style?.fontSize, BaTestoTokens.corpo.fontSize, reason: 'passo: le due frasi sono di corpo');
+      principaleESecondario(tester, T.accendi, T.nonOra, variante: BaVariantePillola.chiara); // 031 D2 (060c: F1)
+      expect(secondarioNelFoglio(tester, T.nonOra).onTap, isNotNull, reason: 'passo: «Non ora» è il filetto di Sipario');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
       expect(stato.disponibile, isFalse, reason: 'passo: «Non ora» non accende');
@@ -163,7 +165,8 @@ void main() {
       await nelFoglio(tester, T.accendi);
       await sale(tester);
       expect(stato.disponibile, isTrue, reason: 'passo: «Accendi»');
-      await tocca(tester, T.indietro);
+      expect(find.text(T.indietro), findsNothing, reason: 'passo: B1 non ha «Indietro» (060c)');
+      await tornaAllaHome(tester);
       expect(find.text(T.statoDisponibileTitolo), findsOneWidget, reason: 'passo: la riga di stato');
       expect(find.text(T.statoDisponibileFrase), findsOneWidget, reason: 'passo: la riga di stato');
       await tocca(tester, T.spegni);
