@@ -76,6 +76,7 @@ class BaCampoTesto extends StatefulWidget {
     this.maxRighe = 1,
     this.segnapostoSuPiuRighe = false,
     this.semanticsLabel,
+    this.scalaMassimaCampo,
   }) : assert(minRighe >= 1 && maxRighe >= minRighe);
 
   final TextEditingController controller;
@@ -121,6 +122,12 @@ class BaCampoTesto extends StatefulWidget {
 
   /// Se manca: [etichetta].
   final String? semanticsLabel;
+
+  /// Un tetto alla scala del **solo testo del campo** (valore, prefisso, segnaposto), non dell'etichetta né della frase
+  /// sotto: il corpo del campo cresce col testo di sistema fino a questa scala e non oltre. Nullo = nessun tetto, come
+  /// sempre (059c: il numero di telefono sta su una riga a 2,0 con 1,55). Un tetto locale è un'eccezione all'accessibilità:
+  /// chi lo usa lo dichiara.
+  final double? scalaMassimaCampo;
 
   @override
   State<BaCampoTesto> createState() => _BaCampoTestoState();
@@ -174,6 +181,14 @@ class _BaCampoTestoState extends State<BaCampoTesto> {
     _chiave.currentState?.requestKeyboard();
   }
 
+  /// Il tetto alla scala del testo del campo ([BaCampoTesto.scalaMassimaCampo]); senza, il figlio com'è.
+  Widget _conTetto(BuildContext context, Widget figlio) {
+    final tetto = widget.scalaMassimaCampo;
+    if (tetto == null) return figlio;
+    final media = MediaQuery.of(context);
+    return MediaQuery(data: media.copyWith(textScaler: media.textScaler.clamp(maxScaleFactor: tetto)), child: figlio);
+  }
+
   @override
   Widget build(BuildContext context) {
     final errore = widget.errore;
@@ -201,7 +216,9 @@ class _BaCampoTestoState extends State<BaCampoTesto> {
           ),
         ),
         const SizedBox(height: BaSpazioTokens.s),
-        GestureDetector(
+        _conTetto(
+          context,
+          GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _tocca,
           child: ConstrainedBox(
@@ -266,6 +283,7 @@ class _BaCampoTestoState extends State<BaCampoTesto> {
               ),
             ),
           ),
+        ),
         ),
         if (errore != null) ...[
           const SizedBox(height: BaSpazioTokens.s),
