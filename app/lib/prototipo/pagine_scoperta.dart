@@ -1,6 +1,6 @@
 // Le pagine della scoperta (task 024d, prototipo 031): «Temi» e «Lingue dei DEN», due pagine con la
 // stessa forma (una frase e una scelta di chip), che decidono che cosa compare in «Proposti per te».
-// Titolo a 22 (sono flussi), «Indietro» ancorato. Scegliere o togliere un chip cambia subito le proposte.
+// Nello stile Sipario di «Io» (060c): righe a tutta larghezza al posto dei chip, titolo 24, «Chiudi» a filetto. Scegliere o togliere un chip cambia subito le proposte.
 //
 // Le liste sono **di prova** (proposta di Luca, D-055): Cucina, Musica, Notte, Sport; italiano, inglese,
 // tedesco. La pagina «Lingue dei DEN» non è disegnata nel 031 (nota per il design in `aperte.md`); si
@@ -8,11 +8,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../design_system/campo_testo.dart';
-import '../design_system/chip_scelta.dart';
-import '../design_system/pillola.dart';
-import '../design_system/tokens.dart';
 import 'icone_temi.dart';
-import 'pagina_base.dart';
+import 'pagina_ingresso.dart';
+import 'pagina_io.dart';
 import 'stato.dart';
 import 'testi.dart';
 import 'util.dart';
@@ -31,28 +29,27 @@ class PaginaScelta extends StatelessWidget {
     final stato = ProtoScope.of(context);
     final voci = lingue ? T.lingueScelta : T.temiScelta;
     final scelti = lingue ? stato.lingue : stato.temi;
-    return PaginaProto(
+    return PaginaIo(
       nome: lingue ? T.lingueTitolo : T.temiTitolo,
       titolo: lingue ? T.lingueTitolo : T.temiTitolo,
-      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
-        Frase(lingue ? T.lingueFrase : T.temiFrase),
-        Wrap(
-          spacing: BaControlloTokens.gapCoppia,
-          runSpacing: BaControlloTokens.gapCoppia,
+        Frase(lingue ? T.lingueFrase060 : T.temiFrase),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final v in voci)
-              BaChipScelta(
+              RigaSceltaIo(
                 testo: lingue ? conMaiuscola(v) : v,
                 icona: lingue ? null : iconaDelTema(v),
                 scelto: scelti.contains(v),
+                parolaScelto: T.scelto,
                 onTap: () => lingue ? stato.scegliLingua(v) : stato.scegliTema(v),
               ),
           ],
         ),
         const Frase(T.scelteValgonoSubito, piccola: true),
       ],
-      azioni: [pillola(T.chiudi, stato.indietro, variante: BaVariantePillola.spenta)],
+      azioni: [SecondarioIngresso(testo: T.chiudi, semanticsLabel: T.chiudi, onTap: stato.indietro)],
     );
   }
 }
@@ -81,7 +78,7 @@ class _PaginaZonaState extends State<PaginaZona> {
     final stato = ProtoScope.of(context);
     final cerca = _ricerca.text.trim().toLowerCase();
     final zone = [for (final z in T.zoneScelta) if (cerca.isEmpty || z.toLowerCase().contains(cerca)) z];
-    return PaginaProto(
+    return PaginaIo(
       nome: T.zonaAbituale,
       titolo: T.zonaAbituale,
       corpo: [
@@ -91,16 +88,16 @@ class _PaginaZonaState extends State<PaginaZona> {
           segnaposto: T.zonaSegnaposto,
           onChanged: (_) => setState(() {}),
         ),
-        Wrap(
-          spacing: BaControlloTokens.gapCoppia,
-          runSpacing: BaControlloTokens.gapCoppia,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final z in zone) BaChipScelta(testo: z, scelto: stato.zona == z, onTap: () => stato.scegliZona(z)),
+            for (final z in zone)
+              RigaSceltaIo(testo: z, scelto: stato.zona == z, parolaScelto: T.scelto, onTap: () => stato.scegliZona(z)),
           ],
         ),
         const Frase(T.zonaFrase, piccola: true),
       ],
-      azioni: [pillola(T.chiudi, stato.indietro, variante: BaVariantePillola.spenta)],
+      azioni: [SecondarioIngresso(testo: T.chiudi, semanticsLabel: T.chiudi, onTap: stato.indietro)],
     );
   }
 }

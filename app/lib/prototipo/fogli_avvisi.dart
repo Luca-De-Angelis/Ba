@@ -4,11 +4,9 @@
 // «Non ora» è alla pari e non lascia colpa; dopo il rifiuto la frase dice dove cambiare idea. Nessun timer.
 import 'package:flutter/widgets.dart';
 
-import '../design_system/foglio.dart';
-import '../design_system/richiesta_permesso.dart';
+import 'pagina_io.dart';
 import 'stato.dart';
 import 'testi.dart';
-import 'util.dart';
 
 /// Accendere «Avvisi sui DEN»: con il permesso dato si accende; mai chiesto, passa da N1; già rifiutato, da N2.
 Future<void> accendiAvvisi(BuildContext context) async {
@@ -26,16 +24,14 @@ Future<void> accendiAvvisi(BuildContext context) async {
 /// N1: «Consenti gli avvisi» e «Non ora» alla pari. «Non ora» è un rifiuto e porta a N2.
 Future<void> apriRichiestaAvvisi(BuildContext context) async {
   final stato = ProtoScope.leggi(context);
-  final consenti = await showBaFoglio<bool>(
+  // F2 (060): «Consenti gli avvisi» chiara, «Non ora» a filetto, alla pari.
+  final consenti = await apriFoglioIo<bool>(
     context,
-    etichettaVelo: T.chiudi,
-    builder: (foglio) => BaRichiestaPermesso(
-      titolo: T.avvisiTitolo,
-      frase: T.avvisiRichiestaP1,
-      fraseOpzionale: T.avvisiRichiestaP2,
-      consenti: azioneFoglio(T.consentiAvvisi, () => Navigator.of(foglio).pop(true)),
-      nonOra: azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
-    ),
+    titolo: T.avvisiTitolo,
+    paragrafi: const [T.avvisiRichiestaP1],
+    paragrafiMinori: const [T.avvisiRichiestaP2],
+    chiara: (foglio) => AzioneIo(T.consentiAvvisi, () => foglio.pop(true)),
+    secondaria: (foglio) => AzioneIo(T.nonOra, () => foglio.pop(false)),
   );
   if (consenti == true) {
     stato.consentiAvvisi();
@@ -49,16 +45,14 @@ Future<void> apriRichiestaAvvisi(BuildContext context) async {
 /// impostazioni del telefono» simula il ritorno con il permesso dato (come «Apri» del microfono).
 Future<void> apriAvvisiSpenti(BuildContext context) async {
   final stato = ProtoScope.leggi(context);
-  final apri = await showBaFoglio<bool>(
+  // F3 (060): la frase di rassicurazione, «Apri le impostazioni del telefono» chiara, «Chiudi» a filetto. La seconda frase
+  // («Se cambi idea…», `T.avvisiSpentiP2`) è tolta (A182).
+  final apri = await apriFoglioIo<bool>(
     context,
-    etichettaVelo: T.chiudi,
-    builder: (foglio) => BaRichiestaPermesso.dopoIlRifiuto(
-      titolo: T.avvisiSpentiTitolo,
-      frase: T.avvisiSpentiP1,
-      fraseSeCambiIdea: T.avvisiSpentiP2,
-      apriImpostazioni: azioneFoglio(T.apriImpostazioniTelefono, () => Navigator.of(foglio).pop(true)),
-      chiudi: azioneFoglio(T.chiudi, () => Navigator.of(foglio).pop(false)),
-    ),
+    titolo: T.avvisiSpentiTitolo,
+    paragrafi: const [T.avvisiSpentiP1],
+    chiara: (foglio) => AzioneIo(T.apriImpostazioniTelefono, () => foglio.pop(true)),
+    secondaria: (foglio) => AzioneIo(T.chiudi, () => foglio.pop(false)),
   );
   if (apri == true) stato.consentiAvvisi();
 }
@@ -67,16 +61,14 @@ Future<void> apriAvvisiSpenti(BuildContext context) async {
 /// usa la zona abituale e lo dice (Z2).
 Future<void> apriRichiestaPosizione(BuildContext context) async {
   final stato = ProtoScope.leggi(context);
-  final usa = await showBaFoglio<bool>(
+  // F4 (060): «Usa la posizione» chiara, «Non ora» a filetto. La seconda frase («Nessuno la vede…», `T.posRichiestaP2`) è
+  // tolta (A182).
+  final usa = await apriFoglioIo<bool>(
     context,
-    etichettaVelo: T.chiudi,
-    builder: (foglio) => BaRichiestaPermesso(
-      titolo: T.posRichiestaTitolo,
-      frase: T.posRichiestaP1,
-      fraseOpzionale: T.posRichiestaP2,
-      consenti: azioneFoglio(T.usaLaPosizione, () => Navigator.of(foglio).pop(true)),
-      nonOra: azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
-    ),
+    titolo: T.posRichiestaTitolo,
+    paragrafi: const [T.posRichiestaP1],
+    chiara: (foglio) => AzioneIo(T.usaLaPosizione, () => foglio.pop(true)),
+    secondaria: (foglio) => AzioneIo(T.nonOra, () => foglio.pop(false)),
   );
   if (usa != null) stato.impostaPermessoPosizione(usa ? PermessoSistema.consentito : PermessoSistema.negato);
 }

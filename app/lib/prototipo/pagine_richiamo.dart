@@ -6,12 +6,11 @@
 // può avvisarti» (tu decidi se ricevere l'avviso). Nessuna schermata mostra dove sia una persona.
 import 'package:flutter/widgets.dart';
 
-import '../design_system/foglio.dart';
 import '../design_system/pillola.dart';
 import '../design_system/riga_consenso.dart';
 import '../design_system/scelta_den.dart';
-import '../design_system/tokens.dart';
-import 'pagina_base.dart';
+import 'pagina_ingresso.dart';
+import 'pagina_io.dart';
 import 'persone.dart';
 import 'stato.dart';
 import 'testi.dart';
@@ -37,7 +36,7 @@ class _PaginaChiPuoTrovarmiState extends State<PaginaChiPuoTrovarmi> {
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
     final scelta = _scelta ?? stato.visibilita;
-    return PaginaProto(
+    return PaginaIo(
       nome: T.chiPuoTrovarmi,
       titolo: T.chiPuoTrovarmi,
       corpo: [
@@ -52,7 +51,7 @@ class _PaginaChiPuoTrovarmiState extends State<PaginaChiPuoTrovarmi> {
           stato.impostaVisibilita(scelta);
           stato.indietro();
         }, variante: BaVariantePillola.chiara),
-        pillola(T.nonOra, stato.indietro, variante: BaVariantePillola.spenta),
+        SecondarioIngresso(testo: T.nonOra, semanticsLabel: T.nonOra, onTap: stato.indietro),
       ],
     );
   }
@@ -69,17 +68,13 @@ class PaginaChiPuoiAvvisare extends StatelessWidget {
       stato.impostaAvvisoA(c.id, false);
       return;
     }
-    final conferma = await showBaFoglio<bool>(
+    // F5 (060): «Avvisa Marta» chiara, «Non ora» a filetto.
+    final conferma = await apriFoglioIo<bool>(
       context,
-      etichettaVelo: T.chiudi,
-      builder: (foglio) => BaFoglio.richiesta(
-        titolo: T.avvisareTitolo(c.nome),
-        paragrafi: [T.avvisareConferma(c.nome)],
-        azioni: [
-          azioneFoglio(T.avvisaNome(c.nome), () => Navigator.of(foglio).pop(true), variante: BaVariantePillola.chiara),
-          azioneFoglio(T.nonOra, () => Navigator.of(foglio).pop(false)),
-        ],
-      ),
+      titolo: T.avvisareTitolo(c.nome),
+      paragrafi: [T.avvisareConferma(c.nome)],
+      chiara: (foglio) => AzioneIo(T.avvisaNome(c.nome), () => foglio.pop(true)),
+      secondaria: (foglio) => AzioneIo(T.nonOra, () => foglio.pop(false)),
     );
     if (conferma == true) stato.impostaAvvisoA(c.id, true);
   }
@@ -88,10 +83,9 @@ class PaginaChiPuoiAvvisare extends StatelessWidget {
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
     final aggiunte = [for (final c in contatti) if (stato.aggiunte.contains(c.id)) c];
-    return PaginaProto(
+    return PaginaIo(
       nome: T.chiPuoiAvvisare,
       titolo: T.chiPuoiAvvisare,
-      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
         const Frase(T.avvisareFrase),
         if (aggiunte.isEmpty)
@@ -109,12 +103,13 @@ class PaginaChiPuoiAvvisare extends StatelessWidget {
                   acceso: stato.avvisoA.contains(c.id),
                   parolaAcceso: T.acceso,
                   parolaSpento: T.spento,
+                  senzaParola: true,
                   onCambia: (v) => _cambia(context, c, v),
                 ),
             ],
           ),
       ],
-      azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
+      azioni: [SecondarioIngresso(testo: T.indietro, semanticsLabel: T.indietro, onTap: stato.indietro)],
     );
   }
 }
@@ -126,12 +121,12 @@ class PaginaChiPuoAvvisarti extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
-    return PaginaProto(
+    // La frase d'apertura («Solo chi ha scelto di avvisarti…», `T.avvisartiFrase`) è tolta (060): testo di privacy, da
+    // segnalare al legale (A182).
+    return PaginaIo(
       nome: T.chiPuoAvvisarti,
       titolo: T.chiPuoAvvisarti,
-      stileTitolo: BaTestoTokens.titoloScheda,
       corpo: [
-        const Frase(T.avvisartiFrase),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -145,13 +140,14 @@ class PaginaChiPuoAvvisarti extends StatelessWidget {
                   acceso: e.value,
                   parolaAcceso: T.acceso,
                   parolaSpento: T.spento,
+                  senzaParola: true,
                   onCambia: (v) => stato.impostaAvvisoDa(c.id, v),
                 ),
           ],
         ),
         const Frase(T.avvisartiNota, piccola: true),
       ],
-      azioni: [pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta)],
+      azioni: [SecondarioIngresso(testo: T.indietro, semanticsLabel: T.indietro, onTap: stato.indietro)],
     );
   }
 }

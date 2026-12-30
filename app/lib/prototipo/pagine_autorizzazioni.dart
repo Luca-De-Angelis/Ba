@@ -12,20 +12,21 @@
 // della variante: **A** si resta in ascolto, **B** si esce dal DEN. Nessun testo promette la cancellazione dei dati.
 import 'package:flutter/widgets.dart';
 
-import '../design_system/conferma_revoca.dart';
-import '../design_system/foglio.dart';
-import '../design_system/pagina_autorizzazioni.dart';
+import '../design_system/marcatore.dart';
 import '../design_system/pillola.dart';
-import '../design_system/tokens.dart';
+import '../design_system/riga_impostazione.dart';
 import 'fogli_partecipante.dart';
-import 'pagina_base.dart';
 import 'pagina_ingresso.dart';
+import 'pagina_io.dart';
 import 'stato.dart';
 import 'testi.dart';
 import 'util.dart';
 
-/// V2 e V3: la pagina «Autorizzazioni». Compone `BaPaginaAutorizzazioni` (task 039e) con lo stato finto: sceglie il
-/// caso (con o senza autorizzazione), passa i testi di `T` e tiene «Indietro», che è navigazione e non è del design.
+/// V2 e V3: la pagina «Autorizzazioni», nello stile Sipario di «Io» (060c, B9). Il marcatore sta sopra il titolo; la riga
+/// «Autorizzazione a parlare» ha il riepilogo; le due frasi di privacy («Se ascolti soltanto…», «La registrazione e la
+/// trascrizione…») sono tolte in tutti gli stati (060: da segnalare al legale, A182). Con l'autorizzazione «Indietro» è la
+/// chiara e «Revoca» sta sotto, a filetto (D-056: la revoca non si agevola); negli altri due stati non c'è «Revoca» e
+/// «Indietro» è a filetto. Il componente `BaPaginaAutorizzazioni` del design system non cambia: la pagina è composta qui.
 class PaginaAutorizzazioni extends StatelessWidget {
   const PaginaAutorizzazioni({super.key});
 
@@ -35,34 +36,24 @@ class PaginaAutorizzazioni extends StatelessWidget {
     final ha = stato.haAutorizzazione;
     // Dopo una revoca fuori da un DEN: una frase ferma, nessun tasto per riaverla qui (R2).
     final dopoRevoca = stato.revocaFatta == EsitoRevoca.fuoriDaUnDen ? T.haiRevocato : null;
-    final indietro = pillola(T.indietro, stato.indietro, variante: BaVariantePillola.spenta);
-    return PaginaGuscio(
+    return PaginaIo(
       nome: T.autorizzazioniNome,
-      figlio: (context, titoloFocus) {
-        final titolo = TitoloPagina(focus: titoloFocus, testo: T.autorizzazioniTitolo, stile: BaTestoTokens.titoloScheda);
-        return ha
-            ? BaPaginaAutorizzazioni.con(
-                titolo: titolo,
-                marcatore: T.privacyMarcatore,
-                rigaTitolo: T.autorizzazioneRiga,
-                riepilogo: T.autorizzazioneRiepilogo,
-                fraseAscolto: T.soloAscolto,
-                fraseRegistrazione: T.soloQuandoParli,
-                revocaTesto: T.revoca,
-                onRevoca: () => _revoca(context, stato),
-                fraseDopoRevoca: dopoRevoca,
-                azioniInPiu: [indietro],
-              )
-            : BaPaginaAutorizzazioni.senza(
-                titolo: titolo,
-                marcatore: T.privacyMarcatore,
-                rigaTitolo: T.autorizzazioneRiga,
-                riepilogo: T.autorizzazioneNonData,
-                fraseAscolto: T.soloAscolto,
-                fraseDopoRevoca: dopoRevoca,
-                azioniInPiu: [indietro],
-              );
-      },
+      titolo: T.autorizzazioniTitolo,
+      sopraTitolo: const BaMarcatore(testo: T.privacyMarcatore),
+      corpo: [
+        if (dopoRevoca != null) const Frase(T.haiRevocato, evidenza: true),
+        BaRigaImpostazione.valore(
+          titolo: T.autorizzazioneRiga,
+          sottotitolo: ha ? T.autorizzazioneRiepilogo : T.autorizzazioneNonData,
+        ),
+      ],
+      azioni: [
+        if (ha) ...[
+          pillola(T.indietro, stato.indietro, variante: BaVariantePillola.chiara),
+          SecondarioIngresso(testo: T.revoca, semanticsLabel: T.revoca, onTap: () => _revoca(context, stato)),
+        ] else
+          SecondarioIngresso(testo: T.indietro, semanticsLabel: T.indietro, onTap: stato.indietro),
+      ],
     );
   }
 
@@ -76,50 +67,46 @@ class PaginaAutorizzazioni extends StatelessWidget {
   }
 }
 
-/// R1: l'unico passo di conferma, fuori da un DEN. Compone `BaConfermaRevoca.pagina` (task 039e): titolo 22 (è un
-/// flusso), «Non ora» chiara e «Revoca l'autorizzazione» spenta (047); la terza frase, più piccola, dice come riaverla.
+/// R1: l'unico passo di conferma, fuori da un DEN (B10, 060c). Due frasi: la prima e quella piccola, che dice come
+/// riaverla (la frase sui dati, `T.revocaP2`, è tolta: A182). «Non ora» è la chiara e «Revoca l'autorizzazione» è il
+/// filetto (047: gerarchia invertita, la revoca non si agevola).
 class PaginaRevoca extends StatelessWidget {
   const PaginaRevoca({super.key});
 
   @override
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
-    return PaginaGuscio(
+    return PaginaIo(
       nome: T.revocaTitolo,
-      figlio: (context, titoloFocus) => BaConfermaRevoca.pagina(
-        titolo: TitoloPagina(focus: titoloFocus, testo: T.revocaTitolo, stile: BaTestoTokens.titoloScheda),
-        paragrafi: const [T.revocaP1, T.revocaP2],
-        paragrafiMinori: const [T.revocaP3],
-        revocaTesto: T.revocaAzione,
-        nonOraTesto: T.nonOra,
-        onRevoca: () {
-          stato.revocaLAutorizzazione();
-          stato.indietro();
-        },
-        onNonOra: stato.indietro,
-      ),
+      titolo: T.revocaTitolo,
+      corpo: const [Frase(T.revocaP1), Frase(T.revocaP3, piccola: true)],
+      azioni: [
+        pillola(T.nonOra, stato.indietro, variante: BaVariantePillola.chiara),
+        SecondarioIngresso(
+          testo: T.revocaAzione,
+          semanticsLabel: T.revocaAzione,
+          onTap: () {
+            stato.revocaLAutorizzazione();
+            stato.indietro();
+          },
+        ),
+      ],
     );
   }
 }
 
-/// D1 e D3: la conferma da dentro un DEN, in un foglio. La frase in più dice che cosa succede qui: con la variante A
-/// (il valore del token) si scende dal palco e si resta in ascolto, con la B si esce dal DEN.
+/// D1 e D3 (F6, 060c): la conferma da dentro un DEN, in un foglio. La frase in più dice che cosa succede qui: con la
+/// variante A (il valore del token) si scende dal palco e si resta in ascolto, con la B si esce dal DEN. «Non ora» chiara,
+/// «Revoca l'autorizzazione» a filetto; la frase sui dati (`T.revocaP2`) è tolta (A182).
 Future<void> apriRevocaDaDentro(BuildContext context) async {
   final stato = ProtoScope.leggi(context);
-  final conferma = await showBaFoglio<bool>(
+  final conferma = await apriFoglioIo<bool>(
     context,
-    etichettaVelo: T.chiudi,
+    titolo: T.revocaTitolo,
     // La frase della variante la sceglie il prototipo: il componente non decide fra A e B (A38).
-    builder: (foglio) => BaConfermaRevoca.foglio(
-      titoloFoglio: T.revocaTitolo,
-      paragrafi: const [T.revocaP1],
-      fraseDaDentro: stato.revocaDaDentroRestaInAscolto ? T.revocaDentroA : T.revocaDentroB,
-      paragrafiMinori: const [T.revocaP2],
-      revocaTesto: T.revocaAzione,
-      nonOraTesto: T.nonOra,
-      onRevoca: () => Navigator.of(foglio).pop(true),
-      onNonOra: () => Navigator.of(foglio).pop(false),
-    ),
+    paragrafi: [T.revocaP1, stato.revocaDaDentroRestaInAscolto ? T.revocaDentroA : T.revocaDentroB],
+    chiara: (foglio) => AzioneIo(T.nonOra, () => foglio.pop(false)),
+    secondaria: (foglio) => AzioneIo(T.revocaAzione, () => foglio.pop(true)),
   );
   if (conferma == true) stato.revocaLAutorizzazione();
 }
