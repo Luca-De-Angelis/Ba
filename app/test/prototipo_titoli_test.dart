@@ -7,8 +7,8 @@ import 'package:ba/prototipo/testi.dart';
 
 import 'prototipo_aiuti.dart';
 
-// I titoli (task 036): 28 solo per ciò che sostituisce tutto e non è un flusso (l'account chiuso e la
-// pagina d'arrivo fuori dall'app); 22 per i flussi e le impostazioni, comprese le pagine del 030.
+// I titoli (task 036): 28 solo per la pagina d'arrivo fuori dall'app; 22 per i flussi; 24 (`titoloScheda`) per le impostazioni, le
+// loro sottopagine e (060c) l'account chiuso.
 
 double _taglia(WidgetTester tester, String testo) => tester.widget<Text>(find.text(testo).first).style!.fontSize!;
 
@@ -22,7 +22,6 @@ void main() {
     for (final (pagina, titolo) in [
       (Pagina.aggiungiPersone, T.aggiungiPersone),
       (Pagina.rubrica, T.rubricaNonCollegata),
-      (Pagina.chiPuoTrovarmi, T.chiPuoTrovarmi), // si arriva anche dalla home: ambigua, resta a 22 (051c)
     ]) {
       stato.vai(Rotta(pagina));
       await tester.pump();
@@ -41,6 +40,8 @@ void main() {
       (Pagina.chiPuoiAvvisare, T.chiPuoiAvvisare),
       (Pagina.chiPuoAvvisarti, T.chiPuoAvvisarti),
       (Pagina.autorizzazioni, T.autorizzazioniTitolo),
+      (Pagina.chiPuoTrovarmi, T.chiPuoTrovarmi), // 060c: anche «Chi può trovarmi» è a 24 (Design 060)
+      (Pagina.zona, T.zonaAbituale), // 060c: e «Zona abituale»
     ]) {
       stato.vai(Rotta(pagina));
       await tester.pump();
@@ -49,17 +50,11 @@ void main() {
       stato.indietro();
       await tester.pump();
     }
-    // passo: «Dove sei di solito» si apre anche dalla home: ambigua, resta a 22
-    stato.vai(const Rotta(Pagina.zona));
-    await tester.pump();
-    expect(_taglia(tester, T.zonaAbituale), stanza, reason: 'passo: zona, ambigua');
-    stato.indietro();
-    await tester.pump();
 
     // passo: l'account chiuso (sostituisce tutto) a 28
     stato.chiudiAccount(Chiusura.chiuso);
     await tester.pump();
-    expect(_taglia(tester, T.chiusoTitolo), BaTestoTokens.titoloSchermata.fontSize, reason: 'passo: account chiuso');
+    expect(_taglia(tester, T.chiusoTitolo), BaTestoTokens.titoloScheda.fontSize, reason: 'passo: account chiuso (060c, B11: titoloScheda, non più il 28)');
     expect(BaTestoTokens.titoloSchermata.fontSize, 28);
   });
 

@@ -100,8 +100,14 @@ Future<void> nelFoglio(WidgetTester tester, String testo) async {
     of: find.byType(BaFoglio),
     matching: find.widgetWithText(BaPillola, testo),
   );
+  final secondario = find.descendant(
+    of: find.byType(BaFoglio),
+    matching: find.widgetWithText(SecondarioIngresso, testo),
+  );
   final f = pillola.evaluate().isNotEmpty
       ? pillola.first
+      : secondario.evaluate().isNotEmpty
+      ? secondario.first
       : find
             .descendant(of: find.byType(BaFoglio), matching: find.text(testo))
             .first;
@@ -127,6 +133,11 @@ Future<void> altro(WidgetTester tester) async {
 SecondarioIngresso secondarioDi(WidgetTester tester, String testo) =>
     tester.widget<SecondarioIngresso>(find.widgetWithText(SecondarioIngresso, testo).first);
 
+/// Il secondario a filetto **dentro il foglio aperto** (060c: i fogli di «Io» hanno il filetto, non la pillola spenta).
+SecondarioIngresso secondarioNelFoglio(WidgetTester tester, String testo) => tester.widget<SecondarioIngresso>(
+  find.descendant(of: find.byType(BaFoglio), matching: find.widgetWithText(SecondarioIngresso, testo)).first,
+);
+
 BaPillola pillolaDi(WidgetTester tester, String testo) =>
     tester.widget<BaPillola>(find.widgetWithText(BaPillola, testo).first);
 
@@ -147,6 +158,12 @@ void allaPari(WidgetTester tester, String prima, String seconda) {
 void principaleEServizio(WidgetTester tester, String principale, String servizio, {BaVariantePillola? variante}) {
   if (variante != null) expect(pillolaNelFoglio(tester, principale).variante, variante, reason: principale);
   expect(pillolaNelFoglio(tester, servizio).variante, BaVariantePillola.spenta, reason: '$servizio: servizio, spenta');
+}
+
+/// Come [principaleEServizio], per i fogli di «Io» (060c): la principale è una pillola, il servizio un secondario a filetto.
+void principaleESecondario(WidgetTester tester, String principale, String secondario, {BaVariantePillola? variante}) {
+  if (variante != null) expect(pillolaNelFoglio(tester, principale).variante, variante, reason: principale);
+  expect(secondarioNelFoglio(tester, secondario).onTap, isNotNull, reason: '$secondario: secondario a filetto, attivo');
 }
 
 Finder campoCodice() => find.descendant(

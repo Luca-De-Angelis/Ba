@@ -721,7 +721,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(_pillola(tester, 'Richiesta inviata').onTap, isNull);
+        expect(secondarioDi(tester, 'Richiesta inviata').onTap, isNull);
         expect(stato.revisioneRichiesta, isTrue);
 
         await _tocca(tester, 'blocco temporaneo');

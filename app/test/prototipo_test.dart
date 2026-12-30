@@ -14,6 +14,7 @@ import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/presenza.dart';
 import 'package:ba/prototipo/pagina_ingresso.dart';
 import 'package:ba/prototipo/cornice.dart';
+import 'package:ba/prototipo/testi.dart';
 
 import 'prototipo_aiuti.dart';
 
@@ -511,14 +512,14 @@ void main() {
           reason: 'V2: cosa, quando e con quale numero',
         );
         expect(
-          _pillola(tester, 'Revoca').variante,
-          isNot(BaVariantePillola.chiara),
-          reason: 'a filetto, mai la pillola chiara',
+          find.widgetWithText(BaPillola, 'Revoca'),
+          findsNothing,
+          reason: 'a filetto (060c: Indietro è la chiara), mai la pillola chiara',
         );
         await _tocca(tester, 'Revoca');
         expect(find.text('Revocare l\'autorizzazione?'), findsOneWidget, reason: 'R1: l\'unico passo');
         expect(_pillola(tester, 'Non ora').variante, BaVariantePillola.chiara, reason: 'R1 (047): «Non ora» è la chiara');
-        expect(_pillola(tester, 'Revoca l\'autorizzazione').variante, BaVariantePillola.spenta, reason: 'R1 (047): la revoca è spenta');
+        expect(secondarioDi(tester, 'Revoca l\'autorizzazione').onTap, isNotNull, reason: 'R1 (047, 060c): la revoca è il filetto');
         await _tocca(tester, 'Non ora');
         expect(statoDi(tester).haAutorizzazione, isTrue, reason: '«Non ora» non cambia niente');
         expect(
@@ -554,14 +555,14 @@ void main() {
       expect(find.text('Dario V.'), findsOneWidget);
       expect(find.text('in aprile'), findsOneWidget, reason: 'la data approssimata, non un timestamp');
       expect(
-        find.text('Non le senti in nessun DEN, e le vedi marcate se le incontri. Restano finché non le sblocchi.'),
+        find.text('Chi blocchi non ti trova e non ti invita. Puoi sbloccare quando vuoi.'),
         findsOneWidget,
-        reason: 'l introduzione di Fase 2 (042, A127): una sola, con la prima frase',
+        reason: 'l introduzione del 041 (060c, decisione di Luca): una sola',
       );
-      expect(find.textContaining('non ti trova'), findsNothing, reason: 'la frase del 041 è caduta: prometteva un effetto non deciso');
+      expect(find.textContaining('Non le senti in nessun DEN'), findsNothing, reason: '060c: la frase di Fase 2 (042, A127) non c\'è più; vedi aperte.md');
       // 043, A133: l'introduzione sta sotto il titolo e sopra il marcatore e le righe (come in Fase 2 5d), non in fondo.
       final titolo = tester.getRect(find.text('Persone bloccate'));
-      final intro = tester.getRect(find.text('Non le senti in nessun DEN, e le vedi marcate se le incontri. Restano finché non le sblocchi.'));
+      final intro = tester.getRect(find.text('Chi blocchi non ti trova e non ti invita. Puoi sbloccare quando vuoi.'));
       final marcatore = tester.getRect(find.byType(BaMarcatore));
       final prima = tester.getRect(find.text('Dario V.'));
       expect(intro.top, greaterThanOrEqualTo(titolo.bottom), reason: 'sotto il titolo');
@@ -601,7 +602,7 @@ void main() {
       await _tocca(tester, 'Persone bloccate');
       expect(find.text('Non hai bloccato nessuno.'), findsOneWidget);
       expect(find.textContaining('Restano finché non le sblocchi.'), findsNothing);
-      expect(find.textContaining('Non le senti in nessun DEN'), findsNothing, reason: '043, A133: a lista vuota l’introduzione non c’è');
+      expect(find.textContaining('Chi blocchi non ti trova'), findsNothing, reason: '043, A133: a lista vuota l’introduzione non c’è');
       expect(find.byType(BaMarcatore), findsNothing, reason: 'resta solo la frase della lista vuota');
     });
 
@@ -609,7 +610,7 @@ void main() {
       await alleImpostazioni(tester);
       await _tocca(tester, 'Persone bloccate');
       await _tocca(tester, 'Testo 1,0');
-      const frase = 'Non le senti in nessun DEN, e le vedi marcate se le incontri. Restano finché non le sblocchi.';
+      const frase = 'Chi blocchi non ti trova e non ti invita. Puoi sbloccare quando vuoi.';
       expect(find.text(frase), findsOneWidget);
       // Titolo e introduzione stanno dentro lo scorrimento della pagina (lo stesso delle righe), le azioni in basso no: una vista
       // di scorrimento in più sopra il titolo e l'introduzione che sopra «Indietro» (l'altra, comune, è quella della cornice).
@@ -622,10 +623,27 @@ void main() {
       expect(tester.getRect(find.text(frase)).top, lessThan(prima), reason: 'scorre con la lista: a 2,0 non è sticky');
     });
 
-    testWidgets('«Esci da BA» riporta al login', (tester) async {
+    testWidgets('«Esci da BA» chiede conferma (060c): «Non ora» resta, «Esci da BA» riporta al login', (tester) async {
       await alleImpostazioni(tester);
       await _tocca(tester, 'Esci da BA');
-      expect(find.text('La tua email'), findsOneWidget);
+      await sale(tester);
+      expect(find.byType(BaFoglio), findsOneWidget, reason: 'il tocco apre il foglio, non esce subito');
+      expect(inFoglio(T.esciTitolo), findsOneWidget);
+      expect(
+        tester.widget<Text>(inFoglio(T.esciTitolo)).style?.fontSize,
+        BaTestoTokens.titoloScheda.fontSize,
+        reason: 'titolo a 24 (titoloScheda)',
+      );
+      expect(inFoglio(T.esciFrase), findsOneWidget, reason: 'la frase approvata');
+      principaleESecondario(tester, T.nonOra, T.esciDaBa, variante: BaVariantePillola.chiara);
+      await nelFoglio(tester, T.nonOra);
+      await sale(tester);
+      expect(find.byType(BaFoglio), findsNothing, reason: '«Non ora» chiude il foglio');
+      expect(find.text(T.impostazioniTitolo), findsOneWidget, reason: 'e si resta nelle Impostazioni');
+      await _tocca(tester, 'Esci da BA');
+      await sale(tester);
+      await nelFoglio(tester, T.esciDaBa);
+      expect(find.text('La tua email'), findsOneWidget, reason: '«Esci da BA» porta ad A1');
     });
   });
 

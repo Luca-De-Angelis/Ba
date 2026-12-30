@@ -54,10 +54,11 @@ void main() {
       expect(find.text(T.autorizzazioneRiepilogo), findsOneWidget, reason: 'passo: quando e con quale numero');
       expect(find.text('Concessa il 12 novembre 2026, con il numero +39 ••• ••• 0000.'), findsOneWidget, reason: 'passo: 038 punto 8, parola per parola');
       expect(find.textContaining('Data il'), findsNothing, reason: 'passo: 038 punto 8, non «Data il…»');
-      expect(find.text(T.soloAscolto), findsOneWidget, reason: 'passo: chi ascolta soltanto non è registrato');
-      expect(find.text(T.soloQuandoParli), findsOneWidget, reason: 'passo: la registrazione solo quando parli');
+      expect(find.text(T.soloAscolto), findsNothing, reason: 'passo: la frase «Se ascolti soltanto…» è tolta (060c, A182)');
+      expect(find.text(T.soloQuandoParli), findsNothing, reason: 'passo: la frase «La registrazione e la trascrizione…» è tolta (060c, A182)');
       expect(BaAutorizzazioniTokens.revocaConFiletto, isTrue, reason: 'passo: la regola');
-      expect(pillolaDi(tester, T.revoca).variante, isNot(BaVariantePillola.chiara), reason: 'passo: a filetto, mai la pillola chiara');
+      expect(find.widgetWithText(BaPillola, T.revoca), findsNothing, reason: 'passo: «Revoca» non è una pillola');
+      expect(secondarioDi(tester, T.revoca).onTap, isNotNull, reason: 'passo: a filetto, mai la pillola chiara');
       expect(find.text(T.haiRevocato), findsNothing, reason: 'passo: nessuna revoca ancora');
     });
 
@@ -76,9 +77,9 @@ void main() {
       expect(inFoglio(T.revocaTitolo), findsOneWidget, reason: 'passo: D1');
       expect(inFoglio(T.revocaDentroA), findsOneWidget, reason: 'passo: la frase della A');
       expect(inFoglio(T.revocaDentroB), findsNothing, reason: 'passo: non quella della B');
-      expect(inFoglio(T.revocaP2), findsOneWidget, reason: 'passo: nessuna promessa di cancellazione, solo «poi si cancella» dopo l\'elaborazione');
+      expect(inFoglio(T.revocaP2), findsNothing, reason: 'passo: la frase sui dati è tolta (060c, A182): nessuna promessa di cancellazione');
       expect(pillolaDi(tester, T.nonOra).variante, BaVariantePillola.chiara, reason: 'passo: D1, gerarchia invertita (047): «Non ora» è la chiara');
-      expect(pillolaDi(tester, T.revocaAzione).variante, BaVariantePillola.spenta, reason: 'passo: D1, la revoca è spenta, mai la chiara (047, D-056)');
+      expect(secondarioNelFoglio(tester, T.revocaAzione).onTap, isNotNull, reason: 'passo: D1, la revoca è il filetto, mai la chiara (047, D-056, 060c)');
       await nelFoglio(tester, T.nonOra);
       await sale(tester);
       expect(stato.haAutorizzazione, isTrue, reason: 'passo: «Non ora» non cambia niente');
