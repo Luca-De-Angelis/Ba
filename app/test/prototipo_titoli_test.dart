@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:ba/design_system/logo.dart';
 import 'package:ba/design_system/tokens.dart';
 import 'package:ba/prototipo/stato.dart';
 import 'package:ba/prototipo/testi.dart';
@@ -55,6 +56,7 @@ void main() {
     stato.chiudiAccount(Chiusura.chiuso);
     await tester.pump();
     expect(_taglia(tester, T.chiusoTitolo), BaTestoTokens.titoloScheda.fontSize, reason: 'passo: account chiuso (060c, B11: titoloScheda, non più il 28)');
+    expect(tester.getSize(find.byType(BaLogo).last).width, 64, reason: 'passo: B11 ha il logo a 64 dp, come l\'ingresso (060c)');
     expect(BaTestoTokens.titoloSchermata.fontSize, 28);
   });
 
