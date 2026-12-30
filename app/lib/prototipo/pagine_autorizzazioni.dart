@@ -19,6 +19,7 @@ import '../design_system/pillola.dart';
 import '../design_system/tokens.dart';
 import 'fogli_partecipante.dart';
 import 'pagina_base.dart';
+import 'pagina_ingresso.dart';
 import 'stato.dart';
 import 'testi.dart';
 import 'util.dart';
@@ -132,10 +133,10 @@ class PaginaVuoiParlare extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stato = ProtoScope.of(context);
-    return PaginaProto(
+    return PaginaIngresso(
       nome: T.vuoiParlareNome,
       titolo: T.vuoiParlareTitolo,
-      corpo: const [Frase(T.vuoiParlareFrase), Frase(T.soloAscolto)],
+      corpo: const [FraseIngresso(T.vuoiParlareFrase), FraseIngresso(T.soloAscolto, peso: true)],
       azioni: [
         pillola(
           T.verificaOra,
@@ -150,7 +151,7 @@ class PaginaVuoiParlare extends StatelessWidget {
           ),
           variante: BaVariantePillola.chiara,
         ),
-        pillola(T.nonOra, () => stato.finisciAccesso(stato.nickname), variante: BaVariantePillola.attiva),
+        SecondarioIngresso(testo: T.nonOra, semanticsLabel: T.nonOra, onTap: () => stato.finisciAccesso(stato.nickname)),
       ],
     );
   }
